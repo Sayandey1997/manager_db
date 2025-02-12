@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\Susmita\AndroidStudioProjects\dbadmin\build\windows\x64\CMakeFiles\7c6a8ce45e2af4b1f4d38c1a12cd8d9e\flutter_windows.dll.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Susmita\AndroidStudioProjects\dbadmin\build\windows\x64\CMakeFiles\36470d71a91335b11aee8d8814a760f4\flutter_assemble.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\Susmita\AndroidStudioProjects\dbadmin\windows\flutter\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\Susmita\AndroidStudioProjects\dbadmin\build\windows\x64\flutter\CMakeFiles\flutter_assemble" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{471E9AD1-E926-3CBD-A12C-916764CE677B}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

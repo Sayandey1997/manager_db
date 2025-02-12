@@ -1,0 +1,95 @@
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:sql_manager/common_all/commonwidgetclass/NoDataFound.dart';
+import 'package:sql_manager/login/login_Screen.dart';
+import 'package:sql_manager/modules/dashbord.dart';
+import 'package:sql_manager/modules/home/Dashboard/new_dashboard.dart';
+import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
+import 'package:sql_manager/providers_all/common_functionality_providers.dart';
+import 'package:sql_manager/util/shared_prefernces_storedata.dart';
+import 'package:sql_manager/util/utility.dart';
+import 'dart:io' show Platform;
+import 'util/constdata.dart';
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
+    SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  }
+  /*if(Platform.isAndroid||Platform.isIOS) {
+     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+   }*/
+  //runApp( Phoenix(child: ProviderScope(child: MyApp())) );
+  runApp( ProviderScope(child: MyApp()));
+}
+
+class MyApp extends HookConsumerWidget {
+
+    MyApp({super.key});
+  bool isLoginApiSuccess=false;
+  bool isLoading=true;
+
+  @override
+  Widget build(BuildContext context,WidgetRef ref) {
+    final isInitial = useState(true);
+    useEffect(() {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        beginFun() async{
+          final _userPreferenceService=UserPreferences();
+          UserDetails ud=await _userPreferenceService.getUserData();
+          if(!Utility.checkEmpty(ud.localhost)) {
+            //print("ud.localhost: ${ud.localhost}");
+            //print("ud.username: ${ud.username}");
+            //print("ud.password: ${ud.password}");
+           if(await _userPreferenceService.getIsLogin()) {
+             var resp = await ref.read(serviceProvider).Login(
+                 ud.localhost, ud.username, ud.password);
+
+           // print("object::::::::$resp");
+            if(resp['status']=="success"){
+              isLoginApiSuccess=true;
+            }else{
+               isLoginApiSuccess=false;
+            }}
+            isLoading=false;
+            isInitial.value=!isInitial.value;
+          }else{
+            isLoading=false;
+            isInitial.value=!isInitial.value;
+          }
+
+        }
+        beginFun();
+      });
+      return;
+    }, []);
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => HomeBloc(),
+        )
+      ],
+      child:  MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'SQL manager',
+        theme: ThemeData(
+            primarySwatch:Colors.grey,
+            primaryColor: black87,
+            appBarTheme: AppBarTheme(backgroundColor: black87,foregroundColor:white),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+                style: ElevatedButton.styleFrom(backgroundColor:black,foregroundColor: white)
+            ),
+            textButtonTheme: TextButtonThemeData(style:TextButton.styleFrom(foregroundColor:black))
+        ),
+        //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DashbordScreen(): const LoginScreen(),
+        home:isLoading? const LoadingScreen():isLoginApiSuccess?const NewDashboard(): const LoginScreen(),
+      )
+    );
+  }
+}
