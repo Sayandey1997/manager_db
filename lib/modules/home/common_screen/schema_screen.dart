@@ -28,6 +28,7 @@ import 'package:sql_manager/r_widget/r_svgicon.dart';
 class SchemaScreen extends StatefulWidget {
   final DatabaseModel? selectionSchema;
 
+
   SchemaScreen({super.key, this.selectionSchema});
 
   @override
