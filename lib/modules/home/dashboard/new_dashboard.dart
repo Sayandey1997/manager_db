@@ -74,20 +74,11 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                                   ? 0
                                   : (MediaQuery.sizeOf(context).width - leftPanelWidth - rightPanelWidth).clamp(0, double.infinity),
                               child: ValueListenableBuilder<String>(
-                                valueListenable: selectionLeftTileType,
-                                builder: (context, _selectionLeftTileType, child) {
-                                  print("_selectionLeftTileType:$_selectionLeftTileType");
+                                valueListenable: selectionLeftTileName,
+                                builder: (context, _selectionLeftTileName, child) {
+                                  print("_selectionLeftTileName:$_selectionLeftTileName");
 
-                                  return ValueListenableBuilder<String>(
-                                    valueListenable: selectionLeftTileName,
-                                    builder: (context, _selectionLeftTileName, child) {
-                                      print("_selectionLeftTileName:$_selectionLeftTileName");
-
-                                      return _bodyWidget(selectionMax, _selectionLeftTileType,_selectionLeftTileName);
-                                    },
-                                  );
-
-
+                                  return _bodyWidget(selectionMax);
                                 },
                               )
                           ),
@@ -120,11 +111,10 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
     );
   }
 
-  Widget _bodyWidget(bool selectionMax, String type, String name) {
-    print("type::$type");
+  Widget _bodyWidget(bool selectionMax) {
+
     return Column(
       children: [
-        NewdashboardCommonAppbar(path: name, style: TextStyleTypography.typoBoldStyle14.copyWith(fontWeight: FontWeight.w500), text_color: ColorConstants.white, appbar_height:appbarSize,),
         Expanded(
           child: Column(
             children: [
@@ -147,38 +137,8 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                         switchOutCurve: Curves.easeInOut,
                         child: Builder(
                           builder: (context) {
-                            if(type==null){
-                              return Container(
-                                color: ColorConstants.black20,
-                              );
-                            }
-                            else if(type=="table_name"){
-                              return TableDetailScreen();
-                            }
-                            else if(type=="Schema"){
-                              //return SchemaScreen();
-
-                              return ValueListenableBuilder<DatabaseModel?>(
-                                valueListenable: selectionSchema,
-                                builder: (context, _selectionSchema, child) {
-                                  print("_selectionSchema:$_selectionSchema");
-
-                                  return SchemaScreen(selectionSchema: _selectionSchema);
-                                },
-                              );
-
-                            }
-                            else{
-                              return Container(
-                                color: ColorConstants.black20,
-                                child: RText(
-                                  text: name,
-                                  color: Colors.green,
-                                ),
-                              );
-                            }
-
-                          },
+                            return SchemaScreen();
+                            },
                         ),
                       ),
                     ],

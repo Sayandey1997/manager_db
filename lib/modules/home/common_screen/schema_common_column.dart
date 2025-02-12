@@ -148,9 +148,9 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                               width: 202,
                               child: ListView.builder(
                                 shrinkWrap: true, // Only takes up as much space as necessary
-                                itemCount: widget.selectionSchemaTable!.json![0].json!.length,
+                                itemCount: widget.selectionSchemaTable!.json!.length,
                                 itemBuilder: (context, index) {
-                                  final item = widget.selectionSchemaTable!.json![0].json![index];
+                                  final item = widget.selectionSchemaTable!.json![index];
                                   if (item.name == "") return SizedBox();
 
                                   return Container(
@@ -180,7 +180,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                             child: Row(
                                               children: [
                                                 RSVGIcon(
-                                                  imageName: "${widget.selectionSchemaTable!.json![0].json![index].icon}",
+                                                  imageName: "${widget.selectionSchemaTable!.json![index].icon}",
                                                   imagePath: "svg",
                                                   height: 24.0,
                                                   width: 24.0,
@@ -191,7 +191,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                   child: Padding(
                                                     padding: const EdgeInsets.only(bottom: 2.0),
                                                     child: RText(
-                                                      text: "${widget.selectionSchemaTable!.json![0].json![index].name}",
+                                                      text: "${widget.selectionSchemaTable!.json![index].name}",
                                                       style: TextStyleTypography.typoNormalStyle12.copyWith(
                                                         color: ColorConstants.white15, // Custom text color
                                                         fontWeight: FontWeight.w500,
@@ -295,9 +295,9 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                         width: 202,
                         child: ListView.builder(
                           shrinkWrap: true, // Only takes up as much space as necessary
-                          itemCount: widget.selectionSchemaTable!.json![0].json!.length,
+                          itemCount: widget.selectionSchemaTable!.json!.length,
                           itemBuilder: (context, index) {
-                            final item = widget.selectionSchemaTable!.json![0].json![index];
+                            final item = widget.selectionSchemaTable!.json![index];
                             if (item.name == "") return SizedBox();
                             rowKeys[index] = GlobalKey();
                             leftDotRowKeys[index] = GlobalKey();
@@ -333,7 +333,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                   bool isHovered = value == index;
                                   return InkWell(
                                     onTap: (){
-                                      BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![0].json![index].id, widget.selectionSchemaTable));
+                                      BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![index].id, widget.selectionSchemaTable));
                                       final key = rowKeys[index];
                                       if (key != null && key.currentContext != null) {
                                         final renderBox = key.currentContext!.findRenderObject() as RenderBox;
@@ -348,10 +348,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                         mainAxisAlignment: MainAxisAlignment.start,
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
-                                          isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![0].json![index].id) ?
+                                          isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id) ?
                                           GestureDetector(
                                             onTap: (){
-                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![0].json![index].id, widget.selectionSchemaTable));
+                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![index].id, widget.selectionSchemaTable));
                                               final key = rowKeys[index];
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;
@@ -432,13 +432,13 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                           Expanded(
                                             child:  Container(
                                               decoration: BoxDecoration(
-                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![0].json![index].id)?ColorConstants.gray667085:ColorConstants.transparent,
+                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?ColorConstants.gray667085:ColorConstants.transparent,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
                                                 children: [
                                                   RSVGIcon(
-                                                    imageName: "${widget.selectionSchemaTable!.json![0].json![index].icon}",
+                                                    imageName: "${widget.selectionSchemaTable!.json![index].icon}",
                                                     imagePath: "svg",
                                                     height: 24.0,
                                                     width: 24.0,
@@ -449,7 +449,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                     child: Padding(
                                                       padding: const EdgeInsets.only(bottom: 2.0),
                                                       child: RText(
-                                                        text: "${widget.selectionSchemaTable!.json![0].json![index].name}",
+                                                        text: "${widget.selectionSchemaTable!.json![index].name}",
                                                         style: TextStyleTypography.typoNormalStyle12.copyWith(
                                                           color: ColorConstants.white15, // Custom text color
                                                           fontWeight: FontWeight.w500,
@@ -466,10 +466,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
 
 
                                           SizedBox(width: 5,),
-                                          isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![0].json![index].id)?
+                                          isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?
                                           GestureDetector(
                                             onTap: (){
-                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![0].json![index].id, widget.selectionSchemaTable));
+                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![index].id, widget.selectionSchemaTable));
                                               final key = rowKeys[index];
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;

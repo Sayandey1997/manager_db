@@ -30,246 +30,128 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(isFetchingData: true));
       final String jsonData = '''
         [
-          {
-            "name": "Database",
-            "icon": "database_icon",
-            "type": "Database",
-            "id": 1,
-            "json": [
-              {
-                "name": "Schema",
-                "icon": "schema_icon",
-                "type": "Schema",
-                "id": 3,
-                "json": [
-                  {
-                    "name": "tables",
-                    "icon": "table_icon",
-                    "type": "tables",
-                    "id": 4,
-                    "json": [
                       {
                         "name": "addressen",
                         "icon": "tablename_icon",
                         "type": "table_name",
                         "bg_color":"#673BB7",
-                        "id": 5,
+                        "id": 1,
                         "json": [
-                          {
-                            "name": "col",
-                            "icon": "column_icon",
-                            "type": "column",
-                            "id": 6,
-                            "json": [
-                              {
+                           {
                                 "name": "Id",
                                 "icon": "column_id_icon",
                                 "type": "field",
-                                "id": 22,
+                                "id": 2,
                                 "json": []
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
-                                "id": 23,
+                                "id": 3,
                                 "json": []
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
-                                "id": 24,
-                                "json": []
-                              },
-                              {
-                                "name": "name",
-                                "icon": "",
-                                "type": "field",
-                                "id": 31,
-                                "json": []
-                              },
-                              {
-                                "name": "value",
-                                "icon": "",
-                                "type": "field",
-                                "id": 32,
+                                "id": 4,
                                 "json": []
                               }
-                              
-                            ]
-                          }
                         ]
                       },
                       {
                         "name": "airpots",
                         "icon": "tablename_icon",
                         "type": "table_name",
-                        "bg_color":"#B310CA",
-                        "id": 7,
+                        "bg_color":"#673BB7",
+                        "id": 5,
                         "json": [
-                          {
-                            "name": "col",
-                            "icon": "column_icon",
-                            "type": "column",
-                            "id": 8,
-                            "json": [
-                              {
+                           {
                                 "name": "Id",
                                 "icon": "column_id_icon",
                                 "type": "field",
-                                "id": 25,
+                                "id": 6,
                                 "json": []
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
-                                "id": 26,
+                                "id": 7,
                                 "json": []
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
-                                "id": 27,
+                                "id": 8,
                                 "json": []
                               }
-                            ]
-                          }
                         ]
                       },
                       {
-                        "name": "cgroups",
+                        "name": "test",
                         "icon": "tablename_icon",
                         "type": "table_name",
-                        "bg_color":"#0080BE",
+                        "bg_color":"#673BB7",
                         "id": 9,
                         "json": [
-                          {
-                            "name": "col",
-                            "icon": "column_icon",
-                            "type": "column",
-                            "id": 10,
-                            "json": [
-                              {
+                           {
                                 "name": "Id",
                                 "icon": "column_id_icon",
                                 "type": "field",
-                                "id": 28,
+                                "id": 10,
                                 "json": []
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
-                                "id": 29,
+                                "id": 11,
                                 "json": []
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
-                                "id": 30,
+                                "id": 12,
                                 "json": []
                               }
-                            ]
-                          }
                         ]
                       },
                       {
-                        "name": "client",
+                        "name": "tableTest",
                         "icon": "tablename_icon",
                         "type": "table_name",
                         "bg_color":"#673BB7",
-                        "id": 11,
-                        "json": [
-                          {
-                            "name": "col",
-                            "icon": "column_icon",
-                            "type": "column",
-                            "id": 12,
-                            "json": []
-                          }
-                        ]
-                      },
-                      {
-                        "name": "cmts",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#B310CA",
                         "id": 13,
                         "json": [
-                          {
-                            "name": "col",
-                            "icon": "column_icon",
-                            "type": "column",
-                            "id": 14,
-                            "json": []
-                          }
-                        ]
-                      },
-                      {
-                        "name": "addressen",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#0080BE",
-                        "id": 15,
-                        "json": [
-                          {
-                            "name": "col",
-                            "icon": "column_icon",
-                            "type": "column",
-                            "id": 16,
-                            "json": []
-                          }
-                        ]
-                      },
-                      {
-                        "name": "config",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#673BB7",
-                        "id": 17,
-                        "json": [
-                          {
-                            "name": "col",
-                            "icon": "column_icon",
-                            "type": "column",
-                            "bg_color":"",
-                            "id": 18,
-                            "json": [
-                              {
+                           {
                                 "name": "Id",
                                 "icon": "column_id_icon",
                                 "type": "field",
-                                "id": 19,
+                                "id": 14,
                                 "json": []
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
-                                "id": 20,
+                                "id": 15,
                                 "json": []
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
-                                "id": 21,
+                                "id": 16,
                                 "json": []
                               }
-                            ]
-                          }
                         ]
                       }
-                    ]
-                  }
-                ]
-              }
-            ]
-          }
+                      
+                      
         ]
         ''';
 
