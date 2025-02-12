@@ -95,6 +95,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     if (_overlayEntry != null) {
       _hideTooltip();
     }
+
   }
   @override
   void dispose() {
