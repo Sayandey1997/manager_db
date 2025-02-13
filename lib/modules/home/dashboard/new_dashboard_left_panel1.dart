@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -132,55 +135,47 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                   height: 1,
                 ),
 
-                BlocConsumer<HomeBloc, HomeState>(
-                  listener: (context,state){
-                    if(state.databaseModel != null){
-                      var data = state.databaseModel!;
-                      databases = List.from(data);  // Directly assign without fromJson
-                      filteredDatabasesNotifier.value = List.from(databases);
-                      searchController.addListener(_filterSearchResults);
-                    }
-                  },
-                  builder: (context, state) {
-                    return BlocBuilder<HomeBloc, HomeState>(
-                        buildWhen: (previous, current) => previous.isFetchingData != current.isFetchingData,
-                        builder: (context,state) {
-                          if (state.isFetchingData == true) {
-                            return Container();
-                          } else if (state.databaseModel!=null) {
-                            return Expanded(
-                              child: ValueListenableBuilder<List<DatabaseModel>>(
-                                valueListenable: filteredDatabasesNotifier,
-                                builder: (context, filteredDatabases, _) {
-                                  return ListView.builder(
-                                    padding: EdgeInsets.zero,
-                                    itemCount: filteredDatabases.length,
-                                    itemBuilder: (context, index) {
-                                      return Column(
-                                        children: [
-                                          Padding(
-                                            padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                            child: _buildCustomExpansionTile(filteredDatabases[index], index),
-                                          ),
-                                          const Divider(
-                                            color: ColorConstants.black19,
-                                            height: 1,
-                                          ),
-                                        ],
-                                      );
-                                    },
+                BlocBuilder<HomeBloc, HomeState>(
+                    buildWhen: (previous, current) => previous.isFetchingData != current.isFetchingData,
+                    builder: (context,state) {
+                      if (state.isFetchingData == true) {
+                        return Container();
+                      } else if (state.databaseModel!=null) {
+                        var data = state.databaseModel!;
+                        databases = List.from(data);  // Directly assign without fromJson
+                        filteredDatabasesNotifier.value = List.from(databases);
+                        searchController.addListener(_filterSearchResults);
+                        return Expanded(
+                          child: ValueListenableBuilder<List<DatabaseModel>>(
+                            valueListenable: filteredDatabasesNotifier,
+                            builder: (context, filteredDatabases, _) {
+                              return ListView.builder(
+                                padding: EdgeInsets.zero,
+                                itemCount: filteredDatabases.length,
+                                itemBuilder: (context, index) {
+                                  return Column(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(left:11.0, right:11.0),
+                                        child: _buildCustomExpansionTile(filteredDatabases[index], index),
+                                      ),
+                                      const Divider(
+                                        color: ColorConstants.black19,
+                                        height: 1,
+                                      ),
+                                    ],
                                   );
                                 },
-                              ),
-                            );
-                          } else if (state.errorMessage!=null) {
-                            return Container();
-                          } else {
-                            return Container();
-                          }
-                        }
-                    );
-                  },
+                              );
+                            },
+                          ),
+                        );
+                      } else if (state.errorMessage!=null) {
+                        return Container();
+                      } else {
+                        return Container();
+                      }
+                    }
                 ),
 
 
