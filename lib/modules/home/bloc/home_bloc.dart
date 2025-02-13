@@ -149,6 +149,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                                 "json": []
                               }
                         ]
+                      },
+                      {
+                        "name": "tableTest",
+                        "icon": "tablename_icon",
+                        "type": "table_name",
+                        "bg_color":"#673BB7",
+                        "id": 17,
+                        "json": [
+                          
+                        ]
                       }
                       
                       

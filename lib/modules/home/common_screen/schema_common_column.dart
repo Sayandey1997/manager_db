@@ -20,6 +20,7 @@ Offset endRightDotPosition = Offset.zero;
 class SchemaCommonColumn extends StatefulWidget {
   final DatabaseModel? selectionSchemaTable;
   final int schemaIndex;
+  final List<DatabaseModel>? allTable;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanUpdate;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onDotPanEnd;
@@ -28,7 +29,7 @@ class SchemaCommonColumn extends StatefulWidget {
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onNodeTap;
 
   const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate, this.onPanStart,
-    this.onPanEnd, required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart});
+    this.onPanEnd, required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart, required this.allTable});
 
 
   @override
@@ -48,6 +49,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<HomeBloc, HomeState>(
+        buildWhen: (previous, current) =>
+        previous.selectedSchemaTableModel != current.selectedSchemaTableModel || previous.selectedRowId != current.selectedRowId,
         builder: (context,state) {
           bool isSelected = state.selectedSchemaTableModel != null &&
               widget.selectionSchemaTable != null &&
@@ -55,6 +58,13 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
 
           return InkWell(
             onTap: (){
+              for(int i=0; i<widget.allTable!.length; i++){
+                if(widget.allTable![i].json!=null){
+                  for(int j=0; j<widget.allTable![i].json!.length; j++){
+                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, widget.allTable![i]));
+                  }
+                }
+              }
               BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: widget.selectionSchemaTable));
             },
             child: Stack(

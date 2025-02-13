@@ -335,11 +335,11 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     if (dotOffset.first.dotType == "left") {
                                                       adjustedStart = Offset(
                                                         (firstOffsetX - 304 - translationX) / scale + horizontalScrollOffset / scale,
-                                                        (firstOffsetY - (scale >= 1.0 ? 170 : 175) - translationY) / scale + verticalScrollOffset / scale,
+                                                        (firstOffsetY - (scale >= 1.0 ? 100 : 105) - translationY) / scale + verticalScrollOffset / scale,
                                                       );
                                                       adjustedEnd = Offset(
                                                         (lastOffsetX - 304 - translationX) / scale + horizontalScrollOffset / scale,
-                                                        (lastOffsetY - (scale >= 1.0 ? 170 : 175) - translationY) / scale + verticalScrollOffset / scale,
+                                                        (lastOffsetY - (scale >= 1.0 ? 100 : 105) - translationY) / scale + verticalScrollOffset / scale,
                                                       );
                                                     } else {
                                                       adjustedStart = Offset(
@@ -488,6 +488,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 key: _schemaColumnKey,
                                                 selectionSchemaTable: schema,
                                                 schemaIndex: index,
+                                                allTable:state.databaseModel,
                                                 onDotPanStart: (offset, dotType, schemaIndex, nodeIndex) {
 
                                                 },
@@ -650,6 +651,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     if (index >= 0 && index < updatedPanEnds.length) {
       updatedPanEnds.removeAt(index);
       dotPanEndNotifier.value = updatedPanEnds;
+      BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
+      BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(dotPanEndNotifier.value));
     }
   }
 
@@ -664,11 +667,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     // Ensure the index is within range before removing
     if (index >= 0 && index < updatedNodeAllTapNotifier.length) {
       updatedNodeAllTapNotifier.removeAt(index);
-
+      BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
       // Dispatch an event to update the state in HomeBloc
-      context.read<HomeBloc>().add(
-            NodeTapModelWithRelationPathEvent(updatedNodeAllTapNotifier),
-          );
+      context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(updatedNodeAllTapNotifier),);
     }
   }
 

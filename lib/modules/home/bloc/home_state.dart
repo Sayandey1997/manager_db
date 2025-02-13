@@ -53,7 +53,7 @@ class HomeState extends Equatable {
       selectedSchemaTableModel: selectedSchemaTableModel ?? this.selectedSchemaTableModel ,
       isFetchingData: isFetchingData ?? this.isFetchingData,
       expandedNodes: expandedNodes ?? this.expandedNodes,
-      selectedRowId: selectedRowId,
+      selectedRowId: selectedRowId ?? this.selectedRowId,
       hoverArrowTapModel: hoverArrowTapModel,
       hoverArrowPullModel: hoverArrowPullModel,
       pathRelationShipModel: pathRelationShipModel,
