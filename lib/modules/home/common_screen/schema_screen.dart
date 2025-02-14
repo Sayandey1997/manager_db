@@ -131,7 +131,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 48.0, bottom: 48.0),
+                                  padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0, bottom: 8.0),
                                   child: schemaWidget(),
                                 ),
                               ],
@@ -335,22 +335,22 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     if (dotOffset.first.dotType == "left") {
                                                       adjustedStart = Offset(
                                                         (firstOffsetX - 304 - translationX) / scale + horizontalScrollOffset / scale,
-                                                        (firstOffsetY - (scale >= 1.0 ? 100 : 105) - translationY) / scale + verticalScrollOffset / scale,
+                                                        (firstOffsetY - (scale >= 1.0 ? 60 : 65) - translationY) / scale + verticalScrollOffset / scale,
                                                       );
                                                       adjustedEnd = Offset(
                                                         (lastOffsetX - 304 - translationX) / scale + horizontalScrollOffset / scale,
-                                                        (lastOffsetY - (scale >= 1.0 ? 100 : 105) - translationY) / scale + verticalScrollOffset / scale,
+                                                        (lastOffsetY - (scale >= 1.0 ? 60 : 65) - translationY) / scale + verticalScrollOffset / scale,
                                                       );
                                                     } else {
                                                       adjustedStart = Offset(
                                                         ((firstOffsetX - 118 - translationX) / scale + horizontalScrollOffset / scale) +
                                                             (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
-                                                        ((firstOffsetY - (scale >= 1.0 ? 100 : 105) - translationY) / scale + verticalScrollOffset / scale),
+                                                        ((firstOffsetY - (scale >= 1.0 ? 60 : 65) - translationY) / scale + verticalScrollOffset / scale),
                                                       );
                                                       adjustedEnd = Offset(
                                                         ((lastOffsetX - 118 - translationX) / scale + horizontalScrollOffset / scale) +
                                                             (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
-                                                        ((lastOffsetY - (scale >= 1.0 ? 100 : 105) - translationY) / scale + verticalScrollOffset / scale),
+                                                        ((lastOffsetY - (scale >= 1.0 ? 60 : 65) - translationY) / scale + verticalScrollOffset / scale),
                                                       );
                                                     }
 

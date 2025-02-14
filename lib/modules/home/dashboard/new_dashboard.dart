@@ -72,7 +72,7 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                           SizedBox(  // Use SizedBox instead of Expanded
                               width: selectionMax
                                   ? 0
-                                  : (MediaQuery.sizeOf(context).width - leftPanelWidth - rightPanelWidth).clamp(0, double.infinity),
+                                  : (MediaQuery.sizeOf(context).width - leftPanelWidth /*- rightPanelWidth*/).clamp(0, double.infinity),
                               child: ValueListenableBuilder<String>(
                                 valueListenable: selectionLeftTileName,
                                 builder: (context, _selectionLeftTileName, child) {
@@ -82,7 +82,7 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                                 },
                               )
                           ),
-                          Align(
+                          /*Align(
                             alignment: Alignment.topRight,
                             child: Container(
                               color: ColorConstants.black20,
@@ -95,7 +95,7 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                                 },
                               ),
                             ),
-                          ),
+                          ),*/
                         ],
                       );
                     },
