@@ -70,7 +70,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        // Scrollable content
         Expanded(
           child: RContainer(
             height: MediaQuery.of(context).size.height,
