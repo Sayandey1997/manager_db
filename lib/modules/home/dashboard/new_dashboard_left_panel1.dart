@@ -8,6 +8,7 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
+import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
@@ -134,6 +135,91 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                   color: ColorConstants.black19,
                   height: 1,
                 ),
+                Padding(
+                  padding: const EdgeInsets.only(left: 18.0, right: 18.0, top: 10),
+                  child: Row(
+                    children: [
+                      RSVGIcon(
+                        imageName: "database_icon",
+                        imagePath: "svg",
+                        height: 28.0,
+                        width: 28.0,
+                        color: ColorConstants.white13, // Custom icon color
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Container(
+                          child: RText(
+                            text: "Tables",
+                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                              color: ColorConstants.white14, // Custom text color
+                              fontWeight: FontWeight.w500,
+                              fontSize: 14,
+                            ),
+                          ),
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.only(left:10.0),
+                        child: InkWell(
+                          onTap: (){
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return CreateTablePopup(
+                                  onTap: (value) {
+
+                                  },
+                                );
+                              },
+                            );
+                          },
+                          child: RContainer(
+                            width: 116,
+                            decoration: BoxDecoration(
+                              color: ColorConstants.information0,
+                              borderRadius: BorderRadius.all(Radius.circular(4.0)),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 12.0, right: 12.0, top:8.0, bottom: 8.0),
+                              child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    RSVGIcon(
+                                      imageName: "plus",
+                                      imagePath: "svg",
+                                      color: ColorConstants.white,
+                                      height: 22,
+                                      width: 22,
+                                    ),
+                                    SizedBox(width: 5.0,),
+                                    RText(
+                                      text: "Add Table",
+                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                        color: ColorConstants.white,
+                                      ),
+                                    ),
+
+                                  ]
+
+                              ),
+                            ),
+                          ),
+                        ),
+
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                const Divider(
+                  color: ColorConstants.black19,
+                  height: 1,
+                ),
 
                 BlocBuilder<HomeBloc, HomeState>(
                     buildWhen: (previous, current) => previous.isFetchingData != current.isFetchingData,
@@ -157,7 +243,7 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                                     children: [
                                       Padding(
                                         padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                        child: _buildCustomExpansionTile(filteredDatabases[index], index),
+                                        child: _buildCustomExpansionTile(filteredDatabases[index], index, filteredDatabases[index],filteredDatabases),
                                       ),
                                       const Divider(
                                         color: ColorConstants.black19,
@@ -188,7 +274,7 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
   }
 
 
-  Widget _buildCustomExpansionTile(DatabaseModel node, int index) {
+  Widget _buildCustomExpansionTile(DatabaseModel node, int index, DatabaseModel parentNode, List<DatabaseModel> rawFilterDatabase) {
     if (node.json != null && node.json!.isNotEmpty) {
       return BlocBuilder<HomeBloc, HomeState>(
           buildWhen: (previous, current) =>
@@ -201,12 +287,18 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
               child: Column(
                 children: [
                   // Header Row with Custom Icon and Title
-                  ValueListenableBuilder(
-                      valueListenable: selectedItemId,
-                      builder: (context,selectedId,__) {
+                  BlocBuilder<HomeBloc, HomeState>(
+                      buildWhen: (previous, current) =>
+                      previous.selectedSchemaTableModel != current.selectedSchemaTableModel || previous.selectedRowId != current.selectedRowId,
+                      builder: (context, selectedState) {
+                        int? selectedTableId=-1;
+                        if(selectedState.selectedSchemaTableModel!=null){
+                          selectedTableId= selectedState.selectedSchemaTableModel!.id ??-1;
+                        }
+                        int? selectedRowId = selectedState.selectedRowId??-1;
                         return Container(
                           decoration: BoxDecoration(
-                            color: selectedId == node.id ? ColorConstants.black27 : ColorConstants.transparent,
+                            color: selectedTableId == node.id ? ColorConstants.black27 : ColorConstants.transparent,
                             borderRadius: BorderRadius.circular(4),
                           ),
                           padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
@@ -214,12 +306,14 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                             children: [
                               InkWell(
                                 onTap: () {
-                                  selectedItemId.value = node.id!;
-                                  if (widget.onTileTapped != null) {
-                                    widget.onTileTapped!("${node.type}", "${node.name}", node);
-                                  } else {
-                                    print("onTileTapped callback is null");
+                                  for(int i=0; i<rawFilterDatabase.length; i++){
+                                    if(rawFilterDatabase[i].json!=null){
+                                      for(int j=0; j<rawFilterDatabase[i].json!.length; j++){
+                                        BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
+                                      }
+                                    }
                                   }
+                                  BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
                                 },
                                 child: RSVGIcon(
                                   imageName: node.icon,
@@ -233,12 +327,14 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                               Expanded(
                                 child: InkWell(
                                   onTap: () {
-                                    selectedItemId.value = node.id!;
-                                    if (widget.onTileTapped != null) {
-                                      widget.onTileTapped!("${node.type}", "${node.name}", node);
-                                    } else {
-                                      print("onTileTapped callback is null");
+                                    for(int i=0; i<rawFilterDatabase.length; i++){
+                                      if(rawFilterDatabase[i].json!=null){
+                                        for(int j=0; j<rawFilterDatabase[i].json!.length; j++){
+                                          BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
+                                        }
+                                      }
                                     }
+                                    BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
                                   },
                                   child: Container(
                                     child: RText(
@@ -277,7 +373,7 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                         for (var i = 0; i < node.json!.length; i++)
                           Padding(
                             padding: const EdgeInsets.only(left: 16.0),
-                            child: _buildCustomExpansionTile(node.json![i],i),
+                            child: _buildCustomExpansionTile(node.json![i],i, node, rawFilterDatabase),
                           ),
                       ],
                     ),
@@ -291,21 +387,32 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
       );
     } else {
       // For non-expandable ListTile
-      return InkWell(
-        onTap: () {
-          selectedItemId.value = node.id!;
-          if (widget.onTileTapped != null) {
-            widget.onTileTapped!("${node.type}", "${node.name}", node);
-          } else {
-            print("onTileTapped callback is null");
-          }
-        },
-        child: ValueListenableBuilder(
-            valueListenable: selectedItemId,
-            builder: (context,selectedId,__) {
-              return Container(
+      return BlocBuilder<HomeBloc, HomeState>(
+          buildWhen: (previous, current) =>
+          previous.selectedSchemaTableModel != current.selectedSchemaTableModel || previous.selectedRowId != current.selectedRowId,
+          builder: (context, selectedState) {
+            int? selectedTableId=-1;
+            if(selectedState.selectedSchemaTableModel!=null){
+              selectedTableId= selectedState.selectedSchemaTableModel!.id ??-1;
+            }
+            print("rawFilterDatabase::${selectedState.selectedRowId}");
+            int? selectedRowId = selectedState.selectedRowId??-1;
+            return node.type == "table_name" ?
+            InkWell(
+              onTap: () {
+                for(int i=0; i<rawFilterDatabase.length; i++){
+                  if(rawFilterDatabase[i].json!=null){
+                    for(int j=0; j<rawFilterDatabase[i].json!.length; j++){
+                      BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
+                    }
+                  }
+                }
+                BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
+              },
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 5.0),
                 decoration: BoxDecoration(
-                  color: selectedId == node.id ? ColorConstants.black27 : ColorConstants.transparent,
+                  color: selectedTableId == node.id ? ColorConstants.black27 : ColorConstants.transparent,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
@@ -332,9 +439,47 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
 
                   ],
                 ),
-              );
-            }
-        ),
+              ),
+            ):
+            InkWell(
+              onTap: () {
+                print("nodeName::${parentNode.name}");
+                BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(node.id, parentNode));
+
+              },
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 5.0),
+                decoration: BoxDecoration(
+                  color: selectedRowId == node.id ? ColorConstants.black27 : ColorConstants.transparent,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
+                child: Row(
+                  children: [
+                    RSVGIcon(
+                      imageName: node.icon,
+                      imagePath: "svg",
+                      height: 28.0,
+                      width: 28.0,
+                      color: ColorConstants.white13, // Custom icon color
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: RText(
+                        text: node.name!,
+                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          color: ColorConstants.white12, // Custom text color
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
+
+                  ],
+                ),
+              ),
+            );
+          }
       );
     }
   }
