@@ -28,7 +28,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _getDatabaseData(GetDatabaseEvent event, Emitter<HomeState> emit) {
     try {
       emit(state.copyWith(isFetchingData: true));
-      final String jsonData = '''
+      const String jsonData = '''
         [
                       {
                         "name": "addressen",
@@ -42,21 +42,50 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                                 "icon": "column_id_icon",
                                 "type": "field",
                                 "id": 2,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
                                 "id": 3,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
                                 "id": 4,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
+                              }
+                        ],
+                        "indexes": [
+                           {
+                                "name": "Id",
+                                "icon": "column_id_icon",
+                                "type": "index",
+                                "id": 18,
+                                "json": [],
+                                "indexes":[]
+                              },
+                              {
+                                "name": "name",
+                                "icon": "",
+                                "type": "index",
+                                "id": 19,
+                                "json": [],
+                                "indexes":[]
+                              },
+                              {
+                                "name": "value",
+                                "icon": "",
+                                "type": "index",
+                                "id": 20,
+                                "json": [],
+                                "indexes":[]
                               }
                         ]
                       },
@@ -72,23 +101,27 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                                 "icon": "column_id_icon",
                                 "type": "field",
                                 "id": 6,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
                                 "id": 7,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
                                 "id": 8,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               }
-                        ]
+                        ],
+                        "indexes":[]
                       },
                       {
                         "name": "test",
@@ -102,23 +135,27 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                                 "icon": "column_id_icon",
                                 "type": "field",
                                 "id": 10,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
                                 "id": 11,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
                                 "id": 12,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               }
-                        ]
+                        ],
+                        "indexes":[]
                       },
                       {
                         "name": "tableTest",
@@ -132,23 +169,27 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                                 "icon": "column_id_icon",
                                 "type": "field",
                                 "id": 14,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "name",
                                 "icon": "",
                                 "type": "field",
                                 "id": 15,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               },
                               {
                                 "name": "value",
                                 "icon": "",
                                 "type": "field",
                                 "id": 16,
-                                "json": []
+                                "json": [],
+                                "indexes":[]
                               }
-                        ]
+                        ],
+                        "indexes":[]
                       },
                       {
                         "name": "tableTest",
@@ -156,9 +197,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         "type": "table_name",
                         "bg_color":"#673BB7",
                         "id": 17,
-                        "json": [
-                          
-                        ]
+                        "json": [],
+                        "indexes":[]
                       }
                       
                       

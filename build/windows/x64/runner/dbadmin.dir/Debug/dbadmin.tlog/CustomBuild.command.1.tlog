@@ -1,6 +1,6 @@
-^C:\USERS\SUSMITA\ANDROIDSTUDIOPROJECTS\DBADMIN\WINDOWS\RUNNER\CMAKELISTS.TXT
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\KUICK-DIAGRAM\WINDOWS\RUNNER\CMAKELISTS.TXT
 setlocal
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/Susmita/AndroidStudioProjects/dbadmin/windows -BC:/Users/Susmita/AndroidStudioProjects/dbadmin/build/windows/x64 --check-stamp-file C:/Users/Susmita/AndroidStudioProjects/dbadmin/build/windows/x64/runner/CMakeFiles/generate.stamp
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/suman/flutter/projects/kuick-diagram/windows -BC:/Users/suman/flutter/projects/kuick-diagram/build/windows/x64 --check-stamp-file C:/Users/suman/flutter/projects/kuick-diagram/build/windows/x64/runner/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone

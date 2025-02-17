@@ -1,6 +1,6 @@
-^C:\USERS\SUSMITA\ANDROIDSTUDIOPROJECTS\DBADMIN\BUILD\WINDOWS\X64\CMAKEFILES\7C6A8CE45E2AF4B1F4D38C1A12CD8D9E\FLUTTER_WINDOWS.DLL.RULE
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\KUICK-DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\C401C75F87625F64CE48A5E4BEDBB9AC\FLUTTER_WINDOWS.DLL.RULE
 setlocal
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E env FLUTTER_ROOT=C:\Users\Susmita\fvm\versions\3.19.2 PROJECT_DIR=C:\Users\Susmita\AndroidStudioProjects\dbadmin FLUTTER_ROOT=C:\Users\Susmita\fvm\versions\3.19.2 FLUTTER_EPHEMERAL_DIR=C:\Users\Susmita\AndroidStudioProjects\dbadmin\windows\flutter\ephemeral PROJECT_DIR=C:\Users\Susmita\AndroidStudioProjects\dbadmin FLUTTER_TARGET=C:\Users\Susmita\AndroidStudioProjects\dbadmin\lib\main.dart DART_DEFINES=Zmx1dHRlci5pbnNwZWN0b3Iuc3RydWN0dXJlZEVycm9ycz10cnVl,RkxVVFRFUl9XRUJfQVVUT19ERVRFQ1Q9dHJ1ZQ==,RkxVVFRFUl9XRUJfQ0FOVkFTS0lUX1VSTD1odHRwczovL3d3dy5nc3RhdGljLmNvbS9mbHV0dGVyLWNhbnZhc2tpdC8wNDgxN2M5OWM5ZmQ0OTU2ZjI3NTA1MjA0ZjdlMzQ0MzM1ODEwYWVkLw== DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=C:\Users\Susmita\AndroidStudioProjects\dbadmin\.dart_tool\package_config.json C:/Users/Susmita/fvm/versions/3.19.2/packages/flutter_tools/bin/tool_backend.bat windows-x64 Debug
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E env FLUTTER_ROOT=C:\Users\suman\fvm\versions\3.19.2 PROJECT_DIR=C:\Users\suman\flutter\projects\kuick-diagram FLUTTER_ROOT=C:\Users\suman\fvm\versions\3.19.2 FLUTTER_EPHEMERAL_DIR=C:\Users\suman\flutter\projects\kuick-diagram\windows\flutter\ephemeral PROJECT_DIR=C:\Users\suman\flutter\projects\kuick-diagram FLUTTER_TARGET=C:\Users\suman\flutter\projects\kuick-diagram\lib\main.dart DART_DEFINES=Zmx1dHRlci5pbnNwZWN0b3Iuc3RydWN0dXJlZEVycm9ycz10cnVl,RkxVVFRFUl9XRUJfQVVUT19ERVRFQ1Q9dHJ1ZQ==,RkxVVFRFUl9XRUJfQ0FOVkFTS0lUX1VSTD1odHRwczovL3d3dy5nc3RhdGljLmNvbS9mbHV0dGVyLWNhbnZhc2tpdC8wNDgxN2M5OWM5ZmQ0OTU2ZjI3NTA1MjA0ZjdlMzQ0MzM1ODEwYWVkLw== DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=C:\Users\suman\flutter\projects\kuick-diagram\.dart_tool\package_config.json C:/Users/suman/fvm/versions/3.19.2/packages/flutter_tools/bin/tool_backend.bat windows-x64 Debug
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
@@ -8,7 +8,7 @@ endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
-^C:\USERS\SUSMITA\ANDROIDSTUDIOPROJECTS\DBADMIN\BUILD\WINDOWS\X64\CMAKEFILES\36470D71A91335B11AEE8D8814A760F4\FLUTTER_ASSEMBLE.RULE
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\KUICK-DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\9FCB8C20909CDEA054CC00A386D8DD65\FLUTTER_ASSEMBLE.RULE
 setlocal
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
@@ -16,9 +16,9 @@ endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
-^C:\USERS\SUSMITA\ANDROIDSTUDIOPROJECTS\DBADMIN\WINDOWS\FLUTTER\CMAKELISTS.TXT
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\KUICK-DIAGRAM\WINDOWS\FLUTTER\CMAKELISTS.TXT
 setlocal
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/Susmita/AndroidStudioProjects/dbadmin/windows -BC:/Users/Susmita/AndroidStudioProjects/dbadmin/build/windows/x64 --check-stamp-file C:/Users/Susmita/AndroidStudioProjects/dbadmin/build/windows/x64/flutter/CMakeFiles/generate.stamp
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/suman/flutter/projects/kuick-diagram/windows -BC:/Users/suman/flutter/projects/kuick-diagram/build/windows/x64 --check-stamp-file C:/Users/suman/flutter/projects/kuick-diagram/build/windows/x64/flutter/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone

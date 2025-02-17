@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/Susmita/AndroidStudioProjects/dbadmin/windows/flutter
+# Install script for directory: C:/Users/suman/flutter/projects/kuick-diagram/windows/flutter
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
