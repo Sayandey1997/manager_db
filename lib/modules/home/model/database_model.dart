@@ -1,12 +1,10 @@
-// To parse this JSON data, do
-//
-//     final databaseModel = databaseModelFromJson(jsonString);
-
 import 'dart:convert';
 
-List<DatabaseModel> databaseModelFromJson(String str) => List<DatabaseModel>.from(json.decode(str).map((x) => DatabaseModel.fromJson(x)));
+List<DatabaseModel> databaseModelFromJson(String str) =>
+    List<DatabaseModel>.from(json.decode(str).map((x) => DatabaseModel.fromJson(x)));
 
-String databaseModelToJson(List<DatabaseModel> data) => json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
+String databaseModelToJson(List<DatabaseModel> data) =>
+    json.encode(List<dynamic>.from(data.map((x) => x.toJson())));
 
 class DatabaseModel {
   String? name;
@@ -15,6 +13,7 @@ class DatabaseModel {
   String? bg_color;
   int? id;
   List<DatabaseModel>? json;
+  List<DatabaseModel>? indexes;
 
   DatabaseModel({
     this.name,
@@ -23,15 +22,21 @@ class DatabaseModel {
     this.bg_color,
     this.id,
     this.json,
+    this.indexes,
   });
 
   factory DatabaseModel.fromJson(Map<String, dynamic> json) => DatabaseModel(
-    name: json["name"]??"",
-    icon: json["icon"]??"",
-    type: json["type"]??"",
-    bg_color: json["bg_color"]??"",
-    id: json["id"]??"",
-    json: json["json"] == null ? [] : List<DatabaseModel>.from(json["json"]!.map((x) => DatabaseModel.fromJson(x))),
+    name: json["name"] ?? "",
+    icon: json["icon"] ?? "",
+    type: json["type"] ?? "",
+    bg_color: json["bg_color"] ?? "",
+    id: json["id"] ?? 0,
+    json: json["json"] == null
+        ? []
+        : List<DatabaseModel>.from(json["json"].map((x) => DatabaseModel.fromJson(x))),
+    indexes: json["indexes"] == null
+        ? []
+        : List<DatabaseModel>.from(json["indexes"].map((x) => DatabaseModel.fromJson(x))),
   );
 
   Map<String, dynamic> toJson() => {
@@ -41,5 +46,6 @@ class DatabaseModel {
     "bg_color": bg_color,
     "id": id,
     "json": json == null ? [] : List<dynamic>.from(json!.map((x) => x.toJson())),
+    "indexes": indexes == null ? [] : List<dynamic>.from(indexes!.map((x) => x.toJson())),
   };
 }

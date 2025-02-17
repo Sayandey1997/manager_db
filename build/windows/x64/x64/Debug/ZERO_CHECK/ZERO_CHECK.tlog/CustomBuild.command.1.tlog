@@ -1,6 +1,6 @@
-^C:\USERS\SUSMITA\ANDROIDSTUDIOPROJECTS\DBADMIN\BUILD\WINDOWS\X64\CMAKEFILES\7B1FDFEC1AD65BA1CCE622EC5CA1B0E8\GENERATE.STAMP.RULE
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\KUICK-DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\FC7DF98ADD2C1346D630641A72964F4F\GENERATE.STAMP.RULE
 setlocal
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/Susmita/AndroidStudioProjects/dbadmin/windows -BC:/Users/Susmita/AndroidStudioProjects/dbadmin/build/windows/x64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/Susmita/AndroidStudioProjects/dbadmin/build/windows/x64/dbadmin.sln
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/suman/flutter/projects/kuick-diagram/windows -BC:/Users/suman/flutter/projects/kuick-diagram/build/windows/x64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/suman/flutter/projects/kuick-diagram/build/windows/x64/dbadmin.sln
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone

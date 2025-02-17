@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <CustomBuild Include="C:\Users\Susmita\AndroidStudioProjects\dbadmin\build\windows\x64\CMakeFiles\101c8b386a829d681ddb52e7d4409b2b\INSTALL_force.rule">
+    <CustomBuild Include="C:\Users\suman\flutter\projects\kuick-diagram\build\windows\x64\CMakeFiles\6eaabfa42875cdbaba2cb8b7d7461882\INSTALL_force.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="CMake Rules">
-      <UniqueIdentifier>{471E9AD1-E926-3CBD-A12C-916764CE677B}</UniqueIdentifier>
+      <UniqueIdentifier>{9D69D200-B0E0-3370-9DE4-3173E5506590}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
