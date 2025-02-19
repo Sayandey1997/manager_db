@@ -74,8 +74,8 @@ class Constants {
 }
 
 const List<Color> mainColors = [
-  Color(0XFFFB9501),
-  Color(0XFF01F33B),
+  Color(0XFFF1276D),
+  Color(0XFF985CF3),
   Color(0XFF078AF4),
   Color(0XFF5A01F4),
   Color(0XFF01CAD8),
@@ -86,6 +86,23 @@ const List<Color> mainColors = [
   Color(0XFF01D2B8),
   Color(0XFF0597F3),
   Color(0XFF1030FC),
+];
+const List<String> tagColors = [
+  'D9D9D9',
+  'AC725E',
+  'D06B64',
+  'F83A22',
+  'FFAD46',
+  '42D692',
+  '16A765',
+  'B3DC6C',
+  '9FE1E7',
+  '9FC6E7',
+  '4986E7',
+  'F691B2',
+  'CD74E6',
+  'CABDBF',
+  'FBE983',
 ];
 
 /// for Text

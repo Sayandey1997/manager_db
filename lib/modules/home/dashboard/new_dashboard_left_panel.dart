@@ -12,10 +12,14 @@ import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
+import 'package:sql_manager/r_widget/r_common_overlay.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
+import 'package:sql_manager/r_widget/r_container_button.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
+
+import '../common_screen/hex_color.dart';
 
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 class NewDashboardLeftPanel extends StatefulWidget {
@@ -36,8 +40,10 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   List<DatabaseModel> databases = [];
   OverlayEntry? overlayColumnMenu;
   OverlayEntry? overlayTableMenu;
+  OverlayEntry? overlayColorTag;
   Offset mouseOffset = Offset.zero;
   Offset tableMenuMouseOffset = Offset.zero;
+  Offset colorTagMouseOffset = Offset.zero;
   final ScrollController _scrollController = ScrollController();
   List<String> tableMenuArray = ['Add Column', 'Add Index', 'Add Comment', 'Duplicate Table','Delete Table'];
 
@@ -61,6 +67,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
           overlayTableMenu!.remove();
         }
       }
+      if (overlayColorTag != null) {
+        if (overlayColorTag!.mounted) {
+          overlayColorTag!.remove();
+        }
+      }
     } else if (_scrollController.position.userScrollDirection == ScrollDirection.reverse) {
       if (overlayColumnMenu != null) {
         if (overlayColumnMenu!.mounted) {
@@ -70,6 +81,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
       if (overlayTableMenu != null) {
         if (overlayTableMenu!.mounted) {
           overlayTableMenu!.remove();
+        }
+      }
+      if (overlayColorTag != null) {
+        if (overlayColorTag!.mounted) {
+          overlayColorTag!.remove();
         }
       }
     }
@@ -195,8 +211,25 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                       ),
                       Padding(
                         padding: const EdgeInsets.only(left:10.0),
-                        child: InkWell(
-                          onTap: (){
+                        child: RContainerButton(
+                          text: "Add Table",
+                          height: 31, // Adjust as needed
+                          bgColor: ColorConstants.information0,
+                          color: ColorConstants.white,
+                          borderRadius: 4.0,
+                          isIconSvg: true,
+                          svgIconLeft: RSVGIcon(
+                            imageName: "plus",
+                            imagePath: "svg",
+                            color: ColorConstants.white,
+                            height: 22,
+                            width: 22,
+                          ),
+                          textStyle: TextStyleTypography.typoNormalStyle14.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: ColorConstants.white,
+                          ),
+                          onPressed: () {
                             showDialog(
                               context: context,
                               builder: (BuildContext context) {
@@ -208,38 +241,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               },
                             );
                           },
-                          child: RContainer(
-                            decoration: BoxDecoration(
-                              color: ColorConstants.information0,
-                              borderRadius: BorderRadius.all(Radius.circular(4.0)),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 10.0, right: 10.0, top:5.0, bottom: 5.0),
-                              child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                  children: [
-                                    RSVGIcon(
-                                      imageName: "plus",
-                                      imagePath: "svg",
-                                      color: ColorConstants.white,
-                                      height: 22,
-                                      width: 22,
-                                    ),
-                                    SizedBox(width: 5.0,),
-                                    RText(
-                                      text: "Add Table",
-                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                        fontWeight: FontWeight.w400,
-                                        color: ColorConstants.white,
-                                      ),
-                                    ),
-
-                                  ]
-
-                              ),
-                            ),
-                          ),
                         ),
 
                       ),
@@ -477,61 +478,56 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     padding: const EdgeInsets.only(left:11.0, right:11.0),
                                                     child: Row(
                                                       children: [
-                                                        RContainer(
-                                                          decoration: BoxDecoration(
-                                                            //color: ColorConstants.information0,
-                                                            borderRadius: BorderRadius.circular(4),
-                                                            border: Border.all(
-                                                              color: ColorConstants.white17,  // Border color
-                                                              width: 1,          // Border width
+                                                        RContainerButton(
+                                                          text: "Add Index",
+                                                          isLoading: false, // Set to true when you need loading
+                                                          loadingWidget: SizedBox(
+                                                            height: 20,
+                                                            width: 20,
+                                                            child: CircularProgressIndicator(
+                                                              color: ColorConstants.white,
+                                                              strokeWidth: 2,
                                                             ),
                                                           ),
-                                                          child: Padding(
-                                                            padding: const EdgeInsets.only(left: 10.0, right: 10.0, top:5.0, bottom: 5.0),
-                                                            child: Row(
-                                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                                children: [
-                                                                  RText(
-                                                                    text: "Add Index",
-                                                                    style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                      fontWeight: FontWeight.w700,
-                                                                      color: ColorConstants.white,
-                                                                    ),
-                                                                  ),
-                                                                ]
-
-                                                            ),
+                                                          height: 31, // Adjust as needed
+                                                          borderRadius: 4,
+                                                          borderWidth: 1,
+                                                          focusedBorderColor: ColorConstants.white17, // Matches your RContainer border
+                                                          bgColor: Colors.transparent, // Keep background transparent like RContainer
+                                                          color: ColorConstants.white,
+                                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                            fontWeight: FontWeight.w700,
+                                                            color: ColorConstants.white,
                                                           ),
+                                                          onPressed: () {
+                                                            print("Add Index Pressed");
+                                                          },
                                                         ),
                                                         SizedBox(width: 5.0,),
-                                                        RContainer(
-                                                          decoration: BoxDecoration(
-                                                            //color: ColorConstants.information0,
-                                                            borderRadius: BorderRadius.circular(4),
-                                                            border: Border.all(
-                                                              color: ColorConstants.white17,  // Border color
-                                                              width: 1,          // Border width
+                                                        RContainerButton(
+                                                          text: "Add Column",
+                                                          isLoading: false, // Set to true when you need loading
+                                                          loadingWidget: SizedBox(
+                                                            height: 20,
+                                                            width: 20,
+                                                            child: CircularProgressIndicator(
+                                                              color: ColorConstants.white,
+                                                              strokeWidth: 2,
                                                             ),
                                                           ),
-                                                          child: Padding(
-                                                            padding: const EdgeInsets.only(left: 10.0, right: 10.0, top:5.0, bottom: 5.0),
-                                                            child: Row(
-                                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                                children: [
-                                                                  RText(
-                                                                    text: "Add Column",
-                                                                    style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                      fontWeight: FontWeight.w700,
-                                                                      color: ColorConstants.white,
-                                                                    ),
-                                                                  ),
-
-                                                                ]
-
-                                                            ),
+                                                          height: 31, // Adjust as needed
+                                                          borderRadius: 4,
+                                                          borderWidth: 1,
+                                                          focusedBorderColor: ColorConstants.white17, // Matches your RContainer border
+                                                          bgColor: Colors.transparent, // Keep background transparent like RContainer
+                                                          color: ColorConstants.white,
+                                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                            fontWeight: FontWeight.w700,
+                                                            color: ColorConstants.white,
                                                           ),
+                                                          onPressed: () {
+                                                            print("Add Index Pressed");
+                                                          },
                                                         ),
                                                       ],
                                                     ),
@@ -658,16 +654,26 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
                                 SizedBox(width:5.0),
-                                Container(
-                                  decoration: BoxDecoration(
-                                    color: ColorConstants.black27,
-                                    borderRadius: BorderRadius.circular(4),
+                                  MouseRegion(
+                                    onHover: (event) {
+                                      colorTagMouseOffset = event.position;
+                                    },
+                                    child: InkWell(
+                                      onTap:(){
+                                        showColorTagOverlay(colorTagMouseOffset, tagColors,selectedTableId);
+                                      },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: ColorConstants.black27,
+                                        borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(6),
+                                        child: Image.asset("assets/icons/color_image.png",fit: BoxFit.cover,height: 12.0,width: 12.0,)
+                                      ),
+                                    ),
+                                                                    ),
                                   ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(6),
-                                    child: Image.asset("assets/icons/color_image.png",fit: BoxFit.cover,height: 12.0,width: 12.0,)
-                                  ),
-                                ),
                                 SizedBox(width:5.0),
                                 Container(
                                   decoration: BoxDecoration(
@@ -817,14 +823,24 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             SizedBox(width:5.0),
-                            Container(
-                              decoration: BoxDecoration(
-                                color: ColorConstants.black27,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Padding(
-                                  padding: const EdgeInsets.all(6),
-                                  child: Image.asset("assets/icons/color_image.png",fit: BoxFit.cover,height: 12.0,width: 12.0,)
+                            MouseRegion(
+                              onHover: (event) {
+                                colorTagMouseOffset = event.position;
+                              },
+                              child: InkWell(
+                                onTap: (){
+                                  showColorTagOverlay(colorTagMouseOffset, tagColors,selectedTableId);
+                                },
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: ColorConstants.black27,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: Padding(
+                                      padding: const EdgeInsets.all(6),
+                                      child: Image.asset("assets/icons/color_image.png",fit: BoxFit.cover,height: 12.0,width: 12.0,)
+                                  ),
+                                ),
                               ),
                             ),
                             SizedBox(width:5.0),
@@ -1118,135 +1134,106 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     }
 
 
-    overlayColumnMenu = OverlayEntry(builder: (overlayContext) {
-      return Positioned(
-        top: adjustedTop,
-        left: adjustedLeft + 16,
-        child: Container(
+    overlayColumnMenu =
+        CommonOverlay.showOverlay(
+          context: context,
+          top: adjustedTop,
+          left: adjustedLeft,
           width: overlayWidth,
+          minHeight: minHeight,
+          maxHeight: maxHeight,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
             color: ColorConstants.black5,
           ),
-          child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context).copyWith(
-              scrollbars: false, // Hide the scrollbar
-              overscroll: false, // Disable overscroll glow (optional)
+          content: json != null
+              ? Container(
+            constraints: BoxConstraints(
+              minHeight: minHeight, // Minimum height
+              maxHeight: maxHeight, // Maximum height
             ),
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      if (overlayColumnMenu != null) {
-                        if (overlayColumnMenu!.mounted) {
-                          overlayColumnMenu!.remove();
-                        }
-                      }
-                    },
-                    child: Align(
-                      alignment: Alignment.topRight,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: RSVGIcon(
-                          imageName: "cross",
-                          imagePath: "svg",
-                          height: 12.0,
-                          width: 12.0,
-                          color: ColorConstants.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                  json != null
-                      ? Container(
-                    constraints: BoxConstraints(
-                      minHeight: minHeight, // Minimum height
-                      maxHeight: maxHeight, // Maximum height
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: ValueListenableBuilder<Set<int>>(
-                          valueListenable: selectedItemsNotifier,
-                          builder: (context, selectedItems, child) {
-                            return ListView.builder(
-                              shrinkWrap: true, // Allows ListView to adapt to content size
-                              padding: EdgeInsets.zero,
-                              itemCount: json.length,
-                              itemBuilder: (context, index) {
-                                bool isSelected = selectedItems.contains(index);
-                                return GestureDetector(
-                                  onTap: () {
-                                    final updatedSelection = Set<int>.from(selectedItems);
-                                    if (isSelected) {
-                                      updatedSelection.remove(index);
-                                    } else {
-                                      updatedSelection.add(index);
-                                    }
-                                    selectedItemsNotifier.value = updatedSelection;
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top:5.0),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: isSelected
-                                            ? ColorConstants.white19
-                                            : Colors.transparent,
-                                        borderRadius: BorderRadius.circular(4),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8.0),
+              child: ValueListenableBuilder<Set<int>>(
+                  valueListenable: selectedItemsNotifier,
+                  builder: (context, selectedItems, child) {
+                    return ListView.builder(
+                      shrinkWrap: true, // Allows ListView to adapt to content size
+                      padding: EdgeInsets.zero,
+                      itemCount: json.length,
+                      itemBuilder: (context, index) {
+                        bool isSelected = selectedItems.contains(index);
+                        return GestureDetector(
+                          onTap: () {
+                            final updatedSelection = Set<int>.from(selectedItems);
+                            if (isSelected) {
+                              updatedSelection.remove(index);
+                            } else {
+                              updatedSelection.add(index);
+                            }
+                            selectedItemsNotifier.value = updatedSelection;
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.only(top:5.0),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? ColorConstants.white19
+                                    : Colors.transparent,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0),
+                                child: Row(
+                                  children: [
+                                    isSelected?
+                                    Container(
+                                      height: 12.0,
+                                      width: 12.0,
+                                      child: RSVGIcon(
+                                        imageName: "tick",
+                                        imagePath: "svg",
+                                        height: 12.0,
+                                        width: 12.0,
+                                        color: ColorConstants.white,
                                       ),
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0),
-                                        child: Row(
-                                          children: [
-                                            isSelected?
-                                            Container(
-                                              height: 12.0,
-                                              width: 12.0,
-                                              child: RSVGIcon(
-                                                imageName: "tick",
-                                                imagePath: "svg",
-                                                height: 12.0,
-                                                width: 12.0,
-                                                color: ColorConstants.white,
-                                              ),
-                                            ):
-                                            Container(
-                                              height: 12.0,
-                                              width: 12.0,
-                                            ),
-                                            const SizedBox(width: 8),
-                                            Expanded(
-                                              child: RText(
-                                                text: "${json[index].name}",
-                                                style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                  color: ColorConstants.white,
-                                                  fontWeight: FontWeight.w400,
-                                                  fontSize: 12,
-                                                  decoration: TextDecoration.none,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
+                                    ):
+                                    Container(
+                                      height: 12.0,
+                                      width: 12.0,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: RText(
+                                        text: "${json[index].name}",
+                                        style: TextStyleTypography.typoNormalStyle12.copyWith(
+                                          color: ColorConstants.white,
+                                          fontWeight: FontWeight.w400,
+                                          fontSize: 12,
+                                          decoration: TextDecoration.none,
                                         ),
                                       ),
                                     ),
-                                  ),
-                                );
-                              },
-                            );
-                          }),
-                    ),
-                  )
-                      : Container(),
-                ],
-              ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  }),
             ),
-          ),
-        ),
-      );
-    });
-
-    Overlay.of(context).insert(overlayColumnMenu!);
+          )
+              : Container(),
+          onClose: () {
+            if (overlayColumnMenu != null) {
+              if (overlayColumnMenu!.mounted) {
+                overlayColumnMenu!.remove();
+              }
+            }
+          },
+        );
   }
 
   void showTableMenuOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {
@@ -1255,6 +1242,141 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     if (overlayTableMenu != null) {
       if (overlayTableMenu!.mounted) {
         overlayTableMenu!.remove();
+      }
+    }
+
+    // Get screen size
+    final screenSize = MediaQuery.of(context).size;
+    const double overlayWidth = 200;
+    const double minHeight = 0; // Set minimum height
+    const double maxHeight = 200; // Set maximum height
+    const double padding = 10; // Padding from screen edge
+
+    double adjustedTop = tableMenuMouseOffset.dy;
+    double adjustedLeft = tableMenuMouseOffset.dx;
+
+    // Check if there is enough space below the mouse click
+    bool fitsBelow = (adjustedTop + maxHeight + padding) <= screenSize.height;
+
+    // If no space below, check if there is space above
+    if (!fitsBelow) {
+      // Try positioning above
+      adjustedTop = tableMenuMouseOffset.dy - 160 - padding;
+
+      // If it still doesn't fit, position it at the top of the screen with padding
+      if (adjustedTop < padding) {
+        adjustedTop = padding;
+      }
+    } else {
+      // If there's space below, position the overlay below the mouse click
+      adjustedTop = tableMenuMouseOffset.dy;
+    }
+
+    overlayTableMenu =
+        CommonOverlay.showOverlay(
+          context: context,
+          top: adjustedTop,
+          left: adjustedLeft,
+          width: overlayWidth,
+          minHeight: minHeight,
+          maxHeight: maxHeight,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(4),
+            color: ColorConstants.black5,
+          ),
+          content: Container(
+            constraints: BoxConstraints(
+              minHeight: minHeight, // Minimum height
+              maxHeight: maxHeight, // Maximum height
+            ),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8.0),
+              child: ValueListenableBuilder<int?>(
+                valueListenable: selectedItemNotifier,
+                builder: (context, selectedItem, child) {
+                  return ListView.builder(
+                    shrinkWrap: true, // Allows ListView to adapt to content size
+                    padding: EdgeInsets.zero,
+                    itemCount: tableMenuArray.length,
+                    itemBuilder: (context, index) {
+                      bool isSelected = selectedItem == index;
+                      return GestureDetector(
+                        onTap: () {
+                          if (isSelected) {
+                            // Deselect if already selected (optional)
+                            selectedItemNotifier.value = null;
+                          } else {
+                            selectedItemNotifier.value = index;
+                          }
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.only(top: 5.0),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: isSelected
+                                  ? ColorConstants.white19
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0),
+                              child: Row(
+                                children: [
+                                  isSelected
+                                      ?
+                                  Container(
+                                    height: 12.0,
+                                    width: 12.0,
+                                    child: RSVGIcon(
+                                      imageName: "tick",
+                                      imagePath: "svg",
+                                      height: 12.0,
+                                      width: 12.0,
+                                      color: ColorConstants.white,
+                                    ),
+                                  )
+                                      : Container(
+                                    height: 12.0,
+                                    width: 12.0,
+                                  ),
+                                  const SizedBox(width: 8),
+                                  RText(
+                                    text: "${tableMenuArray[index]}",
+                                    style: TextStyleTypography.typoNormalStyle12.copyWith(
+                                      color: ColorConstants.white,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 12,
+                                      decoration: TextDecoration.none,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+          ),
+          onClose: () {
+            if (overlayTableMenu != null) {
+              if (overlayTableMenu!.mounted) {
+                overlayTableMenu!.remove();
+              }
+            }
+          },
+        );
+  }
+
+  void showColorTagOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {
+    ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);
+
+    if (overlayColorTag != null) {
+      if (overlayColorTag!.mounted) {
+        overlayColorTag!.remove();
       }
     }
 
@@ -1285,134 +1407,100 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
       adjustedTop = tableMenuMouseOffset.dy;
     }
 
-    overlayTableMenu = OverlayEntry(builder: (overlayContext) {
-      return Positioned(
-        top: adjustedTop,
-        left: adjustedLeft + 16,
-        child: Container(
+    overlayColorTag =
+        CommonOverlay.showOverlay(
+          context: context,
+          top: adjustedTop,
+          left: adjustedLeft,
           width: overlayWidth,
+          minHeight: minHeight,
+          maxHeight: maxHeight,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(4),
             color: ColorConstants.black5,
           ),
-          child: ScrollConfiguration(
-            behavior: ScrollConfiguration.of(context).copyWith(
-              scrollbars: false, // Hide the scrollbar
-              overscroll: false, // Disable overscroll glow (optional)
+          content:  Container(
+            constraints: BoxConstraints(
+              minHeight: minHeight, // Minimum height
+              maxHeight: maxHeight, // Maximum height
             ),
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      if (overlayTableMenu != null) {
-                        if (overlayTableMenu!.mounted) {
-                          overlayTableMenu!.remove();
-                        }
-                      }
-                    },
-                    child: Align(
-                      alignment: Alignment.topRight,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: RSVGIcon(
-                          imageName: "cross",
-                          imagePath: "svg",
-                          height: 12.0,
-                          width: 12.0,
-                          color: ColorConstants.white,
-                        ),
-                      ),
-                    ),
-                  ),
-                  Container(
-                    constraints: BoxConstraints(
-                      minHeight: minHeight, // Minimum height
-                      maxHeight: maxHeight, // Maximum height
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: ValueListenableBuilder<int?>(
-                        valueListenable: selectedItemNotifier,
-                        builder: (context, selectedItem, child) {
-                          return ListView.builder(
-                            shrinkWrap: true, // Allows ListView to adapt to content size
-                            padding: EdgeInsets.zero,
-                            itemCount: tableMenuArray.length,
-                            itemBuilder: (context, index) {
-                              bool isSelected = selectedItem == index;
-                              return GestureDetector(
-                                onTap: () {
-                                  if (isSelected) {
-                                    // Deselect if already selected (optional)
-                                    selectedItemNotifier.value = null;
-                                  } else {
-                                    selectedItemNotifier.value = index;
-                                  }
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.only(top: 5.0),
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? ColorConstants.white19
-                                          : Colors.transparent,
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0),
-                                      child: Row(
-                                        children: [
-                                          isSelected
-                                              ?
-                                          Container(
-                                            height: 12.0,
-                                            width: 12.0,
-                                            child: RSVGIcon(
-                                              imageName: "tick",
-                                              imagePath: "svg",
-                                              height: 12.0,
-                                              width: 12.0,
-                                              color: ColorConstants.white,
-                                            ),
-                                          )
-                                              : Container(
-                                            height: 12.0,
-                                            width: 12.0,
-                                          ),
-                                          const SizedBox(width: 8),
-                                          RText(
-                                            text: "${tableMenuArray[index]}",
-                                            style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              color: ColorConstants.white,
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 12,
-                                              decoration: TextDecoration.none,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 8.0),
+              child: ValueListenableBuilder<int?>(
+                valueListenable: selectedItemNotifier,
+                builder: (context, selectedItem, child) {
+                  return Material(
+                    color: ColorConstants.transparent,
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 10),
+                      child: Wrap(
+                        spacing: 5,
+                        runSpacing: 10,
+                        children: [
+                          for (int j = 0; j < tagColors.length; j++)
+                            InkWell(
+                              hoverColor: ColorConstants.transparent, // No hover effect
+                              splashColor: ColorConstants.transparent, // Prevent ripple effect if needed
+                              highlightColor: ColorConstants.transparent,
+                              onTap: () {
+                                selectedItemNotifier.value = j; // Update selected item
+                              },
+                              child: selectedItem == j?
+                              Container(
+                                height: 25, // Ensure same height
+                                width: 25,  // Ensure same width
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: selectedItem == j
+                                      ? Border.all(color: HexColor(tagColors[j]), width: 1) // Highlight selection
+                                      : null,
+                                ),
+                                child: Container(
+                                  height: 12, // Inner circle
+                                  width: 12,
+                                  decoration: BoxDecoration(
+                                    color: HexColor(tagColors[j]),
+                                    shape: BoxShape.circle,
                                   ),
                                 ),
-                              );
-                            },
-                          );
-                        },
+                              ):
+                              Container(
+                                height: 25, // Ensure same height
+                                width: 25,  // Ensure same width
+                                alignment: Alignment.center,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Container(
+                                  height: 18, // Inner circle
+                                  width: 18,
+                                  decoration: BoxDecoration(
+                                    color: HexColor(tagColors[j]),
+                                    shape: BoxShape.circle,
+                                  ),
+                                ),
+                              ),
+                            ),
+                        ],
                       ),
                     ),
-                  ),
-                ],
+                  );
+                },
               ),
+
             ),
           ),
-        ),
-      );
-    });
-
-    Overlay.of(context).insert(overlayTableMenu!);
+          onClose: () {
+            if (overlayColorTag != null) {
+              if (overlayColorTag!.mounted) {
+                overlayColorTag!.remove();
+              }
+            }
+            print("Overlay closed");
+          },
+        );
   }
-
 
 
 
