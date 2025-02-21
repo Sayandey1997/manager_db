@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -169,18 +170,17 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Padding(
-                                          padding: const EdgeInsets.only(top:6.0),
-                                          child: Container(
-                                            width: 8,
-                                            height: 8,
-                                            decoration: BoxDecoration(
-                                              color: ColorConstants.transparent, // Dot color
-                                              shape: BoxShape.circle,
-                                            ),
+                                        Container(
+                                          padding: EdgeInsets.only(right:4,top:4,bottom: 4.0),
+                                          child: const RSVGIcon(
+                                            imageName: "dot",
+                                            imagePath: "svg",
+                                            height: 8.0,
+                                            width: 8.0,
+                                            color: ColorConstants.transparent, // Custom icon color
                                           ),
                                         ),
-                                        SizedBox(width: 5,),
+                                        //SizedBox(width: 5,),
                                         Expanded(
                                           child:  Container(
                                             decoration: BoxDecoration(
@@ -215,16 +215,15 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                             ),
                                           ),
                                         ),
-                                        SizedBox(width: 5,),
-                                        Padding(
-                                          padding: const EdgeInsets.only(top:6.0),
-                                          child: Container(
-                                            width: 8,
-                                            height: 8,
-                                            decoration: BoxDecoration(
-                                              color: ColorConstants.transparent, // Dot color
-                                              shape: BoxShape.circle,
-                                            ),
+                                        //SizedBox(width: 5,),
+                                        Container(
+                                          padding: EdgeInsets.only(left:4,top:4,bottom: 4.0),
+                                          child: const RSVGIcon(
+                                            imageName: "dot",
+                                            imagePath: "svg",
+                                            height: 8.0,
+                                            width: 8.0,
+                                            color: ColorConstants.transparent, // Custom icon color
                                           ),
                                         ),
                                       ],
@@ -341,28 +340,28 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                           height: 45,
                           width: 196,
                           decoration: BoxDecoration(
-                            color: widget.selectionSchemaTable!.bg_color=="" || widget.selectionSchemaTable!.bg_color==null  ?ColorConstants.colorB310CA:hexToColor(widget.selectionSchemaTable!.bg_color.toString()),
-                            borderRadius: const BorderRadius.only(
-                              topLeft: Radius.circular(4), // Top-left corner radius
-                              topRight: Radius.circular(4), // Top-right corner radius
-                            ),
-                            border: isSelected
-                                ? const Border(
-                                    left: BorderSide(
-                                      color: ColorConstants.information0,
-                                      width: 2.0,
-                                    ),
-                                    right: BorderSide(
-                                      color: ColorConstants.information0,
-                                      width: 2.0,
-                                    ),
-                                    top: BorderSide(
-                                      color: ColorConstants.information0,
-                                      width: 2.0,
-                                    )
+                              color: widget.selectionSchemaTable!.bg_color=="" || widget.selectionSchemaTable!.bg_color==null  ?ColorConstants.colorB310CA:hexToColor(widget.selectionSchemaTable!.bg_color.toString()),
+                              borderRadius: const BorderRadius.only(
+                                topLeft: Radius.circular(4), // Top-left corner radius
+                                topRight: Radius.circular(4), // Top-right corner radius
+                              ),
+                              border: isSelected
+                                  ? const Border(
+                                  left: BorderSide(
+                                    color: ColorConstants.information0,
+                                    width: 2.0,
+                                  ),
+                                  right: BorderSide(
+                                    color: ColorConstants.information0,
+                                    width: 2.0,
+                                  ),
+                                  top: BorderSide(
+                                    color: ColorConstants.information0,
+                                    width: 2.0,
                                   )
-                                :
-                                const Border(
+                              )
+                                  :
+                              const Border(
                                   left: BorderSide(
                                     color: ColorConstants.white15,
                                     width: 0.2,
@@ -375,7 +374,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                     color: ColorConstants.white15,
                                     width: 0.2,
                                   )
-                                )
+                              )
                           ),
                           child:  Center(
                             child: Padding(
@@ -397,6 +396,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                         color: ColorConstants.transparent,
                         width: 202,
                         child: ListView.builder(
+                          physics: NeverScrollableScrollPhysics(),
                           shrinkWrap: true, // Only takes up as much space as necessary
                           itemCount: widget.selectionSchemaTable!.json!.length,
                           itemBuilder: (context, index) {
@@ -434,106 +434,97 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                 valueListenable: hoveredIndex,
                                 builder: (context, value, child) {
                                   bool isHovered = value == index;
-                                  return InkWell(
-                                    onTap: (){
-                                      BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![index].id, widget.selectionSchemaTable));
-                                      final key = rowKeys[index];
-                                      if (key != null && key.currentContext != null) {
-                                        final renderBox = key.currentContext!.findRenderObject() as RenderBox;
-                                        final offset = renderBox.localToGlobal(Offset.zero);
-                                        widget.onNodeTap!("both",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy));
-                                      }
-                                    },
-                                    child: Container(
-                                      height: 36,
-                                      child: Row(
-                                        key: rowKeys[index],
-                                        mainAxisAlignment: MainAxisAlignment.start,
-                                        crossAxisAlignment: CrossAxisAlignment.center,
-                                        children: [
-                                          isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id) ?
-                                          GestureDetector(
+                                  return Container(
+                                    height: 36,
+                                    child: Row(
+                                      key: rowKeys[index],
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      children: [
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id) ?
+                                        GestureDetector(
+                                          onPanStart: (details) {
+                                            endSchemaIndex = -1;
+                                            endNodeIndex = -1;
+                                            endLeftDotPosition = Offset.zero;
+                                            endRightDotPosition = Offset.zero;
+                                            if(isSelected){
+                                              if (widget.onDotPanStart != null) {
+                                                // Get global position of the dot
+                                                RenderBox renderBox = context.findRenderObject() as RenderBox;
+                                                Offset globalPosition = renderBox.localToGlobal(details.localPosition);
+                                                // Trigger the callback with the updated left position
+                                                widget.onDotPanStart!(globalPosition,"left", widget.schemaIndex, index);
+                                              }
+                                            }
+                                          },
+                                          onPanUpdate: (details) {
+                                            if(isSelected){
+                                              if (widget.onDotPanUpdate != null) {
+                                                // Get global position of the dot
+                                                RenderBox renderBox = context.findRenderObject() as RenderBox;
+                                                Offset globalPosition = renderBox.localToGlobal(details.localPosition);
+                                                // Trigger the callback with the updated left position
+                                                widget.onDotPanUpdate!(globalPosition,"left", widget.schemaIndex, index);
+                                              }
+                                            }
+                                          },
+                                          onPanEnd: (details) {
+                                            if (widget.onDotPanEnd != null && endSchemaIndex != -1) {
+                                              widget.onDotPanEnd!(
+                                                "draw",
+                                                endSchemaIndex,
+                                                endNodeIndex,
+                                                endLeftDotPosition,
+                                                endRightDotPosition,
+                                              );
+                                            }else{
+                                              widget.onDotPanEnd!(
+                                                "clear",
+                                                endSchemaIndex,
+                                                endNodeIndex,
+                                                endLeftDotPosition,
+                                                endRightDotPosition,
+                                              );
+                                            }
+                                          },
+                                          child: Container(
+                                            padding: EdgeInsets.only(right:4,top:4,bottom: 4.0),
+                                            child: RSVGIcon(
+                                              key:leftDotRowKeys[index],
+                                              imageName: "dot",
+                                              imagePath: "svg",
+                                              height: 8.0,
+                                              width: 8.0,
+                                              color: ColorConstants.information0, // Custom icon color
+                                            ),
+                                          ),
+                                        ):
+                                        Container(
+                                          padding: EdgeInsets.only(right:4,top:4,bottom: 4.0),
+                                          child: RSVGIcon(
+                                            key:leftDotRowKeys[index],
+                                            imageName: "dot",
+                                            imagePath: "svg",
+                                            height: 8.0,
+                                            width: 8.0,
+                                            color: ColorConstants.transparent, // Custom icon color
+                                          ),
+                                        ),
+                                        //SizedBox(width: 5,),
+
+                                        Expanded(
+                                          child:  GestureDetector(
                                             onTap: (){
                                               BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![index].id, widget.selectionSchemaTable));
                                               final key = rowKeys[index];
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;
                                                 final offset = renderBox.localToGlobal(Offset.zero);
-                                                widget.onNodeTap!("left",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy));
+                                                widget.onNodeTap!("both",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy));
                                               }
                                             },
-                                            onPanStart: (details) {
-                                              endSchemaIndex = -1;
-                                              endNodeIndex = -1;
-                                              endLeftDotPosition = Offset.zero;
-                                              endRightDotPosition = Offset.zero;
-                                              if(isSelected){
-                                                if (widget.onDotPanStart != null) {
-                                                  // Get global position of the dot
-                                                  RenderBox renderBox = context.findRenderObject() as RenderBox;
-                                                  Offset globalPosition = renderBox.localToGlobal(details.localPosition);
-                                                  // Trigger the callback with the updated left position
-                                                  widget.onDotPanStart!(globalPosition,"left", widget.schemaIndex, index);
-                                                }
-                                              }
-                                            },
-                                            onPanUpdate: (details) {
-                                              if(isSelected){
-                                                if (widget.onDotPanUpdate != null) {
-                                                  // Get global position of the dot
-                                                  RenderBox renderBox = context.findRenderObject() as RenderBox;
-                                                  Offset globalPosition = renderBox.localToGlobal(details.localPosition);
-                                                  // Trigger the callback with the updated left position
-                                                  widget.onDotPanUpdate!(globalPosition,"left", widget.schemaIndex, index);
-                                                }
-                                              }
-                                            },
-                                            onPanEnd: (details) {
-                                              if (widget.onDotPanEnd != null && endSchemaIndex != -1) {
-                                                widget.onDotPanEnd!(
-                                                  "draw",
-                                                  endSchemaIndex,
-                                                  endNodeIndex,
-                                                  endLeftDotPosition,
-                                                  endRightDotPosition,
-                                                );
-                                              }else{
-                                                widget.onDotPanEnd!(
-                                                  "clear",
-                                                  endSchemaIndex,
-                                                  endNodeIndex,
-                                                  endLeftDotPosition,
-                                                  endRightDotPosition,
-                                                );
-                                              }
-                                            },
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(top:6.0),
-                                              child: Container(
-                                                key:leftDotRowKeys[index],
-                                                width: 8,
-                                                height: 8,
-                                                decoration: BoxDecoration(
-                                                  color: ColorConstants.information0, // Dot color
-                                                  shape: BoxShape.circle,
-                                                ),
-                                              ),
-                                            ),
-                                          ):Padding(
-                                            padding: const EdgeInsets.only(top:6.0),
                                             child: Container(
-                                              width: 8,
-                                              height: 8,
-                                              decoration: BoxDecoration(
-                                                color: ColorConstants.transparent, // Dot color
-                                                shape: BoxShape.circle,
-                                              ),
-                                            ),
-                                          ),
-                                          SizedBox(width: 5,),
-
-                                          Expanded(
-                                            child:  Container(
                                               decoration: BoxDecoration(
                                                 color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?ColorConstants.gray667085:ColorConstants.transparent,
                                                 borderRadius: BorderRadius.circular(4),
@@ -566,93 +557,84 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                               ),
                                             ),
                                           ),
+                                        ),
 
 
-                                          SizedBox(width: 5,),
-                                          isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?
-                                          GestureDetector(
-                                            onTap: (){
-                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![index].id, widget.selectionSchemaTable));
-                                              final key = rowKeys[index];
-                                              if (key != null && key.currentContext != null) {
-                                                final renderBox = key.currentContext!.findRenderObject() as RenderBox;
-                                                final offset = renderBox.localToGlobal(Offset.zero);
-                                                widget.onNodeTap!("right",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy));
+                                        //SizedBox(width: 5,),
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?
+                                        GestureDetector(
+                                          behavior: HitTestBehavior.opaque,
+                                          dragStartBehavior: DragStartBehavior.down,
+                                          onPanUpdate: (details) {
+                                            if(isSelected){
+                                              if (widget.onDotPanUpdate != null) {
+                                                // Get global position of the dot
+                                                RenderBox renderBox = context.findRenderObject() as RenderBox;
+                                                Offset globalPosition = renderBox.localToGlobal(details.localPosition);
+                                                // Trigger the callback with the updated right position
+                                                widget.onDotPanUpdate!(globalPosition, "right", widget.schemaIndex, index);
                                               }
-                                            },
-                                            onPanUpdate: (details) {
-                                              if(isSelected){
-                                                if (widget.onDotPanUpdate != null) {
-                                                  // Get global position of the dot
-                                                  RenderBox renderBox = context.findRenderObject() as RenderBox;
-                                                  Offset globalPosition = renderBox.localToGlobal(details.localPosition);
-                                                  // Trigger the callback with the updated right position
-                                                  widget.onDotPanUpdate!(globalPosition, "right", widget.schemaIndex, index);
-                                                }
-                                              }
-                                            },
+                                            }
+                                          },
 
-                                            onPanStart: (details) {
-                                              endSchemaIndex = -1;
-                                              endNodeIndex = -1;
-                                              endLeftDotPosition = Offset.zero;
-                                              endRightDotPosition = Offset.zero;
-                                              if(isSelected){
-                                                if (widget.onDotPanStart != null) {
-                                                  // Get global position of the dot
-                                                  RenderBox renderBox = context.findRenderObject() as RenderBox;
-                                                  Offset globalPosition = renderBox.localToGlobal(details.localPosition);
-                                                  // Trigger the callback with the updated left position
-                                                  widget.onDotPanStart!(globalPosition,"right", widget.schemaIndex, index);
-                                                }
+                                          onPanStart: (details) {
+                                            endSchemaIndex = -1;
+                                            endNodeIndex = -1;
+                                            endLeftDotPosition = Offset.zero;
+                                            endRightDotPosition = Offset.zero;
+                                            if(isSelected){
+                                              if (widget.onDotPanStart != null) {
+                                                // Get global position of the dot
+                                                RenderBox renderBox = context.findRenderObject() as RenderBox;
+                                                Offset globalPosition = renderBox.localToGlobal(details.localPosition);
+                                                // Trigger the callback with the updated left position
+                                                widget.onDotPanStart!(globalPosition,"right", widget.schemaIndex, index);
                                               }
-                                            },
-                                            onPanEnd: (details) {
-                                              if (widget.onDotPanEnd != null && endSchemaIndex != -1) {
-                                                widget.onDotPanEnd!(
-                                                  "draw",
-                                                  endSchemaIndex,
-                                                  endNodeIndex,
-                                                  endLeftDotPosition,
-                                                  endRightDotPosition,
-                                                );
-                                              }else{
-                                                widget.onDotPanEnd!(
-                                                  "clear",
-                                                  endSchemaIndex,
-                                                  endNodeIndex,
-                                                  endLeftDotPosition,
-                                                  endRightDotPosition,
-                                                );
-                                              }
+                                            }
+                                          },
+                                          onPanEnd: (details) {
+                                            if (widget.onDotPanEnd != null && endSchemaIndex != -1) {
+                                              widget.onDotPanEnd!(
+                                                "draw",
+                                                endSchemaIndex,
+                                                endNodeIndex,
+                                                endLeftDotPosition,
+                                                endRightDotPosition,
+                                              );
+                                            }else{
+                                              widget.onDotPanEnd!(
+                                                "clear",
+                                                endSchemaIndex,
+                                                endNodeIndex,
+                                                endLeftDotPosition,
+                                                endRightDotPosition,
+                                              );
+                                            }
 
-                                            },
-
-                                            child: Padding(
-                                              padding: const EdgeInsets.only(top:6.0),
-                                              child: Container(
-                                                key:rightDotRowKeys[index],
-                                                width: 8,
-                                                height: 8,
-                                                decoration: BoxDecoration(
-                                                  color: ColorConstants.information0, // Dot color
-                                                  shape: BoxShape.circle,
-                                                ),
-                                              ),
-                                            ),
-                                          ):Padding(
-                                            padding: const EdgeInsets.only(top:6.0),
-                                            child: Container(
-                                              width: 8,
-                                              height: 8,
-                                              decoration: BoxDecoration(
-                                                color: ColorConstants.transparent, // Dot color
-                                                shape: BoxShape.circle,
-                                              ),
+                                          },
+                                          child: Container(
+                                            padding: EdgeInsets.only(left:4,top:4,bottom: 4.0),
+                                            child: RSVGIcon(
+                                              key:rightDotRowKeys[index],
+                                              imageName: "dot",
+                                              imagePath: "svg",
+                                              height: 8.0,
+                                              width: 8.0,
+                                              color: ColorConstants.information0, // Custom icon color
                                             ),
                                           ),
-                                        ],
-                                      ),
+                                        ):Container(
+                                          padding: EdgeInsets.only(left:4,top:4,bottom: 4.0),
+                                          child: RSVGIcon(
+                                            key:rightDotRowKeys[index],
+                                            imageName: "dot",
+                                            imagePath: "svg",
+                                            height: 8.0,
+                                            width: 8.0,
+                                            color: ColorConstants.transparent, // Custom icon color
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   );
                                 },
