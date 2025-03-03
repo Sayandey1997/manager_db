@@ -10,7 +10,9 @@ import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
 class HomeState extends Equatable {
   const HomeState({this.successMessage, this.errorMessage, this.databaseModel, this.selectedSchemaTableModel, this.isFetchingData,
     this.expandedNodes = const {}, this.selectedRowId, this.hoverArrowTapModel, this.hoverArrowPullModel, this.pathRelationShipModel,
-    this.nodeTapModelWithRelationPath= const [], this.dotPanEndNotifierState= const [], this.selectionArrowTapModel, this.selectionArrowPullModel});
+    this.nodeTapModelWithRelationPath= const [], this.dotPanEndNotifierState= const [], this.selectionArrowTapModel, this.selectionArrowPullModel,
+    this.isScalable = true
+  });
 
   final String? successMessage;
   final String? errorMessage;
@@ -26,6 +28,7 @@ class HomeState extends Equatable {
   final List<DotPanEndModel?> dotPanEndNotifierState;
   final SelectionArrowModel? selectionArrowTapModel;
   final SelectionArrowModel? selectionArrowPullModel;
+  final bool? isScalable;
 
 
 
@@ -45,7 +48,8 @@ class HomeState extends Equatable {
     List<DotPanEndModel?>? dotPanEndNotifierState,
     List<List<PositionDotTypeModel>>? dotPositionsNotifierState,
     SelectionArrowModel? selectionArrowTapModel,
-    SelectionArrowModel? selectionArrowPullModel
+    SelectionArrowModel? selectionArrowPullModel,
+    bool? isScalable
   }) => HomeState(
       successMessage: successMessage ?? this.successMessage,
       errorMessage: errorMessage ?? this.errorMessage,
@@ -60,12 +64,13 @@ class HomeState extends Equatable {
       nodeTapModelWithRelationPath: nodeTapModelWithRelationPath ?? this.nodeTapModelWithRelationPath,
       dotPanEndNotifierState: dotPanEndNotifierState ?? this.dotPanEndNotifierState,
       selectionArrowTapModel: selectionArrowTapModel ?? this.selectionArrowTapModel,
-      selectionArrowPullModel: selectionArrowPullModel ?? this.selectionArrowPullModel
+      selectionArrowPullModel: selectionArrowPullModel ?? this.selectionArrowPullModel,
+      isScalable: isScalable ?? this.isScalable
   );
 
   @override
   List<Object?> get props => [successMessage, errorMessage, databaseModel, selectedSchemaTableModel, isFetchingData,
     expandedNodes, selectedRowId, hoverArrowTapModel, hoverArrowPullModel, pathRelationShipModel, nodeTapModelWithRelationPath,
-    dotPanEndNotifierState, selectionArrowTapModel, selectionArrowPullModel];
+    dotPanEndNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable];
 }
 

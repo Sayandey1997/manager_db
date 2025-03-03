@@ -23,6 +23,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<DotPanEndNotifierEvent>(_onDotPanEndNotifier);
     on<SelectionTapArrow>(_onArrowTapSelect);
     on<SelectionPullingArrow>(_onArrowPullSelect);
+    on<UpdateScalableEvent>(_onScalableUpdate);
   }
 
   FutureOr<void> _getDatabaseData(GetDatabaseEvent event, Emitter<HomeState> emit) {
@@ -312,5 +313,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onArrowPullSelect(SelectionPullingArrow event, Emitter<HomeState> emit) {
     emit(state.copyWith(selectionArrowPullModel: event.selectionArrowPullModel));
 
+  }
+
+  FutureOr<void> _onScalableUpdate(UpdateScalableEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(isScalable: event.isScalable));
   }
 }

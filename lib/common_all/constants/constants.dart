@@ -547,6 +547,9 @@ class ColorConstants {
   static const Color black30 = Color(0xFF17181B);
   static const Color black31 = Color(0xFF1B1D20);
   static const Color black32 = Color(0xFF37383B);
+  static const Color black33 = Color(0xFF575757);
+  static const Color black34 = Color(0xFF9D9D9D);
+
 
   static const Color white = Color(0xFFFFFFFF);
   static const Color white1 = Color(0xFF8B8B8B);

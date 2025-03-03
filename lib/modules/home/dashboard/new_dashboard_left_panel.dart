@@ -23,11 +23,11 @@ import '../common_screen/hex_color.dart';
 
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 class NewDashboardLeftPanel extends StatefulWidget {
+  final Function(bool isCreateTable)? onCreateTable;
 
+  const NewDashboardLeftPanel({super.key,this.onTileTapped, this.onCreateTable});
 
-  const NewDashboardLeftPanel({super.key,this.onTileTapped});
-
-  final void Function(String?,String?, DatabaseModel)? onTileTapped;
+  final void Function(String?,String?, DatabaseModel, bool)? onTileTapped;
 
   @override
   State<NewDashboardLeftPanel> createState() => _NewDashboardLeftPanelState();
@@ -230,16 +230,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             color: ColorConstants.white,
                           ),
                           onPressed: () {
-                            showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return CreateTablePopup(
-                                  onTap: (value) {
-
-                                  },
-                                );
-                              },
-                            );
+                            widget.onCreateTable!(true);
                           },
                         ),
 
@@ -291,252 +282,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             child: Column(
                                               children: [
                                                 _buildCustomExpansionTile(filteredDatabases[index], index, filteredDatabases[index],filteredDatabases),
-                                                BlocBuilder<HomeBloc, HomeState>(
-                                                    buildWhen: (previous, current) =>
-                                                    previous.expandedNodes != current.expandedNodes,
-                                                    builder: (context, state) {
-                                                      bool isExpanded = state.expandedNodes[filteredDatabases[index].id] ?? false;
-                                                    return isExpanded?
-                                                      filteredDatabases[index].indexes!.length>0?
-                                                      Padding(
-                                                        padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                                        child: Container(
-                                                          margin: const EdgeInsets.symmetric(vertical: 8.0),
-                                                          decoration: BoxDecoration(
-                                                            color:ColorConstants.black,
-                                                            borderRadius: BorderRadius.circular(4),
-                                                            border: Border.all(
-                                                              color: ColorConstants.black32,  // Border color
-                                                              width: .5,          // Border width
-                                                            ),
-                                                          ),
-                                                          child: Column(
-                                                            mainAxisAlignment: MainAxisAlignment.start,
-                                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                                            children: [
-                                                              Padding(
-                                                                padding: const EdgeInsets.only(left:8.0, right: 8.0),
-                                                                child: RText(
-                                                                  text: "Indexes",
-                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                    fontWeight: FontWeight.w400,
-                                                                    color: ColorConstants.white,
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                              ListView.builder(
-                                                                shrinkWrap: true, // Only takes up as much space as necessary
-                                                                itemCount: filteredDatabases[index].indexes!.length,
-                                                                itemBuilder: (context, index1) {
-                                                                  return Column(
-                                                                    mainAxisAlignment: MainAxisAlignment.start,
-                                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                                    children: [
-                                                                      Padding(
-                                                                        padding: const EdgeInsets.all(8.0),
-                                                                        child: Column(
-                                                                          mainAxisAlignment: MainAxisAlignment.start,
-                                                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                                                          children: [
-                                                                            RInputText(
-                                                                              readOnly: true,
-                                                                              maxLines: 100,
-                                                                              labelText: '',
-                                                                              //controller: searchController,
-                                                                              isEndContainerShow: true,
-                                                                              height: 35,
-                                                                              width: 275,
-                                                                              textColor: ColorConstants.black21,
-                                                                              color: ColorConstants.black4,
-                                                                              contentPadding: const EdgeInsets.only(
-                                                                                  left: 4.0, top: 4.0, right: 4, bottom: 4),
-                                                                              enabled: true,
-                                                                              cursorColor: ColorConstants.black4,
-                                                                              bgColor: ColorConstants.transparent,
-                                                                              hintTextColor: ColorConstants.black21,
-                                                                              fontSize: 12,
-                                                                              verticalGap: 14,
-                                                                              cornerRadius: 4,
-                                                                              hintTextString: "Select Column",
-                                                                              borderWidth: 0,
-                                                                              borderColor: ColorConstants.white18,
-                                                                              focusColor: ColorConstants.white18,
-                                                                              fontWeight: FontWeight.w400,
-                                                                              inputType: InputType.Text,
-                                                                              isDropDownShow: false,
-                                                                              inputTextSuffixShow: false,
-                                                                              suffixIcon: MouseRegion(
-                                                                                onHover: (event) {
-                                                                                  mouseOffset = event.position;
-                                                                                },
-                                                                                child: Padding(
-                                                                                  padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                                                                  child: InkWell(
-                                                                                    onTap:(){
-                                                                                      showColumnsOverlay(mouseOffset, filteredDatabases[index].json);
-                                                                                    },
-                                                                                    child: RSVGIcon(
-                                                                                      imageName: "arrow_down",
-                                                                                      imagePath: "svg",
-                                                                                      height: 16.0,
-                                                                                      width: 16.0,
-                                                                                    ),
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                              onChange: (val) {
 
-                                                                              },
-                                                                              onTab: (){
-                                                                                print("OnTap>>>");
-
-                                                                              },
-                                                                            ),
-                                                                            SizedBox(height:8.0),
-                                                                            Row(
-                                                                              mainAxisAlignment: MainAxisAlignment.end,
-                                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                                              children: [
-                                                                                Container(
-                                                                                  decoration: BoxDecoration(
-                                                                                    //color: ColorConstants.black27,
-                                                                                    borderRadius: BorderRadius.circular(4),
-                                                                                    border: Border.all(
-                                                                                      color: ColorConstants.black32,  // Border color
-                                                                                      width: .5,          // Border width
-                                                                                    ),
-                                                                                  ),
-                                                                                  child: Padding(
-                                                                                    padding: const EdgeInsets.all(1.5),
-                                                                                    child: RSVGIcon(
-                                                                                      imageName: "column_id_icon",
-                                                                                      imagePath: "svg",
-                                                                                      height: 20.0,
-                                                                                      width: 20.0,
-                                                                                      color: ColorConstants.white13, // Custom icon color
-                                                                                    ),
-                                                                                  ),
-                                                                                ),
-                                                                                SizedBox(width:5.0),
-                                                                                Container(
-                                                                                  decoration: BoxDecoration(
-                                                                                    //color: ColorConstants.black27,
-                                                                                    borderRadius: BorderRadius.circular(4),
-                                                                                    border: Border.all(
-                                                                                      color: ColorConstants.black32,  // Border color
-                                                                                      width: .5,          // Border width
-                                                                                    ),
-                                                                                  ),
-                                                                                  child: Padding(
-                                                                                    padding: const EdgeInsets.all(4),
-                                                                                    child: RSVGIcon(
-                                                                                      imageName: "delete",
-                                                                                      imagePath: "svg",
-                                                                                      height: 14.0,
-                                                                                      width: 14.0,
-                                                                                      color: ColorConstants.white13, // Custom icon color
-                                                                                    ),
-                                                                                  ),
-                                                                                ),
-                                                                              ],
-                                                                            ),
-                                                                            SizedBox(height:8.0),
-
-                                                                            if (index1 < filteredDatabases[index].indexes!.length - 1) // Show divider only if not last item
-                                                                              const Divider(
-                                                                                color: ColorConstants.black19,
-                                                                                height: 1,
-                                                                              ),
-                                                                          ],
-                                                                        ),
-                                                                      ),
-                                                                    ],
-                                                                  );
-                                                                },
-                                                              ),
-                                                            ],
-                                                          ),
-                                                        )
-                                                      ): Container():
-                                                      Container();
-                                                  }
-                                                ),
 
                                               ],
                                             )
                                         ),
-                                      ),
-                                      BlocBuilder<HomeBloc, HomeState>(
-                                          buildWhen: (previous, current) =>
-                                          previous.expandedNodes != current.expandedNodes,
-                                          builder: (context, state) {
-                                            bool isExpanded = state.expandedNodes[filteredDatabases[index].id] ?? false;
-                                            return isExpanded && filteredDatabases[index].json != null && filteredDatabases[index].json!.isNotEmpty?
-                                              Column(
-                                                children: [
-                                                  Padding(
-                                                    padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                                    child: Row(
-                                                      children: [
-                                                        RContainerButton(
-                                                          text: "Add Index",
-                                                          isLoading: false, // Set to true when you need loading
-                                                          loadingWidget: SizedBox(
-                                                            height: 20,
-                                                            width: 20,
-                                                            child: CircularProgressIndicator(
-                                                              color: ColorConstants.white,
-                                                              strokeWidth: 2,
-                                                            ),
-                                                          ),
-                                                          height: 31, // Adjust as needed
-                                                          borderRadius: 4,
-                                                          borderWidth: 1,
-                                                          focusedBorderColor: ColorConstants.white17, // Matches your RContainer border
-                                                          bgColor: Colors.transparent, // Keep background transparent like RContainer
-                                                          color: ColorConstants.white,
-                                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                            fontWeight: FontWeight.w700,
-                                                            color: ColorConstants.white,
-                                                          ),
-                                                          onPressed: () {
-                                                            print("Add Index Pressed");
-                                                          },
-                                                        ),
-                                                        SizedBox(width: 5.0,),
-                                                        RContainerButton(
-                                                          text: "Add Column",
-                                                          isLoading: false, // Set to true when you need loading
-                                                          loadingWidget: SizedBox(
-                                                            height: 20,
-                                                            width: 20,
-                                                            child: CircularProgressIndicator(
-                                                              color: ColorConstants.white,
-                                                              strokeWidth: 2,
-                                                            ),
-                                                          ),
-                                                          height: 31, // Adjust as needed
-                                                          borderRadius: 4,
-                                                          borderWidth: 1,
-                                                          focusedBorderColor: ColorConstants.white17, // Matches your RContainer border
-                                                          bgColor: Colors.transparent, // Keep background transparent like RContainer
-                                                          color: ColorConstants.white,
-                                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                            fontWeight: FontWeight.w700,
-                                                            color: ColorConstants.white,
-                                                          ),
-                                                          onPressed: () {
-                                                            print("Add Index Pressed");
-                                                          },
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  SizedBox(height: 8.0,),
-                                                ],
-                                              ):
-                                              Container();
-                                        }
                                       ),
                                       const Divider(
                                         color: ColorConstants.black19,
@@ -600,7 +350,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           child: Row(
                             children: [
                               // Custom Arrow for Expanding/Collapsing
-                              InkWell(
+                              /*InkWell(
                                 onTap: () {
                                   if (overlayColumnMenu != null) {
                                     if (overlayColumnMenu!.mounted) {
@@ -623,6 +373,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                   size: 24.0, // Custom arrow size
                                 ),
                               ),
+                              const SizedBox(width: 10),*/
                               const SizedBox(width: 10),
                               Expanded(
                                 child: InkWell(
@@ -730,21 +481,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                         );
                       }
                   ),
-                  // Animated Expansion of Sub-items
-                  AnimatedCrossFade(
-                    firstChild: Container(), // Empty when collapsed
-                    secondChild: Column(
-                      children: <Widget>[
-                        for (var i = 0; i < node.json!.length; i++)
-                          Padding(
-                            padding: const EdgeInsets.only(left: 13.0, right:13.0),
-                            child: _buildCustomExpansionTile(node.json![i],i, node, rawFilterDatabase),
-                          ),
-                      ],
-                    ),
-                    crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                    duration: const Duration(milliseconds: 300), // Custom animation duration
-                  ),
                 ],
               ),
             );
@@ -788,7 +524,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                     padding: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 8.0),
                     child: Row(
                       children: [
-                        InkWell(
+                        /*InkWell(
                           onTap: () {
                             context.read<HomeBloc>().add(ToggleExpansionEvent(node.id!));
                             for(int i=0; i<rawFilterDatabase.length; i++){
@@ -806,6 +542,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             size: 24.0, // Custom arrow size
                           ),
                         ),
+                        const SizedBox(width: 10),*/
                         const SizedBox(width: 10),
                         Expanded(
                           child: RText(
@@ -1098,143 +835,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     }
   }
 
-  void showColumnsOverlay(Offset mouseOffset, List<DatabaseModel>? json) {
-    ValueNotifier<Set<int>> selectedItemsNotifier = ValueNotifier<Set<int>>({});
-    if (overlayColumnMenu != null) {
-      if (overlayColumnMenu!.mounted) {
-        overlayColumnMenu!.remove();
-      }
-    }
-
-    // Get screen size
-    final screenSize = MediaQuery.of(context).size;
-    const double overlayWidth = 200;
-    const double minHeight = 0; // Set minimum height
-    const double maxHeight = 300; // Set maximum height
-    const double padding = 10; // Padding from screen edge
-
-    double adjustedTop = mouseOffset.dy;
-    double adjustedLeft = mouseOffset.dx;
-
-    // Check if there is enough space below the mouse click
-    bool fitsBelow = (adjustedTop + maxHeight + padding) <= screenSize.height;
-
-    // If no space below, check if there is space above
-    if (!fitsBelow) {
-      // Try positioning above
-      adjustedTop = mouseOffset.dy - 115 - padding;
-
-      // If it still doesn't fit, position it at the top of the screen with padding
-      if (adjustedTop < padding) {
-        adjustedTop = padding;
-      }
-    } else {
-      // If there's space below, position the overlay below the mouse click
-      adjustedTop = mouseOffset.dy;
-    }
-
-
-    overlayColumnMenu =
-        CommonOverlay.showOverlay(
-          context: context,
-          top: adjustedTop,
-          left: adjustedLeft,
-          width: overlayWidth,
-          minHeight: minHeight,
-          maxHeight: maxHeight,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            color: ColorConstants.black5,
-          ),
-          content: json != null
-              ? Container(
-            constraints: BoxConstraints(
-              minHeight: minHeight, // Minimum height
-              maxHeight: maxHeight, // Maximum height
-            ),
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8.0),
-              child: ValueListenableBuilder<Set<int>>(
-                  valueListenable: selectedItemsNotifier,
-                  builder: (context, selectedItems, child) {
-                    return ListView.builder(
-                      shrinkWrap: true, // Allows ListView to adapt to content size
-                      padding: EdgeInsets.zero,
-                      itemCount: json.length,
-                      itemBuilder: (context, index) {
-                        bool isSelected = selectedItems.contains(index);
-                        return GestureDetector(
-                          onTap: () {
-                            final updatedSelection = Set<int>.from(selectedItems);
-                            if (isSelected) {
-                              updatedSelection.remove(index);
-                            } else {
-                              updatedSelection.add(index);
-                            }
-                            selectedItemsNotifier.value = updatedSelection;
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.only(top:5.0),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: isSelected
-                                    ? ColorConstants.white19
-                                    : Colors.transparent,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0),
-                                child: Row(
-                                  children: [
-                                    isSelected?
-                                    Container(
-                                      height: 12.0,
-                                      width: 12.0,
-                                      child: RSVGIcon(
-                                        imageName: "tick",
-                                        imagePath: "svg",
-                                        height: 12.0,
-                                        width: 12.0,
-                                        color: ColorConstants.white,
-                                      ),
-                                    ):
-                                    Container(
-                                      height: 12.0,
-                                      width: 12.0,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: RText(
-                                        text: "${json[index].name}",
-                                        style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                          color: ColorConstants.white,
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12,
-                                          decoration: TextDecoration.none,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    );
-                  }),
-            ),
-          )
-              : Container(),
-          onClose: () {
-            if (overlayColumnMenu != null) {
-              if (overlayColumnMenu!.mounted) {
-                overlayColumnMenu!.remove();
-              }
-            }
-          },
-        );
-  }
 
   void showTableMenuOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {
     ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);

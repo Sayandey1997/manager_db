@@ -27,9 +27,9 @@ import 'package:sql_manager/r_widget/r_svgicon.dart';
 
 class SchemaScreen extends StatefulWidget {
   final DatabaseModel? selectionSchema;
+  final Function(bool isCreateTable)? onCreateTable;
 
-
-  SchemaScreen({super.key, this.selectionSchema});
+  SchemaScreen({super.key, this.selectionSchema, this.onCreateTable});
 
   @override
   State<SchemaScreen> createState() => _SchemaScreenState();
@@ -108,8 +108,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: ColorConstants.transparent,
       body: Container(
-        color: ColorConstants.black20,
+        color: ColorConstants.transparent,
         height: double.infinity,
         width: double.infinity,
         child: Column(
@@ -130,10 +131,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 8.0, bottom: 8.0),
-                                  child: schemaWidget(),
-                                ),
+                                schemaWidget(),
                               ],
                             ),
                           )
@@ -181,6 +179,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           height: maxY + 20,
                           width: maxX + 20,
                           child: InkWell(
+                            splashColor: ColorConstants.transparent,
+                            highlightColor: ColorConstants.transparent,
+                            hoverColor: ColorConstants.transparent,
                             onTap: () {
                               var homeState = homeBloc.state;
 
@@ -200,6 +201,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               if (_overlayEntry != null){
                                 _hideTooltip();
                               }
+
+                              widget.onCreateTable!(false);
                             },
                             child: Center(
                               child: InteractiveViewer(
@@ -225,8 +228,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     onPointerHover: (details) {
                                                       final localPosition = details.localPosition;
                                                       final painter = LShapeArrowPainter(
-                                                        start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (30 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                        end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (30 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                        start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
+                                                        end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
                                                         positions: currentPositions,
                                                         obstacles: columnHeightWidth.value,
                                                         tableWidth: columnHeightWidth.value[0].width,
@@ -244,8 +247,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                           final localPosition = details.localPosition;
                                                           // Perform hit testing
                                                           final painter = LShapeArrowPainter(
-                                                            start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (30 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                            end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (30 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                            start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
+                                                            end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
                                                             positions: currentPositions,
                                                             obstacles: columnHeightWidth.value,
                                                             tableWidth: columnHeightWidth.value[0].width,
@@ -278,8 +281,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
                                                           return CustomPaint(
                                                             painter: LShapeArrowPainter(
-                                                              start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (30 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                              end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (30 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                              start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
+                                                              end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
                                                               positions: currentPositions,
                                                               obstacles: columnHeightWidth.value,
                                                               tableWidth: columnHeightWidth.value[0].width,
@@ -298,7 +301,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                         );
                                       },
                                     ),
-
                                     ValueListenableBuilder<List<List<PositionDotTypeModel>>>(
                                       valueListenable: dotPositionsNotifier,
                                       builder: (context, allDotGroups, child) {
@@ -334,21 +336,21 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
                                                       if (dotOffset.first.dotType == "left") {
                                                         adjustedStart = Offset(
-                                                          (firstOffsetX - 304 - translationX) / scale + horizontalScrollOffset / scale,
+                                                          (firstOffsetX -304 - translationX) / scale + horizontalScrollOffset / scale,
                                                           (firstOffsetY - (scale >= 1.0 ? 55 : 60) - translationY) / scale + verticalScrollOffset / scale,
                                                         );
                                                         adjustedEnd = Offset(
-                                                          (lastOffsetX - 304 - translationX) / scale + horizontalScrollOffset / scale,
+                                                          (lastOffsetX -304 - translationX) / scale + horizontalScrollOffset / scale,
                                                           (lastOffsetY - (scale >= 1.0 ? 55 : 60) - translationY) / scale + verticalScrollOffset / scale,
                                                         );
                                                       } else {
                                                         adjustedStart = Offset(
-                                                          ((firstOffsetX - 118 - translationX) / scale + horizontalScrollOffset / scale) +
+                                                          ((firstOffsetX -118 - translationX) / scale + horizontalScrollOffset / scale) +
                                                               (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
                                                           ((firstOffsetY - (scale >= 1.0 ? 55 : 60) - translationY) / scale + verticalScrollOffset / scale),
                                                         );
                                                         adjustedEnd = Offset(
-                                                          ((lastOffsetX - 118 - translationX) / scale + horizontalScrollOffset / scale) +
+                                                          ((lastOffsetX -118 - translationX) / scale + horizontalScrollOffset / scale) +
                                                               (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
                                                           ((lastOffsetY - (scale >= 1.0 ? 55 : 60) - translationY) / scale + verticalScrollOffset / scale),
                                                         );
@@ -375,9 +377,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             final localPosition = details.localPosition;
                                                             final painter = LShapeArrowPainter(
                                                               start: currentPositions[dotOffset.first.schemaIndex] +
-                                                                  Offset(202, (30 + (dotOffset.first.nodeIndex + 1) * 36)),
+                                                                  Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
                                                               end: currentPositions[_dotPanEndNotifier.schemaIndex] +
-                                                                  Offset(0, (30 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
+                                                                  Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
                                                               positions: currentPositions,
                                                               obstacles: columnHeightWidth.value,
                                                               tableWidth: columnHeightWidth.value[0].width,
@@ -396,9 +398,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               // Perform hit testing
                                                               final painter = LShapeArrowPainter(
                                                                 start: currentPositions[dotOffset.first.schemaIndex] +
-                                                                    Offset(202, (30 + (dotOffset.first.nodeIndex + 1) * 36)),
+                                                                    Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
                                                                 end: currentPositions[_dotPanEndNotifier.schemaIndex] +
-                                                                    Offset(0, (30 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
+                                                                    Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
                                                                 positions: currentPositions,
                                                                 obstacles: columnHeightWidth.value,
                                                                 tableWidth: columnHeightWidth.value[0].width,
@@ -434,9 +436,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                   return CustomPaint(
                                                                     painter: LShapeArrowPainter(
                                                                       start: currentPositions[dotOffset.first.schemaIndex] +
-                                                                          Offset(202, (30 + (dotOffset.first.nodeIndex + 1) * 36)),
+                                                                          Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
                                                                       end: currentPositions[_dotPanEndNotifier.schemaIndex] +
-                                                                          Offset(0, (30 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
+                                                                          Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
                                                                       positions: currentPositions,
                                                                       obstacles: columnHeightWidth.value,
                                                                       tableWidth: columnHeightWidth.value[0].width,
@@ -569,9 +571,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                         );
                                       },
                                     ),
-
-
-
                                   ],
                                 ),
                               ),

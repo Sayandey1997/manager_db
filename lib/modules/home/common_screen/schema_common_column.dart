@@ -58,6 +58,9 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
               state.selectedSchemaTableModel!.id == widget.selectionSchemaTable!.id;
 
           return InkWell(
+            splashColor: ColorConstants.transparent,
+            highlightColor: ColorConstants.transparent,
+            hoverColor: ColorConstants.transparent,
             onTap: (){
               for(int i=0; i<widget.allTable!.length; i++){
                 if(widget.allTable![i].json!=null){
@@ -232,99 +235,6 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                 },
                               ),
                             ),
-                            widget.selectionSchemaTable!.indexes!.length>1?
-                            Padding(
-                              padding: const EdgeInsets.only(left: 11.0, bottom: 8.0),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color:ColorConstants.black,
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(
-                                    color: ColorConstants.black32,  // Border color
-                                    width: .5,          // Border width
-                                  ),
-                                ),
-                                width: 180,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.only(left:8.0, right: 8.0),
-                                      child: RText(
-                                        text: "Indexes",
-                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          color: ColorConstants.white,
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(left:8.0, right: 8.0, bottom: 8.0),
-                                      child: ListView.builder(
-                                        shrinkWrap: true, // Only takes up as much space as necessary
-                                        itemCount: widget.selectionSchemaTable!.indexes!.length,
-                                        itemBuilder: (context, index) {
-                                          final item = widget.selectionSchemaTable!.indexes![index];
-                                          if (item.name == "") return SizedBox();
-                                          return Padding(
-                                            padding: const EdgeInsets.only(top:8.0),
-                                            child: Container(
-                                              height: 36,
-                                              decoration: BoxDecoration(
-                                                color: ColorConstants.transparent,
-                                                borderRadius: BorderRadius.circular(4),
-                                                border: Border.all(
-                                                  color: ColorConstants.white18,  // Border color
-                                                  width: .5,          // Border width
-                                                ),
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                children: [
-                                                  SizedBox(width: 5,),
-                                                  Expanded(
-                                                    child:  Row(
-                                                      children: [
-                                                        RSVGIcon(
-                                                          imageName: "${widget.selectionSchemaTable!.indexes![index].icon}",
-                                                          imagePath: "svg",
-                                                          height: 24.0,
-                                                          width: 24.0,
-                                                          color: ColorConstants.white13, // Custom icon color
-                                                        ),
-                                                        SizedBox(width: 10,),
-                                                        Expanded(
-                                                          child: Padding(
-                                                            padding: const EdgeInsets.only(bottom: 2.0),
-                                                            child: RText(
-                                                              text: "${widget.selectionSchemaTable!.indexes![index].name}",
-                                                              style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                color: ColorConstants.white15, // Custom text color
-                                                                fontWeight: FontWeight.w500,
-                                                                fontSize: 12,
-                                                              ),
-                                                              overflow: TextOverflow.ellipsis,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  SizedBox(width: 5,),
-                                                ],
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ):
-                            Container()
                           ]
                       ),
                     ),
@@ -643,99 +553,6 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                           },
                         ),
                       ),
-                      widget.selectionSchemaTable!.indexes!.length>1?
-                      Padding(
-                        padding: const EdgeInsets.only(left: 11.0, bottom: 8.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color:ColorConstants.black,
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(
-                              color: ColorConstants.black32,  // Border color
-                              width: .5,          // Border width
-                            ),
-                          ),
-                          width: 180,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left:8.0, right: 8.0),
-                                child: RText(
-                                  text: "Indexes",
-                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: ColorConstants.white,
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left:8.0, right: 8.0, bottom: 8.0),
-                                child: ListView.builder(
-                                  shrinkWrap: true, // Only takes up as much space as necessary
-                                  itemCount: widget.selectionSchemaTable!.indexes!.length,
-                                  itemBuilder: (context, index) {
-                                    final item = widget.selectionSchemaTable!.indexes![index];
-                                    if (item.name == "") return SizedBox();
-                                    return Padding(
-                                      padding: const EdgeInsets.only(top:8.0),
-                                      child: Container(
-                                        height: 36,
-                                        decoration: BoxDecoration(
-                                          color: ColorConstants.transparent,
-                                          borderRadius: BorderRadius.circular(4),
-                                          border: Border.all(
-                                            color: ColorConstants.white18,  // Border color
-                                            width: .5,          // Border width
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          children: [
-                                            SizedBox(width: 5,),
-                                            Expanded(
-                                              child:  Row(
-                                                children: [
-                                                  RSVGIcon(
-                                                    imageName: "${widget.selectionSchemaTable!.indexes![index].icon}",
-                                                    imagePath: "svg",
-                                                    height: 24.0,
-                                                    width: 24.0,
-                                                    color: ColorConstants.white13, // Custom icon color
-                                                  ),
-                                                  SizedBox(width: 10,),
-                                                  Expanded(
-                                                    child: Padding(
-                                                      padding: const EdgeInsets.only(bottom: 2.0),
-                                                      child: RText(
-                                                        text: "${widget.selectionSchemaTable!.indexes![index].name}",
-                                                        style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                          color: ColorConstants.white15, // Custom text color
-                                                          fontWeight: FontWeight.w500,
-                                                          fontSize: 12,
-                                                        ),
-                                                        overflow: TextOverflow.ellipsis,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(width: 5,),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ):
-                      Container()
                     ]
                 ),
               ],

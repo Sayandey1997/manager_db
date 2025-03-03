@@ -69,82 +69,84 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: ColorConstants.black20,
-        border: Border(
-          top: BorderSide(
-            color: ColorConstants.black19,
-            width: 1.0,
-          ),
-        ),
-      ),
-
-      child: ScrollConfiguration(
-        behavior: MyCustomScrollBehavior(),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left:12.0, right:12, top: 30),
-                child: RContainer(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: ColorConstants.black23,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 4.0, right: 4.0),
-                    child: ScrollConfiguration(
-                      behavior: MyCustomScrollBehavior(),
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            ...List.generate(tabs.length, (index) {
-                              return GestureDetector(
-                                onTap: () {
-                                  selectedIndex.value = index;
-                                },
-                                child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                                    child: ValueListenableBuilder<int>(
-                                      valueListenable: selectedIndex,
-                                      builder: (context, _selectedIndex, child) {
-                                        return _buildTabItem(
-                                          tabs[index],
-                                          null,
-                                          null,
-                                          _selectedIndex == index,
-                                        );
+    return ScrollConfiguration(
+      behavior: MyCustomScrollBehavior(),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex:3,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left:18.0, right:18, top: 12),
+                      child: RContainer(
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: ColorConstants.black23,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 4.0, right: 4.0),
+                          child: ScrollConfiguration(
+                            behavior: MyCustomScrollBehavior(),
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  ...List.generate(tabs.length, (index) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        selectedIndex.value = index;
                                       },
-                                    )
+                                      child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                                          child: ValueListenableBuilder<int>(
+                                            valueListenable: selectedIndex,
+                                            builder: (context, _selectedIndex, child) {
+                                              return _buildTabItem(
+                                                tabs[index],
+                                                null,
+                                                null,
+                                                _selectedIndex == index,
+                                              );
+                                            },
+                                          )
 
 
-                                ),
-                              );
-                            }),
-                          ],
+                                      ),
+                                    );
+                                  }),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ),
-              LayoutBuilder(
+            ),
+            Expanded(
+              flex: 7,
+              child: LayoutBuilder(
                 builder: (context, constraints) {
                   _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
 
                   return Row(
+                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Line Numbers
                       Container(
-                        padding: const EdgeInsets.only(left: 12.0, top: 19, bottom: 19),
+                        padding: const EdgeInsets.only(left: 12.0, top: 12, bottom: 12),
                         child: ValueListenableBuilder<int>(
                           valueListenable: lineCountNotifier,
                           builder: (context, lineCount, child) {
@@ -164,7 +166,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                       // Code Editor (TextField)
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.only(right: 12.0, top: 19, bottom: 19),
+                          padding: const EdgeInsets.only(right: 18.0, top: 0, bottom: 0),
                           child: TextField(
                             controller: _controller,
                             maxLines: null,  // Allow unlimited lines
@@ -175,7 +177,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                             ),
                             decoration: InputDecoration(
                               border: InputBorder.none,
-                              contentPadding: EdgeInsets.only(left: 33.0, right: 8.0),
+                              contentPadding: EdgeInsets.only(left: 33.0, right: 8.0, top:11, bottom: 11),
                             ),
                             cursorColor: Colors.orangeAccent,
                           ),
@@ -184,9 +186,9 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                     ],
                   );
                 },
-              )
-            ],
-          ),
+              ),
+            )
+          ],
         ),
       ),
     );

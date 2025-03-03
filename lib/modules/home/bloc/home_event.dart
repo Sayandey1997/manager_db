@@ -109,6 +109,13 @@ class SelectionPullingArrow extends HomeEvent{
   List<Object?> get props => [selectionArrowPullModel];
 }
 
+class UpdateScalableEvent extends HomeEvent{
+  final bool? isScalable;
+  UpdateScalableEvent({this.isScalable});
+  @override
+  List<Object?> get props => [isScalable];
+}
+
 
 
 
