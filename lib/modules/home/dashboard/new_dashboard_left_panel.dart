@@ -72,7 +72,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
           overlayColorTag!.remove();
         }
       }
-    } else if (_scrollController.position.userScrollDirection == ScrollDirection.reverse) {
+    }
+    else if (_scrollController.position.userScrollDirection == ScrollDirection.reverse) {
       if (overlayColumnMenu != null) {
         if (overlayColumnMenu!.mounted) {
           overlayColumnMenu!.remove();
