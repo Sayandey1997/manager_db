@@ -20,10 +20,18 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<PathRelation>(_onPathRelation);
     on<NodeTapModelWithRelationPathEvent>(_onNodeTapModelWithRelationPath);
     on<UpdateRelationEvent>(_onUpdateTapRelation);
+    on<DotPanStartNotifierEvent>(_onDotPanStartNotifier);
     on<DotPanEndNotifierEvent>(_onDotPanEndNotifier);
     on<SelectionTapArrow>(_onArrowTapSelect);
     on<SelectionPullingArrow>(_onArrowPullSelect);
     on<UpdateScalableEvent>(_onScalableUpdate);
+
+
+    on<CreateNewTable>(_onCreateNewTable);
+    on<UpdateTableColumn>(_onUpdateColumn);
+    on<RemoveTable>(_onRemoveTable);
+    on<RemoveTableColumn>(_onRemoveColumn);
+    on<UpdateTable>(_onUpdateTable);
   }
 
   FutureOr<void> _getDatabaseData(GetDatabaseEvent event, Emitter<HomeState> emit) {
@@ -304,6 +312,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onDotPanEndNotifier(DotPanEndNotifierEvent event, Emitter<HomeState> emit) async{
     emit(state.copyWith(dotPanEndNotifierState: event.dotPanEndNotifierList));
   }
+  FutureOr<void> _onDotPanStartNotifier(DotPanStartNotifierEvent event, Emitter<HomeState> emit) async{
+    emit(state.copyWith(dotPanStartNotifierState: event.dotPanStartNotifierList));
+  }
+
 
 
   FutureOr<void> _onArrowTapSelect(SelectionTapArrow event, Emitter<HomeState> emit) {
@@ -317,5 +329,62 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   FutureOr<void> _onScalableUpdate(UpdateScalableEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(isScalable: event.isScalable));
+  }
+
+
+
+
+
+  FutureOr<void> _onCreateNewTable(CreateNewTable event, Emitter<HomeState> emit) {
+    final newList = [...state.tableModelClassList, event.tableModelClass];
+    emit(state.copyWith(tableModelClassList: newList));
+  }
+
+  FutureOr<void> _onUpdateColumn(UpdateTableColumn event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+
+    for (int i = 0; i < tempList.length; i++) {
+      for (int j = 0; j < tempList[i].columnModelClass.length; j++) {
+        if(tempList[i].columnModelClass[j].columnId==event.columnModelClass.columnId){
+          tempList[i].columnModelClass[j] = event.columnModelClass;
+          break;
+        }
+      }
+    }
+    emit(state.copyWith(tableModelClassList: [...tempList]));
+  }
+
+  FutureOr<void> _onRemoveTable(RemoveTable event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+    int index = tempList.indexWhere((element) => element.tableId == event.tableModelClass.tableId);
+    if(index != -1){
+      tempList.removeAt(index);
+      emit(state.copyWith(tableModelClassList: [...tempList]));
+    }
+  }
+  FutureOr<void> _onRemoveColumn(RemoveTableColumn event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+
+    for (int i = 0; i < tempList.length; i++) {
+      var index = tempList[i].columnModelClass.indexWhere((element) => element.columnId == event.columnId);
+      if(index != -1){
+        tempList[i].columnModelClass.removeAt(index);
+        break;
+      }
+    }
+
+    emit(state.copyWith(tableModelClassList: [...tempList]));
+  }
+
+
+  FutureOr<void> _onUpdateTable(UpdateTable event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+    for (int i = 0; i < tempList.length; i++) {
+      if(tempList[i].tableId==event.tableModelClass.tableId){
+        tempList[i] = event.tableModelClass;
+        break;
+      }
+    }
+    emit(state.copyWith(tableModelClassList: [...tempList]));
   }
 }

@@ -78,6 +78,60 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
+              flex: 7,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
+
+                  return Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Line Numbers
+                      Container(
+                        padding: const EdgeInsets.only(left: 12.0, top: 12, bottom: 12),
+                        child: ValueListenableBuilder<int>(
+                          valueListenable: lineCountNotifier,
+                          builder: (context, lineCount, child) {
+                            return Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: List.generate(
+                                lineCount,
+                                    (index) => Text(
+                                  '${index + 1}',
+                                  style: TextStyle(color: ColorConstants.white15, fontSize: 14, height: 2),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      // Code Editor (TextField)
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 18.0, top: 0, bottom: 0),
+                          child: TextField(
+                            controller: _controller,
+                            maxLines: null,  // Allow unlimited lines
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: ColorConstants.white15,
+                              height: 2,
+                            ),
+                            decoration: InputDecoration(
+                              border: InputBorder.none,
+                              contentPadding: EdgeInsets.only(left: 33.0, right: 8.0, top:11, bottom: 11),
+                            ),
+                            cursorColor: Colors.orangeAccent,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+            Expanded(
               flex:3,
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -132,60 +186,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                     ),
                   ],
                 ),
-              ),
-            ),
-            Expanded(
-              flex: 7,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
-
-                  return Row(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Line Numbers
-                      Container(
-                        padding: const EdgeInsets.only(left: 12.0, top: 12, bottom: 12),
-                        child: ValueListenableBuilder<int>(
-                          valueListenable: lineCountNotifier,
-                          builder: (context, lineCount, child) {
-                            return Column(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: List.generate(
-                                lineCount,
-                                    (index) => Text(
-                                  '${index + 1}',
-                                  style: TextStyle(color: ColorConstants.white15, fontSize: 14, height: 2),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      // Code Editor (TextField)
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(right: 18.0, top: 0, bottom: 0),
-                          child: TextField(
-                            controller: _controller,
-                            maxLines: null,  // Allow unlimited lines
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: ColorConstants.white15,
-                              height: 2,
-                            ),
-                            decoration: InputDecoration(
-                              border: InputBorder.none,
-                              contentPadding: EdgeInsets.only(left: 33.0, right: 8.0, top:11, bottom: 11),
-                            ),
-                            cursorColor: Colors.orangeAccent,
-                          ),
-                        ),
-                      ),
-                    ],
-                  );
-                },
               ),
             )
           ],

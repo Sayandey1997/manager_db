@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
 import 'package:sql_manager/modules/home/model/hover_arrow_model.dart';
@@ -6,6 +7,7 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_model_class.dart';
 
 
 class HomeEvent extends Equatable {
@@ -87,7 +89,12 @@ class UpdateRelationEvent extends HomeEvent{
   List<Object?> get props => [relationIndex,relation,type];
 }
 
-
+class DotPanStartNotifierEvent extends HomeEvent{
+  final  List<DotPanEndModel?>? dotPanStartNotifierList;
+  DotPanStartNotifierEvent(this.dotPanStartNotifierList);
+  @override
+  List<Object?> get props => [dotPanStartNotifierList];
+}
 class DotPanEndNotifierEvent extends HomeEvent{
   final  List<DotPanEndModel?>? dotPanEndNotifierList;
   DotPanEndNotifierEvent(this.dotPanEndNotifierList);
@@ -115,6 +122,44 @@ class UpdateScalableEvent extends HomeEvent{
   @override
   List<Object?> get props => [isScalable];
 }
+
+class CreateNewTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  CreateNewTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+
+class UpdateTableColumn extends HomeEvent{
+  final ColumnModelClass columnModelClass;
+  UpdateTableColumn(this.columnModelClass);
+  @override
+  List<Object?> get props => [columnModelClass];
+}
+
+class UpdateTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  UpdateTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+class RemoveTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  RemoveTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+class RemoveTableColumn extends HomeEvent {
+  final String columnId;
+  RemoveTableColumn(this.columnId);
+
+  @override
+  List<Object?> get props => [columnId];
+}
+
 
 
 

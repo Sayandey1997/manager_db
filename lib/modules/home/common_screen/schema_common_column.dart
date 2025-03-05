@@ -25,12 +25,10 @@ class SchemaCommonColumn extends StatefulWidget {
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanUpdate;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onDotPanEnd;
-  final Function(String type, int index, Offset dotPosition)? onPanStart;
-  final Function(String type, int index, Offset dotPosition)? onPanEnd;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onNodeTap;
 
-  const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate, this.onPanStart,
-    this.onPanEnd, required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart, required this.allTable});
+  const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate,
+    required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart, required this.allTable});
 
 
   @override

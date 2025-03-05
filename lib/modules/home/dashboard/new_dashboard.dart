@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_appbar.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_common_appbar.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_common_query_section.dart';
@@ -32,6 +33,7 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
   ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
   ValueNotifier<bool> isCreateTable = ValueNotifier<bool>(false);
+  ValueNotifier<bool> isCollapse = ValueNotifier<bool>(false);
   double leftPanelWidth = 300;
   double rightPanelWidth = 300;
   double appbarSize = 74;
@@ -332,8 +334,17 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                     width: leftPanelWidth,
                     child: NewDashboardLeftPanel(
                         onCreateTable: (isCreatedTable){
-                          isCreateTable.value = isCreatedTable;
-                          _addColumnField();
+                          showDialog(
+                            barrierDismissible: false,
+                            context: context,
+                            builder: (BuildContext context) {
+                              return CreateTablePopup(
+                                onTap: (value) {
+
+                                },
+                              );
+                            },
+                          );
                         },
                         onTileTapped:(type,name,node,isCreatedTable){
                           selectionLeftTileType.value=type!;
@@ -477,7 +488,7 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                 alignment: Alignment.topRight,
                 children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: 3.0),
+                    padding: const EdgeInsets.only(top: 13.0),
                     child: Container(
                       width: double.infinity,
                       height: height,
@@ -509,16 +520,35 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
                       double newHeight = bottomPanelHeight.value - details.primaryDelta!;
                       newHeight = newHeight.clamp(64, MediaQuery.sizeOf(context).height-100); // Min 100px, Max 500px
                       bottomPanelHeight.value = newHeight;
+                      if(newHeight==64){
+                        isCollapse.value=false;
+                      }else{
+                        isCollapse.value=true;
+                      }
+
+                    },
+                    onTap: () {
+                      bottomPanelHeight.value = 64;
+                      isCollapse.value=false;
                     },
                     child: Padding(
                       padding: const EdgeInsets.only(right:35.0),
-                      child: Container(
-                        width: 44,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: Colors.white54,
-                          borderRadius: BorderRadius.circular(3),
-                        ),
+                      child: ValueListenableBuilder<bool>(
+                          valueListenable: isCollapse,
+                          builder: (context, _isCollapse, child) {
+                          return _isCollapse?RSVGIcon(
+                                imageName: "collapse_icon",
+                                imagePath: "svg",
+                                width: 26,
+                                height: 26,
+                          ):
+                          RSVGIcon(
+                            imageName: "expand_icon",
+                            imagePath: "svg",
+                            width: 26,
+                            height: 26,
+                          );
+                        }
                       ),
                     ),
                   ),
