@@ -33,7 +33,7 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
   ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
   ValueNotifier<bool> isCreateTable = ValueNotifier<bool>(false);
-  ValueNotifier<bool> isCollapse = ValueNotifier<bool>(false);
+  //ValueNotifier<bool> isCollapse = ValueNotifier<bool>(false);
   double leftPanelWidth = 300;
   double rightPanelWidth = 300;
   double appbarSize = 74;
@@ -97,7 +97,7 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
   Offset typeMouseOffset = Offset.zero;
   OverlayEntry? overlayTypeMenu;
   List<String> typeMenuArray = ["INT", "VARCHAR", "TEXT", "DATE",
-    "TINYINT", "SMALLINT", "MEDIUMINT", "INT", "BIGINT", "DECIMAL",
+    "TINYINT", "SMALLINT", "MEDIUMINT","BIGINT", "DECIMAL",
     "FLOAT", "DOUBLE", "REAL", "BIT", "BOOLEAN", "SERIAL",
     "DATE", "DATETIME", "TIMESTAMP", "TIME", "YEAR",
     "CHAR", "VARCHAR", "TINYTEXT", "TEXT", "MEDIUMTEXT", "LONGTEXT",
@@ -484,73 +484,74 @@ class _NewDashboardState extends State<NewDashboard> with TickerProviderStateMix
               bottom: 0,
               left: 0,
               right: 0,
-              child: Stack(
-                alignment: Alignment.topRight,
+              child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(top: 13.0),
-                    child: Container(
-                      width: double.infinity,
-                      height: height,
-                      decoration: BoxDecoration(
-                        color: ColorConstants.black0,
-                      ),
-                      child: Column(
+                  Stack(
+                    children: [
+                      Stack(
                         children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              color: ColorConstants.black20,
-                              border: Border(
-                                top: BorderSide(
-                                  color: ColorConstants.black33,
-                                  width: 1.0,
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3.0),
+                            child: Container(
+                              width: double.infinity,
+                              height: height,
+                              decoration: BoxDecoration(
+                                color: ColorConstants.black33,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 39.0),
+                            child: Container(
+                              width: double.infinity,
+                              height: height,
+                              decoration: BoxDecoration(
+                                color: ColorConstants.black0,
+                              ),
+                              child: Column(
+                                children: [
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: ColorConstants.black20,
+                                      border: Border(
+                                        top: BorderSide(
+                                          color: ColorConstants.black33,
+                                          width: 1.0,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  /// Query Section Content
+                                  Expanded(child: NewdashboardCommonQuerySection()),
+                                ],
+                              ),
+                            ),
+                          ),
+                          GestureDetector(
+                            onVerticalDragUpdate: (details) {
+                              // Update height while dragging
+                              double newHeight = bottomPanelHeight.value - details.primaryDelta!;
+                              newHeight = newHeight.clamp(64, MediaQuery.sizeOf(context).height-200); // Min 100px, Max 500px
+                              bottomPanelHeight.value = newHeight;
+                            },
+                            child: Align(
+                              alignment: Alignment.topRight,
+                              child: Padding(
+                                padding: const EdgeInsets.only(right:35.0),
+                                child: Container(
+                                  width: 44,
+                                  height: 6,
+                                  decoration: BoxDecoration(
+                                    color: Colors.white54,
+                                    borderRadius: BorderRadius.circular(3),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                          /// Query Section Content
-                          Expanded(child: NewdashboardCommonQuerySection()),
                         ],
                       ),
-                    ),
-                  ),
-                  GestureDetector(
-                    onVerticalDragUpdate: (details) {
-                      // Update height while dragging
-                      double newHeight = bottomPanelHeight.value - details.primaryDelta!;
-                      newHeight = newHeight.clamp(64, MediaQuery.sizeOf(context).height-100); // Min 100px, Max 500px
-                      bottomPanelHeight.value = newHeight;
-                      if(newHeight==64){
-                        isCollapse.value=false;
-                      }else{
-                        isCollapse.value=true;
-                      }
-
-                    },
-                    onTap: () {
-                      bottomPanelHeight.value = 64;
-                      isCollapse.value=false;
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(right:35.0),
-                      child: ValueListenableBuilder<bool>(
-                          valueListenable: isCollapse,
-                          builder: (context, _isCollapse, child) {
-                          return _isCollapse?RSVGIcon(
-                                imageName: "collapse_icon",
-                                imagePath: "svg",
-                                width: 26,
-                                height: 26,
-                          ):
-                          RSVGIcon(
-                            imageName: "expand_icon",
-                            imagePath: "svg",
-                            width: 26,
-                            height: 26,
-                          );
-                        }
-                      ),
-                    ),
+                    ],
                   ),
                 ],
               ),

@@ -21,13 +21,36 @@ import 'package:sql_manager/r_widget/r_text.dart';
 
 import '../common_screen/hex_color.dart';
 
+import 'dart:convert';
+
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
+import 'package:sql_manager/modules/home/bloc/home_event.dart';
+import 'package:sql_manager/modules/home/bloc/home_state.dart';
+import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
+import 'package:sql_manager/modules/home/model/database_model.dart';
+import 'package:sql_manager/r_widget/r_common_overlay.dart';
+import 'package:sql_manager/r_widget/r_container.dart';
+import 'package:sql_manager/r_widget/r_container_button.dart';
+import 'package:sql_manager/r_widget/r_input_text.dart';
+import 'package:sql_manager/r_widget/r_svgicon.dart';
+import 'package:sql_manager/r_widget/r_text.dart';
+
+import '../common_screen/hex_color.dart';
+
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 class NewDashboardLeftPanel1 extends StatefulWidget {
+  final Function(bool isCreateTable)? onCreateTable;
 
+  const NewDashboardLeftPanel1({super.key,this.onTileTapped, this.onCreateTable});
 
-  const NewDashboardLeftPanel1({super.key,this.onTileTapped});
-
-  final void Function(String?,String?, DatabaseModel)? onTileTapped;
+  final void Function(String?,String?, DatabaseModel, bool)? onTileTapped;
 
   @override
   State<NewDashboardLeftPanel1> createState() => _NewDashboardLeftPanel1State();
@@ -230,16 +253,7 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                             color: ColorConstants.white,
                           ),
                           onPressed: () {
-                            showDialog(
-                              context: context,
-                              builder: (BuildContext context) {
-                                return CreateTablePopup(
-                                  onTap: (value) {
-
-                                  },
-                                );
-                              },
-                            );
+                            widget.onCreateTable!(true);
                           },
                         ),
 
@@ -898,8 +912,8 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
                   ):
                   InkWell(
                     onTap: () {
-                      /* print("nodeName::${parentNode.name}");
-                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(node.id, parentNode));*/
+                       print("nodeName::${parentNode.name}");
+                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(node.id, parentNode));
 
                     },
                     child: Column(
@@ -1502,8 +1516,7 @@ class _NewDashboardLeftPanel1State extends State<NewDashboardLeftPanel1> {
         );
   }
 
-
-
 }
+
 
 

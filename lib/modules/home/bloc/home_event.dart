@@ -33,6 +33,13 @@ class ToggleExpansionEvent extends HomeEvent {
   @override
   List<Object?> get props => [nodeId];
 }
+class HoverNodeEvent extends HomeEvent {
+  final int nodeId;
+  final bool isEntering;
+  HoverNodeEvent(this.nodeId, this.isEntering);
+  @override
+  List<Object?> get props => [nodeId, isEntering];
+}
 
 class SelectColumnEvent extends HomeEvent{
   final int? selectedRowId;

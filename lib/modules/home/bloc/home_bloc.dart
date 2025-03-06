@@ -13,6 +13,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<GetDatabaseEvent>(_getDatabaseData);
     on<SelectTableEvent>(_onSelect);
     on<ToggleExpansionEvent>(_onExpandedTile);
+    on<HoverNodeEvent>(_onHoverTile);
     on<SelectColumnEvent>(_onRowSelect);
     on<SelectBothColumnAndTable>(_onRowTableSelect);
     on<HoverArrow>(_onArrowHover);
@@ -231,6 +232,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     updatedExpansionState[event.nodeId] = !(updatedExpansionState[event.nodeId] ?? false);
 
     emit(state.copyWith(expandedNodes: updatedExpansionState));
+  }
+  FutureOr<void> _onHoverTile(HoverNodeEvent event, Emitter<HomeState> emit) {
+    final updatedHoverState = Map<int, bool>.from(state.hoverNodes);
+    updatedHoverState[event.nodeId] = event.isEntering; /*!(updatedHoverState[event.nodeId] ?? false);*/
+
+    emit(state.copyWith(hoverNodes: updatedHoverState));
   }
 
   FutureOr<void> _onRowSelect(SelectColumnEvent event, Emitter<HomeState> emit) {

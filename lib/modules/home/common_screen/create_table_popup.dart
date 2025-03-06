@@ -254,7 +254,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         newList.add(ColumnModelClass(
                             columnName: "Column_" + (i + 1).toString(),
                             columnId: DateTime.now().millisecondsSinceEpoch.toString(),
-                            columnType: "",
+                            columnType: "INT",
                             columnLength: "",
                             columnDefault: "",
                             columnCollation: "",
