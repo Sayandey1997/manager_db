@@ -253,8 +253,8 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       for (int i = 0; i < int.parse(numberOfColumn!); i++) {
                         newList.add(ColumnModelClass(
                             columnName: "Column_" + (i + 1).toString(),
-                            columnId: DateTime.now().millisecondsSinceEpoch.toString(),
-                            columnType: "INT",
+                            columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
+                            columnType: "VARCHAR",
                             columnLength: "",
                             columnDefault: "",
                             columnCollation: "",
@@ -272,6 +272,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                             columnInputTransformationOption: ""
                         ));
                       }
+
                       TableModelClass tableModelClass = TableModelClass(
                           tableName: tableName!,
                           numberOfColumn: numberOfColumn!,

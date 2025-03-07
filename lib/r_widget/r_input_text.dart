@@ -862,7 +862,7 @@ class _RInputTextState extends State<RInputText> {
     } else if (widget.inputType == InputType.Tel) {
       return [FilteringTextInputFormatter.digitsOnly];
     } else if (widget.inputType == InputType.Text) {
-      return [FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9@%,]+|\s"))];
+      return [/*FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9@%,]+|\s"))*/];
       // else if (widget.inputType == InputType.MultilineText){
       //    return [LengthLimitingTextInputFormatter(5)];
       // }width: borderWidth

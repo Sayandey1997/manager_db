@@ -573,6 +573,7 @@ class ColorConstants {
 
   static const Color white19 = Color(0xFF777777);
   static const Color white6 = Color(0xFFE1E1E1);
+  static const Color white20 = Color(0xFFA4A4A4);
 
   static const Color success = Color(0xFF2F7D31);
   static const Color success1 = Color(0xFF59975A);

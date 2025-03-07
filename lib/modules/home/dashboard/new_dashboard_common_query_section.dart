@@ -89,7 +89,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                     children: [
                       // Line Numbers
                       Container(
-                        padding: const EdgeInsets.only(left: 12.0, top: 12, bottom: 12),
+                        padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 12),
                         child: ValueListenableBuilder<int>(
                           valueListenable: lineCountNotifier,
                           builder: (context, lineCount, child) {

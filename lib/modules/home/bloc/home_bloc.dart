@@ -344,6 +344,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   FutureOr<void> _onCreateNewTable(CreateNewTable event, Emitter<HomeState> emit) {
     final newList = [...state.tableModelClassList, event.tableModelClass];
+    emit(state.copyWith(tableModelClassList: []));
     emit(state.copyWith(tableModelClassList: newList));
   }
 
@@ -358,6 +359,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         }
       }
     }
+    emit(state.copyWith(tableModelClassList: []));
     emit(state.copyWith(tableModelClassList: [...tempList]));
   }
 
@@ -379,7 +381,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         break;
       }
     }
-
+    emit(state.copyWith(tableModelClassList: []));
     emit(state.copyWith(tableModelClassList: [...tempList]));
   }
 

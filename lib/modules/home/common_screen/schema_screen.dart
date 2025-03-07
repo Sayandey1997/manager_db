@@ -28,8 +28,9 @@ import 'package:sql_manager/r_widget/r_svgicon.dart';
 class SchemaScreen extends StatefulWidget {
   final DatabaseModel? selectionSchema;
   final Function(bool isCreateTable)? onCreateTable;
+  final void Function(bool?)? onMaxTapped;
 
-  SchemaScreen({super.key, this.selectionSchema, this.onCreateTable});
+  SchemaScreen({super.key, this.selectionSchema, this.onCreateTable,this.onMaxTapped});
 
   @override
   State<SchemaScreen> createState() => _SchemaScreenState();
@@ -37,7 +38,7 @@ class SchemaScreen extends StatefulWidget {
 
 class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
   late ValueNotifier<List<Offset>> positions;
-
+  ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
   /*final ValueNotifier<List<PositionDotTypeModel>> dotPositionsNotifier = ValueNotifier<List<PositionDotTypeModel>>([]);
   final ValueNotifier<DotPanEndModel?> dotPanEndNotifier = ValueNotifier(null);*/
   final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
@@ -131,7 +132,41 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                schemaWidget(),
+                                Stack(
+                                  children: [
+                                    schemaWidget(),
+                                      ValueListenableBuilder<bool>(
+                                      valueListenable: _selectionMax,
+                                      builder: (context,selectionMax,child) {
+                                        return Padding(
+                                          padding: const EdgeInsets.only(top:18.0,right: 18.0),
+                                          child: Align(
+                                            alignment: Alignment.topRight,
+                                            child: InkWell(
+                                              onTap: (){
+                                                _selectionMax.value = !_selectionMax.value;
+                                                widget.onMaxTapped!(_selectionMax.value);
+                                              },
+                                              child: selectionMax?
+                                              RSVGIcon(
+                                                imageName: "max_icon",
+                                                imagePath: "svg",
+                                                height: 24.0,
+                                                width: 24.0,
+                                              ):
+                                                RSVGIcon(
+                                                  imageName: "min_icon",
+                                                  imagePath: "svg",
+                                                  height: 24.0,
+                                                  width: 24.0,
+                                                )
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
                           )
