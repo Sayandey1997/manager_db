@@ -505,7 +505,7 @@ class _NewDashboardState extends State<NewDashboard>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Container(
-                              color: ColorConstants.black20,
+                              color: Theme.of(context).colorScheme.background,
                               width: selectionMax ? 0 : leftPanelWidth,
                               child: NewDashboardLeftPanel(
                                   onCreateTable: (isCreatedTable) {
@@ -668,7 +668,7 @@ class _NewDashboardState extends State<NewDashboard>
                                   width: double.infinity,
                                   height: height,
                                   decoration: BoxDecoration(
-                                    color: ColorConstants.black0,
+                                    color: Theme.of(context).backgroundColor,
                                   ),
                                   child: Column(
                                     key: columnKey,
@@ -708,7 +708,7 @@ class _NewDashboardState extends State<NewDashboard>
                                     width: 44,
                                     height: 6,
                                     decoration: BoxDecoration(
-                                      color: Colors.white54,
+                                      color: Theme.of(context).indicatorColor,
                                       borderRadius: BorderRadius.circular(3),
                                     ),
                                   ),

@@ -1077,3 +1077,89 @@ var crossOriginHeader = {
   'Access-Control-Allow-Headers': 'Origin, Content-Type, X-Auth-Token',
   'Access-Control-Allow-Credentials': 'true',
 };
+
+class BatchColor{
+  final Color? bgColor;
+  final Color? textColor;
+  const BatchColor(this.bgColor, this.textColor);
+}
+
+///Alphabets batch Color
+BatchColor batchColor(String? alphabets){
+  switch(alphabets.toString().toLowerCase()){
+    case "a":
+      return const BatchColor(Color(0xFFAB0CFF), Color(0xFFFFFFFF));
+    case "b":
+      return const BatchColor(Color(0xFF3283FF), Color(0xFF000000));
+    case "c":
+      return const BatchColor(Color(0xFF85660C), Color(0xFFFFFFFF));
+    case "d":
+      return const BatchColor(Color(0xFF792CB9), Color(0xFFFFFFFF));
+    case "e":
+      return const BatchColor(Color(0xFF565656), Color(0xFFFFFFFF));
+    case "f":
+      return const BatchColor(Color(0xFF1C8356), Color(0xFFFFFFFF));
+    case "g":
+      return const BatchColor(Color(0xFF16FF32), Color(0xFF000000));
+    case "h":
+      return const BatchColor(Color(0xFFF8E2A1), Color(0xFF000000));
+    case "i":
+      return const BatchColor(Color(0xFFE3E3E3), Color(0xFF000000));
+    case "j":
+      return const BatchColor(Color(0xFF1CBF4E), Color(0xFF000000));
+    case "k":
+      return const BatchColor(Color(0xFFC5441C), Color(0xFFFFFFFF));
+    case "l":
+      return const BatchColor(Color(0xFFDFA1FE), Color(0xFF000000));
+    case "m":
+      return const BatchColor(Color(0xFFFC00F8), Color(0xFFFFFFFF));
+    case "n":
+      return const BatchColor(Color(0xFF325A9B), Color(0xFFFFFFFF));
+    case "o":
+      return const BatchColor(Color(0xFFFFAF16), Color(0xFF000000));
+    case "p":
+      return const BatchColor(Color(0xFFF9A19F), Color(0xFF000000));
+    case "q":
+      return const BatchColor(Color(0xFF91AD1C), Color(0xFF000000));
+    case "r":
+      return const BatchColor(Color(0xFFF7222E), Color(0xFFFFFFFF));
+    case "s":
+      return const BatchColor(Color(0xFF1CFFCF), Color(0xFF000000));
+    case "t":
+      return const BatchColor(Color(0xFF2ED9FF), Color(0xFF000000));
+    case "u":
+      return const BatchColor(Color(0xFFB10CA1), Color(0xFFFFFFFF));
+    case "v":
+      return const BatchColor(Color(0xFFC174A7), Color(0xFFFFFFFF));
+    case "w":
+      return const BatchColor(Color(0xFFFE1CBF), Color(0xFFFFFFFF));
+    case "x":
+      return const BatchColor(Color(0xFFB10068), Color(0xFFFFFFFF));
+    case "y":
+      return const BatchColor(Color(0xFFFBE526), Color(0xFF000000));
+    case "z":
+      return const BatchColor(Color(0xFFFB0087), Color(0xFFFFFFFF));
+    case "1":
+      return const BatchColor(Color(0xFFAB0CFF), Color(0xFFFFFFFF));
+    case "2":
+      return const BatchColor(Color(0xFF3283FF), Color(0xFF000000));
+    case "3":
+      return const BatchColor(Color(0xFF85660C), Color(0xFFFFFFFF));
+    case "4":
+      return const BatchColor(Color(0xFF792CB9), Color(0xFFFFFFFF));
+    case "5":
+      return const BatchColor(Color(0xFF565656), Color(0xFFFFFFFF));
+    case "6":
+      return const BatchColor(Color(0xFF1C8356), Color(0xFFFFFFFF));
+    case "7":
+      return const BatchColor(Color(0xFF16FF32), Color(0xFF000000));
+    case "8":
+      return const BatchColor(Color(0xFFF8E2A1), Color(0xFF000000));
+    case "9":
+      return const BatchColor(Color(0xFFE3E3E3), Color(0xFF000000));
+    case "0":
+      return const BatchColor(Color(0xFF1CBF4E), Color(0xFF000000));
+    default:
+      return const BatchColor(Color(0xFF000000), Color(0xFFFFFFFF));
+  }
+}

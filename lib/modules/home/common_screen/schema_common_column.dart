@@ -10,6 +10,7 @@ import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/hover_dot_model.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
 
@@ -76,7 +77,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                   child: Container(
                     width: 196,
                     decoration: BoxDecoration(
-                      color: ColorConstants.black31,
+                      color: Theme.of(context).colorScheme.primary,
                       border: isSelected
                           ?
                       Border.all(
@@ -434,7 +435,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?ColorConstants.gray667085:ColorConstants.transparent,
+                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?Theme.of(context).colorScheme.surface:ColorConstants.transparent,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
@@ -444,7 +445,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                     imagePath: "svg",
                                                     height: 24.0,
                                                     width: 24.0,
-                                                    color: ColorConstants.white13, // Custom icon color
+                                                    color: Theme.of(context).unselectedWidgetColor, // Custom icon color
                                                   ),
                                                   SizedBox(width: 10,),
                                                   Expanded(
@@ -453,7 +454,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                       child: RText(
                                                         text: "${widget.selectionSchemaTable!.json![index].name}",
                                                         style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                          color: ColorConstants.white15, // Custom text color
+                                                          color: Theme.of(context).unselectedWidgetColor, // Custom text color
                                                           fontWeight: FontWeight.w500,
                                                           fontSize: 12,
                                                         ),

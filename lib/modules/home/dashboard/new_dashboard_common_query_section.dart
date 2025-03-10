@@ -99,7 +99,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                 lineCount,
                                     (index) => Text(
                                   '${index + 1}',
-                                  style: TextStyle(color: ColorConstants.white15, fontSize: 14, height: 2),
+                                  style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 14, height: 2),
                                 ),
                               ),
                             );
@@ -115,14 +115,14 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                             maxLines: null,  // Allow unlimited lines
                             style: TextStyle(
                               fontSize: 14,
-                              color: ColorConstants.white15,
+                              color: Theme.of(context).colorScheme.onPrimary,
                               height: 2,
                             ),
                             decoration: InputDecoration(
                               border: InputBorder.none,
                               contentPadding: EdgeInsets.only(left: 33.0, right: 8.0, top:11, bottom: 11),
                             ),
-                            cursorColor: Colors.orangeAccent,
+                            cursorColor: Theme.of(context).colorScheme.onPrimary,
                           ),
                         ),
                       ),
@@ -142,7 +142,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                       child: RContainer(
                         height: 40,
                         decoration: BoxDecoration(
-                          color: ColorConstants.black23,
+                          color: Theme.of(context).dividerColor,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Padding(

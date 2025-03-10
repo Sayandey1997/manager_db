@@ -149,59 +149,62 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
         Expanded(
           child: RContainer(
             height: MediaQuery.of(context).size.height,
-            bgColor: ColorConstants.black11,
+            bgColor: Theme.of(context).backgroundColor,
             decoration: BoxDecoration(
               border: Border(
                 right: BorderSide(
-                  color: ColorConstants.black33,
+                  color: Theme.of(context).dividerColor,
                   width: 1.0,
                 ),
               ),
             ),
             child: Column(
               children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 11.0, right: 11.0, top: 23),
-                  child: RInputText(
-                    labelText: '',
-                    controller: searchController,
-                    prefixIcon: Padding(
-                      padding: const EdgeInsets.only(left: 12.0, right: 8.0),
-                      child: RSVGIcon(
-                        imageName: "icon_search",
-                        imagePath: "svg",
-                        height: 18.0,
-                        width: 18.0,
-                        color: ColorConstants.black22,
+                Visibility(
+                  visible: false,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 11.0, right: 11.0, top: 23),
+                    child: RInputText(
+                      labelText: '',
+                      controller: searchController,
+                      prefixIcon: Padding(
+                        padding: const EdgeInsets.only(left: 12.0, right: 8.0),
+                        child: RSVGIcon(
+                          imageName: "icon_search",
+                          imagePath: "svg",
+                          height: 18.0,
+                          width: 18.0,
+                          color: ColorConstants.black22,
+                        ),
                       ),
+                      prefixBoxContraints: const BoxConstraints(
+                        minWidth: 24,
+                        minHeight: 24,
+                      ),
+                      isEndContainerShow: true,
+                      height: 40,
+                      width: 275,
+                      textColor: ColorConstants.black22,
+                      color: ColorConstants.black4,
+                      contentPadding: const EdgeInsets.only(
+                          left: 14.0, top: 4.0, right: 14, bottom: 4),
+                      enabled: true,
+                      cursorColor: ColorConstants.black4,
+                      bgColor: ColorConstants.black11,
+                      hintTextColor: ColorConstants.black22,
+                      fontSize: 14,
+                      verticalGap: 14,
+                      cornerRadius: 4,
+                      hintTextString: "Search",
+                      borderWidth: 0,
+                      borderColor: ColorConstants.black0,
+                      focusColor: ColorConstants.black0,
+                      fontWeight: FontWeight.w400,
+                      inputType: InputType.Text,
+                      isDropDownShow: false,
+                      inputTextSuffixShow: false,
+                      onChange: (val) {},
                     ),
-                    prefixBoxContraints: const BoxConstraints(
-                      minWidth: 24,
-                      minHeight: 24,
-                    ),
-                    isEndContainerShow: true,
-                    height: 40,
-                    width: 275,
-                    textColor: ColorConstants.black22,
-                    color: ColorConstants.black4,
-                    contentPadding: const EdgeInsets.only(
-                        left: 14.0, top: 4.0, right: 14, bottom: 4),
-                    enabled: true,
-                    cursorColor: ColorConstants.black4,
-                    bgColor: ColorConstants.black11,
-                    hintTextColor: ColorConstants.black22,
-                    fontSize: 14,
-                    verticalGap: 14,
-                    cornerRadius: 4,
-                    hintTextString: "Search",
-                    borderWidth: 0,
-                    borderColor: ColorConstants.black0,
-                    focusColor: ColorConstants.black0,
-                    fontWeight: FontWeight.w400,
-                    inputType: InputType.Text,
-                    isDropDownShow: false,
-                    inputTextSuffixShow: false,
-                    onChange: (val) {},
                   ),
                 ),
                 const SizedBox(
@@ -211,7 +214,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                   padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: ColorConstants.black27,
+                      color: Theme.of(context).colorScheme.surface,
                       borderRadius: BorderRadius.circular(4),
                     ),
                     padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -224,7 +227,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             imagePath: "svg",
                             height: 18.0,
                             width: 18.0,
-                            color: ColorConstants.black22,
+                            color: Theme.of(context).colorScheme.onPrimary,
                           ),
                         ),
                         Expanded(
@@ -232,7 +235,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             child: RText(
                               text: "Schema",
                               style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                color: ColorConstants.white, // Custom text color
+                                color: Theme.of(context).colorScheme.onPrimary,
                                 fontWeight: FontWeight.w400,
                                 fontSize: 14,
                               ),
@@ -248,8 +251,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             valueListenable: isExpanded,
                             builder: (context,currentValue,_) {
                               return Icon(
-                                currentValue ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up,
-                                color: ColorConstants.white13,
+                                currentValue ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                                color: Theme.of(context).colorScheme.onPrimary,
                                 size: 24.0, // Custom arrow size
                               );
                             }
@@ -484,7 +487,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: isHovered?ColorConstants.white16 : selectedTableId == node.id ? ColorConstants.white16 : ColorConstants.transparent,
+                                    color: isHovered?Theme.of(context).colorScheme.surface : selectedTableId == node.id ? Theme.of(context).colorScheme.surface : ColorConstants.transparent,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   padding: const EdgeInsets.symmetric(vertical: 6.0, horizontal: 8.0),
@@ -548,7 +551,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
                                             },
                                             child: Icon(
-                                              isExpanded ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up,
+                                              isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                                               color: ColorConstants.black22,
                                               size: 24.0, // Custom arrow size
                                             ),
@@ -606,7 +609,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
                                             },
                                             child: Icon(
-                                              isExpanded ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up,
+                                              isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                                               color: ColorConstants.black22,
                                               size: 24.0, // Custom arrow size
                                             ),
@@ -718,7 +721,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           },
                           child: Container(
                             decoration: BoxDecoration(
-                              color: isHovered?ColorConstants.white16: selectedTableId == node.id ? ColorConstants.white16 : ColorConstants.transparent,
+                              color: isHovered?Theme.of(context).colorScheme.surface: selectedTableId == node.id ? Theme.of(context).colorScheme.surface : ColorConstants.transparent,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             padding: const EdgeInsets.symmetric(vertical: 6.0, horizontal: 8.0),
@@ -775,7 +778,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
                                       },
                                       child: Icon(
-                                        isExpanded ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up,
+                                        isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                                         color: ColorConstants.black22,
                                         size: 24.0, // Custom arrow size
                                       ),
@@ -897,7 +900,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                     },
                                     child: Container(
                                       decoration: BoxDecoration(
-                                        color: isHovered?ColorConstants.white16: selectedRowId == node.id ? ColorConstants.white16 : ColorConstants.transparent,
+                                        color: isHovered?Theme.of(context).colorScheme.surface: selectedRowId == node.id ? Theme.of(context).colorScheme.surface : ColorConstants.transparent,
                                         borderRadius: isExpanded?
                                         BorderRadius.only(
                                           topLeft: Radius.circular(4),   // Top-left corner rounded

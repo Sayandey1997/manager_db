@@ -11,17 +11,23 @@ import 'package:sql_manager/login/login_Screen.dart';
 import 'package:sql_manager/modules/dashbord.dart';
 import 'package:sql_manager/modules/home/Dashboard/new_dashboard.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
+import 'package:sql_manager/modules/home/hive_db_provider.dart';
+import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
+import 'package:sql_manager/modules/home/theme/bloc/event.dart';
+import 'package:sql_manager/modules/home/theme/bloc/state.dart';
 import 'package:sql_manager/providers_all/common_functionality_providers.dart';
 import 'package:sql_manager/util/shared_prefernces_storedata.dart';
 import 'package:sql_manager/util/utility.dart';
 import 'dart:io' show Platform;
 import 'util/constdata.dart';
-
-void main() {
+final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   }
+
+  await HiveDBService().open();
   /*if(Platform.isAndroid||Platform.isIOS) {
      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
    }*/
@@ -73,22 +79,31 @@ class MyApp extends HookConsumerWidget {
       providers: [
         BlocProvider(
           create: (context) => HomeBloc(),
+        ),
+        BlocProvider(
+          create: (context) => ThemeBloc()..add(GetThemeEvent()),
         )
       ],
-      child:  MaterialApp(
-        debugShowCheckedModeBanner: false,
-        title: 'SQL manager',
-        theme: ThemeData(
-            primarySwatch:Colors.grey,
-            primaryColor: black87,
-            appBarTheme: AppBarTheme(backgroundColor: black87,foregroundColor:white),
-            elevatedButtonTheme: ElevatedButtonThemeData(
-                style: ElevatedButton.styleFrom(backgroundColor:black,foregroundColor: white)
-            ),
-            textButtonTheme: TextButtonThemeData(style:TextButton.styleFrom(foregroundColor:black))
-        ),
-        //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DashbordScreen(): const LoginScreen(),
-        home:isLoading? const LoadingScreen():isLoginApiSuccess?const NewDashboard(): const LoginScreen(),
+      child:  BlocBuilder<ThemeBloc,ThemeState>(
+        builder: (context,state) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            navigatorKey: rootNavigatorKey,
+            title: 'SQL manager',
+            theme: state.themeData,
+            /*theme: ThemeData(
+                primarySwatch:Colors.grey,
+                primaryColor: black87,
+                appBarTheme: AppBarTheme(backgroundColor: black87,foregroundColor:white),
+                elevatedButtonTheme: ElevatedButtonThemeData(
+                    style: ElevatedButton.styleFrom(backgroundColor:black,foregroundColor: white)
+                ),
+                textButtonTheme: TextButtonThemeData(style:TextButton.styleFrom(foregroundColor:black))
+            ),*/
+            //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DashbordScreen(): const LoginScreen(),
+            home:isLoading? const LoadingScreen():isLoginApiSuccess?const NewDashboard(): const LoginScreen(),
+          );
+        }
       )
     );
   }
