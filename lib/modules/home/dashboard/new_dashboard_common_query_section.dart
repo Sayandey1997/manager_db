@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
@@ -142,7 +143,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                       child: RContainer(
                         height: 40,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).dividerColor,
+                          color: Theme.of(context).colorScheme.surface,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: Padding(
@@ -199,7 +200,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
       decoration: BoxDecoration(
-        color: isSelected ? ColorConstants.black28 : Colors.transparent,
+        color: isSelected ? Theme.of(context).dividerColor : Colors.transparent,
         borderRadius: BorderRadius.circular(4),
       ),
       child: Row(
@@ -210,7 +211,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
             imagePath: "svg",
             height: 24.0,
             width: 24.0,
-            color: ColorConstants.white13, // Custom icon color
+            color: AppThemes.commonExpansionTileTextColor, // Custom icon color
           ),
         ],
       ),

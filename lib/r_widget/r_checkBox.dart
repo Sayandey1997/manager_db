@@ -14,6 +14,7 @@ class RCheckBox extends StatefulWidget {
   final Color unSelectionBorderColor;
   final Color? selectionTickColor;
   final Color? disabledColor;
+  final Color? hoverColor;
   final double? padding;
   final double? paddingLeft;
   final double? paddingTop;
@@ -26,6 +27,8 @@ class RCheckBox extends StatefulWidget {
   final double? marginBottom;
   final Alignment? alignment;
   final bool isEnable;
+  final bool isSplash;
+  final bool isBoxShadow;
 
   RCheckBox({
     super.key,
@@ -40,6 +43,7 @@ class RCheckBox extends StatefulWidget {
     this.unSelectionBorderColor = ColorConstants.secondaryColor,
     this.selectionTickColor ,
     this.disabledColor ,
+    this.hoverColor,
     this.padding,
     this.paddingLeft,
     this.paddingTop,
@@ -52,6 +56,8 @@ class RCheckBox extends StatefulWidget {
     this.marginBottom,
     this.alignment,
     this.isEnable = QCheckBoxConstant.isEnable,
+    this.isSplash = false,
+    this.isBoxShadow = false
   });
 
   @override
@@ -90,7 +96,7 @@ class _RCheckBoxState extends State<RCheckBox> {
         onExit: (_) => setState(() => _hovered = false),
         child: InkWell(
           splashColor:
-              _hovered ? ColorConstants.primaryColor4 : Colors.transparent,
+              widget.isSplash && _hovered ? ColorConstants.primaryColor4 : Colors.transparent,
           borderRadius: BorderRadius.circular(10.0),
           onTap: widget.isEnable == false
               ? null
@@ -119,13 +125,13 @@ class _RCheckBoxState extends State<RCheckBox> {
                 borderRadius:
                     BorderRadius.circular(QCheckBoxConstant.borderRadius),
                 color: _hovered && !widget.value
-                    ? ColorConstants.white19
+                    ? widget.hoverColor
                     : widget.isEnable == false && widget.value
                         ? widget.disabledColor
                         : widget.value
                             ? widget.selectionColor
                             : widget.unSelectionColor,
-                boxShadow: _hovered
+                boxShadow: _hovered && widget.isBoxShadow
                     ? [
                         const BoxShadow(
                           color: ColorConstants.primaryColor2,

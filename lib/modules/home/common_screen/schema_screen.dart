@@ -143,22 +143,40 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                           child: Align(
                                             alignment: Alignment.topRight,
                                             child: InkWell(
+                                                splashColor: ColorConstants.transparent,
+                                                hoverColor: ColorConstants.transparent,
                                               onTap: (){
                                                 _selectionMax.value = !_selectionMax.value;
                                                 widget.onMaxTapped!(_selectionMax.value);
                                               },
                                               child: selectionMax?
-                                              RSVGIcon(
-                                                imageName: "max_icon",
-                                                imagePath: "svg",
-                                                height: 24.0,
-                                                width: 24.0,
-                                              ):
-                                                RSVGIcon(
+                                              RContainer(
+                                                bgColor: Theme.of(context).dividerColor,
+                                                borderRadius: 4.0,
+                                                paddingLeft: 7,
+                                                paddingRight: 7,
+                                                paddingBottom: 7,
+                                                paddingTop: 7,
+                                                child: RSVGIcon(
                                                   imageName: "min_icon",
                                                   imagePath: "svg",
-                                                  height: 24.0,
-                                                  width: 24.0,
+                                                  height: 14.0,
+                                                  width: 14.0,
+                                                ),
+                                              ):
+                                                RContainer(
+                                                  bgColor: Theme.of(context).dividerColor,
+                                                  borderRadius: 4.0,
+                                                  paddingLeft: 7,
+                                                  paddingRight: 7,
+                                                  paddingBottom: 7,
+                                                  paddingTop: 7,
+                                                  child: RSVGIcon(
+                                                    imageName: "max_icons",
+                                                    imagePath: "svg",
+                                                    height: 14.0,
+                                                    width: 14.0,
+                                                  ),
                                                 )
                                             ),
                                           ),

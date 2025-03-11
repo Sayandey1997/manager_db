@@ -1,6 +1,3 @@
-import 'dart:convert';
-
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -11,8 +8,8 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
-import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_common_overlay.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_container_button.dart';
@@ -22,28 +19,7 @@ import 'package:sql_manager/r_widget/r_text.dart';
 
 import '../common_screen/hex_color.dart';
 
-import 'dart:convert';
 
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart';
-import 'package:flutter/widgets.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
-import 'package:sql_manager/modules/home/bloc/home_event.dart';
-import 'package:sql_manager/modules/home/bloc/home_state.dart';
-import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
-import 'package:sql_manager/modules/home/model/database_model.dart';
-import 'package:sql_manager/r_widget/r_common_overlay.dart';
-import 'package:sql_manager/r_widget/r_container.dart';
-import 'package:sql_manager/r_widget/r_container_button.dart';
-import 'package:sql_manager/r_widget/r_input_text.dart';
-import 'package:sql_manager/r_widget/r_svgicon.dart';
-import 'package:sql_manager/r_widget/r_text.dart';
-
-import '../common_screen/hex_color.dart';
 
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 class NewDashboardLeftPanel extends StatefulWidget {
@@ -69,10 +45,10 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   Offset tableMenuMouseOffset = Offset.zero;
   Offset colorTagMouseOffset = Offset.zero;
   final ScrollController _scrollController = ScrollController();
-  List<String> tableMenuArray = ['Edit', 'Rename', 'Copy', 'Drop'];
+  List<String> tableMenuArray = ['Add Column', 'Add Index', 'Add Comment', 'Duplicate Table'];
   List<String> columnMenuArray = ['Drop', 'Rename', 'Copy'];
   ValueNotifier<bool> isExpanded = ValueNotifier<bool>(false);
-
+  final Map<int, GlobalKey> itemKeys = {};
 
   @override
   void initState() {
@@ -291,7 +267,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         imagePath: "svg",
                                         height: 28.0,
                                         width: 28.0,
-                                        color: ColorConstants.black22, // Custom icon color
+                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                       ),
                                       const SizedBox(
                                         width: 6,
@@ -301,7 +277,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           child: RText(
                                             text: "Database Name",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                              color: ColorConstants.black22, // Custom text color
+                                              color: AppThemes.commonExpansionTileTextColor, // Custom text color
                                               fontWeight: FontWeight.w500,
                                               fontSize: 14,
                                             ),
@@ -323,7 +299,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         imagePath: "svg",
                                         height: 17.0,
                                         width: 17.0,
-                                        color: ColorConstants.black22, // Custom icon color
+                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                       ),
                                       const SizedBox(
                                         width: 10,
@@ -333,7 +309,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           child: RText(
                                             text: "Tables",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                              color: ColorConstants.black22, // Custom text color
+                                              color: AppThemes.commonExpansionTileTextColor, // Custom text color
                                               fontWeight: FontWeight.w500,
                                               fontSize: 14,
                                             ),
@@ -352,13 +328,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           svgIconLeft: RSVGIcon(
                                             imageName: "plus",
                                             imagePath: "svg",
-                                            color: ColorConstants.information0,
+                                            color: AppThemes.commonAddTableTextColor,
                                             height: 22,
                                             width: 22,
                                           ),
                                           textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                             fontWeight: FontWeight.w700,
-                                            color: ColorConstants.information0,
+                                            color: AppThemes.commonAddTableTextColor,
                                           ),
                                           onPressed: () {
                                             widget.onCreateTable!(true);
@@ -391,6 +367,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 padding: EdgeInsets.zero,
                                                 itemCount: filteredDatabases.length,
                                                 itemBuilder: (context, index) {
+                                                  itemKeys[index] = GlobalKey();
                                                   return Column(
                                                     children: [
                                                       Padding(
@@ -498,7 +475,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         imagePath: "svg",
                                         height: 28.0,
                                         width: 28.0,
-                                        color: ColorConstants.black22, // Custom icon color
+                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                       ),
                                       const SizedBox(width: 6),
                                       Expanded(
@@ -508,7 +485,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               child: RText(
                                                 text: node.name!,
                                                 style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                  color: ColorConstants.black22, // Custom text color
+                                                  color: AppThemes.commonExpansionTileTextColor, // Custom text color
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 14,
                                                 ),
@@ -522,7 +499,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 imagePath: "svg",
                                                 height: 5.0,
                                                 width: 5.0,
-                                                color: ColorConstants.colorB310CA, // Custom icon color
+                                                color: AppThemes.commonTableColor, // Custom icon color
                                               ),
                                             ),
                                           ],
@@ -552,7 +529,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             },
                                             child: Icon(
                                               isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                              color: ColorConstants.black22,
+                                              color: AppThemes.commonExpansionTileTextColor,
                                               size: 24.0, // Custom arrow size
                                             ),
                                           ),
@@ -563,7 +540,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             },
                                             child: InkWell(
                                               onTap:(){
-                                                showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
+                                                // _showCustomPopupMenu(context, _createColumnKey);
+                                                //showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
                                               },
                                               child: Container(
                                                 decoration: BoxDecoration(
@@ -577,7 +555,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     imagePath: "svg",
                                                     height: 14.0,
                                                     width: 5.0,
-                                                    color: ColorConstants.white13, // Custom icon color
+                                                    color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                                   ),
                                                 ),
                                               ),
@@ -610,7 +588,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             },
                                             child: Icon(
                                               isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                              color: ColorConstants.black22,
+                                              color: AppThemes.commonExpansionTileTextColor,
                                               size: 24.0, // Custom arrow size
                                             ),
                                           ),
@@ -621,7 +599,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             },
                                             child: InkWell(
                                               onTap:(){
-                                                showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
+                                                //showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
                                               },
                                               child: Container(
                                                 decoration: BoxDecoration(
@@ -635,7 +613,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     imagePath: "svg",
                                                     height: 14.0,
                                                     width: 5.0,
-                                                    color: ColorConstants.white13, // Custom icon color
+                                                    color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                                   ),
                                                 ),
                                               ),
@@ -732,7 +710,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                   imagePath: "svg",
                                   height: 28.0,
                                   width: 28.0,
-                                  color: ColorConstants.black22, // Custom icon color
+                                  color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                 ),
                                 const SizedBox(width: 6),
                                 Expanded(
@@ -741,7 +719,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       RText(
                                         text: node.name!,
                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                          color: ColorConstants.black22, // Custom text color
+                                          color: AppThemes.commonExpansionTileTextColor, // Custom text color
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                         ),
@@ -754,7 +732,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           imagePath: "svg",
                                           height: 5.0,
                                           width: 5.0,
-                                          color: ColorConstants.colorB310CA, // Custom icon color
+                                          color: AppThemes.commonTableColor, // Custom icon color
                                         ),
                                       ),
                                     ],
@@ -779,7 +757,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       },
                                       child: Icon(
                                         isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                        color: ColorConstants.black22,
+                                        color: AppThemes.commonExpansionTileTextColor,
                                         size: 24.0, // Custom arrow size
                                       ),
                                     ),
@@ -790,7 +768,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       },
                                       child: InkWell(
                                         onTap:(){
-                                          showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
+                                         // showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
                                         },
                                         child: Container(
                                           decoration: BoxDecoration(
@@ -804,7 +782,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               imagePath: "svg",
                                               height: 14.0,
                                               width: 5.0,
-                                              color: ColorConstants.white13, // Custom icon color
+                                              color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                             ),
                                           ),
                                         ),
@@ -832,7 +810,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       },
                                       child: Icon(
                                         isExpanded ? Icons.keyboard_arrow_down : Icons.keyboard_arrow_up,
-                                        color: ColorConstants.black22,
+                                        color: AppThemes.commonExpansionTileTextColor,
                                         size: 24.0, // Custom arrow size
                                       ),
                                     ),
@@ -843,7 +821,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       },
                                       child: InkWell(
                                         onTap:(){
-                                          showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
+                                          //showTableMenuOverlay(tableMenuMouseOffset, tableMenuArray,selectedTableId);
                                         },
                                         child: Container(
                                           decoration: BoxDecoration(
@@ -857,7 +835,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               imagePath: "svg",
                                               height: 14.0,
                                               width: 5.0,
-                                              color: ColorConstants.white13, // Custom icon color
+                                              color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                             ),
                                           ),
                                         ),
@@ -917,7 +895,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             imagePath: "svg",
                                             height: 28.0,
                                             width: 28.0,
-                                            color: ColorConstants.black22, // Custom icon color
+                                            color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                           ),
                                           const SizedBox(width: 10),
                                           Expanded(
@@ -925,7 +903,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               child: RText(
                                                 text: node.name!+" (varchar)",
                                                 style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                  color: ColorConstants.white12, // Custom text color
+                                                  color: AppThemes.commonExpansionTileTextColor, // Custom text color
                                                   fontWeight: FontWeight.w500,
                                                   fontSize: 14,
                                                 ),
@@ -944,14 +922,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 imagePath: "svg",
                                                 height: 24.0,
                                                 width: 24.0,
-                                                color: ColorConstants.white13, // Custom icon color
+                                                color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                               ),
                                               RSVGIcon(
                                                 imageName: "star",
                                                 imagePath: "svg",
                                                 height: 21.0,
                                                 width: 21.0,
-                                                color: ColorConstants.white13, // Custom icon color
+                                                color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                               ),
                                               SizedBox(width:5.0),
                                               RSVGIcon(
@@ -959,7 +937,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 imagePath: "svg",
                                                 height: 14.0,
                                                 width: 14.0,
-                                                color: ColorConstants.white13, // Custom icon color
+                                                color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                               ),
                                               SizedBox(width:8.0),
                                               MouseRegion(
@@ -968,7 +946,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 },
                                                 child: InkWell(
                                                   onTap:(){
-                                                    showTableMenuOverlay(tableMenuMouseOffset, columnMenuArray,selectedTableId);
+                                                    //showTableMenuOverlay(tableMenuMouseOffset, columnMenuArray,selectedTableId);
                                                   },
                                                   child: Container(
                                                     decoration: BoxDecoration(
@@ -982,7 +960,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         imagePath: "svg",
                                                         height: 14.0,
                                                         width: 8.0,
-                                                        color: ColorConstants.white13, // Custom icon color
+                                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                                       ),
                                                     ),
                                                   ),
@@ -1002,14 +980,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 imagePath: "svg",
                                                 height: 24.0,
                                                 width: 24.0,
-                                                color: ColorConstants.white13, // Custom icon color
+                                                color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                               ),
                                               RSVGIcon(
                                                 imageName: "star",
                                                 imagePath: "svg",
                                                 height: 21.0,
                                                 width: 21.0,
-                                                color: ColorConstants.white13, // Custom icon color
+                                                color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                               ),
                                               SizedBox(width:5.0),
                                               RSVGIcon(
@@ -1017,7 +995,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 imagePath: "svg",
                                                 height: 14.0,
                                                 width: 14.0,
-                                                color: ColorConstants.white13, // Custom icon color
+                                                color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                               ),
                                               SizedBox(width:8.0),
                                               MouseRegion(
@@ -1026,7 +1004,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 },
                                                 child: InkWell(
                                                   onTap:(){
-                                                    showTableMenuOverlay(tableMenuMouseOffset, columnMenuArray,selectedTableId);
+                                                    //showTableMenuOverlay(tableMenuMouseOffset, columnMenuArray,selectedTableId);
                                                   },
                                                   child: Container(
                                                     decoration: BoxDecoration(
@@ -1040,7 +1018,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         imagePath: "svg",
                                                         height: 14.0,
                                                         width: 8.0,
-                                                        color: ColorConstants.white13, // Custom icon color
+                                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                                       ),
                                                     ),
                                                   ),
@@ -1070,137 +1048,161 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
       );
     }
   }
+  void _showCustomPopupMenu(
+      BuildContext context, GlobalKey<FormFieldState> createColumnKey
 
-  void showTableMenuOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {
+      ) {
     ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);
-
-    if (overlayTableMenu != null) {
-      if (overlayTableMenu!.mounted) {
-        overlayTableMenu!.remove();
+    /*int existingIndex = columnMenuArray.indexOf(numberColumnTextController.text);
+    if (existingIndex != -1) {
+      selectedItemNotifier.value =
+          existingIndex; // Pre-select the existing value
+    }*/
+    if (overlayColumnMenu != null) {
+      if (overlayColumnMenu!.mounted) {
+        overlayColumnMenu!.remove();
       }
+      overlayColumnMenu = null;
+    }
+    if (createColumnKey.currentContext == null) {
+      return;
     }
 
-    // Get screen size
-    final screenSize = MediaQuery.of(context).size;
-    const double overlayWidth = 159;
+    final RenderBox? renderBox = createColumnKey.currentContext!.findRenderObject() as RenderBox?;
+
+    if (renderBox == null || !renderBox.attached) {
+      return;
+    }
+
+    var offset = renderBox.localToGlobal(Offset.zero);
+    double availableSpaceBelow = MediaQuery.of(context).size.height - offset.dy - renderBox.size.height;
+
+    // Define a minimum space threshold for the popup
     const double minHeight = 0; // Set minimum height
-    const double maxHeight = 200; // Set maximum height
-    const double padding = 10; // Padding from screen edge
+    const double maxHeight = 168; // Set maximum height
+    double offsetTop = offset.dy + renderBox.size.height + 5;
 
-    double adjustedTop = tableMenuMouseOffset.dy;
-    double adjustedLeft = tableMenuMouseOffset.dx;
-
-    // Check if there is enough space below the mouse click
-    bool fitsBelow = (adjustedTop + maxHeight + padding) <= screenSize.height;
-
-    // If no space below, check if there is space above
-    if (!fitsBelow) {
-      // Try positioning above
-      adjustedTop = tableMenuMouseOffset.dy - 160 - padding;
-
-      // If it still doesn't fit, position it at the top of the screen with padding
-      if (adjustedTop < padding) {
-        adjustedTop = padding;
-      }
-    } else {
-      // If there's space below, position the overlay below the mouse click
-      adjustedTop = tableMenuMouseOffset.dy;
+    // Check if there is enough space below the RenderBox
+    if (availableSpaceBelow < maxHeight) {
+      // If not enough space below, open the menu above
+      offsetTop = offset.dy - maxHeight - 60;
     }
 
-    overlayTableMenu =
-        CommonOverlay.showOverlay(
-          context: context,
-          top: adjustedTop,
-          left: adjustedLeft,
-          width: overlayWidth,
-          minHeight: minHeight,
-          maxHeight: maxHeight,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(4),
-            color: ColorConstants.black11,
-          ),
-          content: Container(
-            constraints: BoxConstraints(
-              minHeight: minHeight, // Minimum height
-              maxHeight: maxHeight, // Maximum height
-            ),
-            child: ValueListenableBuilder<int?>(
-              valueListenable: selectedItemNotifier,
-              builder: (context, selectedItem, child) {
-                return ListView.builder(
-                  shrinkWrap: true, // Allows ListView to adapt to content size
-                  padding: EdgeInsets.zero,
-                  itemCount: tableMenuArray.length,
-                  itemBuilder: (context, index) {
-                    bool isSelected = selectedItem == index;
-                    return GestureDetector(
-                      onTap: () {
-                        if (isSelected) {
-                          // Deselect if already selected (optional)
-                          selectedItemNotifier.value = null;
-                        } else {
-                          selectedItemNotifier.value = index;
-                        }
-                      },
-                      child: Padding(
-                        padding: const EdgeInsets.only(top: 5.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: isSelected
-                                ? ColorConstants.black0
-                                : Colors.transparent,
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 4.0, horizontal: 6.0),
-                            child: Row(
-                              children: [
-                                isSelected
-                                    ?
-                                Container(
-                                  height: 12.0,
-                                  width: 12.0,
-                                  child: RSVGIcon(
-                                    imageName: "tick",
-                                    imagePath: "svg",
-                                    height: 12.0,
-                                    width: 12.0,
-                                    color: ColorConstants.white,
-                                  ),
-                                )
-                                    : Container(
-                                  height: 12.0,
-                                  width: 12.0,
-                                ),
-                                const SizedBox(width: 8),
-                                RText(
-                                  text: "${tableMenuArray[index]}",
-                                  style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                    color: ColorConstants.white,
-                                    fontWeight: FontWeight.w400,
-                                    fontSize: 12,
-                                    decoration: TextDecoration.none,
-                                  ),
-                                ),
-                              ],
-                            ),
+    overlayColumnMenu = OverlayEntry(
+      builder: (context) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        //onTap: _removeOverlay,
+        child: Stack(
+          children: [
+            Positioned(
+              right: offset.dx,
+              top: offsetTop,
+              child: Material(
+                color: Colors.transparent,
+                child: StatefulBuilder(
+                  builder: (context, setState) {
+                    return Container(
+                        width: 149,
+                        constraints: BoxConstraints(
+                          minHeight: minHeight, // Minimum height
+                          maxHeight: maxHeight, // Maximum height
+                        ),
+                        decoration: ShapeDecoration(
+                          color: AppThemes.getCardColor(),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4.0),
                           ),
                         ),
-                      ),
+                        child: ValueListenableBuilder<int?>(
+                          valueListenable: selectedItemNotifier,
+                          builder: (context, selectedItem, child) {
+                            return Padding(
+                              padding: const EdgeInsets.only(top:13.0, bottom: 13.0),
+                              child: ListView.builder(
+                                shrinkWrap: true,
+                                // Allows ListView to adapt to content size
+                                padding: EdgeInsets.zero,
+                                itemCount: tableMenuArray.length,
+                                itemBuilder: (context, index) {
+                                  bool isSelected = selectedItem == index;
+                                  return GestureDetector(
+                                    onTap: () {
+                                      if (isSelected) {
+                                        // Deselect if already selected (optional)
+                                        selectedItemNotifier.value = null;
+                                      } else {
+                                        selectedItemNotifier.value = index;
+                                        if (overlayColumnMenu != null) {
+                                          if (overlayColumnMenu!.mounted) {
+                                            overlayColumnMenu!.remove();
+                                          }
+                                        }
+                                      }
+                                    },
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? Theme.of(context).colorScheme.background
+                                            : Colors.transparent,
+                                        //borderRadius: BorderRadius.circular(4),
+                                      ),
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 4.0, horizontal: 6.0),
+                                        child: Row(
+                                          children: [
+                                            isSelected
+                                                ? Container(
+                                              height: 12.0,
+                                              width: 12.0,
+                                              child: RSVGIcon(
+                                                imageName: "tick",
+                                                imagePath: "svg",
+                                                height: 12.0,
+                                                width: 12.0,
+                                                color: Theme.of(context).colorScheme.onPrimary,
+                                              ),
+                                            )
+                                                : Container(
+                                              height: 12.0,
+                                              width: 12.0,
+                                            ),
+                                            const SizedBox(width: 8),
+                                            RText(
+                                              text: "${tableMenuArray[index]}",
+                                              style: TextStyleTypography.typoNormalStyle12
+                                                  .copyWith(
+                                                color: Theme.of(context).colorScheme.onPrimary,
+                                                fontWeight: FontWeight.w400,
+                                                fontSize: 12,
+                                                decoration: TextDecoration.none,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            );
+                          },
+                        )
                     );
                   },
-                );
-              },
+                ),
+              ),
             ),
-          ),
-          onClose: () {
-            if (overlayTableMenu != null) {
-              if (overlayTableMenu!.mounted) {
-                overlayTableMenu!.remove();
-              }
-            }
-          },
-        );
+          ],
+        ),
+      ),
+    );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (overlayColumnMenu != null && Overlay.of(context) != null) {
+        Overlay.of(context).insert(overlayColumnMenu!);
+      }
+    });
   }
 
   void showColorTagOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {

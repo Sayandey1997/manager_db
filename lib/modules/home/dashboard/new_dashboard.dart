@@ -21,6 +21,8 @@ import 'package:sql_manager/modules/home/common_screen/table_details_screen.dart
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_left_panel.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
+import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_checkBox.dart';
 import 'package:sql_manager/r_widget/r_common_overlay.dart';
 import 'package:sql_manager/r_widget/r_container_button.dart';
@@ -193,8 +195,8 @@ class _NewDashboardState extends State<NewDashboard>
               style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                 fontWeight: FontWeight.w600,
                 color: activeIndex == 0
-                    ? ColorConstants.white
-                    : ColorConstants.white20,
+                    ? Theme.of(context).colorScheme.onPrimary
+                    : Theme.of(context).secondaryHeaderColor
               ),
             );
           },
@@ -210,8 +212,8 @@ class _NewDashboardState extends State<NewDashboard>
               style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                 fontWeight: FontWeight.w600,
                 color: activeIndex == 1
-                    ? ColorConstants.white
-                    : ColorConstants.white20,
+                    ? Theme.of(context).colorScheme.onPrimary
+                    : Theme.of(context).secondaryHeaderColor
               ),
             );
           },
@@ -488,7 +490,7 @@ class _NewDashboardState extends State<NewDashboard>
             },
           ),
           body: Container(
-            color: ColorConstants.blackOlive,
+            //color: ColorConstants.blackOlive,
             child: ScrollConfiguration(
               behavior: MyCustomScrollBehavior(),
               child: SingleChildScrollView(
@@ -563,7 +565,7 @@ class _NewDashboardState extends State<NewDashboard>
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.asset("assets/icons/db_background.png",
+                    Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
                         fit: BoxFit.cover),
                     AnimatedSwitcher(
                       duration: const Duration(milliseconds: 500),
@@ -651,7 +653,7 @@ class _NewDashboardState extends State<NewDashboard>
                                 width: double.infinity,
                                 height: height,
                                 decoration: BoxDecoration(
-                                  color: ColorConstants.black33,
+                                  color: Theme.of(context).dividerColor,
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.start,
@@ -663,7 +665,7 @@ class _NewDashboardState extends State<NewDashboard>
                               ),
                             ),
                             Padding(
-                              padding: const EdgeInsets.only(top: 39.0),
+                              padding: const EdgeInsets.only(top: 35.0),
                               child: Container(
                                   width: double.infinity,
                                   height: height,
@@ -765,7 +767,7 @@ class _NewDashboardState extends State<NewDashboard>
         indicator: UnderlineTabIndicator(
           // Thin blue underline
           borderSide:
-          BorderSide(width: 2.0, color: ColorConstants.information0),
+          BorderSide(width: 2.0, color: AppThemes.commonTabIndicatorColor,),
         ),
       ),
     );
@@ -778,7 +780,7 @@ class _NewDashboardState extends State<NewDashboard>
   Widget createCommonTable({required bool isCreateTable}) {
     return Container(
       decoration: BoxDecoration(
-        color: ColorConstants.black0,
+        color: Theme.of(context).backgroundColor,
       ),
       constraints: BoxConstraints(
           maxHeight: MediaQuery.sizeOf(context).height / 3), // Set a max height
@@ -817,7 +819,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         text: "Name",
                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
                                           fontWeight: FontWeight.w400,
-                                          color: ColorConstants.white,
+                                          color: Theme.of(context).colorScheme.onPrimary
                                         ),
                                       ),
                                       const SizedBox(height: 9),
@@ -828,24 +830,23 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0,
                                             top: 4.0,
                                             right: 4,
                                             bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
                                         bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
+                                        hintTextColor: Theme.of(context).hintColor,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "Name",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         fontWeight: FontWeight.w500,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -872,7 +873,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Type",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                           Padding(
@@ -882,6 +883,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               width: 12,
                                               height: 12,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           )
                                         ],
@@ -895,22 +897,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
                                         bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
-
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: true,
@@ -930,6 +930,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 imagePath: "svg",
                                                 height: 16.0,
                                                 width: 16.0,
+                                                color: Theme.of(context).colorScheme.onPrimary,
                                               ),
                                             ),
                                           ),
@@ -954,7 +955,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Length/Values",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                           Padding(
@@ -964,6 +965,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               width: 12,
                                               height: 12,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           )
                                         ],
@@ -976,21 +978,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "Length/Values",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w500,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1018,7 +1019,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Default",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                           Padding(
@@ -1028,6 +1029,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               width: 12,
                                               height: 12,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           )
                                         ],
@@ -1041,21 +1043,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1075,6 +1076,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 imagePath: "svg",
                                                 height: 16.0,
                                                 width: 16.0,
+                                                color: Theme.of(context).colorScheme.onPrimary,
                                               ),
                                             ),
                                           ),
@@ -1099,7 +1101,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Collation",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1112,21 +1114,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1140,6 +1141,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               height: 16.0,
                                               width: 16.0,
+                                              color: Theme.of(context).colorScheme.onPrimary,
                                             ),
                                           ),
                                         ),
@@ -1163,7 +1165,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Attributes",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1176,21 +1178,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1210,6 +1211,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 imagePath: "svg",
                                                 height: 16.0,
                                                 width: 16.0,
+                                                color: Theme.of(context).colorScheme.onPrimary,
                                               ),
                                             ),
                                           ),
@@ -1234,7 +1236,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Null",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1250,9 +1252,9 @@ class _NewDashboardState extends State<NewDashboard>
                                           width: 20,
                                           height: 20,
                                           border: true,
-                                          selectionColor: ColorConstants.white19,
-                                          unSelectionBorderColor: ColorConstants.black33,
-                                          selectionTickColor: ColorConstants.quartz,
+                                          selectionColor: Theme.of(context).dividerColor,
+                                          unSelectionBorderColor: Theme.of(context).dividerColor,
+                                          selectionTickColor:Theme.of(context).colorScheme.onPrimary,
                                         ),
                                       )
                                     ],
@@ -1270,7 +1272,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Index",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1283,21 +1285,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1317,6 +1318,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 imagePath: "svg",
                                                 height: 16.0,
                                                 width: 16.0,
+                                                color: Theme.of(context).colorScheme.onPrimary,
                                               ),
                                             ),
                                           ),
@@ -1341,7 +1343,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "A_I",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1357,9 +1359,9 @@ class _NewDashboardState extends State<NewDashboard>
                                           width: 20,
                                           height: 20,
                                           border: true,
-                                          selectionColor: ColorConstants.white19,
-                                          unSelectionBorderColor: ColorConstants.black33,
-                                          selectionTickColor: ColorConstants.quartz,
+                                          selectionColor: Theme.of(context).dividerColor,
+                                          unSelectionBorderColor: Theme.of(context).dividerColor,
+                                          selectionTickColor:Theme.of(context).colorScheme.onPrimary,
                                         ),
                                       )
                                     ],
@@ -1373,7 +1375,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         text: "Comment",
                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
                                           fontWeight: FontWeight.w400,
-                                          color: ColorConstants.white,
+                                            color: Theme.of(context).colorScheme.onPrimary
                                         ),
                                       ),
                                       const SizedBox(height: 9),
@@ -1383,21 +1385,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 349,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "Comment",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w500,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1421,7 +1422,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Virtuality",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1434,21 +1435,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1468,6 +1468,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 imagePath: "svg",
                                                 height: 16.0,
                                                 width: 16.0,
+                                                color: Theme.of(context).colorScheme.onPrimary,
                                               ),
                                             ),
                                           ),
@@ -1492,7 +1493,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Move Column",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1505,21 +1506,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1533,6 +1533,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               height: 16.0,
                                               width: 16.0,
+                                              color: Theme.of(context).colorScheme.onPrimary,
                                             ),
                                           ),
                                         ),
@@ -1556,7 +1557,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Media Type",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1569,21 +1570,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1603,6 +1603,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 imagePath: "svg",
                                                 height: 16.0,
                                                 width: 16.0,
+                                                color: Theme.of(context).colorScheme.onPrimary,
                                               ),
                                             ),
                                           ),
@@ -1627,7 +1628,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Browser display transformation",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1640,21 +1641,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 213,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1668,6 +1668,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               height: 16.0,
                                               width: 16.0,
+                                              color: Theme.of(context).colorScheme.onPrimary,
                                             ),
                                           ),
                                         ),
@@ -1691,7 +1692,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Browser display transformation options",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                           Padding(
@@ -1701,6 +1702,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               width: 12,
                                               height: 12,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           )
                                         ],
@@ -1712,21 +1714,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 282,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w500,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1750,7 +1751,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Input transformation",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                         ],
@@ -1763,21 +1764,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 135,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w400,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,
@@ -1791,6 +1791,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               height: 16.0,
                                               width: 16.0,
+                                              color: Theme.of(context).colorScheme.onPrimary,
                                             ),
                                           ),
                                         ),
@@ -1814,7 +1815,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             text: "Input transformation options",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           ),
                                           Padding(
@@ -1824,6 +1825,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               imagePath: "svg",
                                               width: 12,
                                               height: 12,
+                                                color: Theme.of(context).colorScheme.onPrimary
                                             ),
                                           )
                                         ],
@@ -1835,21 +1837,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 216,
-                                        textColor: ColorConstants.white,
-                                        color: ColorConstants.black4,
+                                        textColor: Theme.of(context).colorScheme.onPrimary,
+                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                        bgColor: ColorConstants.transparent,
+                                        hintTextColor: Theme.of(context).hintColor,
+                                        borderColor: Theme.of(context).dividerColor,
+                                        focusColor: Theme.of(context).colorScheme.onPrimary,
                                         contentPadding: const EdgeInsets.only(
                                             left: 4.0, top: 4.0, right: 4, bottom: 4),
                                         enabled: true,
-                                        cursorColor: ColorConstants.black4,
-                                        bgColor: ColorConstants.transparent,
-                                        hintTextColor: ColorConstants.black34,
                                         fontSize: 13,
                                         verticalGap: 14,
                                         cornerRadius: 4,
                                         hintTextString: "",
                                         borderWidth: 0,
-                                        borderColor: ColorConstants.white18,
-                                        focusColor: ColorConstants.white18,
                                         fontWeight: FontWeight.w500,
                                         inputType: InputType.Text,
                                         isDropDownShow: false,

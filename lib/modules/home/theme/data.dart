@@ -100,6 +100,15 @@ class AppThemes {
         .unselectedWidgetColor;
   }
 
+
+
+ //common mode color
+ static const Color commonTabIndicatorColor=ColorConstants.information0;
+ static const Color commonExpansionTileTextColor=ColorConstants.black22;
+ static const Color commonAddTableTextColor=ColorConstants.information0;
+ static const Color commonTableColor=ColorConstants.colorB310CA;
+ static const Color commonTableButtonColor=ColorConstants.information0;
+
    
  /// dark mode colors
   static const Color primaryColorDark = Color(0xFF272623); // Main color for dark mode 
@@ -114,8 +123,9 @@ class AppThemes {
   static const Color darkDividerColor=Color(0xFF575757); // Divider color for dark mode
   static const Color darkShadowColor=Color(0xFFA4A4A4); // Shadow color for dark mode
  static Color darkShadowColor2=Color(0xFF000000).withAlpha(20);
-  static const Color darkHintColor=Color(0xFF4F575E); // Hint color for dark mode
+  static const Color darkHintColor=Color(0xFF949494); // Hint color for dark mode
   static const Color darkSecondaryHeaderColor = Color(0xFFA4A4A4); // Secondary text color
+
  /// indicator color
  static const Color darkIndicatorColor=Color(0xFF949494);
 
@@ -172,7 +182,7 @@ static const Color darkDisabledColor=Color(0xFFA4A4A4);
 
   /// hint color
  
-  static const Color lightHintColor=Color(0xFF555555);
+  static const Color lightHintColor=Color(0xFF6B6B6B);
 
   //// darkSecondaryHeaderColor
    

@@ -5,6 +5,7 @@ import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_common_overlay.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
@@ -21,6 +22,7 @@ class CreateTablePopup extends StatefulWidget {
 }
 
 class _SelectPopupWidgetState extends State<CreateTablePopup> {
+  static final _columnNumberKey = GlobalKey<FormState>();
   static final _formKey = GlobalKey<FormState>();
   final _createFieldKey = GlobalKey<FormFieldState>();
   ValueNotifier<bool> isErrorShow = ValueNotifier<bool>(false);
@@ -42,20 +44,30 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(4.0),
+    return GestureDetector(
+      onTap: (){
+        if (overlayColumnMenu != null) {
+          if (overlayColumnMenu!.mounted) {
+            overlayColumnMenu!.remove();
+          }
+          overlayColumnMenu = null;
+        }
+      },
+      child: Dialog(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(4.0),
+        ),
+        elevation: 0.0,
+        backgroundColor: Colors.transparent,
+        child: contentBox(context),
       ),
-      elevation: 0.0,
-      backgroundColor: Colors.transparent,
-      child: contentBox(context),
     );
   }
 
   Widget contentBox(BuildContext context) {
     return RContainer(
         width: 430,
-        bgColor: ColorConstants.black11,
+        bgColor: AppThemes.getCardColor(),
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(30.0),
@@ -69,29 +81,36 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                           text: 'Create Table',
                           style: TextStyleTypography.typoMediumStyle24
                               .copyWith(fontWeight: FontWeight.w600),
-                          color: ColorConstants.white),
+                          color: Theme.of(context).colorScheme.onPrimary),
                     ),
                     MouseRegion(
                       cursor: SystemMouseCursors.click,
                       child: GestureDetector(
                         onTap: () {
+                          if (overlayColumnMenu != null) {
+                            if (overlayColumnMenu!.mounted) {
+                              overlayColumnMenu!.remove();
+                            }
+                            overlayColumnMenu = null;
+                          }
                           Navigator.pop(context, true);
                         },
                         child: RContainer(
                           decoration: BoxDecoration(
-                            color: ColorConstants.black7,
+                            color: ColorConstants.transparent,
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
-                              color: ColorConstants.black7, // Border color
+                              color: ColorConstants.transparent, // Border color
                               width: 1.0, // Border width
                             ),
                           ),
                           padding: 3,
-                          child: const RSVGIcon(
+                          child: RSVGIcon(
                             imageName: "remove",
                             imagePath: "svg",
                             height: 24.0,
                             width: 24.0,
+                            color: Theme.of(context).colorScheme.onPrimary
                           ),
                         ),
                       ),
@@ -111,7 +130,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                           text: 'Table Name',
                           style: TextStyleTypography.typoNormalStyle14
                               .copyWith(fontWeight: FontWeight.w700),
-                          color: ColorConstants.white),
+                          color: Theme.of(context).colorScheme.onPrimary),
                       const SizedBox(
                         height: 6,
                       ),
@@ -128,21 +147,20 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                             borderWidth: 1,
                             borderType: BorderType.Default,
                             width: double.infinity,
-                            textColor: ColorConstants.black4,
-                            color: ColorConstants.black4,
+                            textColor: Theme.of(context).colorScheme.onPrimary,
+                            cursorColor: Theme.of(context).colorScheme.onPrimary,
+                            bgColor: ColorConstants.transparent,
+                            hintTextColor: Theme.of(context).hintColor,
+                            borderColor: Theme.of(context).dividerColor,
+                            focusColor: Theme.of(context).colorScheme.onPrimary,
                             errorMessage: "Please enter Table Name",
                             contentPadding: const EdgeInsets.only(
                                 left: 14.0, top: 4.0, right: 14, bottom: 4),
                             enabled: true,
-                            cursorColor: ColorConstants.black4,
-                            bgColor: ColorConstants.black11,
-                            hintTextColor: ColorConstants.black9,
                             hintTextString: 'Enter Name',
                             fontSize: 14,
                             verticalGap: 14,
-                            focusColor: Colors.white,
                             cornerRadius: 4,
-                            borderColor: QInputTextConstant.defaultDisableColor,
                             fontWeight: FontWeight.w400,
                             inputType: InputType.Text,
                             isDropDownShow: false,
@@ -160,7 +178,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                           text: 'Number of Column',
                           style: TextStyleTypography.typoNormalStyle14
                               .copyWith(fontWeight: FontWeight.w700),
-                          color: ColorConstants.white),
+                          color: Theme.of(context).colorScheme.onPrimary),
                       const SizedBox(
                         height: 6,
                       ),
@@ -176,22 +194,21 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                             borderWidth: 1,
                             borderType: BorderType.Default,
                             width: double.infinity,
-                            textColor: ColorConstants.black4,
-                            color: ColorConstants.black4,
+                            textColor: Theme.of(context).colorScheme.onPrimary,
+                            cursorColor: Theme.of(context).colorScheme.onPrimary,
+                            bgColor: ColorConstants.transparent,
+                            hintTextColor: Theme.of(context).hintColor,
+                            borderColor: Theme.of(context).dividerColor,
+                            focusColor: Theme.of(context).colorScheme.onPrimary,
                             errorMessage: "Please enter number of column",
                             contentPadding: const EdgeInsets.only(
                                 left: 14.0, top: 4.0, right: 14, bottom: 4),
                             enabled: true,
-                            cursorColor: ColorConstants.black4,
-                            bgColor: ColorConstants.black11,
-                            hintTextColor: ColorConstants.black9,
                             hintTextString: 'Select number of column',
                             readOnly: true,
                             fontSize: 14,
                             verticalGap: 14,
-                            focusColor: Colors.white,
                             cornerRadius: 4,
-                            borderColor: QInputTextConstant.defaultDisableColor,
                             fontWeight: FontWeight.w400,
                             inputType: InputType.Text,
                             isDropDownShow: false,
@@ -211,10 +228,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                                 },
                                 child: InkWell(
                                   onTap: () {
-                                    showColumnMenuOverlay(
-                                        columnMouseOffset,
-                                        columnMenuArray,
-                                        _numberColumnTextController);
+                                    _showCustomPopupMenu(context, _createColumnKey,_numberColumnTextController);
                                   },
                                   child: RSVGIcon(
                                     imageName: "arrow_down",
@@ -225,6 +239,9 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                                 ),
                               ),
                             ),
+                            onTab: () {
+                              _showCustomPopupMenu(context, _createColumnKey,_numberColumnTextController);
+                            },
                           );
                         },
                       ),
@@ -293,7 +310,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                     width: double.infinity,
                     alignment: Alignment.center,
                     decoration: ShapeDecoration(
-                      color: const Color(0xFF1874DA),
+                      color: AppThemes.commonTableButtonColor,
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8)),
                     ),
@@ -301,8 +318,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       alignment: Alignment.center,
                       child: RText(
                         text: 'Create',
-                        bgColor: ColorConstants.information0,
-                        color: ColorConstants.white,
+                        color: AppThemes.darkIconColor,
                       ),
                     ),
                   ),
@@ -316,10 +332,13 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
         ));
   }
 
-  void showColumnMenuOverlay(Offset columnMouseOffset,
-      List<String> columnMenuArray, TextEditingController columnController) {
+
+  void _showCustomPopupMenu(
+      BuildContext context, GlobalKey<FormFieldState> createColumnKey, TextEditingController numberColumnTextController,
+
+      ) {
     ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);
-    int existingIndex = columnMenuArray.indexOf(columnController.text);
+    int existingIndex = columnMenuArray.indexOf(numberColumnTextController.text);
     if (existingIndex != -1) {
       selectedItemNotifier.value =
           existingIndex; // Pre-select the existing value
@@ -328,133 +347,147 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
       if (overlayColumnMenu!.mounted) {
         overlayColumnMenu!.remove();
       }
+      overlayColumnMenu = null;
+    }
+    if (createColumnKey.currentContext == null) {
+      return;
     }
 
-    // Get screen size
-    final screenSize = MediaQuery.of(context).size;
-    const double overlayWidth = 200;
+    final RenderBox? renderBox = createColumnKey.currentContext!.findRenderObject() as RenderBox?;
+
+    if (renderBox == null || !renderBox.attached) {
+      return;
+    }
+
+    var offset = renderBox.localToGlobal(Offset.zero);
+    double availableSpaceBelow = MediaQuery.of(context).size.height - offset.dy - renderBox.size.height;
+
+    // Define a minimum space threshold for the popup
     const double minHeight = 0; // Set minimum height
     const double maxHeight = 200; // Set maximum height
-    const double padding = 10; // Padding from screen edge
+    double offsetTop = offset.dy + renderBox.size.height + 5;
 
-    double adjustedTop = columnMouseOffset.dy;
-    double adjustedLeft = columnMouseOffset.dx;
-
-    // Check if there is enough space below the mouse click
-    bool fitsBelow = (adjustedTop + maxHeight + padding) <= screenSize.height;
-
-    // If no space below, check if there is space above
-    if (!fitsBelow) {
-      // Try positioning above
-      adjustedTop = columnMouseOffset.dy - 160 - padding;
-
-      // If it still doesn't fit, position it at the top of the screen with padding
-      if (adjustedTop < padding) {
-        adjustedTop = padding;
-      }
-    } else {
-      // If there's space below, position the overlay below the mouse click
-      adjustedTop = columnMouseOffset.dy;
+    // Check if there is enough space below the RenderBox
+    if (availableSpaceBelow < maxHeight) {
+      // If not enough space below, open the menu above
+      offsetTop = offset.dy - maxHeight - 60;
     }
 
-    overlayColumnMenu = CommonOverlay.showOverlay(
-      context: context,
-      top: adjustedTop,
-      left: adjustedLeft,
-      width: overlayWidth,
-      minHeight: minHeight,
-      maxHeight: maxHeight,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(4),
-        color: ColorConstants.black5,
-      ),
-      content: Container(
-        constraints: BoxConstraints(
-          minHeight: minHeight, // Minimum height
-          maxHeight: maxHeight, // Maximum height
-        ),
-        child: Padding(
-          padding: const EdgeInsets.only(bottom: 8.0),
-          child: ValueListenableBuilder<int?>(
-            valueListenable: selectedItemNotifier,
-            builder: (context, selectedItem, child) {
-              return ListView.builder(
-                shrinkWrap: true,
-                // Allows ListView to adapt to content size
-                padding: EdgeInsets.zero,
-                itemCount: columnMenuArray.length,
-                itemBuilder: (context, index) {
-                  bool isSelected = selectedItem == index;
-                  return GestureDetector(
-                    onTap: () {
-                      columnController.text = columnMenuArray[index];
-                      if (isSelected) {
-                        // Deselect if already selected (optional)
-                        selectedItemNotifier.value = null;
-                      } else {
-                        selectedItemNotifier.value = index;
-                      }
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 5.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: isSelected
-                              ? ColorConstants.white19
-                              : Colors.transparent,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 4.0, horizontal: 6.0),
-                          child: Row(
-                            children: [
-                              isSelected
-                                  ? Container(
-                                      height: 12.0,
-                                      width: 12.0,
-                                      child: RSVGIcon(
-                                        imageName: "tick",
-                                        imagePath: "svg",
-                                        height: 12.0,
-                                        width: 12.0,
-                                        color: ColorConstants.white,
-                                      ),
-                                    )
-                                  : Container(
-                                      height: 12.0,
-                                      width: 12.0,
-                                    ),
-                              const SizedBox(width: 8),
-                              RText(
-                                text: "${columnMenuArray[index]}",
-                                style: TextStyleTypography.typoNormalStyle12
-                                    .copyWith(
-                                  color: ColorConstants.white,
-                                  fontWeight: FontWeight.w400,
-                                  fontSize: 12,
-                                  decoration: TextDecoration.none,
-                                ),
-                              ),
-                            ],
-                          ),
+    overlayColumnMenu = OverlayEntry(
+      builder: (context) => GestureDetector(
+        behavior: HitTestBehavior.translucent,
+        //onTap: _removeOverlay,
+        child: Stack(
+          children: [
+            Positioned(
+              right: offset.dx,
+              top: offsetTop,
+              child: Material(
+                color: Colors.transparent,
+                child: StatefulBuilder(
+                  builder: (context, setState) {
+                    return Container(
+                      width: 80,
+                      constraints: BoxConstraints(
+                        minHeight: minHeight, // Minimum height
+                        maxHeight: maxHeight, // Maximum height
+                      ),
+                      decoration: ShapeDecoration(
+                        color: AppThemes.getCardColor(),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4.0),
                         ),
                       ),
-                    ),
-                  );
-                },
-              );
-            },
-          ),
+                      child: ValueListenableBuilder<int?>(
+                        valueListenable: selectedItemNotifier,
+                        builder: (context, selectedItem, child) {
+                          return Padding(
+                            padding: const EdgeInsets.only(top:13.0, bottom: 13.0),
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              // Allows ListView to adapt to content size
+                              padding: EdgeInsets.zero,
+                              itemCount: columnMenuArray.length,
+                              itemBuilder: (context, index) {
+                                bool isSelected = selectedItem == index;
+                                return GestureDetector(
+                                  onTap: () {
+                                    numberColumnTextController.text = columnMenuArray[index];
+                                    if (isSelected) {
+                                      // Deselect if already selected (optional)
+                                      selectedItemNotifier.value = null;
+                                    } else {
+                                      selectedItemNotifier.value = index;
+                                      if (overlayColumnMenu != null) {
+                                        if (overlayColumnMenu!.mounted) {
+                                          overlayColumnMenu!.remove();
+                                        }
+                                      }
+                                    }
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: isSelected
+                                          ? Theme.of(context).colorScheme.background
+                                          : Colors.transparent,
+                                      //borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4.0, horizontal: 6.0),
+                                      child: Row(
+                                        children: [
+                                          isSelected
+                                              ? Container(
+                                            height: 12.0,
+                                            width: 12.0,
+                                            child: RSVGIcon(
+                                              imageName: "tick",
+                                              imagePath: "svg",
+                                              height: 12.0,
+                                              width: 12.0,
+                                              color: Theme.of(context).colorScheme.onPrimary,
+                                            ),
+                                          )
+                                              : Container(
+                                            height: 12.0,
+                                            width: 12.0,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          RText(
+                                            text: "${columnMenuArray[index]}",
+                                            style: TextStyleTypography.typoNormalStyle12
+                                                .copyWith(
+                                              color: Theme.of(context).colorScheme.onPrimary,
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 12,
+                                              decoration: TextDecoration.none,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          );
+                        },
+                      )
+                    );
+                  },
+                ),
+              ),
+            ),
+          ],
         ),
       ),
-      onClose: () {
-        if (overlayColumnMenu != null) {
-          if (overlayColumnMenu!.mounted) {
-            overlayColumnMenu!.remove();
-          }
-        }
-      },
     );
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (overlayColumnMenu != null && Overlay.of(context) != null) {
+        Overlay.of(context).insert(overlayColumnMenu!);
+      }
+    });
   }
 }
