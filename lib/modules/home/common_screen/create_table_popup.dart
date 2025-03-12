@@ -337,7 +337,10 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
       BuildContext context, GlobalKey<FormFieldState> createColumnKey, TextEditingController numberColumnTextController,
 
       ) {
+
+    final GlobalKey _menuColumnKey = GlobalKey();
     ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);
+    ValueNotifier<double> dynamicHeightNotifier = ValueNotifier<double>(0);
     int existingIndex = columnMenuArray.indexOf(numberColumnTextController.text);
     if (existingIndex != -1) {
       selectedItemNotifier.value =
@@ -377,109 +380,145 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
       builder: (context) => GestureDetector(
         behavior: HitTestBehavior.translucent,
         //onTap: _removeOverlay,
-        child: Stack(
-          children: [
-            Positioned(
-              right: offset.dx,
-              top: offsetTop,
-              child: Material(
-                color: Colors.transparent,
-                child: StatefulBuilder(
-                  builder: (context, setState) {
-                    return Container(
-                      width: 80,
-                      constraints: BoxConstraints(
-                        minHeight: minHeight, // Minimum height
-                        maxHeight: maxHeight, // Maximum height
-                      ),
-                      decoration: ShapeDecoration(
-                        color: AppThemes.getCardColor(),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4.0),
-                        ),
-                      ),
-                      child: ValueListenableBuilder<int?>(
-                        valueListenable: selectedItemNotifier,
-                        builder: (context, selectedItem, child) {
-                          return Padding(
-                            padding: const EdgeInsets.only(top:13.0, bottom: 13.0),
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              // Allows ListView to adapt to content size
-                              padding: EdgeInsets.zero,
-                              itemCount: columnMenuArray.length,
-                              itemBuilder: (context, index) {
-                                bool isSelected = selectedItem == index;
-                                return GestureDetector(
-                                  onTap: () {
-                                    numberColumnTextController.text = columnMenuArray[index];
-                                    if (isSelected) {
-                                      // Deselect if already selected (optional)
-                                      selectedItemNotifier.value = null;
-                                    } else {
-                                      selectedItemNotifier.value = index;
-                                      if (overlayColumnMenu != null) {
-                                        if (overlayColumnMenu!.mounted) {
-                                          overlayColumnMenu!.remove();
-                                        }
-                                      }
-                                    }
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? Theme.of(context).colorScheme.background
-                                          : Colors.transparent,
-                                      //borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          vertical: 4.0, horizontal: 6.0),
-                                      child: Row(
-                                        children: [
-                                          isSelected
-                                              ? Container(
-                                            height: 12.0,
-                                            width: 12.0,
-                                            child: RSVGIcon(
-                                              imageName: "tick",
-                                              imagePath: "svg",
-                                              height: 12.0,
-                                              width: 12.0,
-                                              color: Theme.of(context).colorScheme.onPrimary,
+        child: ValueListenableBuilder<double>(
+            valueListenable: dynamicHeightNotifier,
+            builder: (context,_dynamicHeightNotifier,child) {
+              // Define a minimum space threshold for the popup
+              const double minHeight = 0; // Set minimum height
+              const double maxHeight = 168; // Set maximum height
+              double offsetTop = offset.dy + renderBox.size.height + 5;
+              if (availableSpaceBelow < maxHeight) {
+                // If not enough space below, open the menu above
+                offsetTop = offset.dy - _dynamicHeightNotifier-20;
+              }
+            return Stack(
+              children: [
+                Positioned(
+                  right: offset.dx,
+                  top: offsetTop,
+                  child: Material(
+                    color: Colors.transparent,
+                    child: StatefulBuilder(
+                      builder: (context, setState) {
+                        return Builder(
+                            builder: (context) {
+                              WidgetsBinding.instance.addPostFrameCallback((_) {
+                                final renderBox = _menuColumnKey.currentContext?.findRenderObject() as RenderBox?;
+                                if (renderBox != null) {
+                                  final size = renderBox.size;
+                                  dynamicHeightNotifier.value =size.height;
+                                }
+                              });
+                            return Container(
+                              key: _menuColumnKey,
+                              width: 370,
+                              constraints: BoxConstraints(
+                                minHeight: minHeight, // Minimum height
+                                maxHeight: maxHeight, // Maximum height
+                              ),
+                              decoration: ShapeDecoration(
+                                color: AppThemes.getCardColor(),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(4.0),
+                                ),
+                              ),
+                              child:  ValueListenableBuilder<int?>(
+                                valueListenable: selectedItemNotifier,
+                                builder: (context, selectedItem, child) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(top:13.0, bottom: 13.0),
+                                    child: ListView.builder(
+                                      shrinkWrap: true,
+                                      // Allows ListView to adapt to content size
+                                      padding: EdgeInsets.zero,
+                                      itemCount: columnMenuArray.length,
+                                      itemBuilder: (context, index) {
+                                        bool isSelected = selectedItem == index;
+                                        ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
+                                        return GestureDetector(
+                                          onTap: () {
+                                            numberColumnTextController.text = columnMenuArray[index];
+                                            if (isSelected) {
+                                              // Deselect if already selected (optional)
+                                              selectedItemNotifier.value = null;
+                                            } else {
+                                              selectedItemNotifier.value = index;
+                                              if (overlayColumnMenu != null) {
+                                                if (overlayColumnMenu!.mounted) {
+                                                  overlayColumnMenu!.remove();
+                                                }
+                                                overlayColumnMenu = null;
+                                              }
+                                            }
+                                          },
+                                          child: MouseRegion(
+                                            onEnter: (_) => isHoveredNotifier.value = true,
+                                            onExit: (_) => isHoveredNotifier.value = false,
+                                            child: ValueListenableBuilder<bool>(
+                                                valueListenable: isHoveredNotifier,
+                                                builder: (context, isHovered, child) {
+                                                  return Container(
+                                                    decoration: BoxDecoration(
+                                                      color: isHovered || isSelected
+                                                          ? Theme.of(context).colorScheme.background
+                                                          : Colors.transparent,
+                                                      //borderRadius: BorderRadius.circular(4),
+                                                    ),
+                                                    child: Padding(
+                                                      padding: const EdgeInsets.symmetric(
+                                                          vertical: 4.0, horizontal: 6.0),
+                                                      child: Row(
+                                                        children: [
+                                                          isHovered || isSelected
+                                                              ? Container(
+                                                            height: 12.0,
+                                                            width: 12.0,
+                                                            child: RSVGIcon(
+                                                              imageName: "tick",
+                                                              imagePath: "svg",
+                                                              height: 12.0,
+                                                              width: 12.0,
+                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                            ),
+                                                          )
+                                                              : Container(
+                                                            height: 12.0,
+                                                            width: 12.0,
+                                                          ),
+                                                          const SizedBox(width: 8),
+                                                          RText(
+                                                            text: "${columnMenuArray[index]}",
+                                                            style: TextStyleTypography.typoNormalStyle12
+                                                                .copyWith(
+                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                              fontWeight: FontWeight.w400,
+                                                              fontSize: 12,
+                                                              decoration: TextDecoration.none,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  );
+                                                }
                                             ),
-                                          )
-                                              : Container(
-                                            height: 12.0,
-                                            width: 12.0,
                                           ),
-                                          const SizedBox(width: 8),
-                                          RText(
-                                            text: "${columnMenuArray[index]}",
-                                            style: TextStyleTypography.typoNormalStyle12
-                                                .copyWith(
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                              fontWeight: FontWeight.w400,
-                                              fontSize: 12,
-                                              decoration: TextDecoration.none,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
+                                        );
+                                      },
                                     ),
-                                  ),
-                                );
-                              },
-                            ),
-                          );
-                        },
-                      )
-                    );
-                  },
+                                  );
+                                },
+                              )
+                            );
+                          }
+                        );
+                      },
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ],
+              ],
+            );
+          }
         ),
       ),
     );

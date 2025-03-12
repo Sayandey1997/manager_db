@@ -244,11 +244,12 @@ static const Color darkDisabledColor=Color(0xFFA4A4A4);
     unselectedWidgetColor: lightTabTextColor,
     dialogBackgroundColor:lightDialogBackgroundColor ,
     indicatorColor: lightIndicatorColor,
+    hoverColor: backgroundColor,
     textSelectionTheme: TextSelectionThemeData(
       selectionColor: const Color.fromARGB(255, 130, 211, 249),
     ),
     // canvasColor: ,
-    
+
     appBarTheme: const AppBarTheme(
       backgroundColor: primaryColorLight,
       
@@ -339,6 +340,7 @@ static const Color darkDisabledColor=Color(0xFFA4A4A4);
     dividerColor: darkDividerColor,
     shadowColor: darkShadowColor,
     hintColor: darkHintColor,
+    hoverColor: darkBackgroundColor,
     secondaryHeaderColor: darkSecondaryHeaderColor,
     disabledColor: darkDisabledColor,
     indicatorColor: darkIndicatorColor,
