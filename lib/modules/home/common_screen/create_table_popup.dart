@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/common_all/commonwidget/scrollConfigBehvior.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
@@ -182,68 +183,130 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       const SizedBox(
                         height: 6,
                       ),
-                      ValueListenableBuilder<bool>(
-                        valueListenable: isColumnErrorShow,
-                        builder: (context, hasError, child) {
-                          return RInputText(
-                            controller: _numberColumnTextController,
-                            key: _createColumnKey,
-                            labelText: '',
-                            isEndContainerShow: true,
-                            height: hasError ? 70 : 44,
-                            borderWidth: 1,
-                            borderType: BorderType.Default,
-                            width: double.infinity,
-                            textColor: Theme.of(context).colorScheme.onPrimary,
-                            cursorColor: Theme.of(context).colorScheme.onPrimary,
-                            bgColor: ColorConstants.transparent,
-                            hintTextColor: Theme.of(context).hintColor,
-                            borderColor: Theme.of(context).dividerColor,
-                            focusColor: Theme.of(context).colorScheme.onPrimary,
-                            errorMessage: "Please enter number of column",
-                            contentPadding: const EdgeInsets.only(
-                                left: 14.0, top: 4.0, right: 14, bottom: 4),
-                            enabled: true,
-                            hintTextString: 'Select number of column',
-                            readOnly: true,
-                            fontSize: 14,
-                            verticalGap: 14,
-                            cornerRadius: 4,
-                            fontWeight: FontWeight.w400,
-                            inputType: InputType.Text,
-                            isDropDownShow: false,
-                            inputTextSuffixShow: true,
-                            suffixBoxContraints: const BoxConstraints(
-                              minWidth: 24,
-                              minHeight: 24,
-                            ),
-                            isValidationRequired: true,
-                            onEditingComplete: () {},
-                            onValued: (val) {},
-                            suffixIcon: Padding(
-                              padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                              child: MouseRegion(
-                                onHover: (event) {
-                                  columnMouseOffset = event.position;
-                                },
-                                child: InkWell(
-                                  onTap: () {
-                                    _showCustomPopupMenu(context, _createColumnKey,_numberColumnTextController);
-                                  },
-                                  child: RSVGIcon(
-                                    imageName: "arrow_down",
-                                    imagePath: "svg",
-                                    height: 16.0,
-                                    width: 16.0,
+                      PopupMenuButton<int>(
+                        tooltip: "",
+                        constraints: BoxConstraints.tightFor(width: 370,height: 200),
+                        offset: Offset(0.0, 49),
+                        padding: EdgeInsets.zero, // Remove default button padding
+                        onSelected: (int selectedIndex) {
+                          _numberColumnTextController.text=columnMenuArray[selectedIndex];
+                        },
+                        color: AppThemes.getCardColor(),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(4.0),
+                        ),
+                        itemBuilder: (BuildContext context) {
+                          return List.generate(columnMenuArray.length, (index) {
+                            return PopupMenuItem<int>(
+                              height: 25,
+                              value: index,
+                              padding: EdgeInsets.zero, // Remove item padding
+                              child: Container(
+                                padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
+                                child: ScrollConfiguration(
+                                  behavior:customScrollConfigBeh(context),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Row(
+                                      children: [
+                                        (columnMenuArray[index] == _numberColumnTextController.text)?
+                                        Container(
+                                          height: 12.0,
+                                          width: 12.0,
+                                          child: RSVGIcon(
+                                            imageName: "tick",
+                                            imagePath: "svg",
+                                            height: 12.0,
+                                            width: 12.0,
+                                            color: Theme.of(context).colorScheme.onPrimary,
+                                          ),
+                                        )
+                                            : Container(
+                                          height: 12.0,
+                                          width: 12.0,
+                                        ),
+                                        SizedBox(width: 8.0,),
+                                        Text(
+                                          columnMenuArray[index],
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Theme.of(context).colorScheme.onPrimary,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),
-                            ),
-                            onTab: () {
-                              _showCustomPopupMenu(context, _createColumnKey,_numberColumnTextController);
-                            },
-                          );
+                            );
+                          });
                         },
+                        child: IgnorePointer(
+                            ignoring: true,
+                            child: ValueListenableBuilder<bool>(
+                              valueListenable: isColumnErrorShow,
+                              builder: (context, hasError, child) {
+                                return RInputText(
+                                  controller: _numberColumnTextController,
+                                  key: _createColumnKey,
+                                  labelText: '',
+                                  isEndContainerShow: true,
+                                  height: hasError ? 70 : 44,
+                                  borderWidth: 1,
+                                  borderType: BorderType.Default,
+                                  width: double.infinity,
+                                  textColor: Theme.of(context).colorScheme.onPrimary,
+                                  cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                  bgColor: ColorConstants.transparent,
+                                  hintTextColor: Theme.of(context).hintColor,
+                                  borderColor: Theme.of(context).dividerColor,
+                                  focusColor: Theme.of(context).colorScheme.onPrimary,
+                                  errorMessage: "Please enter number of column",
+                                  contentPadding: const EdgeInsets.only(
+                                      left: 14.0, top: 4.0, right: 14, bottom: 4),
+                                  enabled: true,
+                                  hintTextString: 'Select number of column',
+                                  readOnly: true,
+                                  fontSize: 14,
+                                  verticalGap: 14,
+                                  cornerRadius: 4,
+                                  fontWeight: FontWeight.w400,
+                                  inputType: InputType.Text,
+                                  isDropDownShow: false,
+                                  inputTextSuffixShow: true,
+                                  suffixBoxContraints: const BoxConstraints(
+                                    minWidth: 24,
+                                    minHeight: 24,
+                                  ),
+                                  isValidationRequired: true,
+                                  onEditingComplete: () {},
+                                  onValued: (val) {},
+                                  suffixIcon: Padding(
+                                    padding: EdgeInsets.only(left: 14.0, right: 8.0),
+                                    child: MouseRegion(
+                                      onHover: (event) {
+                                        columnMouseOffset = event.position;
+                                      },
+                                      child: InkWell(
+                                        onTap: () {
+                                          //_showCustomPopupMenu(context, _createColumnKey,_numberColumnTextController);
+                                        },
+                                        child: RSVGIcon(
+                                          imageName: "arrow_down",
+                                          imagePath: "svg",
+                                          height: 16.0,
+                                          width: 16.0,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  onTab: () {
+                                    //_showCustomPopupMenu(context, _createColumnKey,_numberColumnTextController);
+                                  },
+                                );
+                              },
+                            ),
+                        ),
                       ),
                     ],
                   ),
@@ -293,6 +356,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       TableModelClass tableModelClass = TableModelClass(
                           tableName: tableName!,
                           numberOfColumn: numberOfColumn!,
+                          bg_color: "",
                           tableId:
                               DateTime.now().millisecondsSinceEpoch.toString(),
                           columnModelClass: newList);

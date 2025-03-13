@@ -12,12 +12,13 @@ class HomeState extends Equatable {
   const HomeState({
     this.successMessage,
     this.errorMessage,
-    this.databaseModel,
     this.selectedSchemaTableModel,
     this.isFetchingData,
     this.expandedNodes = const {},
     this.hoverNodes = const {},
+    this.tableHoverNodes = const {},
     this.selectedRowId,
+    this.selectedTableIndex,
     this.hoverArrowTapModel,
     this.hoverArrowPullModel,
     this.pathRelationShipModel,
@@ -32,12 +33,13 @@ class HomeState extends Equatable {
 
   final String? successMessage;
   final String? errorMessage;
-  final List<DatabaseModel>? databaseModel;
-  final DatabaseModel? selectedSchemaTableModel;
+  final TableModelClass? selectedSchemaTableModel;
   final bool? isFetchingData;
   final Map<int, bool> expandedNodes;
   final Map<int, bool> hoverNodes;
+  final Map<int, bool> tableHoverNodes;
   final int? selectedRowId;
+  final int? selectedTableIndex;
   final HoverArrowModel? hoverArrowTapModel;
   final HoverArrowModel? hoverArrowPullModel;
   final PathRelationShipModel? pathRelationShipModel;
@@ -52,12 +54,13 @@ class HomeState extends Equatable {
   HomeState copyWith(
           {String? successMessage,
           String? errorMessage,
-          List<DatabaseModel>? databaseModel,
-          DatabaseModel? selectedSchemaTableModel,
+            TableModelClass? selectedSchemaTableModel,
           bool? isFetchingData,
           Map<int, bool>? expandedNodes,
           Map<int, bool>? hoverNodes,
+          Map<int, bool>? tableHoverNodes,
           int? selectedRowId,
+          int? selectedTableIndex,
           HoverArrowModel? hoverArrowTapModel,
           HoverArrowModel? hoverArrowPullModel,
           PathRelationShipModel? pathRelationShipModel,
@@ -72,13 +75,14 @@ class HomeState extends Equatable {
       HomeState(
           successMessage: successMessage ?? this.successMessage,
           errorMessage: errorMessage ?? this.errorMessage,
-          databaseModel: databaseModel ?? this.databaseModel,
           selectedSchemaTableModel:
               selectedSchemaTableModel ?? this.selectedSchemaTableModel,
           isFetchingData: isFetchingData ?? this.isFetchingData,
           expandedNodes: expandedNodes ?? this.expandedNodes,
           hoverNodes: hoverNodes ?? this.hoverNodes,
+          tableHoverNodes: tableHoverNodes ?? this.tableHoverNodes,
           selectedRowId: selectedRowId ?? this.selectedRowId,
+          selectedTableIndex: selectedTableIndex ?? this.selectedTableIndex,
           hoverArrowTapModel: hoverArrowTapModel,
           hoverArrowPullModel: hoverArrowPullModel,
           pathRelationShipModel: pathRelationShipModel,
@@ -99,12 +103,13 @@ class HomeState extends Equatable {
   List<Object?> get props => [
         successMessage,
         errorMessage,
-        databaseModel,
         selectedSchemaTableModel,
         isFetchingData,
         expandedNodes,
         hoverNodes,
+        tableHoverNodes,
         selectedRowId,
+        selectedTableIndex,
         hoverArrowTapModel,
         hoverArrowPullModel,
         pathRelationShipModel,

@@ -26,11 +26,10 @@ import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 
 class SchemaScreen extends StatefulWidget {
-  final DatabaseModel? selectionSchema;
   final Function(bool isCreateTable)? onCreateTable;
   final void Function(bool?)? onMaxTapped;
 
-  SchemaScreen({super.key, this.selectionSchema, this.onCreateTable,this.onMaxTapped});
+  SchemaScreen({super.key,this.onCreateTable,this.onMaxTapped});
 
   @override
   State<SchemaScreen> createState() => _SchemaScreenState();
@@ -38,9 +37,9 @@ class SchemaScreen extends StatefulWidget {
 
 class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
   late ValueNotifier<List<Offset>> positions;
+  late ValueNotifier<List<Size>> columnHeightWidth;
+
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
-  /*final ValueNotifier<List<PositionDotTypeModel>> dotPositionsNotifier = ValueNotifier<List<PositionDotTypeModel>>([]);
-  final ValueNotifier<DotPanEndModel?> dotPanEndNotifier = ValueNotifier(null);*/
   final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 
   final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
@@ -48,7 +47,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   final ValueNotifier<List<NodeTapModel?>> nodeTapNotifier = ValueNotifier<List<NodeTapModel?>>([]);
   final ValueNotifier<List<List<NodeTapModel?>>> nodeAllTapNotifier = ValueNotifier<List<List<NodeTapModel?>>>([]);
 
-  late ValueNotifier<List<Size>> columnHeightWidth;
   Offset? dragStartOffset;
   int? draggingIndex;
   ValueNotifier<int> selectedIndex1 = ValueNotifier<int>(0);
@@ -80,23 +78,13 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   @override
   void initState() {
     super.initState();
-
     homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-    homeBloc?.add(GetDatabaseEvent());
-
-    /*columnHeightWidth = ValueNotifier<List<Size>>(
-      List.generate(widget.selectionSchema!.json![0].json!.length, (_) => Size(202, 202)), // Initialize with Size.zero
-    );*/
-    //initializePositions();
-
     transformationController.addListener(_onTransformChanged);
-
   }
   void _onTransformChanged() {
     if (_overlayEntry != null) {
       _hideTooltip();
     }
-
   }
   @override
   void dispose() {
@@ -203,21 +191,19 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     return ScrollConfiguration(
         behavior: MyCustomScrollBehavior(),
         child: BlocBuilder<HomeBloc, HomeState>(
-            buildWhen: (previous, current) => previous.isFetchingData != current.isFetchingData,
+            buildWhen: (previous, current) => previous.tableModelClassList != current.tableModelClassList,
             builder: (context,state) {
-              if (state.isFetchingData == true) {
-                return Container();
-              } else if (state.databaseModel!=null) {
+              if (state.tableModelClassList!=null && state.tableModelClassList.isNotEmpty) {
 
                 columnHeightWidth = ValueNotifier<List<Size>>(
-                  List.generate(state.databaseModel!.length, (_) => Size(202, 202)), // Initialize with Size.zero
+                  List.generate(state.tableModelClassList.length, (_) => Size(202, 202)), // Initialize with Size.zero
                 );
-                initializePositions(state.databaseModel!.length);
+                initializePositions(state.tableModelClassList.length);
                 return SingleChildScrollView(
                   controller: _horizontalScrollController,
                   scrollDirection: Axis.horizontal,
-                  child: state.databaseModel != null
-                      ? ValueListenableBuilder<List<Offset>>(
+                  child: state.tableModelClassList != null ?
+                  ValueListenableBuilder<List<Offset>>(
                     valueListenable: positions,
                     builder: (context, currentPositions, child) {
                       // Calculate dynamic dimensions
@@ -519,9 +505,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                     ),
                                     // Draw schema tables
                                     ...List.generate(
-                                      state.databaseModel!.length,
+                                      state.tableModelClassList.length,
                                           (index) {
-                                        final schema = state.databaseModel![index];
+                                        final schema = state.tableModelClassList[index];
                                         final GlobalKey _schemaColumnKey = GlobalKey();
                                         return Positioned(
                                           left: currentPositions[index].dx,
@@ -543,7 +529,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                   key: _schemaColumnKey,
                                                   selectionSchemaTable: schema,
                                                   schemaIndex: index,
-                                                  allTable:state.databaseModel,
+                                                  allTable:state.tableModelClassList,
                                                   onDotPanStart: (offset, dotType, schemaIndex, nodeIndex) {
 
                                                   },
@@ -631,11 +617,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           ));
                     },
                   )
-                      : Container(),
+                  : Container(),
                 );
-              } else if (state.errorMessage!=null) {
-                return Container();
-              } else {
+              }
+              else {
                 return Container();
               }
             }

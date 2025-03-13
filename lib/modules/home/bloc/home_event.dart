@@ -16,10 +16,9 @@ class HomeEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class GetDatabaseEvent extends HomeEvent {}
 
 class SelectTableEvent extends HomeEvent {
-  final DatabaseModel? selectedSchemaTableModel;
+  final TableModelClass? selectedSchemaTableModel;
   SelectTableEvent({this.selectedSchemaTableModel});
 
   @override
@@ -40,6 +39,13 @@ class HoverNodeEvent extends HomeEvent {
   @override
   List<Object?> get props => [nodeId, isEntering];
 }
+class HoverTableEvent extends HomeEvent {
+  final int tableId;
+  final bool isEntering;
+  HoverTableEvent(this.tableId, this.isEntering);
+  @override
+  List<Object?> get props => [tableId, isEntering];
+}
 
 class SelectColumnEvent extends HomeEvent{
   final int? selectedRowId;
@@ -50,10 +56,11 @@ class SelectColumnEvent extends HomeEvent{
 
 class SelectBothColumnAndTable extends HomeEvent{
   final int? selectedRowId;
-  final DatabaseModel? selectedSchemaTableModel;
-  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel);
+  final int? selectedTableIndex;
+  final TableModelClass? selectedSchemaTableModel;
+  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel, this.selectedTableIndex);
   @override
-  List<Object?> get props => [selectedRowId,selectedSchemaTableModel];
+  List<Object?> get props => [selectedRowId,selectedSchemaTableModel,selectedTableIndex];
 }
 
 class HoverArrow extends HomeEvent{

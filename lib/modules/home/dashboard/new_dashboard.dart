@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -12,21 +11,16 @@ import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
-import 'package:sql_manager/modules/home/common_screen/measure_size.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_appbar.dart';
-import 'package:sql_manager/modules/home/dashboard/new_dashboard_common_appbar.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_common_query_section.dart';
-import 'package:sql_manager/modules/home/dashboard/new_dashboard_rightpanel.dart';
 import 'package:sql_manager/modules/home/common_screen/schema_screen.dart';
-import 'package:sql_manager/modules/home/common_screen/table_details_screen.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_left_panel.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
+import 'package:sql_manager/modules/home/model/table_model_class.dart';
 import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_checkBox.dart';
-import 'package:sql_manager/r_widget/r_common_overlay.dart';
-import 'package:sql_manager/r_widget/r_container_button.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_tabbar.dart';
@@ -51,14 +45,12 @@ class _NewDashboardState extends State<NewDashboard>
   double appbarSize = 74;
   ValueNotifier<String> selectionLeftTileType = ValueNotifier<String>("");
   ValueNotifier<String> selectionLeftTileName = ValueNotifier<String>("");
-  ValueNotifier<DatabaseModel?> selectionSchema =
-  ValueNotifier<DatabaseModel?>(null);
+  ValueNotifier<TableModelClass?> selectionSchema =
+  ValueNotifier<TableModelClass?>(null);
 
   final ScrollController _verticalColumnScrollController = ScrollController();
   final ScrollController _horizontalColumnScrollController = ScrollController();
 
-  Offset typeMouseOffset = Offset.zero;
-  OverlayEntry? overlayTypeMenu;
   List<String> typeMenuArray = [
     "INT",
     "VARCHAR",
@@ -103,9 +95,6 @@ class _NewDashboardState extends State<NewDashboard>
     "GEOMETRYCOLLECTION",
     "JSON"
   ];
-
-  Offset defaultMouseOffset = Offset.zero;
-  OverlayEntry? overlayDefaultMenu;
   List<String> defaultMenuArray = [
     "NONE",
     "as defined:",
@@ -125,9 +114,6 @@ class _NewDashboardState extends State<NewDashboard>
     "latin1_swedish_ci",
     "binary"
   ];
-
-  Offset attributeMouseOffset = Offset.zero;
-  OverlayEntry? overlayAttributeMenu;
   List<String> attributeMenuArray = [
     "BINARY",
     "UNSIGNED",
@@ -136,8 +122,6 @@ class _NewDashboardState extends State<NewDashboard>
     "COMPRESSED=zlib"
   ];
 
-  Offset indexMouseOffset = Offset.zero;
-  OverlayEntry? overlayIndexMenu;
   List<String> indexMenuArray = [
     "PRIMARY",
     "UNIQUE",
@@ -146,15 +130,11 @@ class _NewDashboardState extends State<NewDashboard>
     "SPATIAL"
   ];
 
-  Offset virtualityMouseOffset = Offset.zero;
-  OverlayEntry? overlayVirtualityMenu;
   List<String> virtualityMenuArray = ["VIRTUAL", "STORED"];
   List<String> moveColumnTypes = [
     "AFTER",
     "First",
   ];
-  Offset mediaTypeMouseOffset = Offset.zero;
-  OverlayEntry? overlayMediaTypeMenu;
   List<String> mediaTypeMenuArray = [
     "image/jpeg",
     "text/plain",
@@ -162,9 +142,6 @@ class _NewDashboardState extends State<NewDashboard>
     "image/png",
     "text/octetstream"
   ];
-
-  Offset displayTransformationMouseOffset = Offset.zero;
-  OverlayEntry? overlayDisplayTransformationMenu;
   List<String> displayTransformationMenuArray = [
     "image/jpeg",
     "text/plain",
@@ -172,9 +149,6 @@ class _NewDashboardState extends State<NewDashboard>
     "image/png",
     "text/octetstream"
   ];
-
-  Offset inputTransformationMouseOffset = Offset.zero;
-  OverlayEntry? overlayInputTransformationMenu;
   List<String> inputTransformationMenuArray = [
     "image/jpeg",
     "text/plain",
@@ -197,8 +171,6 @@ class _NewDashboardState extends State<NewDashboard>
   void initState() {
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
-    _verticalColumnScrollController.addListener(_onVerticalScroll);
-    _horizontalColumnScrollController.addListener(_onHorizontalScroll);
     tabController =
         TabController(vsync: this, length: getTemplateTabsTitle().length);
   }
@@ -244,255 +216,8 @@ class _NewDashboardState extends State<NewDashboard>
 
   void _handleTabSelection(TabController? tabController) {
     activeIndex.value = tabController!.index;
-    if (overlayTypeMenu != null) {
-      if (overlayTypeMenu!.mounted) {
-        overlayTypeMenu!.remove();
-      }
-    }
-    if (overlayDefaultMenu != null) {
-      if (overlayDefaultMenu!.mounted) {
-        overlayDefaultMenu!.remove();
-      }
-    }
-    if (overlayAttributeMenu != null) {
-      if (overlayAttributeMenu!.mounted) {
-        overlayAttributeMenu!.remove();
-      }
-    }
-    if (overlayIndexMenu != null) {
-      if (overlayIndexMenu!.mounted) {
-        overlayIndexMenu!.remove();
-      }
-    }
-    if (overlayVirtualityMenu != null) {
-      if (overlayVirtualityMenu!.mounted) {
-        overlayVirtualityMenu!.remove();
-      }
-    }
-    if (overlayMediaTypeMenu != null) {
-      if (overlayMediaTypeMenu!.mounted) {
-        overlayMediaTypeMenu!.remove();
-      }
-    }
-    if (overlayDisplayTransformationMenu != null) {
-      if (overlayDisplayTransformationMenu!.mounted) {
-        overlayDisplayTransformationMenu!.remove();
-      }
-    }
-    if (overlayInputTransformationMenu != null) {
-      if (overlayInputTransformationMenu!.mounted) {
-        overlayInputTransformationMenu!.remove();
-      }
-    }
   }
 
-  void _onVerticalScroll() {
-    if (_verticalColumnScrollController.position.userScrollDirection ==
-        ScrollDirection.forward) {
-      if (overlayTypeMenu != null) {
-        if (overlayTypeMenu!.mounted) {
-          overlayTypeMenu!.remove();
-          overlayTypeMenu = null;
-        }
-      }
-      if (overlayDefaultMenu != null) {
-        if (overlayDefaultMenu!.mounted) {
-          overlayDefaultMenu!.remove();
-          overlayDefaultMenu = null;
-        }
-      }
-      if (overlayAttributeMenu != null) {
-        if (overlayAttributeMenu!.mounted) {
-          overlayAttributeMenu!.remove();
-          overlayAttributeMenu = null;
-        }
-      }
-      if (overlayIndexMenu != null) {
-        if (overlayIndexMenu!.mounted) {
-          overlayIndexMenu!.remove();
-          overlayIndexMenu = null;
-        }
-      }
-      if (overlayVirtualityMenu != null) {
-        if (overlayVirtualityMenu!.mounted) {
-          overlayVirtualityMenu!.remove();
-          overlayVirtualityMenu = null;
-        }
-      }
-      if (overlayMediaTypeMenu != null) {
-        if (overlayMediaTypeMenu!.mounted) {
-          overlayMediaTypeMenu!.remove();
-          overlayMediaTypeMenu = null;
-        }
-      }
-      if (overlayDisplayTransformationMenu != null) {
-        if (overlayDisplayTransformationMenu!.mounted) {
-          overlayDisplayTransformationMenu!.remove();
-          overlayDisplayTransformationMenu = null;
-        }
-      }
-      if (overlayInputTransformationMenu != null) {
-        if (overlayInputTransformationMenu!.mounted) {
-          overlayInputTransformationMenu!.remove();
-          overlayInputTransformationMenu = null;
-        }
-      }
-    } else if (_verticalColumnScrollController.position.userScrollDirection ==
-        ScrollDirection.reverse) {
-      if (overlayTypeMenu != null) {
-        if (overlayTypeMenu!.mounted) {
-          overlayTypeMenu!.remove();
-          overlayTypeMenu = null;
-        }
-      }
-      if (overlayDefaultMenu != null) {
-        if (overlayDefaultMenu!.mounted) {
-          overlayDefaultMenu!.remove();
-          overlayDefaultMenu = null;
-        }
-      }
-      if (overlayAttributeMenu != null) {
-        if (overlayAttributeMenu!.mounted) {
-          overlayAttributeMenu!.remove();
-          overlayAttributeMenu = null;
-        }
-      }
-      if (overlayIndexMenu != null) {
-        if (overlayIndexMenu!.mounted) {
-          overlayIndexMenu!.remove();
-          overlayIndexMenu = null;
-        }
-      }
-      if (overlayVirtualityMenu != null) {
-        if (overlayVirtualityMenu!.mounted) {
-          overlayVirtualityMenu!.remove();
-          overlayVirtualityMenu = null;
-        }
-      }
-      if (overlayMediaTypeMenu != null) {
-        if (overlayMediaTypeMenu!.mounted) {
-          overlayMediaTypeMenu!.remove();
-          overlayMediaTypeMenu = null;
-        }
-      }
-      if (overlayDisplayTransformationMenu != null) {
-        if (overlayDisplayTransformationMenu!.mounted) {
-          overlayDisplayTransformationMenu!.remove();
-          overlayDisplayTransformationMenu = null;
-        }
-      }
-      if (overlayInputTransformationMenu != null) {
-        if (overlayInputTransformationMenu!.mounted) {
-          overlayInputTransformationMenu!.remove();
-          overlayInputTransformationMenu = null;
-        }
-      }
-    }
-  }
-
-  void _onHorizontalScroll() {
-    if (_horizontalColumnScrollController.position.userScrollDirection ==
-        ScrollDirection.forward) {
-      if (overlayTypeMenu != null) {
-        if (overlayTypeMenu!.mounted) {
-          overlayTypeMenu!.remove();
-          overlayTypeMenu = null;
-        }
-      }
-      if (overlayDefaultMenu != null) {
-        if (overlayDefaultMenu!.mounted) {
-          overlayDefaultMenu!.remove();
-          overlayDefaultMenu = null;
-        }
-      }
-      if (overlayAttributeMenu != null) {
-        if (overlayAttributeMenu!.mounted) {
-          overlayAttributeMenu!.remove();
-          overlayAttributeMenu = null;
-        }
-      }
-      if (overlayIndexMenu != null) {
-        if (overlayIndexMenu!.mounted) {
-          overlayIndexMenu!.remove();
-          overlayIndexMenu = null;
-        }
-      }
-      if (overlayVirtualityMenu != null) {
-        if (overlayVirtualityMenu!.mounted) {
-          overlayVirtualityMenu!.remove();
-          overlayVirtualityMenu = null;
-        }
-      }
-      if (overlayMediaTypeMenu != null) {
-        if (overlayMediaTypeMenu!.mounted) {
-          overlayMediaTypeMenu!.remove();
-          overlayMediaTypeMenu = null;
-        }
-      }
-      if (overlayDisplayTransformationMenu != null) {
-        if (overlayDisplayTransformationMenu!.mounted) {
-          overlayDisplayTransformationMenu!.remove();
-          overlayDisplayTransformationMenu = null;
-        }
-      }
-      if (overlayInputTransformationMenu != null) {
-        if (overlayInputTransformationMenu!.mounted) {
-          overlayInputTransformationMenu!.remove();
-          overlayInputTransformationMenu = null;
-        }
-      }
-    } else if (_horizontalColumnScrollController.position.userScrollDirection ==
-        ScrollDirection.reverse) {
-      if (overlayTypeMenu != null) {
-        if (overlayTypeMenu!.mounted) {
-          overlayTypeMenu!.remove();
-          overlayTypeMenu = null;
-        }
-      }
-      if (overlayDefaultMenu != null) {
-        if (overlayDefaultMenu!.mounted) {
-          overlayDefaultMenu!.remove();
-          overlayDefaultMenu = null;
-        }
-      }
-      if (overlayAttributeMenu != null) {
-        if (overlayAttributeMenu!.mounted) {
-          overlayAttributeMenu!.remove();
-          overlayAttributeMenu = null;
-        }
-      }
-      if (overlayIndexMenu != null) {
-        if (overlayIndexMenu!.mounted) {
-          overlayIndexMenu!.remove();
-          overlayIndexMenu = null;
-        }
-      }
-      if (overlayVirtualityMenu != null) {
-        if (overlayVirtualityMenu!.mounted) {
-          overlayVirtualityMenu!.remove();
-          overlayVirtualityMenu = null;
-        }
-      }
-      if (overlayMediaTypeMenu != null) {
-        if (overlayMediaTypeMenu!.mounted) {
-          overlayMediaTypeMenu!.remove();
-          overlayMediaTypeMenu = null;
-        }
-      }
-      if (overlayDisplayTransformationMenu != null) {
-        if (overlayDisplayTransformationMenu!.mounted) {
-          overlayDisplayTransformationMenu!.remove();
-          overlayDisplayTransformationMenu = null;
-        }
-      }
-      if (overlayInputTransformationMenu != null) {
-        if (overlayInputTransformationMenu!.mounted) {
-          overlayInputTransformationMenu!.remove();
-          overlayInputTransformationMenu = null;
-        }
-      }
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -540,7 +265,8 @@ class _NewDashboardState extends State<NewDashboard>
                                         );
                                       },
                                     );
-                                  }, onTileTapped:
+                                  },
+                                  onTileTapped:
                                   (type, name, node, isCreatedTable) {
                                 selectionLeftTileType.value = type!;
                                 selectionLeftTileName.value = name!;
@@ -596,46 +322,6 @@ class _NewDashboardState extends State<NewDashboard>
                           return SchemaScreen(
                             onCreateTable: (isCreatedTable) {
                               isCreateTable.value = isCreatedTable;
-                              if (overlayTypeMenu != null) {
-                                if (overlayTypeMenu!.mounted) {
-                                  overlayTypeMenu!.remove();
-                                }
-                              }
-                              if (overlayDefaultMenu != null) {
-                                if (overlayDefaultMenu!.mounted) {
-                                  overlayDefaultMenu!.remove();
-                                }
-                              }
-                              if (overlayAttributeMenu != null) {
-                                if (overlayAttributeMenu!.mounted) {
-                                  overlayAttributeMenu!.remove();
-                                }
-                              }
-                              if (overlayIndexMenu != null) {
-                                if (overlayIndexMenu!.mounted) {
-                                  overlayIndexMenu!.remove();
-                                }
-                              }
-                              if (overlayVirtualityMenu != null) {
-                                if (overlayVirtualityMenu!.mounted) {
-                                  overlayVirtualityMenu!.remove();
-                                }
-                              }
-                              if (overlayMediaTypeMenu != null) {
-                                if (overlayMediaTypeMenu!.mounted) {
-                                  overlayMediaTypeMenu!.remove();
-                                }
-                              }
-                              if (overlayDisplayTransformationMenu != null) {
-                                if (overlayDisplayTransformationMenu!.mounted) {
-                                  overlayDisplayTransformationMenu!.remove();
-                                }
-                              }
-                              if (overlayInputTransformationMenu != null) {
-                                if (overlayInputTransformationMenu!.mounted) {
-                                  overlayInputTransformationMenu!.remove();
-                                }
-                              }
                             },
                             onMaxTapped: (onMax) {
                               _selectionMax.value = onMax!;
@@ -768,10 +454,6 @@ class _NewDashboardState extends State<NewDashboard>
   @override
   void dispose() {
     super.dispose();
-    _verticalColumnScrollController.removeListener(_onVerticalScroll);
-    _verticalColumnScrollController.dispose();
-    _horizontalColumnScrollController.removeListener(_onVerticalScroll);
-    _horizontalColumnScrollController.dispose();
     tabController?.dispose();
   }
 
@@ -820,7 +502,7 @@ class _NewDashboardState extends State<NewDashboard>
                   children: [
                     BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
                       if(state.tableModelClassList.isNotEmpty){
-                        for(int i = 0 ; i < state.tableModelClassList[0].columnModelClass.length; i++){
+                        for(int i = 0 ; i < state.tableModelClassList[state.selectedTableIndex??0].columnModelClass.length; i++){
                           Map<int, GlobalKey> globalKeyMap = {};
                           for(int j = 0; j < 17; j ++){
                             globalKeyMap[j] = GlobalKey();
@@ -834,9 +516,9 @@ class _NewDashboardState extends State<NewDashboard>
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          for (int i = 0; i < state.tableModelClassList[0].columnModelClass.length; i++) ...[
+                          for (int i = 0; i < state.tableModelClassList[state.selectedTableIndex??0].columnModelClass.length; i++) ...[
                             Padding(
-                              padding: EdgeInsets.only(left: 17.0, right: 17.0, top: 17, bottom: i ==state.tableModelClassList[0].columnModelClass.length-1?17:2),
+                              padding: EdgeInsets.only(left: 17.0, right: 17.0, top: 17, bottom: i ==state.tableModelClassList[state.selectedTableIndex??0].columnModelClass.length-1?17:2),
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -855,7 +537,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       const SizedBox(height: 9),
                                       RInputText(
                                         labelText: '',
-                                        controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[0].columnModelClass[i].columnName.length)),
+                                        controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnName.length)),
                                         maxLines: 1,
                                         isEndContainerShow: true,
                                         height: 40,
@@ -884,7 +566,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         onEditingComplete: () {},
                                         onValued: (val) {},
                                         onChange: (String value) async {
-                                          ColumnModelClass newClass = state.tableModelClassList[0].columnModelClass[i].copyWith(columnName: value);
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].copyWith(columnName: value);
                                           BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                                         },
                                       ),
@@ -925,7 +607,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnType: typeMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -949,7 +631,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (typeMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnType)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnType)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -987,7 +669,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             key: globalKeyList[i][1],
                                             readOnly: true,
                                             maxLines: 100,
-                                            controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnType),
+                                            controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnType),
                                             labelText: '',
                                             isEndContainerShow: true,
                                             height: 40,
@@ -1012,21 +694,16 @@ class _NewDashboardState extends State<NewDashboard>
                                             inputTextSuffixShow: false,
                                             suffixIcon: Padding(
                                               padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                              child: MouseRegion(
-                                                onHover: (event) {
-                                                  typeMouseOffset = event.position;
-                                                },
-                                                child: InkWell(
-                                                  onTap:(){
+                                              child: InkWell(
+                                                onTap:(){
 
-                                                  },
-                                                  child: RSVGIcon(
-                                                    imageName: "arrow_down",
-                                                    imagePath: "svg",
-                                                    height: 16.0,
-                                                    width: 16.0,
-                                                    color: Theme.of(context).colorScheme.onPrimary,
-                                                  ),
+                                                },
+                                                child: RSVGIcon(
+                                                  imageName: "arrow_down",
+                                                  imagePath: "svg",
+                                                  height: 16.0,
+                                                  width: 16.0,
+                                                  color: Theme.of(context).colorScheme.onPrimary,
                                                 ),
                                               ),
                                             ),
@@ -1073,7 +750,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       RInputText(
                                         labelText: '',
                                         maxLines: 1,
-                                        controller:TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnLength)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[0].columnModelClass[i].columnLength.length)),
+                                        controller:TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnLength)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnLength.length)),
                                         isEndContainerShow: true,
                                         height: 40,
                                         width: 120,
@@ -1098,7 +775,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         onEditingComplete: () {},
                                         onValued: (val) {},
                                         onChange: (String value) async {
-                                          ColumnModelClass newClass = state.tableModelClassList[0].columnModelClass[i].copyWith(columnLength: value);
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].copyWith(columnLength: value);
                                           BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                                         },
                                       )
@@ -1140,7 +817,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnDefault: defaultMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -1164,7 +841,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                          (defaultMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnDefault)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnDefault)?
                                                          Container(
                                                            height: 12.0,
                                                            width: 12.0,
@@ -1203,10 +880,10 @@ class _NewDashboardState extends State<NewDashboard>
                                             readOnly: true,
                                             maxLines: 100,
                                             controller: TextEditingController(
-                                              text: state.tableModelClassList[0].columnModelClass[i].columnDefault,
+                                              text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnDefault,
                                             )..selection = TextSelection.fromPosition(
                                               TextPosition(
-                                                offset: state.tableModelClassList[0].columnModelClass[i].columnDefault.length,
+                                                offset: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnDefault.length,
                                               ),
                                             ),
                                             labelText: '',
@@ -1232,19 +909,14 @@ class _NewDashboardState extends State<NewDashboard>
                                             inputTextSuffixShow: false,
                                             suffixIcon: Padding(
                                               padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                              child: MouseRegion(
-                                                onHover: (event) {
-                                                  defaultMouseOffset = event.position;
-                                                },
-                                                child: InkWell(
-                                                  onTap: () {},
-                                                  child: RSVGIcon(
-                                                    imageName: "arrow_down",
-                                                    imagePath: "svg",
-                                                    height: 16.0,
-                                                    width: 16.0,
-                                                    color: Theme.of(context).colorScheme.onPrimary,
-                                                  ),
+                                              child: InkWell(
+                                                onTap: () {},
+                                                child: RSVGIcon(
+                                                  imageName: "arrow_down",
+                                                  imagePath: "svg",
+                                                  height: 16.0,
+                                                  width: 16.0,
+                                                  color: Theme.of(context).colorScheme.onPrimary,
                                                 ),
                                               ),
                                             ),
@@ -1281,7 +953,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnCollation: collationTypes[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -1305,7 +977,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (collationTypes[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnCollation)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnCollation)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -1342,7 +1014,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             child: RInputText(
                                               readOnly: true,
                                               maxLines: 100,
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnCollation),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnCollation),
                                               labelText: '',
                                               isEndContainerShow: true,
                                               height: 40,
@@ -1413,7 +1085,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnAttributes: attributeMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -1437,7 +1109,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (attributeMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnAttributes)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnAttributes)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -1475,7 +1147,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               readOnly: true,
                                               maxLines: 100,
                                               labelText: '',
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnAttributes),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnAttributes),
                                               isEndContainerShow: true,
                                               height: 40,
                                               width: 120,
@@ -1499,21 +1171,14 @@ class _NewDashboardState extends State<NewDashboard>
                                               inputTextSuffixShow: false,
                                               suffixIcon: Padding(
                                                 padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                                child: MouseRegion(
-                                                  onHover: (event) {
-                                                    attributeMouseOffset = event.position;
-                                                  },
-                                                  child: InkWell(
-                                                    onTap:(){
-                                                      //showAttributeMenuOverlay(attributeMouseOffset, attributeMenuArray, attributeController);
-                                                    },
-                                                    child: RSVGIcon(
-                                                      imageName: "arrow_down",
-                                                      imagePath: "svg",
-                                                      height: 16.0,
-                                                      width: 16.0,
-                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                    ),
+                                                child: InkWell(
+                                                  onTap:(){},
+                                                  child: RSVGIcon(
+                                                    imageName: "arrow_down",
+                                                    imagePath: "svg",
+                                                    height: 16.0,
+                                                    width: 16.0,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
                                                   ),
                                                 ),
                                               ),
@@ -1550,9 +1215,9 @@ class _NewDashboardState extends State<NewDashboard>
                                         child: BlocBuilder<HomeBloc,HomeState>(
                                             builder: (context,state) {
                                               return RCheckBox(
-                                                value: state.tableModelClassList[0].columnModelClass[i].columnNull, //  aiController.text.toLowerCase() == 'true',
+                                                value: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnNull, //  aiController.text.toLowerCase() == 'true',
                                                 onChanged: (value) {
-                                                  ColumnModelClass newClass = state.tableModelClassList[0].columnModelClass[i].copyWith(columnNull: value);
+                                                  ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].copyWith(columnNull: value);
                                                   BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                                                 },
                                                 width: 20,
@@ -1592,7 +1257,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnIndex: indexMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -1616,7 +1281,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (indexMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnIndex)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnIndex)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -1654,7 +1319,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               readOnly: true,
                                               maxLines: 100,
                                               labelText: '',
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnIndex),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnIndex),
                                               isEndContainerShow: true,
                                               height: 40,
                                               width: 120,
@@ -1678,21 +1343,14 @@ class _NewDashboardState extends State<NewDashboard>
                                               inputTextSuffixShow: false,
                                               suffixIcon: Padding(
                                                 padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                                child: MouseRegion(
-                                                  onHover: (event) {
-                                                    indexMouseOffset = event.position;
-                                                  },
-                                                  child: InkWell(
-                                                    onTap:(){
-                                                      //showIndexMenuOverlay(indexMouseOffset, indexMenuArray, indexController);
-                                                    },
-                                                    child: RSVGIcon(
-                                                      imageName: "arrow_down",
-                                                      imagePath: "svg",
-                                                      height: 16.0,
-                                                      width: 16.0,
-                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                    ),
+                                                child: InkWell(
+                                                  onTap:(){},
+                                                  child: RSVGIcon(
+                                                    imageName: "arrow_down",
+                                                    imagePath: "svg",
+                                                    height: 16.0,
+                                                    width: 16.0,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
                                                   ),
                                                 ),
                                               ),
@@ -1729,9 +1387,9 @@ class _NewDashboardState extends State<NewDashboard>
                                         child: BlocBuilder<HomeBloc,HomeState>(
                                           builder: (context,state) {
                                             return RCheckBox(
-                                              value: state.tableModelClassList[0].columnModelClass[i].columnAI, //  aiController.text.toLowerCase() == 'true',
+                                              value: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnAI, //  aiController.text.toLowerCase() == 'true',
                                               onChanged: (value) {
-                                                ColumnModelClass newClass = state.tableModelClassList[0].columnModelClass[i].copyWith(columnAI: value);
+                                                ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].copyWith(columnAI: value);
                                                 BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                                               },
                                               width: 20,
@@ -1761,7 +1419,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       const SizedBox(height: 9),
                                       RInputText(
                                         labelText: '',
-                                        controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnComment)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[0].columnModelClass[i].columnComment.length)),
+                                        controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnComment)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnComment.length)),
                                         maxLines: 1,
                                         isEndContainerShow: true,
                                         height: 40,
@@ -1787,7 +1445,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         onEditingComplete: () {},
                                         onValued: (val) {},
                                         onChange: (String value) async {
-                                          ColumnModelClass newClass = state.tableModelClassList[0].columnModelClass[i].copyWith(columnComment: value);
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].copyWith(columnComment: value);
                                           BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                                         },
                                       )
@@ -1818,7 +1476,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnVirtuality: virtualityMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -1842,7 +1500,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (virtualityMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnVirtuality)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnVirtuality)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -1880,7 +1538,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               readOnly: true,
                                               maxLines: 100,
                                               labelText: '',
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnVirtuality),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnVirtuality),
                                               isEndContainerShow: true,
                                               height: 40,
                                               width: 120,
@@ -1904,21 +1562,14 @@ class _NewDashboardState extends State<NewDashboard>
                                               inputTextSuffixShow: false,
                                               suffixIcon: Padding(
                                                 padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                                child: MouseRegion(
-                                                  onHover: (event) {
-                                                    virtualityMouseOffset = event.position;
-                                                  },
-                                                  child: InkWell(
-                                                    onTap:(){
-                                                      //showVirtualityMenuOverlay(virtualityMouseOffset, virtualityMenuArray, virtualityController);
-                                                    },
-                                                    child: RSVGIcon(
-                                                      imageName: "arrow_down",
-                                                      imagePath: "svg",
-                                                      height: 16.0,
-                                                      width: 16.0,
-                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                    ),
+                                                child: InkWell(
+                                                  onTap:(){},
+                                                  child: RSVGIcon(
+                                                    imageName: "arrow_down",
+                                                    imagePath: "svg",
+                                                    height: 16.0,
+                                                    width: 16.0,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
                                                   ),
                                                 ),
                                               ),
@@ -1957,7 +1608,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnMoveType: moveColumnTypes[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -1981,7 +1632,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (moveColumnTypes[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnMoveType)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnMoveType)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -2019,7 +1670,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               readOnly: true,
                                               maxLines: 100,
                                               labelText: '',
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnMoveType),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnMoveType),
                                               isEndContainerShow: true,
                                               height: 40,
                                               width: 120,
@@ -2089,7 +1740,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnMediaType: mediaTypeMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -2113,7 +1764,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (mediaTypeMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnMediaType)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnMediaType)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -2151,7 +1802,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               readOnly: true,
                                               maxLines: 100,
                                               labelText: '',
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnMediaType),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnMediaType),
                                               isEndContainerShow: true,
                                               height: 40,
                                               width: 120,
@@ -2175,21 +1826,14 @@ class _NewDashboardState extends State<NewDashboard>
                                               inputTextSuffixShow: false,
                                               suffixIcon: Padding(
                                                 padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                                child: MouseRegion(
-                                                  onHover: (event) {
-                                                    mediaTypeMouseOffset = event.position;
-                                                  },
-                                                  child: InkWell(
-                                                    onTap:(){
-                                                      //showMediaTypeMenuOverlay(mediaTypeMouseOffset, mediaTypeMenuArray, moveMediaTypeController);
-                                                    },
-                                                    child: RSVGIcon(
-                                                      imageName: "arrow_down",
-                                                      imagePath: "svg",
-                                                      height: 16.0,
-                                                      width: 16.0,
-                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                    ),
+                                                child: InkWell(
+                                                  onTap:(){},
+                                                  child: RSVGIcon(
+                                                    imageName: "arrow_down",
+                                                    imagePath: "svg",
+                                                    height: 16.0,
+                                                    width: 16.0,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
                                                   ),
                                                 ),
                                               ),
@@ -2228,7 +1872,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnDisplayTransformation: displayTransformationMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -2252,7 +1896,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (displayTransformationMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnDisplayTransformation)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnDisplayTransformation)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -2290,7 +1934,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               readOnly: true,
                                               maxLines: 100,
                                               labelText: '',
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnDisplayTransformation),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnDisplayTransformation),
                                               isEndContainerShow: true,
                                               height: 40,
                                               width: 213,
@@ -2366,7 +2010,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       const SizedBox(height: 9),
                                       RInputText(
                                         labelText: '',
-                                        controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnDisplayTransformationOption)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[0].columnModelClass[i].columnDisplayTransformationOption.length)),
+                                        controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnDisplayTransformationOption)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnDisplayTransformationOption.length)),
                                         maxLines: 1,
                                         isEndContainerShow: true,
                                         height: 40,
@@ -2392,7 +2036,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         onEditingComplete: () {},
                                         onValued: (val) {},
                                         onChange: (String value) async {
-                                          ColumnModelClass newClass = state.tableModelClassList[0].columnModelClass[i].copyWith(columnDisplayTransformationOption: value);
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].copyWith(columnDisplayTransformationOption: value);
                                           BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                                         },
                                       )
@@ -2423,7 +2067,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         offset: Offset(0.0, 45),
                                         padding: EdgeInsets.zero, // Remove default button padding
                                         onSelected: (int selectedIndex) {
-                                          ColumnModelClass newClass = state.tableModelClassList[0]
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
                                               .columnModelClass[i]
                                               .copyWith(columnInputTransformation: inputTransformationMenuArray[selectedIndex]);
                                           homeBloc.add(UpdateTableColumn(newClass));
@@ -2447,7 +2091,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     child: Row(
                                                       children: [
                                                         (inputTransformationMenuArray[index] ==
-                                                            state.tableModelClassList[0].columnModelClass[i].columnInputTransformation)?
+                                                            state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnInputTransformation)?
                                                         Container(
                                                           height: 12.0,
                                                           width: 12.0,
@@ -2485,7 +2129,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               readOnly: true,
                                               maxLines: 100,
                                               labelText: '',
-                                              controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnInputTransformation),
+                                              controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnInputTransformation),
                                               isEndContainerShow: true,
                                               height: 40,
                                               width: 135,
@@ -2561,7 +2205,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       const SizedBox(height: 9),
                                       RInputText(
                                         labelText: '',
-                                        controller: TextEditingController(text: state.tableModelClassList[0].columnModelClass[i].columnInputTransformationOption)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[0].columnModelClass[i].columnInputTransformationOption.length)),
+                                        controller: TextEditingController(text: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnInputTransformationOption)..selection = TextSelection.fromPosition(TextPosition(offset: state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].columnInputTransformationOption.length)),
                                         maxLines: 1,
                                         isEndContainerShow: true,
                                         height: 40,
@@ -2587,7 +2231,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         onEditingComplete: () {},
                                         onValued: (val) {},
                                         onChange: (String value) async {
-                                          ColumnModelClass newClass = state.tableModelClassList[0].columnModelClass[i].copyWith(columnInputTransformationOption: value);
+                                          ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0].columnModelClass[i].copyWith(columnInputTransformationOption: value);
                                           BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                                         },
                                       )
