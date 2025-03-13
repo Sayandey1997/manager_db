@@ -43,6 +43,7 @@ class RContainerButton extends StatefulWidget {
     this.svgIconLeft,
     this.svgIconRight,
     this.textStyle,
+    this.decoration
   });
 
   final String text;
@@ -72,6 +73,7 @@ class RContainerButton extends StatefulWidget {
   final EdgeInsetsGeometry? outerPadding;
   final EdgeInsetsGeometry? innerPadding;
   final EdgeInsetsGeometry? margin;
+  final BoxDecoration? decoration;
 
   final Alignment alignment;
   bool isHover;
@@ -101,7 +103,7 @@ class _RContainerButtonState extends State<RContainerButton> {
         width: widget.isExpanded ? double.infinity : widget.width,
         margin: widget.margin,
         padding: widget.outerPadding,
-        decoration: BoxDecoration(
+        decoration: widget.decoration ?? BoxDecoration(
           color: widget.bgColor,
           borderRadius: BorderRadius.circular(widget.borderRadius),
           border: Border.all(

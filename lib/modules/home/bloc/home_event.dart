@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
 import 'package:sql_manager/modules/home/model/hover_arrow_model.dart';
@@ -6,6 +7,7 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_model_class.dart';
 
 
 class HomeEvent extends Equatable {
@@ -14,10 +16,9 @@ class HomeEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class GetDatabaseEvent extends HomeEvent {}
 
 class SelectTableEvent extends HomeEvent {
-  final DatabaseModel? selectedSchemaTableModel;
+  final TableModelClass? selectedSchemaTableModel;
   SelectTableEvent({this.selectedSchemaTableModel});
 
   @override
@@ -31,6 +32,20 @@ class ToggleExpansionEvent extends HomeEvent {
   @override
   List<Object?> get props => [nodeId];
 }
+class HoverNodeEvent extends HomeEvent {
+  final int nodeId;
+  final bool isEntering;
+  HoverNodeEvent(this.nodeId, this.isEntering);
+  @override
+  List<Object?> get props => [nodeId, isEntering];
+}
+class HoverTableEvent extends HomeEvent {
+  final int tableId;
+  final bool isEntering;
+  HoverTableEvent(this.tableId, this.isEntering);
+  @override
+  List<Object?> get props => [tableId, isEntering];
+}
 
 class SelectColumnEvent extends HomeEvent{
   final int? selectedRowId;
@@ -41,10 +56,11 @@ class SelectColumnEvent extends HomeEvent{
 
 class SelectBothColumnAndTable extends HomeEvent{
   final int? selectedRowId;
-  final DatabaseModel? selectedSchemaTableModel;
-  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel);
+  final int? selectedTableIndex;
+  final TableModelClass? selectedSchemaTableModel;
+  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel, this.selectedTableIndex);
   @override
-  List<Object?> get props => [selectedRowId,selectedSchemaTableModel];
+  List<Object?> get props => [selectedRowId,selectedSchemaTableModel,selectedTableIndex];
 }
 
 class HoverArrow extends HomeEvent{
@@ -87,7 +103,12 @@ class UpdateRelationEvent extends HomeEvent{
   List<Object?> get props => [relationIndex,relation,type];
 }
 
-
+class DotPanStartNotifierEvent extends HomeEvent{
+  final  List<DotPanEndModel?>? dotPanStartNotifierList;
+  DotPanStartNotifierEvent(this.dotPanStartNotifierList);
+  @override
+  List<Object?> get props => [dotPanStartNotifierList];
+}
 class DotPanEndNotifierEvent extends HomeEvent{
   final  List<DotPanEndModel?>? dotPanEndNotifierList;
   DotPanEndNotifierEvent(this.dotPanEndNotifierList);
@@ -108,6 +129,51 @@ class SelectionPullingArrow extends HomeEvent{
   @override
   List<Object?> get props => [selectionArrowPullModel];
 }
+
+class UpdateScalableEvent extends HomeEvent{
+  final bool? isScalable;
+  UpdateScalableEvent({this.isScalable});
+  @override
+  List<Object?> get props => [isScalable];
+}
+
+class CreateNewTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  CreateNewTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+
+class UpdateTableColumn extends HomeEvent{
+  final ColumnModelClass columnModelClass;
+  UpdateTableColumn(this.columnModelClass);
+  @override
+  List<Object?> get props => [columnModelClass];
+}
+
+class UpdateTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  UpdateTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+class RemoveTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  RemoveTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+class RemoveTableColumn extends HomeEvent {
+  final String columnId;
+  RemoveTableColumn(this.columnId);
+
+  @override
+  List<Object?> get props => [columnId];
+}
+
 
 
 

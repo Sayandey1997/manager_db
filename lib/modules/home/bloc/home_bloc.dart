@@ -10,9 +10,10 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc() : super(const HomeState(isFetchingData: false)) {
-    on<GetDatabaseEvent>(_getDatabaseData);
     on<SelectTableEvent>(_onSelect);
     on<ToggleExpansionEvent>(_onExpandedTile);
+    on<HoverNodeEvent>(_onHoverTile);
+    on<HoverTableEvent>(_onHoverTable);
     on<SelectColumnEvent>(_onRowSelect);
     on<SelectBothColumnAndTable>(_onRowTableSelect);
     on<HoverArrow>(_onArrowHover);
@@ -20,198 +21,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<PathRelation>(_onPathRelation);
     on<NodeTapModelWithRelationPathEvent>(_onNodeTapModelWithRelationPath);
     on<UpdateRelationEvent>(_onUpdateTapRelation);
+    on<DotPanStartNotifierEvent>(_onDotPanStartNotifier);
     on<DotPanEndNotifierEvent>(_onDotPanEndNotifier);
     on<SelectionTapArrow>(_onArrowTapSelect);
     on<SelectionPullingArrow>(_onArrowPullSelect);
+    on<UpdateScalableEvent>(_onScalableUpdate);
+
+
+    on<CreateNewTable>(_onCreateNewTable);
+    on<UpdateTableColumn>(_onUpdateColumn);
+    on<RemoveTable>(_onRemoveTable);
+    on<RemoveTableColumn>(_onRemoveColumn);
+    on<UpdateTable>(_onUpdateTable);
   }
 
-  FutureOr<void> _getDatabaseData(GetDatabaseEvent event, Emitter<HomeState> emit) {
-    try {
-      emit(state.copyWith(isFetchingData: true));
-      const String jsonData = '''
-        [
-                      {
-                        "name": "addressen",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#673BB7",
-                        "id": 1,
-                        "json": [
-                           {
-                                "name": "Id",
-                                "icon": "column_id_icon",
-                                "type": "field",
-                                "id": 2,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "name",
-                                "icon": "",
-                                "type": "field",
-                                "id": 3,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "value",
-                                "icon": "",
-                                "type": "field",
-                                "id": 4,
-                                "json": [],
-                                "indexes":[]
-                              }
-                        ],
-                        "indexes": [
-                           {
-                                "name": "Id",
-                                "icon": "column_id_icon",
-                                "type": "index",
-                                "id": 18,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "name",
-                                "icon": "",
-                                "type": "index",
-                                "id": 19,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "value",
-                                "icon": "",
-                                "type": "index",
-                                "id": 20,
-                                "json": [],
-                                "indexes":[]
-                              }
-                        ]
-                      },
-                      {
-                        "name": "airpots",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#673BB7",
-                        "id": 5,
-                        "json": [
-                           {
-                                "name": "Id",
-                                "icon": "column_id_icon",
-                                "type": "field",
-                                "id": 6,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "name",
-                                "icon": "",
-                                "type": "field",
-                                "id": 7,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "value",
-                                "icon": "",
-                                "type": "field",
-                                "id": 8,
-                                "json": [],
-                                "indexes":[]
-                              }
-                        ],
-                        "indexes":[]
-                      },
-                      {
-                        "name": "test",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#673BB7",
-                        "id": 9,
-                        "json": [
-                           {
-                                "name": "Id",
-                                "icon": "column_id_icon",
-                                "type": "field",
-                                "id": 10,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "name",
-                                "icon": "",
-                                "type": "field",
-                                "id": 11,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "value",
-                                "icon": "",
-                                "type": "field",
-                                "id": 12,
-                                "json": [],
-                                "indexes":[]
-                              }
-                        ],
-                        "indexes":[]
-                      },
-                      {
-                        "name": "tableTest",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#673BB7",
-                        "id": 13,
-                        "json": [
-                           {
-                                "name": "Id",
-                                "icon": "column_id_icon",
-                                "type": "field",
-                                "id": 14,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "name",
-                                "icon": "",
-                                "type": "field",
-                                "id": 15,
-                                "json": [],
-                                "indexes":[]
-                              },
-                              {
-                                "name": "value",
-                                "icon": "",
-                                "type": "field",
-                                "id": 16,
-                                "json": [],
-                                "indexes":[]
-                              }
-                        ],
-                        "indexes":[]
-                      },
-                      {
-                        "name": "tableTest",
-                        "icon": "tablename_icon",
-                        "type": "table_name",
-                        "bg_color":"#673BB7",
-                        "id": 17,
-                        "json": [],
-                        "indexes":[]
-                      }
-                      
-                      
-        ]
-        ''';
-
-      List<dynamic> parsedJson = jsonDecode(jsonData);
-      List<DatabaseModel> databaseModel = parsedJson.map((item) => DatabaseModel.fromJson(item)).toList();
-      emit(state.copyWith(isFetchingData: false, databaseModel: databaseModel));
-    } catch (e) {
-      emit(state.copyWith(isFetchingData: false, errorMessage: e.toString()));
-    }
-  }
 
   FutureOr<void> _onSelect(SelectTableEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(selectedSchemaTableModel: event.selectedSchemaTableModel));
@@ -223,13 +46,26 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     emit(state.copyWith(expandedNodes: updatedExpansionState));
   }
+  FutureOr<void> _onHoverTile(HoverNodeEvent event, Emitter<HomeState> emit) {
+    final updatedHoverState = Map<int, bool>.from(state.hoverNodes);
+    updatedHoverState[event.nodeId] = event.isEntering; /*!(updatedHoverState[event.nodeId] ?? false);*/
+
+    emit(state.copyWith(hoverNodes: updatedHoverState));
+  }
+  FutureOr<void> _onHoverTable(HoverTableEvent event, Emitter<HomeState> emit) {
+    print("event.tableId ${event.tableId}${event.isEntering}");
+    final updatedHoverState = Map<int, bool>.from(state.tableHoverNodes);
+    updatedHoverState[event.tableId] = event.isEntering; /*!(updatedHoverState[event.nodeId] ?? false);*/
+    emit(state.copyWith(tableHoverNodes: updatedHoverState));
+  }
+
 
   FutureOr<void> _onRowSelect(SelectColumnEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(selectedRowId: event.selectedRowId));
   }
 
   FutureOr<void> _onRowTableSelect(SelectBothColumnAndTable event, Emitter<HomeState> emit) {
-    emit(state.copyWith(selectedRowId: event.selectedRowId, selectedSchemaTableModel: event.selectedSchemaTableModel));
+    emit(state.copyWith(selectedRowId: event.selectedRowId, selectedSchemaTableModel: event.selectedSchemaTableModel, selectedTableIndex: event.selectedTableIndex));
   }
 
   FutureOr<void> _onArrowHover(HoverArrow event, Emitter<HomeState> emit) {
@@ -303,6 +139,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onDotPanEndNotifier(DotPanEndNotifierEvent event, Emitter<HomeState> emit) async{
     emit(state.copyWith(dotPanEndNotifierState: event.dotPanEndNotifierList));
   }
+  FutureOr<void> _onDotPanStartNotifier(DotPanStartNotifierEvent event, Emitter<HomeState> emit) async{
+    emit(state.copyWith(dotPanStartNotifierState: event.dotPanStartNotifierList));
+  }
+
 
 
   FutureOr<void> _onArrowTapSelect(SelectionTapArrow event, Emitter<HomeState> emit) {
@@ -312,5 +152,68 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onArrowPullSelect(SelectionPullingArrow event, Emitter<HomeState> emit) {
     emit(state.copyWith(selectionArrowPullModel: event.selectionArrowPullModel));
 
+  }
+
+  FutureOr<void> _onScalableUpdate(UpdateScalableEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(isScalable: event.isScalable));
+  }
+
+
+
+
+
+  FutureOr<void> _onCreateNewTable(CreateNewTable event, Emitter<HomeState> emit) {
+    final newList = [...state.tableModelClassList, event.tableModelClass];
+    emit(state.copyWith(tableModelClassList: []));
+    emit(state.copyWith(tableModelClassList: newList));
+  }
+
+  FutureOr<void> _onUpdateColumn(UpdateTableColumn event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+
+    for (int i = 0; i < tempList.length; i++) {
+      for (int j = 0; j < tempList[i].columnModelClass.length; j++) {
+        if(tempList[i].columnModelClass[j].columnId==event.columnModelClass.columnId){
+          tempList[i].columnModelClass[j] = event.columnModelClass;
+          break;
+        }
+      }
+    }
+    emit(state.copyWith(tableModelClassList: []));
+    emit(state.copyWith(tableModelClassList: [...tempList]));
+  }
+
+  FutureOr<void> _onRemoveTable(RemoveTable event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+    int index = tempList.indexWhere((element) => element.tableId == event.tableModelClass.tableId);
+    if(index != -1){
+      tempList.removeAt(index);
+      emit(state.copyWith(tableModelClassList: [...tempList]));
+    }
+  }
+  FutureOr<void> _onRemoveColumn(RemoveTableColumn event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+
+    for (int i = 0; i < tempList.length; i++) {
+      var index = tempList[i].columnModelClass.indexWhere((element) => element.columnId == event.columnId);
+      if(index != -1){
+        tempList[i].columnModelClass.removeAt(index);
+        break;
+      }
+    }
+    emit(state.copyWith(tableModelClassList: []));
+    emit(state.copyWith(tableModelClassList: [...tempList]));
+  }
+
+
+  FutureOr<void> _onUpdateTable(UpdateTable event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableModelClassList];
+    for (int i = 0; i < tempList.length; i++) {
+      if(tempList[i].tableId==event.tableModelClass.tableId){
+        tempList[i] = event.tableModelClass;
+        break;
+      }
+    }
+    emit(state.copyWith(tableModelClassList: [...tempList]));
   }
 }

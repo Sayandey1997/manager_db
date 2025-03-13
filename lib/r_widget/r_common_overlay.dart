@@ -11,6 +11,7 @@ class CommonOverlay {
     required Widget content,
     BoxDecoration? decoration,
     VoidCallback? onClose,
+    bool? crossVisible = true
   }) {
     late OverlayEntry overlayEntry;
     overlayEntry = OverlayEntry(
@@ -28,11 +29,13 @@ class CommonOverlay {
               ),
               child: Column(
                 children: [
+                  SizedBox(width: 8.0),
                   // Close button
+                  crossVisible! == true?
                   Align(
                     alignment: Alignment.topRight,
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.only(left:8.0,right: 8.0,top:8.0),
                       child: GestureDetector(
                         onTap: () {
                           if (onClose != null) onClose();
@@ -40,7 +43,7 @@ class CommonOverlay {
                         child: Icon(Icons.close, color: Colors.white, size: 16),
                       ),
                     ),
-                  ),
+                  ):Container(),
                   // Dynamic Content
                   Container(
                     constraints: BoxConstraints(

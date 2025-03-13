@@ -10,6 +10,8 @@ import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/hover_dot_model.dart';
+import 'package:sql_manager/modules/home/model/table_model_class.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
 
@@ -19,18 +21,16 @@ Offset endLeftDotPosition = Offset.zero;
 Offset endRightDotPosition = Offset.zero;
 
 class SchemaCommonColumn extends StatefulWidget {
-  final DatabaseModel? selectionSchemaTable;
+  final TableModelClass? selectionSchemaTable;
   final int schemaIndex;
-  final List<DatabaseModel>? allTable;
+  final List<TableModelClass>? allTable;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanUpdate;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onDotPanEnd;
-  final Function(String type, int index, Offset dotPosition)? onPanStart;
-  final Function(String type, int index, Offset dotPosition)? onPanEnd;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onNodeTap;
 
-  const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate, this.onPanStart,
-    this.onPanEnd, required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart, required this.allTable});
+  const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate,
+    required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart, required this.allTable});
 
 
   @override
@@ -55,14 +55,17 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
         builder: (context,state) {
           bool isSelected = state.selectedSchemaTableModel != null &&
               widget.selectionSchemaTable != null &&
-              state.selectedSchemaTableModel!.id == widget.selectionSchemaTable!.id;
+              state.selectedSchemaTableModel!.tableId == widget.selectionSchemaTable!.tableId;
 
           return InkWell(
+            splashColor: ColorConstants.transparent,
+            highlightColor: ColorConstants.transparent,
+            hoverColor: ColorConstants.transparent,
             onTap: (){
               for(int i=0; i<widget.allTable!.length; i++){
-                if(widget.allTable![i].json!=null){
-                  for(int j=0; j<widget.allTable![i].json!.length; j++){
-                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, widget.allTable![i]));
+                if(widget.allTable![i].columnModelClass!=null){
+                  for(int j=0; j<widget.allTable![i].columnModelClass.length; j++){
+                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, widget.allTable![i],i));
                   }
                 }
               }
@@ -75,7 +78,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                   child: Container(
                     width: 196,
                     decoration: BoxDecoration(
-                      color: ColorConstants.black31,
+                      color: Theme.of(context).colorScheme.primary,
                       border: isSelected
                           ?
                       Border.all(
@@ -142,7 +145,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 10.0, right: 10.0, top:6.0,bottom: 6.0),
                                     child: RText(
-                                      text: "${widget.selectionSchemaTable!.name}",
+                                      text: widget.selectionSchemaTable!.tableName,
                                       style: TextStyleTypography.typoNormalStyle16.copyWith(
                                         color: ColorConstants.white15, // Custom text color
                                         fontWeight: FontWeight.w500,
@@ -159,11 +162,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                               width: 202,
                               child: ListView.builder(
                                 shrinkWrap: true, // Only takes up as much space as necessary
-                                itemCount: widget.selectionSchemaTable!.json!.length,
+                                itemCount: widget.selectionSchemaTable!.columnModelClass.length,
                                 itemBuilder: (context, index) {
-                                  final item = widget.selectionSchemaTable!.json![index];
-                                  if (item.name == "") return SizedBox();
-
                                   return Container(
                                     height: 36,
                                     child: Row(
@@ -190,7 +190,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                             child: Row(
                                               children: [
                                                 RSVGIcon(
-                                                  imageName: "${widget.selectionSchemaTable!.json![index].icon}",
+                                                  imageName: "",
                                                   imagePath: "svg",
                                                   height: 24.0,
                                                   width: 24.0,
@@ -201,7 +201,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                   child: Padding(
                                                     padding: const EdgeInsets.only(bottom: 2.0),
                                                     child: RText(
-                                                      text: "${widget.selectionSchemaTable!.json![index].name}",
+                                                      text: widget.selectionSchemaTable!.columnModelClass[index].columnName,
                                                       style: TextStyleTypography.typoNormalStyle12.copyWith(
                                                         color: ColorConstants.white15, // Custom text color
                                                         fontWeight: FontWeight.w500,
@@ -232,99 +232,6 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                 },
                               ),
                             ),
-                            widget.selectionSchemaTable!.indexes!.length>1?
-                            Padding(
-                              padding: const EdgeInsets.only(left: 11.0, bottom: 8.0),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color:ColorConstants.black,
-                                  borderRadius: BorderRadius.circular(4),
-                                  border: Border.all(
-                                    color: ColorConstants.black32,  // Border color
-                                    width: .5,          // Border width
-                                  ),
-                                ),
-                                width: 180,
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: const EdgeInsets.only(left:8.0, right: 8.0),
-                                      child: RText(
-                                        text: "Indexes",
-                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          color: ColorConstants.white,
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.only(left:8.0, right: 8.0, bottom: 8.0),
-                                      child: ListView.builder(
-                                        shrinkWrap: true, // Only takes up as much space as necessary
-                                        itemCount: widget.selectionSchemaTable!.indexes!.length,
-                                        itemBuilder: (context, index) {
-                                          final item = widget.selectionSchemaTable!.indexes![index];
-                                          if (item.name == "") return SizedBox();
-                                          return Padding(
-                                            padding: const EdgeInsets.only(top:8.0),
-                                            child: Container(
-                                              height: 36,
-                                              decoration: BoxDecoration(
-                                                color: ColorConstants.transparent,
-                                                borderRadius: BorderRadius.circular(4),
-                                                border: Border.all(
-                                                  color: ColorConstants.white18,  // Border color
-                                                  width: .5,          // Border width
-                                                ),
-                                              ),
-                                              child: Row(
-                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                crossAxisAlignment: CrossAxisAlignment.center,
-                                                children: [
-                                                  SizedBox(width: 5,),
-                                                  Expanded(
-                                                    child:  Row(
-                                                      children: [
-                                                        RSVGIcon(
-                                                          imageName: "${widget.selectionSchemaTable!.indexes![index].icon}",
-                                                          imagePath: "svg",
-                                                          height: 24.0,
-                                                          width: 24.0,
-                                                          color: ColorConstants.white13, // Custom icon color
-                                                        ),
-                                                        SizedBox(width: 10,),
-                                                        Expanded(
-                                                          child: Padding(
-                                                            padding: const EdgeInsets.only(bottom: 2.0),
-                                                            child: RText(
-                                                              text: "${widget.selectionSchemaTable!.indexes![index].name}",
-                                                              style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                color: ColorConstants.white15, // Custom text color
-                                                                fontWeight: FontWeight.w500,
-                                                                fontSize: 12,
-                                                              ),
-                                                              overflow: TextOverflow.ellipsis,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                  SizedBox(width: 5,),
-                                                ],
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ):
-                            Container()
                           ]
                       ),
                     ),
@@ -380,7 +287,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                             child: Padding(
                               padding: const EdgeInsets.only(left: 10.0, right: 10.0, top:6.0,bottom: 6.0),
                               child: RText(
-                                text: "${widget.selectionSchemaTable!.name}",
+                                text: widget.selectionSchemaTable!.tableName,
                                 style: TextStyleTypography.typoNormalStyle16.copyWith(
                                   color: ColorConstants.white15, // Custom text color
                                   fontWeight: FontWeight.w500,
@@ -398,10 +305,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                         child: ListView.builder(
                           physics: NeverScrollableScrollPhysics(),
                           shrinkWrap: true, // Only takes up as much space as necessary
-                          itemCount: widget.selectionSchemaTable!.json!.length,
+                          itemCount: widget.selectionSchemaTable!.columnModelClass.length,
                           itemBuilder: (context, index) {
-                            final item = widget.selectionSchemaTable!.json![index];
-                            if (item.name == "") return SizedBox();
                             rowKeys[index] = GlobalKey();
                             leftDotRowKeys[index] = GlobalKey();
                             rightDotRowKeys[index] = GlobalKey();
@@ -441,7 +346,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id) ?
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId)) ?
                                         GestureDetector(
                                           onPanStart: (details) {
                                             endSchemaIndex = -1;
@@ -516,7 +421,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                         Expanded(
                                           child:  GestureDetector(
                                             onTap: (){
-                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.json![index].id, widget.selectionSchemaTable));
+                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId), widget.selectionSchemaTable,widget.schemaIndex));
                                               final key = rowKeys[index];
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;
@@ -526,26 +431,26 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?ColorConstants.gray667085:ColorConstants.transparent,
+                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId))?Theme.of(context).colorScheme.surface:ColorConstants.transparent,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
                                                 children: [
                                                   RSVGIcon(
-                                                    imageName: "${widget.selectionSchemaTable!.json![index].icon}",
+                                                    imageName: "",
                                                     imagePath: "svg",
                                                     height: 24.0,
                                                     width: 24.0,
-                                                    color: ColorConstants.white13, // Custom icon color
+                                                    color: Theme.of(context).unselectedWidgetColor, // Custom icon color
                                                   ),
                                                   SizedBox(width: 10,),
                                                   Expanded(
                                                     child: Padding(
                                                       padding: const EdgeInsets.only(bottom: 2.0),
                                                       child: RText(
-                                                        text: "${widget.selectionSchemaTable!.json![index].name}",
+                                                        text: widget.selectionSchemaTable!.columnModelClass[index].columnName,
                                                         style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                          color: ColorConstants.white15, // Custom text color
+                                                          color: Theme.of(context).unselectedWidgetColor, // Custom text color
                                                           fontWeight: FontWeight.w500,
                                                           fontSize: 12,
                                                         ),
@@ -561,7 +466,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
 
 
                                         //SizedBox(width: 5,),
-                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.json![index].id)?
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId))?
                                         GestureDetector(
                                           behavior: HitTestBehavior.opaque,
                                           dragStartBehavior: DragStartBehavior.down,
@@ -643,99 +548,6 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                           },
                         ),
                       ),
-                      widget.selectionSchemaTable!.indexes!.length>1?
-                      Padding(
-                        padding: const EdgeInsets.only(left: 11.0, bottom: 8.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color:ColorConstants.black,
-                            borderRadius: BorderRadius.circular(4),
-                            border: Border.all(
-                              color: ColorConstants.black32,  // Border color
-                              width: .5,          // Border width
-                            ),
-                          ),
-                          width: 180,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left:8.0, right: 8.0),
-                                child: RText(
-                                  text: "Indexes",
-                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: ColorConstants.white,
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left:8.0, right: 8.0, bottom: 8.0),
-                                child: ListView.builder(
-                                  shrinkWrap: true, // Only takes up as much space as necessary
-                                  itemCount: widget.selectionSchemaTable!.indexes!.length,
-                                  itemBuilder: (context, index) {
-                                    final item = widget.selectionSchemaTable!.indexes![index];
-                                    if (item.name == "") return SizedBox();
-                                    return Padding(
-                                      padding: const EdgeInsets.only(top:8.0),
-                                      child: Container(
-                                        height: 36,
-                                        decoration: BoxDecoration(
-                                          color: ColorConstants.transparent,
-                                          borderRadius: BorderRadius.circular(4),
-                                          border: Border.all(
-                                            color: ColorConstants.white18,  // Border color
-                                            width: .5,          // Border width
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          children: [
-                                            SizedBox(width: 5,),
-                                            Expanded(
-                                              child:  Row(
-                                                children: [
-                                                  RSVGIcon(
-                                                    imageName: "${widget.selectionSchemaTable!.indexes![index].icon}",
-                                                    imagePath: "svg",
-                                                    height: 24.0,
-                                                    width: 24.0,
-                                                    color: ColorConstants.white13, // Custom icon color
-                                                  ),
-                                                  SizedBox(width: 10,),
-                                                  Expanded(
-                                                    child: Padding(
-                                                      padding: const EdgeInsets.only(bottom: 2.0),
-                                                      child: RText(
-                                                        text: "${widget.selectionSchemaTable!.indexes![index].name}",
-                                                        style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                          color: ColorConstants.white15, // Custom text color
-                                                          fontWeight: FontWeight.w500,
-                                                          fontSize: 12,
-                                                        ),
-                                                        overflow: TextOverflow.ellipsis,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            SizedBox(width: 5,),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ):
-                      Container()
                     ]
                 ),
               ],

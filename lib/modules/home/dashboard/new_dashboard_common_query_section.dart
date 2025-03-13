@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
@@ -69,82 +70,27 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: ColorConstants.black20,
-        border: Border(
-          top: BorderSide(
-            color: ColorConstants.black19,
-            width: 1.0,
-          ),
-        ),
-      ),
-
-      child: ScrollConfiguration(
-        behavior: MyCustomScrollBehavior(),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.vertical,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left:12.0, right:12, top: 30),
-                child: RContainer(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: ColorConstants.black23,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 4.0, right: 4.0),
-                    child: ScrollConfiguration(
-                      behavior: MyCustomScrollBehavior(),
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            ...List.generate(tabs.length, (index) {
-                              return GestureDetector(
-                                onTap: () {
-                                  selectedIndex.value = index;
-                                },
-                                child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                                    child: ValueListenableBuilder<int>(
-                                      valueListenable: selectedIndex,
-                                      builder: (context, _selectedIndex, child) {
-                                        return _buildTabItem(
-                                          tabs[index],
-                                          null,
-                                          null,
-                                          _selectedIndex == index,
-                                        );
-                                      },
-                                    )
-
-
-                                ),
-                              );
-                            }),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              LayoutBuilder(
+    return ScrollConfiguration(
+      behavior: MyCustomScrollBehavior(),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.vertical,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex: 7,
+              child: LayoutBuilder(
                 builder: (context, constraints) {
                   _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
 
                   return Row(
+                    mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       // Line Numbers
                       Container(
-                        padding: const EdgeInsets.only(left: 12.0, top: 19, bottom: 19),
+                        padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 12),
                         child: ValueListenableBuilder<int>(
                           valueListenable: lineCountNotifier,
                           builder: (context, lineCount, child) {
@@ -154,7 +100,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                 lineCount,
                                     (index) => Text(
                                   '${index + 1}',
-                                  style: TextStyle(color: ColorConstants.white15, fontSize: 14, height: 2),
+                                  style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 14, height: 2),
                                 ),
                               ),
                             );
@@ -164,29 +110,86 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                       // Code Editor (TextField)
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.only(right: 12.0, top: 19, bottom: 19),
+                          padding: const EdgeInsets.only(right: 18.0, top: 0, bottom: 0),
                           child: TextField(
                             controller: _controller,
                             maxLines: null,  // Allow unlimited lines
                             style: TextStyle(
                               fontSize: 14,
-                              color: ColorConstants.white15,
+                              color: Theme.of(context).colorScheme.onPrimary,
                               height: 2,
                             ),
                             decoration: InputDecoration(
                               border: InputBorder.none,
-                              contentPadding: EdgeInsets.only(left: 33.0, right: 8.0),
+                              contentPadding: EdgeInsets.only(left: 33.0, right: 8.0, top:11, bottom: 11),
                             ),
-                            cursorColor: Colors.orangeAccent,
+                            cursorColor: Theme.of(context).colorScheme.onPrimary,
                           ),
                         ),
                       ),
                     ],
                   );
                 },
-              )
-            ],
-          ),
+              ),
+            ),
+            Expanded(
+              flex:3,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left:18.0, right:18, top: 12),
+                      child: RContainer(
+                        height: 40,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.surface,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.only(left: 4.0, right: 4.0),
+                          child: ScrollConfiguration(
+                            behavior: MyCustomScrollBehavior(),
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  ...List.generate(tabs.length, (index) {
+                                    return GestureDetector(
+                                      onTap: () {
+                                        selectedIndex.value = index;
+                                      },
+                                      child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                                          child: ValueListenableBuilder<int>(
+                                            valueListenable: selectedIndex,
+                                            builder: (context, _selectedIndex, child) {
+                                              return _buildTabItem(
+                                                tabs[index],
+                                                null,
+                                                null,
+                                                _selectedIndex == index,
+                                              );
+                                            },
+                                          )
+
+
+                                      ),
+                                    );
+                                  }),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          ],
         ),
       ),
     );
@@ -197,7 +200,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
       decoration: BoxDecoration(
-        color: isSelected ? ColorConstants.black28 : Colors.transparent,
+        color: isSelected ? Theme.of(context).dividerColor : Colors.transparent,
         borderRadius: BorderRadius.circular(4),
       ),
       child: Row(
@@ -208,7 +211,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
             imagePath: "svg",
             height: 24.0,
             width: 24.0,
-            color: ColorConstants.white13, // Custom icon color
+            color: AppThemes.commonExpansionTileTextColor, // Custom icon color
           ),
         ],
       ),
