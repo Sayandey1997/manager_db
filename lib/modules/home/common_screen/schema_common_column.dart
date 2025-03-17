@@ -65,7 +65,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
               for(int i=0; i<widget.allTable!.length; i++){
                 if(widget.allTable![i].columnModelClass!=null){
                   for(int j=0; j<widget.allTable![i].columnModelClass.length; j++){
-                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, widget.allTable![i],i));
+                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, widget.allTable![i]));
                   }
                 }
               }
@@ -421,7 +421,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                         Expanded(
                                           child:  GestureDetector(
                                             onTap: (){
-                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId), widget.selectionSchemaTable,widget.schemaIndex));
+                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId), widget.selectionSchemaTable));
                                               final key = rowKeys[index];
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;

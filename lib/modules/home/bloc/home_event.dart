@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:equatable/equatable.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
@@ -56,11 +58,10 @@ class SelectColumnEvent extends HomeEvent{
 
 class SelectBothColumnAndTable extends HomeEvent{
   final int? selectedRowId;
-  final int? selectedTableIndex;
   final TableModelClass? selectedSchemaTableModel;
-  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel, this.selectedTableIndex);
+  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel);
   @override
-  List<Object?> get props => [selectedRowId,selectedSchemaTableModel,selectedTableIndex];
+  List<Object?> get props => [selectedRowId,selectedSchemaTableModel];
 }
 
 class HoverArrow extends HomeEvent{
@@ -101,6 +102,24 @@ class UpdateRelationEvent extends HomeEvent{
   });
   @override
   List<Object?> get props => [relationIndex,relation,type];
+}
+class TablePositionsEvent extends HomeEvent{
+  final  List<Offset>? tablePositions;
+  TablePositionsEvent(this.tablePositions);
+  @override
+  List<Object?> get props => [tablePositions];
+}
+class TableColumnHeightWidthEvent extends HomeEvent{
+  final  List<Size>? tableColumnHeightWidth;
+  TableColumnHeightWidthEvent(this.tableColumnHeightWidth);
+  @override
+  List<Object?> get props => [tableColumnHeightWidth];
+}
+class NodeTapEvent extends HomeEvent{
+  final  List<NodeTapModel>? nodeTapNotifier;
+  NodeTapEvent(this.nodeTapNotifier);
+  @override
+  List<Object?> get props => [nodeTapNotifier];
 }
 
 class DotPanStartNotifierEvent extends HomeEvent{

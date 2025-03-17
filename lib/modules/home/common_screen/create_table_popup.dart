@@ -15,15 +15,16 @@ import 'package:sql_manager/r_widget/r_text.dart';
 
 class CreateTablePopup extends StatefulWidget {
   final void Function(String?)? onTap;
+  String? tableType="create";
+  TableModelClass? node;
 
-  CreateTablePopup({this.onTap});
+  CreateTablePopup({this.onTap, this.node, this.tableType});
 
   @override
   State<CreateTablePopup> createState() => _SelectPopupWidgetState();
 }
 
 class _SelectPopupWidgetState extends State<CreateTablePopup> {
-  static final _columnNumberKey = GlobalKey<FormState>();
   static final _formKey = GlobalKey<FormState>();
   final _createFieldKey = GlobalKey<FormFieldState>();
   ValueNotifier<bool> isErrorShow = ValueNotifier<bool>(false);
@@ -34,7 +35,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
   Offset columnMouseOffset = Offset.zero;
   OverlayEntry? overlayColumnMenu;
   List<String> columnMenuArray =
-      List.generate(101, (index) => (index + 1).toString());
+      List.generate(100, (index) => (index + 1).toString());
 
   final TextEditingController _tableNameTextController =
       TextEditingController();
@@ -42,6 +43,15 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
       TextEditingController();
   String? tableName;
   String? numberOfColumn;
+
+  @override
+  void initState() {
+    super.initState();
+    if(widget.tableType=="update"){
+      _tableNameTextController.text=widget.node!.tableName;
+      _numberColumnTextController.text=widget.node!.numberOfColumn;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -79,7 +89,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                   children: [
                     Expanded(
                       child: RText(
-                          text: 'Create Table',
+                          text: widget.tableType=="create"?'Create Table':"Update Table",
                           style: TextStyleTypography.typoMediumStyle24
                               .copyWith(fontWeight: FontWeight.w600),
                           color: Theme.of(context).colorScheme.onPrimary),
@@ -316,58 +326,118 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    if (overlayColumnMenu != null) {
-                      if (overlayColumnMenu!.mounted) {
-                        overlayColumnMenu!.remove();
+                    if(widget.tableType=="create"){
+                      if (_formKey.currentState!.validate()) {
+                        isErrorShow.value = false;
+                        isColumnErrorShow.value = false;
+                        tableName = _tableNameTextController.text;
+                        numberOfColumn = _numberColumnTextController.text;
+                        if (numberOfColumn == null || numberOfColumn!.isEmpty) {
+                          numberOfColumn = '0';
+                        }
+                        List<ColumnModelClass> newList = [];
+                        for (int i = 0; i < int.parse(numberOfColumn!); i++) {
+                          newList.add(ColumnModelClass(
+                              columnName: "Column_" + (i + 1).toString(),
+                              columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
+                              columnType: "VARCHAR",
+                              columnLength: "",
+                              columnDefault: "",
+                              columnCollation: "",
+                              columnAttributes: "",
+                              columnNull: false,
+                              columnIndex: "",
+                              columnAI: false,
+                              columnComment: "",
+                              columnVirtuality: "",
+                              columnMoveType: "",
+                              columnMediaType: "",
+                              columnDisplayTransformation: "",
+                              columnDisplayTransformationOption: "",
+                              columnInputTransformation: "",
+                              columnInputTransformationOption: ""
+                          ));
+                        }
+                        var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+                        var positions = [...homeState.tablePositions, const Offset(0.0,0.0)];
+                        BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(positions));
+                        var tableColumnHeightWidth = [...homeState.tableColumnHeightWidth, const Size(202, 202)];
+                        BlocProvider.of<HomeBloc>(context).add(TableColumnHeightWidthEvent(tableColumnHeightWidth));
+
+                        TableModelClass tableModelClass = TableModelClass(
+                            tableName: tableName!,
+                            numberOfColumn: numberOfColumn!,
+                            bg_color: "",
+                            tableId:
+                            DateTime.now().millisecondsSinceEpoch.toString(),
+                            columnModelClass: newList);
+                        BlocProvider.of<HomeBloc>(context)
+                            .add(CreateNewTable(tableModelClass));
+
+
+                        Navigator.pop(context, true);
+                      }
+                      else {
+                        isErrorShow.value = true;
+                        isColumnErrorShow.value = true;
                       }
                     }
-                    if (_formKey.currentState!.validate()) {
-                      isErrorShow.value = false;
-                      isColumnErrorShow.value = false;
-                      tableName = _tableNameTextController.text;
-                      numberOfColumn = _numberColumnTextController.text;
-                      if (numberOfColumn == null || numberOfColumn!.isEmpty) {
-                        numberOfColumn = '0';
-                      }
-                      List<ColumnModelClass> newList = [];
-                      for (int i = 0; i < int.parse(numberOfColumn!); i++) {
-                        newList.add(ColumnModelClass(
-                            columnName: "Column_" + (i + 1).toString(),
-                            columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
-                            columnType: "VARCHAR",
-                            columnLength: "",
-                            columnDefault: "",
-                            columnCollation: "",
-                            columnAttributes: "",
-                            columnNull: false,
-                            columnIndex: "",
-                            columnAI: false,
-                            columnComment: "",
-                            columnVirtuality: "",
-                            columnMoveType: "",
-                            columnMediaType: "",
-                            columnDisplayTransformation: "",
-                            columnDisplayTransformationOption: "",
-                            columnInputTransformation: "",
-                            columnInputTransformationOption: ""
-                        ));
-                      }
+                    else{
+                      if (_formKey.currentState!.validate()) {
+                        isErrorShow.value = false;
+                        isColumnErrorShow.value = false;
+                        tableName = _tableNameTextController.text;
+                        numberOfColumn = _numberColumnTextController.text;
+                        if (numberOfColumn == null || numberOfColumn!.isEmpty) {
+                          numberOfColumn = '0';
+                        }
+                        List<ColumnModelClass> newList = [];
+                        for (int i = 0; i < int.parse(numberOfColumn!); i++) {
+                          newList.add(ColumnModelClass(
+                              columnName: "Column_" + (i + 1).toString(),
+                              columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
+                              columnType: "VARCHAR",
+                              columnLength: "",
+                              columnDefault: "",
+                              columnCollation: "",
+                              columnAttributes: "",
+                              columnNull: false,
+                              columnIndex: "",
+                              columnAI: false,
+                              columnComment: "",
+                              columnVirtuality: "",
+                              columnMoveType: "",
+                              columnMediaType: "",
+                              columnDisplayTransformation: "",
+                              columnDisplayTransformationOption: "",
+                              columnInputTransformation: "",
+                              columnInputTransformationOption: ""
+                          ));
+                        }
+                        var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+                        var positions = [...homeState.tablePositions, const Offset(0.0,0.0)];
+                        BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(positions));
+                        var tableColumnHeightWidth = [...homeState.tableColumnHeightWidth, const Size(202, 202)];
+                        BlocProvider.of<HomeBloc>(context).add(TableColumnHeightWidthEvent(tableColumnHeightWidth));
 
-                      TableModelClass tableModelClass = TableModelClass(
-                          tableName: tableName!,
-                          numberOfColumn: numberOfColumn!,
-                          bg_color: "",
-                          tableId:
-                              DateTime.now().millisecondsSinceEpoch.toString(),
-                          columnModelClass: newList);
-                      BlocProvider.of<HomeBloc>(context)
-                          .add(CreateNewTable(tableModelClass));
+                        TableModelClass tableModelClass = TableModelClass(
+                            tableName: tableName!,
+                            numberOfColumn: numberOfColumn!,
+                            bg_color: "",
+                            tableId:
+                            DateTime.now().millisecondsSinceEpoch.toString(),
+                            columnModelClass: newList);
+                        BlocProvider.of<HomeBloc>(context)
+                            .add(CreateNewTable(tableModelClass));
 
-                      Navigator.pop(context, true);
-                    } else {
-                      isErrorShow.value = true;
-                      isColumnErrorShow.value = true;
+
+                        Navigator.pop(context, true);
+                      } else {
+                        isErrorShow.value = true;
+                        isColumnErrorShow.value = true;
+                      }
                     }
+
                   },
                   child: RContainer(
                     height: 44,
@@ -381,7 +451,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                     child: Align(
                       alignment: Alignment.center,
                       child: RText(
-                        text: 'Create',
+                        text: widget.tableType=="create"?'Create':"Update",
                         color: AppThemes.darkIconColor,
                       ),
                     ),
@@ -394,203 +464,5 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
             ),
           ),
         ));
-  }
-
-
-  void _showCustomPopupMenu(
-      BuildContext context, GlobalKey<FormFieldState> createColumnKey, TextEditingController numberColumnTextController,
-
-      ) {
-
-    final GlobalKey _menuColumnKey = GlobalKey();
-    ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);
-    ValueNotifier<double> dynamicHeightNotifier = ValueNotifier<double>(0);
-    int existingIndex = columnMenuArray.indexOf(numberColumnTextController.text);
-    if (existingIndex != -1) {
-      selectedItemNotifier.value =
-          existingIndex; // Pre-select the existing value
-    }
-    if (overlayColumnMenu != null) {
-      if (overlayColumnMenu!.mounted) {
-        overlayColumnMenu!.remove();
-      }
-      overlayColumnMenu = null;
-    }
-    if (createColumnKey.currentContext == null) {
-      return;
-    }
-
-    final RenderBox? renderBox = createColumnKey.currentContext!.findRenderObject() as RenderBox?;
-
-    if (renderBox == null || !renderBox.attached) {
-      return;
-    }
-
-    var offset = renderBox.localToGlobal(Offset.zero);
-    double availableSpaceBelow = MediaQuery.of(context).size.height - offset.dy - renderBox.size.height;
-
-    // Define a minimum space threshold for the popup
-    const double minHeight = 0; // Set minimum height
-    const double maxHeight = 200; // Set maximum height
-    double offsetTop = offset.dy + renderBox.size.height + 5;
-
-    // Check if there is enough space below the RenderBox
-    if (availableSpaceBelow < maxHeight) {
-      // If not enough space below, open the menu above
-      offsetTop = offset.dy - maxHeight - 60;
-    }
-
-    overlayColumnMenu = OverlayEntry(
-      builder: (context) => GestureDetector(
-        behavior: HitTestBehavior.translucent,
-        //onTap: _removeOverlay,
-        child: ValueListenableBuilder<double>(
-            valueListenable: dynamicHeightNotifier,
-            builder: (context,_dynamicHeightNotifier,child) {
-              // Define a minimum space threshold for the popup
-              const double minHeight = 0; // Set minimum height
-              const double maxHeight = 168; // Set maximum height
-              double offsetTop = offset.dy + renderBox.size.height + 5;
-              if (availableSpaceBelow < maxHeight) {
-                // If not enough space below, open the menu above
-                offsetTop = offset.dy - _dynamicHeightNotifier-20;
-              }
-            return Stack(
-              children: [
-                Positioned(
-                  right: offset.dx,
-                  top: offsetTop,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: StatefulBuilder(
-                      builder: (context, setState) {
-                        return Builder(
-                            builder: (context) {
-                              WidgetsBinding.instance.addPostFrameCallback((_) {
-                                final renderBox = _menuColumnKey.currentContext?.findRenderObject() as RenderBox?;
-                                if (renderBox != null) {
-                                  final size = renderBox.size;
-                                  dynamicHeightNotifier.value =size.height;
-                                }
-                              });
-                            return Container(
-                              key: _menuColumnKey,
-                              width: 370,
-                              constraints: BoxConstraints(
-                                minHeight: minHeight, // Minimum height
-                                maxHeight: maxHeight, // Maximum height
-                              ),
-                              decoration: ShapeDecoration(
-                                color: AppThemes.getCardColor(),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(4.0),
-                                ),
-                              ),
-                              child:  ValueListenableBuilder<int?>(
-                                valueListenable: selectedItemNotifier,
-                                builder: (context, selectedItem, child) {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(top:13.0, bottom: 13.0),
-                                    child: ListView.builder(
-                                      shrinkWrap: true,
-                                      // Allows ListView to adapt to content size
-                                      padding: EdgeInsets.zero,
-                                      itemCount: columnMenuArray.length,
-                                      itemBuilder: (context, index) {
-                                        bool isSelected = selectedItem == index;
-                                        ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
-                                        return GestureDetector(
-                                          onTap: () {
-                                            numberColumnTextController.text = columnMenuArray[index];
-                                            if (isSelected) {
-                                              // Deselect if already selected (optional)
-                                              selectedItemNotifier.value = null;
-                                            } else {
-                                              selectedItemNotifier.value = index;
-                                              if (overlayColumnMenu != null) {
-                                                if (overlayColumnMenu!.mounted) {
-                                                  overlayColumnMenu!.remove();
-                                                }
-                                                overlayColumnMenu = null;
-                                              }
-                                            }
-                                          },
-                                          child: MouseRegion(
-                                            onEnter: (_) => isHoveredNotifier.value = true,
-                                            onExit: (_) => isHoveredNotifier.value = false,
-                                            child: ValueListenableBuilder<bool>(
-                                                valueListenable: isHoveredNotifier,
-                                                builder: (context, isHovered, child) {
-                                                  return Container(
-                                                    decoration: BoxDecoration(
-                                                      color: isHovered || isSelected
-                                                          ? Theme.of(context).colorScheme.background
-                                                          : Colors.transparent,
-                                                      //borderRadius: BorderRadius.circular(4),
-                                                    ),
-                                                    child: Padding(
-                                                      padding: const EdgeInsets.symmetric(
-                                                          vertical: 4.0, horizontal: 6.0),
-                                                      child: Row(
-                                                        children: [
-                                                          isHovered || isSelected
-                                                              ? Container(
-                                                            height: 12.0,
-                                                            width: 12.0,
-                                                            child: RSVGIcon(
-                                                              imageName: "tick",
-                                                              imagePath: "svg",
-                                                              height: 12.0,
-                                                              width: 12.0,
-                                                              color: Theme.of(context).colorScheme.onPrimary,
-                                                            ),
-                                                          )
-                                                              : Container(
-                                                            height: 12.0,
-                                                            width: 12.0,
-                                                          ),
-                                                          const SizedBox(width: 8),
-                                                          RText(
-                                                            text: "${columnMenuArray[index]}",
-                                                            style: TextStyleTypography.typoNormalStyle12
-                                                                .copyWith(
-                                                              color: Theme.of(context).colorScheme.onPrimary,
-                                                              fontWeight: FontWeight.w400,
-                                                              fontSize: 12,
-                                                              decoration: TextDecoration.none,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  );
-                                                }
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  );
-                                },
-                              )
-                            );
-                          }
-                        );
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            );
-          }
-        ),
-      ),
-    );
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (overlayColumnMenu != null && Overlay.of(context) != null) {
-        Overlay.of(context).insert(overlayColumnMenu!);
-      }
-    });
   }
 }

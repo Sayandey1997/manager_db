@@ -2,6 +2,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
@@ -33,7 +34,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<CustomDeleteDialog> {
     return RContainer(
         height: 240,
         width: 400,
-        bgColor: ColorConstants.black11,
+        bgColor: AppThemes.getCardColor(),
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -51,7 +52,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<CustomDeleteDialog> {
                 const SizedBox(
                   height: 20,
                 ),
-                RText(text: 'Delete Arrow?', style: TextStyleTypography.typoMediumStyle18, color: ColorConstants.white),
+                RText(text: 'Delete Arrow?', style: TextStyleTypography.typoMediumStyle18, color: Theme.of(context).colorScheme.onPrimary),
                 const SizedBox(
                   height: 8,
                 ),
@@ -72,15 +73,15 @@ class _SelectCustomDeleteDialogWidgetState extends State<CustomDeleteDialog> {
                           width: double.infinity,
                           alignment: Alignment.center,
                           decoration: ShapeDecoration(
-                            color: ColorConstants.white,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                            color: Theme.of(context).colorScheme.onPrimary,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                           ),
                           child: Align(
                             alignment: Alignment.center,
                             child: RText(
                               text: 'Cancel',
                               style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                color: ColorConstants.black,
+                                color: AppThemes.getBackgroundColor(),
                               ),
                             ),
                           ),
@@ -101,7 +102,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<CustomDeleteDialog> {
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
                             color: ColorConstants.information0,
-                            borderRadius: BorderRadius.circular(8),
+                            borderRadius: BorderRadius.circular(4),
                           ),
                           child: Align(
                             alignment: Alignment.center,

@@ -26,7 +26,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<SelectionTapArrow>(_onArrowTapSelect);
     on<SelectionPullingArrow>(_onArrowPullSelect);
     on<UpdateScalableEvent>(_onScalableUpdate);
-
+    on<TablePositionsEvent>(_onTablePositions);
+    on<TableColumnHeightWidthEvent>(_onTableColumnHeightWidthEvent);
+    on<NodeTapEvent>(_onNodeTapEvent);
 
     on<CreateNewTable>(_onCreateNewTable);
     on<UpdateTableColumn>(_onUpdateColumn);
@@ -65,7 +67,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   FutureOr<void> _onRowTableSelect(SelectBothColumnAndTable event, Emitter<HomeState> emit) {
-    emit(state.copyWith(selectedRowId: event.selectedRowId, selectedSchemaTableModel: event.selectedSchemaTableModel, selectedTableIndex: event.selectedTableIndex));
+    emit(state.copyWith(selectedRowId: event.selectedRowId, selectedSchemaTableModel: event.selectedSchemaTableModel));
   }
 
   FutureOr<void> _onArrowHover(HoverArrow event, Emitter<HomeState> emit) {
@@ -215,5 +217,17 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       }
     }
     emit(state.copyWith(tableModelClassList: [...tempList]));
+  }
+
+  FutureOr<void> _onTablePositions(TablePositionsEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(tablePositions: event.tablePositions));
+  }
+
+  FutureOr<void> _onTableColumnHeightWidthEvent(TableColumnHeightWidthEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(tableColumnHeightWidth: event.tableColumnHeightWidth));
+  }
+
+  FutureOr<void> _onNodeTapEvent(NodeTapEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(nodeTapNotifier: event.nodeTapNotifier));
   }
 }

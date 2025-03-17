@@ -20,9 +20,9 @@ import 'package:sql_manager/r_widget/r_text.dart';
 import 'package:sql_manager/util/utility.dart';
 
 class NewDashboardAppbar extends StatefulWidget implements PreferredSizeWidget {
-
+  final Function(TextEditingController searchController, String searchValue)? onSearchController;
   final Function(bool isCreateTable)? onCreateTable;
-  const NewDashboardAppbar({super.key, this.onCreateTable});
+  const NewDashboardAppbar({super.key, this.onCreateTable, this.onSearchController});
 
   @override
   State<NewDashboardAppbar> createState() => _NewDashboardAppbarState();
@@ -146,7 +146,11 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                             inputType: InputType.Text,
                             isDropDownShow: false,
                             inputTextSuffixShow: false,
-                            onChange: (val) {},
+                            onChange: (val) {
+                              if(widget.onSearchController!=null){
+                                widget.onSearchController!(searchController,val);
+                              }
+                            },
                           ),
                         ),
                         ThemeSwitch(

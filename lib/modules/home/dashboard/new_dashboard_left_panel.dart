@@ -26,9 +26,9 @@ import '../common_screen/hex_color.dart';
 
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 class NewDashboardLeftPanel extends StatefulWidget {
-  final Function(bool isCreateTable)? onCreateTable;
-
-  const NewDashboardLeftPanel({super.key,this.onTileTapped, this.onCreateTable});
+  final Function(bool isCreateTable,TableModelClass? node, String tableType)? onCreateTable;
+  TextEditingController? searchController = TextEditingController();
+  NewDashboardLeftPanel({super.key,this.onTileTapped, this.onCreateTable, this.searchController});
 
   final void Function(String?,String?, TableModelClass, bool)? onTileTapped;
 
@@ -39,7 +39,7 @@ class NewDashboardLeftPanel extends StatefulWidget {
 class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   HomeBloc? homeBloc;
   ValueNotifier<List<TableModelClass>> filteredDatabasesNotifier = ValueNotifier<List<TableModelClass>>([]);
-  TextEditingController searchController = TextEditingController();
+  //TextEditingController searchController = TextEditingController();
   List<TableModelClass> databases = [];
   OverlayEntry? overlayColumnMenu;
   OverlayEntry? overlayTableMenu;
@@ -100,8 +100,10 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
   @override
   void dispose() {
-    searchController.removeListener(_filterSearchResults);  // Clean up listener
-    filteredDatabasesNotifier.dispose();
+    if(widget.searchController!=null){
+      widget.searchController!.removeListener(_filterSearchResults);  // Clean up listener
+      filteredDatabasesNotifier.dispose();
+    }
 
     _scrollController.removeListener(_onScroll);
     _scrollController.dispose();
@@ -110,7 +112,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
   void _filterSearchResults() {
     // Filter the data based on search query
-    if (searchController.text.isEmpty) {
+    if (widget.searchController==null || widget.searchController!.text.isEmpty) {
       // If search query is empty, show all items
       filteredDatabasesNotifier.value = List.from(databases);
     } else {
@@ -118,7 +120,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
       filteredDatabasesNotifier.value = databases.where((node) {
         return node.tableName
             .toLowerCase()
-            .contains(searchController.text.toLowerCase());
+            .contains(widget.searchController!.text.toLowerCase());
       }).toList();
     }
   }
@@ -150,7 +152,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               ),
               child: Column(
                 children: [
-                  Visibility(
+                  /*Visibility(
                     visible: false,
                     child: Padding(
                       padding: const EdgeInsets.only(left: 11.0, right: 11.0, top: 23),
@@ -196,7 +198,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                         onChange: (val) {},
                       ),
                     ),
-                  ),
+                  ),*/
                   const SizedBox(
                     height: 23,
                   ),
@@ -351,13 +353,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               color: AppThemes.commonAddTableTextColor,
                                             ),
                                             onPressed: () {
-                                              widget.onCreateTable!(true);
-                                              if (overlayColumnMenu != null) {
-                                                if (overlayColumnMenu!.mounted) {
-                                                  overlayColumnMenu!.remove();
-                                                }
-                                                overlayColumnMenu = null;
-                                              }
+                                              widget.onCreateTable!(true,null,"create");
                                             },
                                           ),
 
@@ -375,7 +371,10 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           var data = state.tableModelClassList;
                                           databases = List.from(data);  // Directly assign without fromJson
                                           filteredDatabasesNotifier.value = List.from(databases);
-                                          searchController.addListener(_filterSearchResults);
+                                          if(widget.searchController!=null){
+                                            widget.searchController!.addListener(_filterSearchResults);
+                                          }
+
                                           return Expanded(
                                             child: ValueListenableBuilder<List<TableModelClass>>(
                                               valueListenable: filteredDatabasesNotifier,
@@ -481,17 +480,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                   for(int i=0; i<rawFilterDatabase.length; i++){
                                     if(rawFilterDatabase[i].columnModelClass!=null){
                                       for(int j=0; j<rawFilterDatabase[i].columnModelClass.length; j++){
-                                        BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i],index));
+                                        BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
                                       }
                                     }
                                   }
                                   BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
-                                  if (overlayColumnMenu != null) {
-                                    if (overlayColumnMenu!.mounted) {
-                                      overlayColumnMenu!.remove();
-                                    }
-                                    overlayColumnMenu = null;
-                                  }
                                 },
                                 child: Container(
                                   decoration: BoxDecoration(
@@ -543,17 +536,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         children: [
                                           InkWell(
                                             onTap: () {
-                                              if (overlayColumnMenu != null) {
-                                                if (overlayColumnMenu!.mounted) {
-                                                  overlayColumnMenu!.remove();
-                                                }
-                                                overlayColumnMenu = null;
-                                              }
                                               context.read<HomeBloc>().add(ToggleExpansionEvent(int.parse(node.tableId)));
                                               for(int i=0; i<rawFilterDatabase.length; i++){
                                                 if(rawFilterDatabase[i].columnModelClass!=null){
                                                   for(int j=0; j<rawFilterDatabase[i].columnModelClass.length; j++){
-                                                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i],index));
+                                                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
                                                   }
                                                 }
                                               }
@@ -573,10 +560,10 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             offset: Offset(-238, 38),
                                             padding: EdgeInsets.zero, // Remove default button padding
                                             onSelected: (int selectedIndex) {
-                                              /*ColumnModelClass newClass = state.tableModelClassList[state.selectedTableIndex??0]
-                                                  .columnModelClass[i]
-                                                  .copyWith(columnType: typeMenuArray[selectedIndex]);
-                                              homeBloc.add(UpdateTableColumn(newClass));*/
+                                              print("update::::");
+                                              if(selectedIndex==0){
+                                                widget.onCreateTable!(true,node,"update");
+                                              }
                                             },
                                             color: AppThemes.getCardColor(),
                                             shape: RoundedRectangleBorder(
@@ -695,7 +682,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   }
                                                   overlayColumnMenu = null;
                                                 }
-                                                BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode,index));
+                                                BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));
 
                                               },
                                               child: Container(
