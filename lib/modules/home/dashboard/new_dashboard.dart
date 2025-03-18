@@ -10,6 +10,7 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
+import 'package:sql_manager/modules/home/common_screen/common_tooltip.dart';
 import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_appbar.dart';
 import 'package:sql_manager/modules/home/dashboard/new_dashboard_common_query_section.dart';
@@ -20,6 +21,7 @@ import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
 import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
+import 'package:sql_manager/modules/home/tooltip/models/just_the_controller.dart';
 import 'package:sql_manager/r_widget/r_checkBox.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
@@ -136,11 +138,7 @@ class _NewDashboardState extends State<NewDashboard>
     "First",
   ];
   List<String> mediaTypeMenuArray = [
-    "image/jpeg",
-    "text/plain",
-    "application/octedstream",
-    "image/png",
-    "text/octetstream"
+    "image/png", "image/jpeg", "video/mp4"
   ];
   List<String> displayTransformationMenuArray = [
     "image/jpeg",
@@ -167,6 +165,21 @@ class _NewDashboardState extends State<NewDashboard>
   ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
 
   final TextEditingController _searchController = TextEditingController();
+
+  // Controller to manage tooltips
+  final Map<int, JustTheController> _tooltipControllers = {};
+  JustTheController? _activeTooltipController;
+
+  // Method to get or create a tooltip controller for a given index
+  JustTheController _getTooltipController(int index) {
+    return _tooltipControllers.putIfAbsent(index, () => JustTheController());
+  }
+
+  var typeTooltipText = "selection type";
+  String defaultTooltipText="For default values, please enter just a single value, without backslash escaping or quotes, using this format: a";
+  String valueTooltipText = '''Please enter the values for transformation options using this format: 'a', 100, b, 'c'...
+If you ever need to put a backslash ("\\") or a single quote ("'") amongst those values, precede it with a backslash (for example '\\xyz' or 'a\\'b').''';
+
 
 
   @override
@@ -510,15 +523,16 @@ class _NewDashboardState extends State<NewDashboard>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
-                      int index=0;
+                      //int index=0;
+                      int index=-1;
                       if(state.tableModelClassList.isNotEmpty){
                         if(state.selectedSchemaTableModel!=null){
                           index = state.tableModelClassList.indexWhere((element) => element.tableId == state.selectedSchemaTableModel!.tableId);
-                          if (index== -1) index = 0;
+                          //if (index== -1) index = 0;
                         }
                       }
 
-                      return  state.tableModelClassList.isEmpty ? SizedBox() :
+                      return  state.tableModelClassList.isEmpty || state.tableModelClassList==null || index==-1 ? SizedBox() :
                       Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -594,16 +608,6 @@ class _NewDashboardState extends State<NewDashboard>
                                               fontWeight: FontWeight.w400,
                                                 color: Theme.of(context).colorScheme.onPrimary
                                             ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(top:6.0,left: 7.0),
-                                            child: RSVGIcon(
-                                              imageName: "information",
-                                              imagePath: "svg",
-                                              width: 12,
-                                              height: 12,
-                                                color: Theme.of(context).colorScheme.onPrimary
-                                            ),
                                           )
                                         ],
                                       ),
@@ -624,10 +628,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(typeMenuArray.length, (index) {
+                                          return List.generate(typeMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -637,7 +641,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (typeMenuArray[index] ==
+                                                        (typeMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnType)?
                                                         Container(
                                                           height: 12.0,
@@ -656,7 +660,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          typeMenuArray[index],
+                                                          typeMenuArray[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -742,13 +746,37 @@ class _NewDashboardState extends State<NewDashboard>
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(top:6.0,left: 7.0),
-                                            child: RSVGIcon(
-                                              imageName: "information",
-                                              imagePath: "svg",
-                                              width: 12,
-                                              height: 12,
-                                                color: Theme.of(context).colorScheme.onPrimary
-                                            ),
+                                            child: InkWell(
+                                              onHover: (hovered) {
+                                                if (hovered) {
+                                                  // Hide the previously active tooltip
+                                                  if (_activeTooltipController != null && _activeTooltipController != _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}1"))) {
+                                                    _activeTooltipController?.hideTooltip();
+                                                  }
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}1")).showTooltip();
+                                                  _activeTooltipController = _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}1")); // Set the active tooltip controller
+                                                } else {
+                                                  // Hide the tooltip if the mouse is not hovering
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}1")).hideTooltip();
+                                                  if (_activeTooltipController == _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}1"))) {
+                                                    _activeTooltipController = null; // Clear the active tooltip controller
+                                                  }
+                                                }
+                                              },
+                                              child: CommonToolTip(
+                                                key: ValueKey('tooltip_length${state.tableModelClassList[index].columnModelClass[i].columnId}1'),
+                                                controller: _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}1")),
+                                                text: valueTooltipText,
+                                                maxWidth: 200.0,
+                                                child: RSVGIcon(
+                                                    imageName: "information",
+                                                    imagePath: "svg",
+                                                    width: 12,
+                                                    height: 12,
+                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                ),
+                                              ),
+                                            )
                                           )
                                         ],
                                       ),
@@ -806,12 +834,36 @@ class _NewDashboardState extends State<NewDashboard>
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(top:6.0,left: 7.0),
-                                            child: RSVGIcon(
-                                              imageName: "information",
-                                              imagePath: "svg",
-                                              width: 12,
-                                              height: 12,
-                                                color: Theme.of(context).colorScheme.onPrimary
+                                            child: InkWell(
+                                              onHover: (hovered) {
+                                                if (hovered) {
+                                                  // Hide the previously active tooltip
+                                                  if (_activeTooltipController != null && _activeTooltipController != _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}2"))) {
+                                                    _activeTooltipController?.hideTooltip();
+                                                  }
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}2")).showTooltip();
+                                                  _activeTooltipController = _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}2")); // Set the active tooltip controller
+                                                } else {
+                                                  // Hide the tooltip if the mouse is not hovering
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}2")).hideTooltip();
+                                                  if (_activeTooltipController == _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}2"))) {
+                                                    _activeTooltipController = null; // Clear the active tooltip controller
+                                                  }
+                                                }
+                                              },
+                                              child: CommonToolTip(
+                                                key: ValueKey('tooltip_default${state.tableModelClassList[index].columnModelClass[i].columnId}2'),
+                                                controller: _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}2")),
+                                                text: defaultTooltipText,
+                                                maxWidth: 200.0,
+                                                child: RSVGIcon(
+                                                    imageName: "information",
+                                                    imagePath: "svg",
+                                                    width: 12,
+                                                    height: 12,
+                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                ),
+                                              ),
                                             ),
                                           )
                                         ],
@@ -833,10 +885,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(defaultMenuArray.length, (index) {
+                                          return List.generate(defaultMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -846,7 +898,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                         (defaultMenuArray[index] ==
+                                                         (defaultMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnDefault)?
                                                          Container(
                                                            height: 12.0,
@@ -865,7 +917,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                          ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          defaultMenuArray[index],
+                                                          defaultMenuArray[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -968,10 +1020,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(collationTypes.length, (index) {
+                                          return List.generate(collationTypes.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -981,7 +1033,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (collationTypes[index] ==
+                                                        (collationTypes[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnCollation)?
                                                         Container(
                                                           height: 12.0,
@@ -1000,7 +1052,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          collationTypes[index],
+                                                          collationTypes[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -1100,10 +1152,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(attributeMenuArray.length, (index) {
+                                          return List.generate(attributeMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -1113,7 +1165,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (attributeMenuArray[index] ==
+                                                        (attributeMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnAttributes)?
                                                         Container(
                                                           height: 12.0,
@@ -1132,7 +1184,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          collationTypes[index],
+                                                          collationTypes[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -1272,10 +1324,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(indexMenuArray.length, (index) {
+                                          return List.generate(indexMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -1285,7 +1337,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (indexMenuArray[index] ==
+                                                        (indexMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnIndex)?
                                                         Container(
                                                           height: 12.0,
@@ -1304,7 +1356,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          indexMenuArray[index],
+                                                          indexMenuArray[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -1491,10 +1543,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(virtualityMenuArray.length, (index) {
+                                          return List.generate(virtualityMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -1504,7 +1556,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (virtualityMenuArray[index] ==
+                                                        (virtualityMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnVirtuality)?
                                                         Container(
                                                           height: 12.0,
@@ -1523,7 +1575,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          virtualityMenuArray[index],
+                                                          virtualityMenuArray[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -1623,10 +1675,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(moveColumnTypes.length, (index) {
+                                          return List.generate(moveColumnTypes.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -1636,7 +1688,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (moveColumnTypes[index] ==
+                                                        (moveColumnTypes[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnMoveType)?
                                                         Container(
                                                           height: 12.0,
@@ -1655,7 +1707,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          moveColumnTypes[index],
+                                                          moveColumnTypes[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -1755,10 +1807,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(mediaTypeMenuArray.length, (index) {
+                                          return List.generate(mediaTypeMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -1768,7 +1820,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (mediaTypeMenuArray[index] ==
+                                                        (mediaTypeMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnMediaType)?
                                                         Container(
                                                           height: 12.0,
@@ -1787,7 +1839,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          mediaTypeMenuArray[index],
+                                                          mediaTypeMenuArray[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -1887,10 +1939,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(displayTransformationMenuArray.length, (index) {
+                                          return List.generate(displayTransformationMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -1900,7 +1952,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (displayTransformationMenuArray[index] ==
+                                                        (displayTransformationMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnDisplayTransformation)?
                                                         Container(
                                                           height: 12.0,
@@ -1919,7 +1971,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          displayTransformationMenuArray[index],
+                                                          displayTransformationMenuArray[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -2002,13 +2054,37 @@ class _NewDashboardState extends State<NewDashboard>
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(top:6.0,left: 7.0),
-                                            child: RSVGIcon(
-                                              imageName: "information",
-                                              imagePath: "svg",
-                                              width: 12,
-                                              height: 12,
-                                                color: Theme.of(context).colorScheme.onPrimary
-                                            ),
+                                            child: InkWell(
+                                              onHover: (hovered) {
+                                                if (hovered) {
+                                                  // Hide the previously active tooltip
+                                                  if (_activeTooltipController != null && _activeTooltipController != _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}3"))) {
+                                                    _activeTooltipController?.hideTooltip();
+                                                  }
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}3")).showTooltip();
+                                                  _activeTooltipController = _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}3")); // Set the active tooltip controller
+                                                } else {
+                                                  // Hide the tooltip if the mouse is not hovering
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}3")).hideTooltip();
+                                                  if (_activeTooltipController == _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}3"))) {
+                                                    _activeTooltipController = null; // Clear the active tooltip controller
+                                                  }
+                                                }
+                                              },
+                                              child: CommonToolTip(
+                                                key: ValueKey('tooltip_display_option${state.tableModelClassList[index].columnModelClass[i].columnId}3'),
+                                                controller: _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}3")),
+                                                text: valueTooltipText,
+                                                maxWidth: 200.0,
+                                                child: RSVGIcon(
+                                                    imageName: "information",
+                                                    imagePath: "svg",
+                                                    width: 12,
+                                                    height: 12,
+                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                ),
+                                              ),
+                                            )
                                           )
                                         ],
                                       ),
@@ -2082,10 +2158,10 @@ class _NewDashboardState extends State<NewDashboard>
                                           borderRadius: BorderRadius.circular(4.0),
                                         ),
                                         itemBuilder: (BuildContext context) {
-                                          return List.generate(inputTransformationMenuArray.length, (index) {
+                                          return List.generate(inputTransformationMenuArray.length, (indexes) {
                                             return PopupMenuItem<int>(
                                               height: 25,
-                                              value: index,
+                                              value: indexes,
                                               padding: EdgeInsets.zero, // Remove item padding
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
@@ -2095,7 +2171,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        (inputTransformationMenuArray[index] ==
+                                                        (inputTransformationMenuArray[indexes] ==
                                                             state.tableModelClassList[index??0].columnModelClass[i].columnInputTransformation)?
                                                         Container(
                                                           height: 12.0,
@@ -2114,7 +2190,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                         ),
                                                         SizedBox(width: 8.0,),
                                                         Text(
-                                                          inputTransformationMenuArray[index],
+                                                          inputTransformationMenuArray[indexes],
                                                           style: TextStyle(
                                                             fontSize: 12,
                                                             color: Theme.of(context).colorScheme.onPrimary,
@@ -2197,13 +2273,37 @@ class _NewDashboardState extends State<NewDashboard>
                                           ),
                                           Padding(
                                             padding: const EdgeInsets.only(top:6.0,left: 7.0),
-                                            child: RSVGIcon(
-                                              imageName: "information",
-                                              imagePath: "svg",
-                                              width: 12,
-                                              height: 12,
-                                                color: Theme.of(context).colorScheme.onPrimary
-                                            ),
+                                            child: InkWell(
+                                              onHover: (hovered) {
+                                                if (hovered) {
+                                                  // Hide the previously active tooltip
+                                                  if (_activeTooltipController != null && _activeTooltipController != _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}4"))) {
+                                                    _activeTooltipController?.hideTooltip();
+                                                  }
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}4")).showTooltip();
+                                                  _activeTooltipController = _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}4")); // Set the active tooltip controller
+                                                } else {
+                                                  // Hide the tooltip if the mouse is not hovering
+                                                  _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}4")).hideTooltip();
+                                                  if (_activeTooltipController == _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}4"))) {
+                                                    _activeTooltipController = null; // Clear the active tooltip controller
+                                                  }
+                                                }
+                                              },
+                                              child: CommonToolTip(
+                                                key: ValueKey('tooltip_input_option${state.tableModelClassList[index].columnModelClass[i].columnId}4'),
+                                                controller: _getTooltipController(int.parse("${state.tableModelClassList[index].columnModelClass[i].columnId}4")),
+                                                text: valueTooltipText,
+                                                maxWidth: 200.0,
+                                                child: RSVGIcon(
+                                                    imageName: "information",
+                                                    imagePath: "svg",
+                                                    width: 12,
+                                                    height: 12,
+                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                ),
+                                              ),
+                                            )
                                           )
                                         ],
                                       ),

@@ -22,6 +22,7 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_position_model.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
@@ -209,8 +210,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           for (int i = 0; i < currentPositions.length; i++) {
                             final position = currentPositions[i];
                             final size = columnHeightWidth[i];
-                            maxX = max(maxX, position.dx + size.width);
-                            maxY = max(maxY, position.dy + size.height);
+                            maxX = max(maxX, position.positionOffset.dx + size.tableColumnHeightWidth.width);
+                            maxY = max(maxY, position.positionOffset.dy + size.tableColumnHeightWidth.height);
                           }
                           return Container(
                               height: maxY + 20,
@@ -265,11 +266,11 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         onPointerHover: (details) {
                                                           final localPosition = details.localPosition;
                                                           final painter = LShapeArrowPainter(
-                                                            start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                            end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                            start: currentPositions[_nodeTapNotifier.first!.schemaIndex].positionOffset + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
+                                                            end: currentPositions[_nodeTapNotifier.last!.schemaIndex].positionOffset + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
                                                             positions: currentPositions,
                                                             obstacles: columnHeightWidth,
-                                                            tableWidth: columnHeightWidth[0].width,
+                                                            tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                           );
 
                                                           if (!painter.hitTest(localPosition)) {
@@ -284,11 +285,11 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               final localPosition = details.localPosition;
                                                               // Perform hit testing
                                                               final painter = LShapeArrowPainter(
-                                                                start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                                end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                                start: currentPositions[_nodeTapNotifier.first!.schemaIndex].positionOffset + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
+                                                                end: currentPositions[_nodeTapNotifier.last!.schemaIndex].positionOffset + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
                                                                 positions: currentPositions,
                                                                 obstacles: columnHeightWidth,
-                                                                tableWidth: columnHeightWidth[0].width,
+                                                                tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                               );
 
                                                               if (!painter.hitTest(localPosition)) {
@@ -318,11 +319,11 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
                                                               return CustomPaint(
                                                                 painter: LShapeArrowPainter(
-                                                                  start: currentPositions[_nodeTapNotifier.first!.schemaIndex] + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                                  end: currentPositions[_nodeTapNotifier.last!.schemaIndex] + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                                  start: currentPositions[_nodeTapNotifier.first!.schemaIndex].positionOffset + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
+                                                                  end: currentPositions[_nodeTapNotifier.last!.schemaIndex].positionOffset + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
                                                                   positions: currentPositions,
                                                                   obstacles: columnHeightWidth,
-                                                                  tableWidth: columnHeightWidth[0].width,
+                                                                  tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                   isHovered:
                                                                   (state.hoverArrowTapModel != null && state.hoverArrowTapModel!.hoverIndex == index && state.hoverArrowTapModel!.isHovered == true),
                                                                   isSelected: (state.selectionArrowTapModel != null && state.selectionArrowTapModel!.selectionIndex == index && state.selectionArrowTapModel!.isSelected == true),
@@ -399,7 +400,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               end: adjustedEnd,
                                                               positions: currentPositions,
                                                               obstacles: columnHeightWidth,
-                                                              tableWidth: columnHeightWidth[0].width,
+                                                              tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                               isTemporaryPath: true,
                                                             ),
                                                           );
@@ -413,13 +414,13 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               onPointerHover: (details) {
                                                                 final localPosition = details.localPosition;
                                                                 final painter = LShapeArrowPainter(
-                                                                  start: currentPositions[dotOffset.first.schemaIndex] +
+                                                                  start: currentPositions[dotOffset.first.schemaIndex].positionOffset +
                                                                       Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
-                                                                  end: currentPositions[_dotPanEndNotifier.schemaIndex] +
+                                                                  end: currentPositions[_dotPanEndNotifier.schemaIndex].positionOffset +
                                                                       Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
                                                                   positions: currentPositions,
                                                                   obstacles: columnHeightWidth,
-                                                                  tableWidth: columnHeightWidth[0].width,
+                                                                  tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                 );
 
                                                                 if (!painter.hitTest(localPosition)) {
@@ -434,13 +435,13 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                   final localPosition = details.localPosition;
                                                                   // Perform hit testing
                                                                   final painter = LShapeArrowPainter(
-                                                                    start: currentPositions[dotOffset.first.schemaIndex] +
+                                                                    start: currentPositions[dotOffset.first.schemaIndex].positionOffset +
                                                                         Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
-                                                                    end: currentPositions[_dotPanEndNotifier.schemaIndex] +
+                                                                    end: currentPositions[_dotPanEndNotifier.schemaIndex].positionOffset +
                                                                         Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
                                                                     positions: currentPositions,
                                                                     obstacles: columnHeightWidth,
-                                                                    tableWidth: columnHeightWidth[0].width,
+                                                                    tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                   );
 
                                                                   if (!painter.hitTest(localPosition)) {
@@ -472,13 +473,13 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                       }
                                                                       return CustomPaint(
                                                                         painter: LShapeArrowPainter(
-                                                                          start: currentPositions[dotOffset.first.schemaIndex] +
+                                                                          start: currentPositions[dotOffset.first.schemaIndex].positionOffset +
                                                                               Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
-                                                                          end: currentPositions[_dotPanEndNotifier.schemaIndex] +
+                                                                          end: currentPositions[_dotPanEndNotifier.schemaIndex].positionOffset +
                                                                               Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
                                                                           positions: currentPositions,
                                                                           obstacles: columnHeightWidth,
-                                                                          tableWidth: columnHeightWidth[0].width,
+                                                                          tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                           isSelected: (state.selectionArrowPullModel != null && state.selectionArrowPullModel!.selectionIndex == index && state.selectionArrowPullModel!.isSelected == true),
                                                                           isHovered: ( state.hoverArrowPullModel != null && state.hoverArrowPullModel!.hoverIndex == index && state.hoverArrowPullModel!.isHovered == true),
                                                                           relation: savedRelation,),
@@ -508,11 +509,11 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                             final schema = state.tableModelClassList[index];
                                             final GlobalKey _schemaColumnKey = GlobalKey();
                                             return Positioned(
-                                              left: currentPositions[index].dx,
-                                              top: currentPositions[index].dy,
+                                              left: currentPositions[index].positionOffset.dx,
+                                              top: currentPositions[index].positionOffset.dy,
                                               child: GestureDetector(
                                                 onPanStart: (details) => _onPanStart(index, details),
-                                                onPanUpdate: _onPanUpdate,
+                                                onPanUpdate:(details) => _onPanUpdate(schema.tableId,details),
                                                 onPanEnd: _onPanEnd,
                                                 child: Builder(
                                                   builder: (context) {
@@ -520,7 +521,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       final renderBox = _schemaColumnKey.currentContext?.findRenderObject() as RenderBox?;
                                                       if (renderBox != null) {
                                                         final size = renderBox.size;
-                                                        columnHeightWidth[index] = size;
+                                                        //columnHeightWidth[index].tableColumnHeightWidth = size;
+                                                        columnHeightWidth[index] = columnHeightWidth[index].copyWith(tableColumnHeightWidth: size);
                                                       }
                                                     });
                                                     return SchemaCommonColumn(
@@ -710,12 +712,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     }
   }
 
-  void initializePositions(int length) {
-    BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(List.generate(length, (index) {
-      return Offset((index % 5) * 250.0, (index ~/ 5) * 150.0);
-    }),));
-
-  }
 
   void _onPanStart(int index, DragStartDetails details) {
     var homeState = homeBloc.state;
@@ -725,8 +721,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     // Get the BuildContext of the widget being dragged
     final renderBox = context.findRenderObject() as RenderBox;
     final globalPosition = renderBox.localToGlobal(details.localPosition);
-    final getTablePositions = List<Offset>.from(homeState.tablePositions ?? []);
-    dragStartOffset = getTablePositions[index] - globalPosition;
+    final getTablePositions = List<TablePositionModel>.from(homeState.tablePositions ?? []);
+    dragStartOffset = getTablePositions[index].positionOffset - globalPosition;
 
     //for unSelection of all tap arrows
     final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
@@ -743,7 +739,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     }
   }
 
-  void _onPanUpdate(DragUpdateDetails details) {
+  void _onPanUpdate(String tableId, DragUpdateDetails details) {
     if (draggingIndex != null) {
       var homeState = homeBloc.state;
       // Calculate the new position based on the drag offset
@@ -752,13 +748,20 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       final newPosition = globalPosition + dragStartOffset!;
 
       // Restrict the new position to ensure it doesn't go out of bounds (left, top)
-      final constrainedPosition = Offset(
+     /* final constrainedPosition = Offset(
         newPosition.dx.clamp(0.0, MediaQuery.of(context).size.width * 10000000), // Keep the x within the screen width
         newPosition.dy.clamp(0.0, MediaQuery.of(context).size.height * 10000000), // Keep the y within the screen height
+      );*/
+      final constrainedPosition = TablePositionModel(
+          positionOffset: Offset(
+            newPosition.dx.clamp(0.0, MediaQuery.of(context).size.width * 10000000), // Keep the x within the screen width
+            newPosition.dy.clamp(0.0, MediaQuery.of(context).size.height * 10000000), // Keep the y within the screen height
+          ),
+          tableId: tableId
       );
 
       // Update the position
-      final getTablePositions = List<Offset>.from(homeState.tablePositions ?? []);
+      final getTablePositions = List<TablePositionModel>.from(homeState.tablePositions ?? []);
       //getTablePositions..[draggingIndex!] = constrainedPosition;
       BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(List.from(getTablePositions)..[draggingIndex!] = constrainedPosition));
       //positions.value = List.from(getTablePositions)..[draggingIndex!] = constrainedPosition;

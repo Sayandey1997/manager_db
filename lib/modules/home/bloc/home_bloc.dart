@@ -7,6 +7,7 @@ import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
 import 'package:sql_manager/modules/home/model/node_tap_model.dart';
+import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc() : super(const HomeState(isFetchingData: false)) {
@@ -27,7 +28,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<SelectionPullingArrow>(_onArrowPullSelect);
     on<UpdateScalableEvent>(_onScalableUpdate);
     on<TablePositionsEvent>(_onTablePositions);
+    on<RemoveTablePosition>(_onRemoveTablePosition);
     on<TableColumnHeightWidthEvent>(_onTableColumnHeightWidthEvent);
+    on<RemoveTableColumnHeightWidth>(_onRemoveTableColumnHeightWidth);
     on<NodeTapEvent>(_onNodeTapEvent);
 
     on<CreateNewTable>(_onCreateNewTable);
@@ -222,6 +225,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onTablePositions(TablePositionsEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(tablePositions: event.tablePositions));
   }
+  FutureOr<void> _onRemoveTablePosition(RemoveTablePosition event, Emitter<HomeState> emit) {
+    var tempList = [...state.tablePositions];
+    int index = tempList.indexWhere((element) => element.tableId == event.tablePositionModel.tableId);
+    if(index != -1){
+      tempList.removeAt(index);
+      emit(state.copyWith(tablePositions: [...tempList]));
+    }
+  }
 
   FutureOr<void> _onTableColumnHeightWidthEvent(TableColumnHeightWidthEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(tableColumnHeightWidth: event.tableColumnHeightWidth));
@@ -229,5 +240,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   FutureOr<void> _onNodeTapEvent(NodeTapEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(nodeTapNotifier: event.nodeTapNotifier));
+  }
+
+  FutureOr<void> _onRemoveTableColumnHeightWidth(RemoveTableColumnHeightWidth event, Emitter<HomeState> emit) {
+    var tempList = [...state.tableColumnHeightWidth];
+    int index = tempList.indexWhere((element) => element.tableId == event.tableColumnHeightWidthModel.tableId);
+    if(index != -1){
+      tempList.removeAt(index);
+      emit(state.copyWith(tableColumnHeightWidth: [...tempList]));
+    }
   }
 }

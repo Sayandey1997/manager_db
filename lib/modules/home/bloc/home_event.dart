@@ -9,7 +9,9 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
+import 'package:sql_manager/modules/home/model/table_position_model.dart';
 
 
 class HomeEvent extends Equatable {
@@ -104,16 +106,30 @@ class UpdateRelationEvent extends HomeEvent{
   List<Object?> get props => [relationIndex,relation,type];
 }
 class TablePositionsEvent extends HomeEvent{
-  final  List<Offset>? tablePositions;
+  final  List<TablePositionModel>? tablePositions;
   TablePositionsEvent(this.tablePositions);
   @override
   List<Object?> get props => [tablePositions];
 }
+class RemoveTablePosition extends HomeEvent{
+  final TablePositionModel tablePositionModel;
+  RemoveTablePosition(this.tablePositionModel);
+  @override
+  List<Object?> get props => [tablePositionModel];
+}
+
+
 class TableColumnHeightWidthEvent extends HomeEvent{
-  final  List<Size>? tableColumnHeightWidth;
+  final  List<TableColumnHeightWidthModel>? tableColumnHeightWidth;
   TableColumnHeightWidthEvent(this.tableColumnHeightWidth);
   @override
   List<Object?> get props => [tableColumnHeightWidth];
+}
+class RemoveTableColumnHeightWidth extends HomeEvent{
+  final TableColumnHeightWidthModel tableColumnHeightWidthModel;
+  RemoveTableColumnHeightWidth(this.tableColumnHeightWidthModel);
+  @override
+  List<Object?> get props => [tableColumnHeightWidthModel];
 }
 class NodeTapEvent extends HomeEvent{
   final  List<NodeTapModel>? nodeTapNotifier;

@@ -8,7 +8,9 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
+import 'package:sql_manager/modules/home/model/table_position_model.dart';
 
 class HomeState extends Equatable {
   const HomeState({
@@ -53,8 +55,8 @@ class HomeState extends Equatable {
   final SelectionArrowModel? selectionArrowPullModel;
   final bool? isScalable;
   final List<TableModelClass> tableModelClassList;
-  final List<Offset> tablePositions;
-  final List<Size> tableColumnHeightWidth;
+  final List<TablePositionModel> tablePositions;
+  final List<TableColumnHeightWidthModel> tableColumnHeightWidth;
   final List<NodeTapModel> nodeTapNotifier;
 
 
@@ -78,8 +80,8 @@ class HomeState extends Equatable {
           SelectionArrowModel? selectionArrowPullModel,
           bool? isScalable,
           List<TableModelClass>? tableModelClassList,
-          List<Offset>? tablePositions,
-          List<Size>? tableColumnHeightWidth,
+          List<TablePositionModel>? tablePositions,
+          List<TableColumnHeightWidthModel>? tableColumnHeightWidth,
           List<NodeTapModel>? nodeTapNotifier
           }
       ) =>

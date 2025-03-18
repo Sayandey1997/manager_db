@@ -5,7 +5,9 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
+import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
+import 'package:sql_manager/modules/home/model/table_position_model.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_common_overlay.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
@@ -50,6 +52,8 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
     if(widget.tableType=="update"){
       _tableNameTextController.text=widget.node!.tableName;
       _numberColumnTextController.text=widget.node!.numberOfColumn;
+    }if(widget.tableType=="rename"){
+      _tableNameTextController.text=widget.node!.tableName;
     }
   }
 
@@ -81,7 +85,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
         bgColor: AppThemes.getCardColor(),
         borderRadius: 4,
         child: Padding(
-          padding: const EdgeInsets.all(30.0),
+          padding: const EdgeInsets.all(35.0),
           child: SingleChildScrollView(
             child: Column(
               children: [
@@ -89,7 +93,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                   children: [
                     Expanded(
                       child: RText(
-                          text: widget.tableType=="create"?'Create Table':"Update Table",
+                          text: widget.tableType=="rename"?"Rename Table":widget.tableType=="create"?'Create Table':"Update Table",
                           style: TextStyleTypography.typoMediumStyle24
                               .copyWith(fontWeight: FontWeight.w600),
                           color: Theme.of(context).colorScheme.onPrimary),
@@ -140,7 +144,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       RText(
                           text: 'Table Name',
                           style: TextStyleTypography.typoNormalStyle14
-                              .copyWith(fontWeight: FontWeight.w700),
+                              .copyWith(fontWeight: FontWeight.w400),
                           color: Theme.of(context).colorScheme.onPrimary),
                       const SizedBox(
                         height: 6,
@@ -161,6 +165,8 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                             textColor: Theme.of(context).colorScheme.onPrimary,
                             cursorColor: Theme.of(context).colorScheme.onPrimary,
                             bgColor: ColorConstants.transparent,
+                            textFieldDecorationFilled:true,
+                            fillColor: Theme.of(context).backgroundColor,
                             hintTextColor: Theme.of(context).hintColor,
                             borderColor: Theme.of(context).dividerColor,
                             focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -183,17 +189,17 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         },
                       ),
                       const SizedBox(
-                        height: 20,
+                        height: 30,
                       ),
-                      RText(
+                      widget.tableType=="rename"?Container():RText(
                           text: 'Number of Column',
                           style: TextStyleTypography.typoNormalStyle14
-                              .copyWith(fontWeight: FontWeight.w700),
+                              .copyWith(fontWeight: FontWeight.w400),
                           color: Theme.of(context).colorScheme.onPrimary),
-                      const SizedBox(
+                      widget.tableType=="rename"?Container():const SizedBox(
                         height: 6,
                       ),
-                      PopupMenuButton<int>(
+                      widget.tableType=="rename"?Container():PopupMenuButton<int>(
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 370,height: 200),
                         offset: Offset(0.0, 49),
@@ -268,6 +274,8 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                                   textColor: Theme.of(context).colorScheme.onPrimary,
                                   cursorColor: Theme.of(context).colorScheme.onPrimary,
                                   bgColor: ColorConstants.transparent,
+                                  textFieldDecorationFilled:true,
+                                  fillColor: Theme.of(context).backgroundColor,
                                   hintTextColor: Theme.of(context).hintColor,
                                   borderColor: Theme.of(context).dividerColor,
                                   focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -322,7 +330,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                   ),
                 ),
                 const SizedBox(
-                  height: 20,
+                  height: 30,
                 ),
                 GestureDetector(
                   onTap: () {
@@ -358,11 +366,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                               columnInputTransformationOption: ""
                           ));
                         }
-                        var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
-                        var positions = [...homeState.tablePositions, const Offset(0.0,0.0)];
-                        BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(positions));
-                        var tableColumnHeightWidth = [...homeState.tableColumnHeightWidth, const Size(202, 202)];
-                        BlocProvider.of<HomeBloc>(context).add(TableColumnHeightWidthEvent(tableColumnHeightWidth));
+
 
                         TableModelClass tableModelClass = TableModelClass(
                             tableName: tableName!,
@@ -371,6 +375,16 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                             tableId:
                             DateTime.now().millisecondsSinceEpoch.toString(),
                             columnModelClass: newList);
+                        var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+                        TablePositionModel tablePositionmodel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableModelClass.tableId);
+                        var positions = [...homeState.tablePositions, tablePositionmodel];
+                        BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(positions));
+
+                        TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableModelClass.tableId);
+                        var tableColumnHeightWidth = [...homeState.tableColumnHeightWidth, tableColumnHeightWidthModel];
+
+                        BlocProvider.of<HomeBloc>(context).add(TableColumnHeightWidthEvent(tableColumnHeightWidth));
+
                         BlocProvider.of<HomeBloc>(context)
                             .add(CreateNewTable(tableModelClass));
 
@@ -382,7 +396,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         isColumnErrorShow.value = true;
                       }
                     }
-                    else{
+                    else if(widget.tableType=="update"){
                       if (_formKey.currentState!.validate()) {
                         isErrorShow.value = false;
                         isColumnErrorShow.value = false;
@@ -414,22 +428,16 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                               columnInputTransformationOption: ""
                           ));
                         }
-                        var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
-                        var positions = [...homeState.tablePositions, const Offset(0.0,0.0)];
-                        BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(positions));
-                        var tableColumnHeightWidth = [...homeState.tableColumnHeightWidth, const Size(202, 202)];
-                        BlocProvider.of<HomeBloc>(context).add(TableColumnHeightWidthEvent(tableColumnHeightWidth));
-
-                        TableModelClass tableModelClass = TableModelClass(
-                            tableName: tableName!,
-                            numberOfColumn: numberOfColumn!,
-                            bg_color: "",
-                            tableId:
-                            DateTime.now().millisecondsSinceEpoch.toString(),
-                            columnModelClass: newList);
-                        BlocProvider.of<HomeBloc>(context)
-                            .add(CreateNewTable(tableModelClass));
-
+                        if(widget.node!=null){
+                          TableModelClass tableModelClass = TableModelClass(
+                              tableName: tableName!,
+                              numberOfColumn: numberOfColumn!,
+                              bg_color: "",
+                              tableId: widget.node!.tableId,
+                              columnModelClass: newList);
+                          BlocProvider.of<HomeBloc>(context)
+                              .add(UpdateTable(tableModelClass));
+                        }
 
                         Navigator.pop(context, true);
                       } else {
@@ -437,6 +445,32 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         isColumnErrorShow.value = true;
                       }
                     }
+                    else if(widget.tableType=="rename"){
+                      if (_formKey.currentState!.validate()) {
+                        isErrorShow.value = false;
+                        tableName = _tableNameTextController.text;
+                        numberOfColumn = _numberColumnTextController.text;
+                        if (numberOfColumn == null || numberOfColumn!.isEmpty) {
+                          numberOfColumn = '0';
+                        }
+                        if(widget.node!=null){
+                          TableModelClass tableModelClass = TableModelClass(
+                              tableName: tableName!,
+                              numberOfColumn: widget.node!.numberOfColumn,
+                              bg_color: "",
+                              tableId: widget.node!.tableId,
+                              columnModelClass: widget.node!.columnModelClass);
+                          BlocProvider.of<HomeBloc>(context)
+                              .add(UpdateTable(tableModelClass));
+                        }
+
+                        Navigator.pop(context, true);
+                      } else {
+                        isErrorShow.value = true;
+                        isColumnErrorShow.value = true;
+                      }
+                    }
+
 
                   },
                   child: RContainer(
@@ -446,12 +480,12 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                     decoration: ShapeDecoration(
                       color: AppThemes.commonTableButtonColor,
                       shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8)),
+                          borderRadius: BorderRadius.circular(4)),
                     ),
                     child: Align(
                       alignment: Alignment.center,
                       child: RText(
-                        text: widget.tableType=="create"?'Create':"Update",
+                        text: widget.tableType=="rename"?"Rename": widget.tableType=="create"?'Create':"Update",
                         color: AppThemes.darkIconColor,
                       ),
                     ),
