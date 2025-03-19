@@ -11,7 +11,7 @@ import 'package:sql_manager/common_all/custom_textfromfild.dart';
 import 'package:sql_manager/common_all/flutter_tost.dart';
 import 'package:sql_manager/common_all/helpers/responsive_layout%20copy.dart';
 import 'package:sql_manager/modules/dashbord.dart';
-import 'package:sql_manager/modules/home/Dashboard/new_dashboard.dart';
+import 'package:sql_manager/modules/project_dashboard/diagram_dashboard.dart';
 import 'package:sql_manager/providers_all/common_functionality_providers.dart';
 import 'package:sql_manager/providers_all/dashbord_change_provider.dart';
 import 'package:sql_manager/util/constdata.dart';
@@ -306,7 +306,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen>{
               userPreferenceService.saveIsLogin(true);
 
             //Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> DashbordScreen()), (route) => false);
-             Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> NewDashboard()), (route) => false);
+             Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> DiagramDashboard()), (route) => false);
+             //Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context)=> NewDashboard()), (route) => false);
           }else{
             hideLoding(context);
           }

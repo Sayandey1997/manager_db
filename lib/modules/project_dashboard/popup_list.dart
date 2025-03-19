@@ -1,0 +1,86 @@
+class NewProjectPopupList {
+  static const List<Map<String, dynamic>> popupList = [
+    {
+      "id": 0,
+      "name": "Go to Quick Studio",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 1,
+      "name": "Project Overview",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 2,
+      "name": "General Setup",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 3,
+      "name": "Domain",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 4,
+      "name": "SEO",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 5,
+      "name": "Analytics",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 6,
+      "name": "Members",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+
+    {
+      "id": 7,
+      "name": "Edit",
+      "icon": "pencil",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 8,
+      "name": "Settings",
+      "icon": "settings",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+    {
+      "id": 9,
+      "name": "Trash",
+      "icon": "delete",
+      "path": "svg",
+      "height": 15.0,
+      "width": 15.0,
+    },
+  ];
+}
+

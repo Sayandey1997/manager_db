@@ -1,23 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/api_constants.dart';
-import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/common_screen/theme_switch.dart';
-import 'package:sql_manager/modules/home/dashboard/custom_popup_upload_query.dart';
 import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/bloc/event.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
-import 'package:sql_manager/r_widget/r_button.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
-import 'package:sql_manager/r_widget/r_container_button.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
-import 'package:sql_manager/util/utility.dart';
+
 
 class NewDashboardAppbar extends StatefulWidget implements PreferredSizeWidget {
   final Function(TextEditingController searchController, String searchValue)? onSearchController;

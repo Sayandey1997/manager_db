@@ -1,10 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/dashboard/new_dashboard_rightPanel_tabbody.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_rightPanel_tabbody.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';

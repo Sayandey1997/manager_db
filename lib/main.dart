@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -8,18 +7,19 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:sql_manager/common_all/commonwidgetclass/NoDataFound.dart';
 import 'package:sql_manager/login/login_Screen.dart';
-import 'package:sql_manager/modules/dashbord.dart';
-import 'package:sql_manager/modules/home/Dashboard/new_dashboard.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/hive_db_provider.dart';
 import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/bloc/event.dart';
 import 'package:sql_manager/modules/home/theme/bloc/state.dart';
+import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
+import 'package:sql_manager/modules/project_dashboard/diagram_dashboard.dart';
 import 'package:sql_manager/providers_all/common_functionality_providers.dart';
 import 'package:sql_manager/util/shared_prefernces_storedata.dart';
 import 'package:sql_manager/util/utility.dart';
 import 'dart:io' show Platform;
-import 'util/constdata.dart';
+import 'modules/home/editor_dashboard/new_dashboard.dart';
+
 final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -81,6 +81,9 @@ class MyApp extends HookConsumerWidget {
           create: (context) => HomeBloc(),
         ),
         BlocProvider(
+          create: (context) => ConnectivityBloc(),
+        ),
+        BlocProvider(
           create: (context) => ThemeBloc()..add(GetThemeEvent()),
         )
       ],
@@ -101,7 +104,8 @@ class MyApp extends HookConsumerWidget {
                 textButtonTheme: TextButtonThemeData(style:TextButton.styleFrom(foregroundColor:black))
             ),*/
             //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DashbordScreen(): const LoginScreen(),
-            home:isLoading? const LoadingScreen():isLoginApiSuccess?const NewDashboard(): const LoginScreen(),
+            //home:isLoading? const LoadingScreen():isLoginApiSuccess?const NewDashboard(): const LoginScreen(),
+            home:isLoading? const LoadingScreen():isLoginApiSuccess?const DiagramDashboard(): const LoginScreen(),
           );
         }
       )
