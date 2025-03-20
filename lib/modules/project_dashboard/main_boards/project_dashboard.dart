@@ -40,22 +40,19 @@ class _ProjectDashboardState extends State<ProjectDashboard>
   Widget build(BuildContext context) {
     return Scaffold(
       body: RContainer(
-        color: AppThemes.getCardColor(),
+        bgColor: Theme.of(context).colorScheme.onSurface,
         height: double.infinity,
         width: double.infinity,
         child: RColumn(
           children: [
             Expanded(
-              child: RContainer(
-                bgColor: AppThemes.getCardColor(),
-                child: DashboardTemplateView(
-                  onNewProjectTap: () {
-                    widget.onNewProjectTap!();
-                  },
-                  onMenuTapped: (value) {
-                    widget.onMenuTapped!(value);
-                  },
-                ),
+              child: DashboardTemplateView(
+                onNewProjectTap: () {
+                  widget.onNewProjectTap!();
+                },
+                onMenuTapped: (value) {
+                  widget.onMenuTapped!(value);
+                },
               ),
             ),
           ],

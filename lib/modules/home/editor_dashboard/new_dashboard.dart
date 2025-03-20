@@ -636,7 +636,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -893,7 +893,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -1028,7 +1028,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -1160,7 +1160,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -1332,7 +1332,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -1551,7 +1551,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -1683,7 +1683,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -1815,7 +1815,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -1947,7 +1947,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
@@ -2166,7 +2166,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                               child: Container(
                                                 padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                 child: ScrollConfiguration(
-                                                  behavior:customScrollConfigBeh(context),
+                                                  behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(

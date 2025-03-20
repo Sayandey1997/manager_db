@@ -1,8 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/common_screen/share_project.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_row.dart';
@@ -135,39 +137,46 @@ class DashboardProjectCard extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: EdgeInsets.only(top: 2.0),
-                                  child: RSVGIcon(
-                                    width: (cardWidth) / (30) < 7
+                            GestureDetector(
+                              onTap: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return ShareProjectPopup(
+                                      onTap: (value) {
+
+                                      },
+                                    );
+                                  },
+                                );
+                              },
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: EdgeInsets.only(top: 2.0),
+                                    child: RSVGIcon(
+                                      width: (cardWidth) / (30) < 7
+                                          ? 7
+                                          : (cardWidth) / (30),
+                                      imageName: "share",
+                                      imagePath: "svg",
+                                      color: AppThemes.getShadowColor(),
+                                    ),
+                                  ),
+                                  RText(
+                                    color: AppThemes.getShadowColor(),
+                                    alignment: Alignment.centerLeft,
+                                    text: " Share",
+                                    fontSize: (cardWidth) / (30) < 7
                                         ? 7
                                         : (cardWidth) / (30),
-                                    imageName: "share",
-                                    imagePath: "svg",
-                                    color: AppThemes.getShadowColor(),
+                                    style: TextStyleTypography.typoNormalStyle12,
                                   ),
-                                ),
-                                RText(
-                                  color: AppThemes.getShadowColor(),
-                                  alignment: Alignment.centerLeft,
-                                  text: " Share",
-                                  fontSize: (cardWidth) / (30) < 7
-                                      ? 7
-                                      : (cardWidth) / (30),
-                                  style: TextStyleTypography.typoNormalStyle12,
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                            // Row(
-                            //   mainAxisAlignment: MainAxisAlignment.end,
-                            //   crossAxisAlignment: CrossAxisAlignment.end,
-                            //   children: [
-                            //     popUpMenuButton,
-                            //   ],
-                            // ),
                           ],
                         ),
                         SizedBox(

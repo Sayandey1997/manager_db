@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
+import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/common_screen/create_project_popup.dart';
 import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/bloc/event.dart';
 import 'package:sql_manager/modules/home/theme/bloc/state.dart';
@@ -70,6 +72,7 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
+        backgroundColor: ColorConstants.transparent,
         appBar: DiagramDashboardAppbarPanel(),
         body: BlocConsumer<ConnectivityBloc, ConnectivityState>(
           listener: (context, state) {
@@ -83,7 +86,7 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
             if (state is ConnectivityLoadSuccess) {
               if (state.isConnected == true) {
                 return RContainer(
-                  bgColor: AppThemes.getCardColor(),
+                  //bgColor: AppThemes.getCardColor(),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -91,9 +94,16 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
                         valueListenable: leftItemName,
                         builder: (context, leftItemsName, child) {
                           return  RContainer(
-                            color: AppThemes.getCardColor(),
+                            bgColor: Theme.of(context).backgroundColor,
                             width: 260,
-
+                            decoration: BoxDecoration(
+                              border: Border(
+                                right: BorderSide(
+                                  color: Theme.of(context).dividerColor,
+                                  width: 1,
+                                ),
+                              ),
+                            ),
                             child: DiagramDashboardLeftPanel(
                                 onLogoutTapped: () async {},
                                 onTapped: (index,sectionName, itemName) {
@@ -162,297 +172,329 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
         child: ValueListenableBuilder<String>(
           valueListenable: leftItemName,
           builder: (context, leftItemsName, child) {
-            return  BlocBuilder<ThemeBloc,ThemeState>(
-                builder: (context,state) {
-                return AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 500),
-                  switchInCurve: Curves.easeInOut,
-                  switchOutCurve: Curves.easeInOut,
-                  child: Builder(
-                    key: ValueKey(
-                        leftItemsName), // Ensure proper animation when switching
-                    builder: (context) {
-                      if (leftItemsName == 'My Diagrams') {
-                        return ProjectDashboard(
-                          createProjectValue: createProjectValue,
-                          onNewProjectTap: onNewProjectTap,
-                          onMenuTapped: (value) async {
-                            leftItemName.value=value;
-                          },
-                          leftItemClickIndex: leftItemsName,
-                          onSearch: (value){
 
+            return  AnimatedSwitcher(
+              duration: const Duration(milliseconds: 500),
+              switchInCurve: Curves.easeInOut,
+              switchOutCurve: Curves.easeInOut,
+              child: Builder(
+                key: ValueKey(
+                    leftItemsName), // Ensure proper animation when switching
+                builder: (context) {
+                  if (leftItemsName == 'My Diagrams') {
+                    return ProjectDashboard(
+                      createProjectValue: createProjectValue,
+                      onNewProjectTap: onNewProjectTap,
+                      onMenuTapped: (value) async {
+                        leftItemName.value=value;
+                      },
+                      leftItemClickIndex: leftItemsName,
+                      onSearch: (value){
+
+                      },
+                    );
+                  }
+                  else if(leftItemsName == 'Shared with Me'){
+
+                    return RContainer(
+                      bgColor: Theme.of(context).colorScheme.onSurface,
+                      height: double.infinity,
+                      width: double.infinity,
+                    );
+                  }
+                  else if(leftItemsName == 'Kuick'){
+                    return RContainer(
+                      bgColor: Theme.of(context).colorScheme.onSurface,
+                      height: double.infinity,
+                      width: double.infinity,
+                    );
+                  }
+                  else if(leftItemsName == 'Project Name'){
+                    return RContainer(
+                      bgColor: Theme.of(context).colorScheme.onSurface,
+                      height: double.infinity,
+                      width: double.infinity,
+                    );
+                  }
+                  else if(leftItemsName == 'Create new Project'){
+                    return RContainer(
+                      bgColor: Theme.of(context).colorScheme.onSurface,
+                      height: double.infinity,
+                      width: double.infinity,
+                    );
+                  }
+
+                  // else if (leftItemsName == 'Administration') {
+                  //   return SettingsWidget(); // Replace with your custom SEO widget
+                  // }
+                  /*else if (leftItemsName == 'Profile') {
+                    return Stack(
+                      children: [
+                        SettingsWidget(
+                          onNewProjectTap: onNewProjectTap,
+                          leftItemClickIndex: 'Profile',
+                          onAddMemberTap: (addMemberTap, projectId) {
+                            isEditRoles.value = false;
+                            isAddMember.value = addMemberTap;
                           },
-                        );
-                      }
-                      // else if (leftItemsName == 'Administration') {
-                      //   return SettingsWidget(); // Replace with your custom SEO widget
-                      // }
-                      /*else if (leftItemsName == 'Profile') {
-                        return Stack(
-                          children: [
-                            SettingsWidget(
-                              onNewProjectTap: onNewProjectTap,
-                              leftItemClickIndex: 'Profile',
-                              onAddMemberTap: (addMemberTap, projectId) {
-                                isEditRoles.value = false;
-                                isAddMember.value = addMemberTap;
-                              },
-                              onEditMemberRoleTap:
-                                  (editRoleTap, projectId, roleId) {
-                                isAddMember.value = false;
-                                isEditRoles.value = editRoleTap;
-                              },
-                            ),
-                            ValueListenableBuilder<bool>(
-                              valueListenable: isAddMember,
-                              builder: (context, _isAddMember, child) {
-                                return Visibility(
-                                  visible: _isAddMember,
-                                  child: Positioned(
-                                    top: 0,
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Container(
-                                      color: AppThemes.getCardColor(),
-                                      height: MediaQuery.of(context).size.height,
-                                      width: 402,
-                                      child: SingleChildScrollView(
-                                        child: memberWidgetRightpanel(),
-                                      ),
-                                    ),
+                          onEditMemberRoleTap:
+                              (editRoleTap, projectId, roleId) {
+                            isAddMember.value = false;
+                            isEditRoles.value = editRoleTap;
+                          },
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: isAddMember,
+                          builder: (context, _isAddMember, child) {
+                            return Visibility(
+                              visible: _isAddMember,
+                              child: Positioned(
+                                top: 0,
+                                bottom: 0,
+                                right: 0,
+                                child: Container(
+                                  color: AppThemes.getCardColor(),
+                                  height: MediaQuery.of(context).size.height,
+                                  width: 402,
+                                  child: SingleChildScrollView(
+                                    child: memberWidgetRightpanel(),
                                   ),
-                                );
-                              },
-                            ),
-                            ValueListenableBuilder<bool>(
-                              valueListenable: isEditRoles,
-                              builder: (context, _isEditRoles, child) {
-                                return Visibility(
-                                  visible: _isEditRoles,
-                                  child: Positioned(
-                                    top: 0,
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Container(
-                                      color: AppThemes.getCardColor(),
-                                      height: MediaQuery.of(context).size.height,
-                                      width: 402,
-                                      child: SingleChildScrollView(
-                                        child: editRolememberWidgetRightpanel(),
-                                      ),
-                                    ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: isEditRoles,
+                          builder: (context, _isEditRoles, child) {
+                            return Visibility(
+                              visible: _isEditRoles,
+                              child: Positioned(
+                                top: 0,
+                                bottom: 0,
+                                right: 0,
+                                child: Container(
+                                  color: AppThemes.getCardColor(),
+                                  height: MediaQuery.of(context).size.height,
+                                  width: 402,
+                                  child: SingleChildScrollView(
+                                    child: editRolememberWidgetRightpanel(),
                                   ),
-                                );
-                              },
-                            ),
-                          ],
-                        ); // Replace with your custom SEO widget
-                      }
-                      else if (leftItemsName == 'Management') {
-                        return Stack(
-                          children: [
-                            SettingsWidget(
-                              onNewProjectTap: onNewProjectTap,
-                              leftItemClickIndex: 'Management',
-                              onAddMemberTap: (addMemberTap, projectId) {
-                                isEditRoles.value = false;
-                                isAddMember.value = addMemberTap;
-                              },
-                              onEditMemberRoleTap:
-                                  (editRoleTap, projectId, roleId) {
-                                isAddMember.value = false;
-                                isEditRoles.value = editRoleTap;
-                              },
-                            ),
-                            ValueListenableBuilder<bool>(
-                              valueListenable: isAddMember,
-                              builder: (context, _isAddMember, child) {
-                                return Visibility(
-                                  visible: _isAddMember,
-                                  child: Positioned(
-                                    top: 0,
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Container(
-                                      color: AppThemes.getCardColor(),
-                                      height: MediaQuery.of(context).size.height,
-                                      width: 402,
-                                      child: SingleChildScrollView(
-                                        child: memberWidgetRightpanel(),
-                                      ),
-                                    ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ],
+                    ); // Replace with your custom SEO widget
+                  }
+                  else if (leftItemsName == 'Management') {
+                    return Stack(
+                      children: [
+                        SettingsWidget(
+                          onNewProjectTap: onNewProjectTap,
+                          leftItemClickIndex: 'Management',
+                          onAddMemberTap: (addMemberTap, projectId) {
+                            isEditRoles.value = false;
+                            isAddMember.value = addMemberTap;
+                          },
+                          onEditMemberRoleTap:
+                              (editRoleTap, projectId, roleId) {
+                            isAddMember.value = false;
+                            isEditRoles.value = editRoleTap;
+                          },
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: isAddMember,
+                          builder: (context, _isAddMember, child) {
+                            return Visibility(
+                              visible: _isAddMember,
+                              child: Positioned(
+                                top: 0,
+                                bottom: 0,
+                                right: 0,
+                                child: Container(
+                                  color: AppThemes.getCardColor(),
+                                  height: MediaQuery.of(context).size.height,
+                                  width: 402,
+                                  child: SingleChildScrollView(
+                                    child: memberWidgetRightpanel(),
                                   ),
-                                );
-                              },
-                            ),
-                            ValueListenableBuilder<bool>(
-                              valueListenable: isEditRoles,
-                              builder: (context, _isEditRoles, child) {
-                                return Visibility(
-                                  visible: _isEditRoles,
-                                  child: Positioned(
-                                    top: 0,
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Container(
-                                      color: AppThemes.getCardColor(),
-                                      height: MediaQuery.of(context).size.height,
-                                      width: 402,
-                                      child: SingleChildScrollView(
-                                        child: editRolememberWidgetRightpanel(),
-                                      ),
-                                    ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: isEditRoles,
+                          builder: (context, _isEditRoles, child) {
+                            return Visibility(
+                              visible: _isEditRoles,
+                              child: Positioned(
+                                top: 0,
+                                bottom: 0,
+                                right: 0,
+                                child: Container(
+                                  color: AppThemes.getCardColor(),
+                                  height: MediaQuery.of(context).size.height,
+                                  width: 402,
+                                  child: SingleChildScrollView(
+                                    child: editRolememberWidgetRightpanel(),
                                   ),
-                                );
-                              },
-                            ),
-                          ],
-                        ); // Replace with your custom Man widget
-                      }
-                      else if (leftItemsName == 'General Setup') {
-                        return GeneralSetup(
-                          onNewProjectTap: onNewProjectTap,
-                          projects: items,
-                          leftItemClickIndex: leftItemsName,
-                          onOpenQuickStudioTap: () {
+                                ),
+                              ),
+                            );
                           },
-                        );// Replace with your custom Man widget
-                      }
-                      else if (leftItemsName == 'Project Overview') {
-                        return ProjectOverview(
-                          onNewProjectTap: onNewProjectTap,
-                          projects: items,
-                          leftItemClickIndex: leftItemsName,
-                          onOpenQuickStudioTap: () {
-                          },
-                        );// Replace with your custom Man widget
-                      }
-                      else if (leftItemsName == 'Domain') {
-                        return Domain(
-                          onNewProjectTap: onNewProjectTap,
-                          projects: items,
-                          leftItemClickIndex: leftItemsName,
-                          onOpenQuickStudioTap: () {
+                        ),
+                      ],
+                    ); // Replace with your custom Man widget
+                  }
+                  else if (leftItemsName == 'General Setup') {
+                    return GeneralSetup(
+                      onNewProjectTap: onNewProjectTap,
+                      projects: items,
+                      leftItemClickIndex: leftItemsName,
+                      onOpenQuickStudioTap: () {
+                      },
+                    );// Replace with your custom Man widget
+                  }
+                  else if (leftItemsName == 'Project Overview') {
+                    return ProjectOverview(
+                      onNewProjectTap: onNewProjectTap,
+                      projects: items,
+                      leftItemClickIndex: leftItemsName,
+                      onOpenQuickStudioTap: () {
+                      },
+                    );// Replace with your custom Man widget
+                  }
+                  else if (leftItemsName == 'Domain') {
+                    return Domain(
+                      onNewProjectTap: onNewProjectTap,
+                      projects: items,
+                      leftItemClickIndex: leftItemsName,
+                      onOpenQuickStudioTap: () {
 
-                          },
-                        );
-                      }
-                      else if (leftItemsName == 'SEO') {
-                        return SEO(
+                      },
+                    );
+                  }
+                  else if (leftItemsName == 'SEO') {
+                    return SEO(
+                      onNewProjectTap: onNewProjectTap,
+                      projects: items,
+                      leftItemClickIndex: leftItemsName,
+                      onOpenQuickStudioTap: () {
+
+                      },
+                    );
+                  }
+                  else if (leftItemsName == 'Analytics') {
+                    return Analytics(
+                      leftItemClickIndex: leftItemsName,
+                      onNewProjectTap: onNewProjectTap,
+                    );
+                  }
+                  else if (leftItemsName == 'Members') {
+                    return Stack(
+                      children: [
+                        Members(
                           onNewProjectTap: onNewProjectTap,
                           projects: items,
                           leftItemClickIndex: leftItemsName,
-                          onOpenQuickStudioTap: () {
-
+                          onAddMemberTap: (addMemberTap, projectId) {
+                            isEditRoles.value=false;
+                            isAddMember.value = addMemberTap;
                           },
-                        );
-                      }
-                      else if (leftItemsName == 'Analytics') {
-                        return Analytics(
-                          leftItemClickIndex: leftItemsName,
-                          onNewProjectTap: onNewProjectTap,
-                        );
-                      }
-                      else if (leftItemsName == 'Members') {
-                        return Stack(
-                          children: [
-                            Members(
-                              onNewProjectTap: onNewProjectTap,
-                              projects: items,
-                              leftItemClickIndex: leftItemsName,
-                              onAddMemberTap: (addMemberTap, projectId) {
-                                isEditRoles.value=false;
-                                isAddMember.value = addMemberTap;
-                              },
-                              onEditMemberRoleTap: (editRoleTap, projectId, roleId) {
-                                isAddMember.value=false;
-                                isEditRoles.value=editRoleTap;
-                              },
-                            ),
-                            ValueListenableBuilder<bool>(
-                              valueListenable: isAddMember,
-                              builder: (context, _isAddMember, child) {
-                                return  Visibility(
-                                  visible: _isAddMember,
-                                  child: Positioned(
-                                    top: 0,
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Container(
-                                      color: AppThemes.getCardColor(),
-                                      height: MediaQuery.of(context).size.height,
-                                      width: 402,
-                                      child: SingleChildScrollView(
-                                        child: memberWidgetRightpanel(),
-                                      ),
-                                    ),
+                          onEditMemberRoleTap: (editRoleTap, projectId, roleId) {
+                            isAddMember.value=false;
+                            isEditRoles.value=editRoleTap;
+                          },
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: isAddMember,
+                          builder: (context, _isAddMember, child) {
+                            return  Visibility(
+                              visible: _isAddMember,
+                              child: Positioned(
+                                top: 0,
+                                bottom: 0,
+                                right: 0,
+                                child: Container(
+                                  color: AppThemes.getCardColor(),
+                                  height: MediaQuery.of(context).size.height,
+                                  width: 402,
+                                  child: SingleChildScrollView(
+                                    child: memberWidgetRightpanel(),
                                   ),
-                                );
-                              },
-                            ),
-                            ValueListenableBuilder<bool>(
-                              valueListenable: isEditRoles,
-                              builder: (context, _isEditRoles, child) {
-                                return  Visibility(
-                                  visible: _isEditRoles,
-                                  child: Positioned(
-                                    top: 0,
-                                    bottom: 0,
-                                    right: 0,
-                                    child: Container(
-                                      color: AppThemes.getCardColor(),
-                                      height: MediaQuery.of(context).size.height,
-                                      width: 402,
-                                      child: SingleChildScrollView(
-                                        child: editRolememberWidgetRightpanel(),
-                                      ),
-                                    ),
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                        ValueListenableBuilder<bool>(
+                          valueListenable: isEditRoles,
+                          builder: (context, _isEditRoles, child) {
+                            return  Visibility(
+                              visible: _isEditRoles,
+                              child: Positioned(
+                                top: 0,
+                                bottom: 0,
+                                right: 0,
+                                child: Container(
+                                  color: AppThemes.getCardColor(),
+                                  height: MediaQuery.of(context).size.height,
+                                  width: 402,
+                                  child: SingleChildScrollView(
+                                    child: editRolememberWidgetRightpanel(),
                                   ),
-                                );
-                              },
-                            )
-
-                          ],
-                        );
-                      }
-                      else if (leftItemsName == 'Create Forms') {
-                        return SEO(
-                          onNewProjectTap: onNewProjectTap,
-                          projects: items,
-                          leftItemClickIndex: leftItemsName,
-                          onOpenQuickStudioTap: () {
-
+                                ),
+                              ),
+                            );
                           },
-                        );
-                      }
-                      else if (leftItemsName == 'Create Menu') {
-                        return SEO(
-                          onNewProjectTap: onNewProjectTap,
-                          projects: items,
-                          leftItemClickIndex: leftItemsName,
-                          onOpenQuickStudioTap: () {
+                        )
 
-                          },
-                        );
-                      }
-                      else if (leftItemsName == 'Lorem Ipsum') {
-                        return SEO(
-                          onNewProjectTap: onNewProjectTap,
-                          projects: items,
-                          leftItemClickIndex: leftItemsName,
-                          onOpenQuickStudioTap: () {
+                      ],
+                    );
+                  }
+                  else if (leftItemsName == 'Create Forms') {
+                    return SEO(
+                      onNewProjectTap: onNewProjectTap,
+                      projects: items,
+                      leftItemClickIndex: leftItemsName,
+                      onOpenQuickStudioTap: () {
 
-                          },
-                        );
-                      }*/
-                      else{
-                        return Container();
-                      }
-                    },
-                  ),
-                );
-              }
+                      },
+                    );
+                  }
+                  else if (leftItemsName == 'Create Menu') {
+                    return SEO(
+                      onNewProjectTap: onNewProjectTap,
+                      projects: items,
+                      leftItemClickIndex: leftItemsName,
+                      onOpenQuickStudioTap: () {
+
+                      },
+                    );
+                  }
+                  else if (leftItemsName == 'Lorem Ipsum') {
+                    return SEO(
+                      onNewProjectTap: onNewProjectTap,
+                      projects: items,
+                      leftItemClickIndex: leftItemsName,
+                      onOpenQuickStudioTap: () {
+
+                      },
+                    );
+                  }*/
+                  else{
+                    return RContainer(
+                      bgColor: Theme.of(context).colorScheme.onSurface,
+                      height: double.infinity,
+                      width: double.infinity,
+                    );
+                  }
+
+                },
+              ),
             );
           },
         )

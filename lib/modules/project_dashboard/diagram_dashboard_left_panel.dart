@@ -1,7 +1,10 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
+import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
+import 'package:sql_manager/common_all/commonwidget/scrollConfigBehvior.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/common_screen/create_project_popup.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_popupmenubutton.dart';
@@ -115,202 +118,125 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
         Expanded(
           flex: 90,
           child: RContainer(
-            bgColor: AppThemes.getCardColor(),
-            child: Column(
-              children: [
-                Expanded(
-                  child: RContainer(
-                    height: MediaQuery.sizeOf(context).height,
-                    bgColor: AppThemes.getBackgroundColor(),
-                    child: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // Logo Section
-                          const SizedBox(height: 27),
-                          Padding(
-                            padding:
-                            const EdgeInsets.only(left: 19.0, right: 19.0),
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              physics: AlwaysScrollableScrollPhysics(),
-                              itemCount: leftMenuList.length,
-                              itemBuilder: (context, index) {
-                                final section = leftMenuList[index]['section'];
-                                final items = leftMenuList[index]['items']
-                                as List<Map<String, dynamic>>;
-
-                                return ToggleableSection(
-                                    section: section,
-                                    items: items,
-                                    onTapped: (index1) {
-                                      _selectionTitle.value =
-                                      items[index1]['title'];
-                                      // print("items[index1]['title']${items[index1]['title']}");
-                                      widget.onTapped!(index, section,
-                                          items[index1]['title']);
-                                    },
-                                    sectionIndex: index,
-                                    selectionTitle: widget.leftItemsName ??
-                                        _selectionTitle.value);
-                              },
-                            ),
-                          ),
-                          widget.leftItemsName == 'Project Overview' ||
-                              widget.leftItemsName == 'General Setup' ||
-                              widget.leftItemsName == 'SEO' ||
-                              widget.leftItemsName == 'Domain' ||
-                              widget.leftItemsName == 'Analytics' ||
-                              widget.leftItemsName == 'Members'
-                              ? Padding(
-                            padding: const EdgeInsets.only(
-                                left: 19.0, right: 19.0),
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              physics: AlwaysScrollableScrollPhysics(),
-                              itemCount: leftSubMenuList.length,
-                              itemBuilder: (context, index) {
-                                final section =
-                                leftSubMenuList[index]['section'];
-                                final items = leftSubMenuList[index]
-                                ['items']
-                                as List<Map<String, dynamic>>;
-
-                                return ToggleableSection(
-                                    section: section,
-                                    items: items,
-                                    onTapped: (index1) {
-                                      _selectionTitle.value =
-                                      items[index1]['title'];
-                                      // print("items[index1]['title']${items[index1]['title']}");
-                                      widget.onTapped!(index, section,
-                                          items[index1]['title']);
-                                    },
-                                    sectionIndex: index,
-                                    selectionTitle:
-                                    widget.leftItemsName ??
-                                        _selectionTitle.value);
-                              },
-                            ),
-                          )
-                              : Container()
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-        RContainer(
-          height: 140,
-          bgColor: AppThemes.getBackgroundColor(),
-          child: Padding(
-            padding: const EdgeInsets.only(
-                left: 19.0, top: 16, right: 19, bottom: 16),
-            child: RContainer(
-              height: 107,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(8),
-                color: AppThemes.getCardColor(),
-
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16.0, right: 16.0),
+            height: MediaQuery.sizeOf(context).height,
+            bgColor: Theme.of(context).backgroundColor,
+            child: ScrollConfiguration(
+              behavior: MyCustomScrollBehavior(),
+              child: SingleChildScrollView(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    RText(
-                      text: "Upgrade account",
-                      style: AppThemes.frontStyle14().copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: Theme.of(context).colorScheme.onPrimary,
+                    // Logo Section
+                    const SizedBox(height: 27),
+                    Padding(
+                      padding:
+                      const EdgeInsets.only(left: 19.0, right: 19.0),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        physics: AlwaysScrollableScrollPhysics(),
+                        itemCount: leftMenuList.length,
+                        itemBuilder: (context, index) {
+                          final section = leftMenuList[index]['section'];
+                          final items = leftMenuList[index]['items']
+                          as List<Map<String, dynamic>>;
+
+                          return ToggleableSection(
+                              section: section,
+                              items: items,
+                              onTapped: (index1) {
+                                _selectionTitle.value =
+                                items[index1]['title'];
+                                // print("items[index1]['title']${items[index1]['title']}");
+                                widget.onTapped!(index, section,
+                                    items[index1]['title']);
+                              },
+                              sectionIndex: index,
+                              selectionTitle: widget.leftItemsName ??
+                                  _selectionTitle.value);
+                        },
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    RText(
-                      text: "Your trial ends in 3 days, upgrade your plan.",
-                      style: AppThemes.frontStyle12().copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: AppThemes.getTabTextColor(),
+                    /*widget.leftItemsName == 'Project Overview' ||
+                        widget.leftItemsName == 'General Setup' ||
+                        widget.leftItemsName == 'SEO' ||
+                        widget.leftItemsName == 'Domain' ||
+                        widget.leftItemsName == 'Analytics' ||
+                        widget.leftItemsName == 'Members'
+                        ? Padding(
+                      padding: const EdgeInsets.only(
+                          left: 19.0, right: 19.0),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        physics: AlwaysScrollableScrollPhysics(),
+                        itemCount: leftSubMenuList.length,
+                        itemBuilder: (context, index) {
+                          final section =
+                          leftSubMenuList[index]['section'];
+                          final items = leftSubMenuList[index]
+                          ['items']
+                          as List<Map<String, dynamic>>;
+
+                          return ToggleableSection(
+                              section: section,
+                              items: items,
+                              onTapped: (index1) {
+                                _selectionTitle.value =
+                                items[index1]['title'];
+                                // print("items[index1]['title']${items[index1]['title']}");
+                                widget.onTapped!(index, section,
+                                    items[index1]['title']);
+                              },
+                              sectionIndex: index,
+                              selectionTitle:
+                              widget.leftItemsName ??
+                                  _selectionTitle.value);
+                        },
                       ),
-                    ),
-                    const SizedBox(height: 10),
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(100),
-                      child: LinearProgressIndicator(
-                        value: 0.6, // 60% progress
-                        minHeight: 4,
-                        color: ColorConstants.information0,
-                        backgroundColor: AppThemes.getBackgroundColor(),
+                    )
+                        : Container()*/
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 19.0, right: 19.0),
+                      child: ListView.builder(
+                        shrinkWrap: true,
+                        physics: AlwaysScrollableScrollPhysics(),
+                        itemCount: leftSubMenuList.length,
+                        itemBuilder: (context, index) {
+                          final section =
+                          leftSubMenuList[index]['section'];
+                          final items = leftSubMenuList[index]
+                          ['items']
+                          as List<Map<String, dynamic>>;
+
+                          return ToggleableSection(
+                              section: section,
+                              items: items,
+                              onTapped: (index1) {
+                                _selectionTitle.value =
+                                items[index1]['title'];
+                                // print("items[index1]['title']${items[index1]['title']}");
+                                widget.onTapped!(index, section,
+                                    items[index1]['title']);
+                              },
+                              sectionIndex: index,
+                              selectionTitle:
+                              widget.leftItemsName ??
+                                  _selectionTitle.value);
+                        },
                       ),
-                    ),
+                    )
                   ],
                 ),
               ),
             ),
           ),
-          // child: SingleChildScrollView(
-          //     child: Padding(
-          //   padding: const EdgeInsets.only(
-          //       left: 19.0, top: 16, right: 19, bottom: 16),
-          //   child: RContainer(
-          //     height: 107,
-          //     decoration: BoxDecoration(
-          //       borderRadius: BorderRadius.circular(4),
-          //       color: AppThemes.getCardColor(),
-          //       border: Border.all(
-          //         color: Theme.of(context).dividerColor, // Border color
-          //         width: 1, // Border width
-          //       ),
-          //     ),
-          //     child: Padding(
-          //       padding: const EdgeInsets.only(left: 16.0, right: 16.0),
-          //       child: Column(
-          //         mainAxisAlignment: MainAxisAlignment.center,
-          //         crossAxisAlignment: CrossAxisAlignment.start,
-          //         children: [
-          //           RText(
-          //             text: "Upgrade account",
-          //             style: AppThemes.frontStyle14().copyWith(
-          //               fontWeight: FontWeight.w700,
-          //               color: Theme.of(context).colorScheme.onPrimary,
-          //             ),
-          //           ),
-          //           const SizedBox(height: 4),
-          //           RText(
-          //             text:
-          //                 "Your trial ends in 3 days, upgrade your plan.",
-          //             style: AppThemes.frontStyle12().copyWith(
-          //               fontWeight: FontWeight.w400,
-          //               color: AppThemes.getTabTextColor(),
-          //             ),
-          //           ),
-          //           const SizedBox(height: 10),
-          //           ClipRRect(
-          //             borderRadius: BorderRadius.circular(100),
-          //             child: LinearProgressIndicator(
-          //               value: 0.7, // 70% progress
-          //               minHeight: 4,
-          //               color: ColorConstants.information0,
-          //               backgroundColor: AppThemes.getHighlightColor(),
-          //             ),
-          //           ),
-          //         ],
-          //       ),
-          //     ),
-          //   ),
-          // )),
         ),
-
         SizedBox(
           height: 76,
           child: RContainer(
             decoration: BoxDecoration(
-              color: AppThemes.getBackgroundColor(),
-              border: Border(top: BorderSide(color: AppThemes.getCardColor())),
+              color: Theme.of(context).backgroundColor,
+              border: Border(top: BorderSide(color: Theme.of(context).dividerColor,  width: 1,)),
             ),
 
             // bgColor: AppThemes.getBackgroundColor(),
@@ -502,13 +428,57 @@ class _ToggleableSectionState extends State<ToggleableSection> {
               duration: const Duration(milliseconds: 300),
               curve: Curves.easeInOut,
               child: isExpanded
-                  ? ListView.builder(
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemCount: widget.items.length,
-                itemBuilder: (context, index1) {
-                  return Column(
+                  ? Column(
                     children: [
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: widget.section== "Main Boards" ? widget.items.length-1 : widget.items.length,
+                        itemBuilder: (context, index1) {
+                      return Column(
+                        children: [
+                          RContainer(
+                            height: 32,
+                            paddingTop: 6,
+                            paddingBottom: 6,
+                            paddingLeft: 12,
+                            paddingRight: 12,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(4),
+                                color: widget.items[index1]['title'] ==
+                                    widget.selectionTitle
+                                    ? ColorConstants.blue
+                                    : AppThemes.getCardColor()),
+                            child: commonPrefixSuffixTextWidget(
+                              context,
+                              widget.items[index1]
+                              ['prefix_icon'], // Accessing the image
+                              "svg",
+                              16,
+                              widget.items[index1]
+                              ['title'], // Accessing the title
+                                  () {
+                                widget.onTapped(index1);
+                              },
+                              widget.items[index1]
+                              ['suffix_icon'], // Accessing the image
+                              "svg",
+                              widget.items[index1]['prefix_icon_color'],
+                              widget.items[index1]['suffix_icon_color'],
+                              widget.items[index1]['title_color'],
+                              widget.selectionTitle,
+                              20,
+                              20,
+                              16,
+                              16,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                        ],
+                      );
+                                      },
+                                    ),
+                      widget.section== "Main Boards"?
                       RContainer(
                         height: 32,
                         paddingTop: 6,
@@ -517,41 +487,50 @@ class _ToggleableSectionState extends State<ToggleableSection> {
                         paddingRight: 12,
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(4),
-                            color: widget.items[index1]['title'] ==
+                            color: widget.items[widget.items.length-1]['title'] ==
                                 widget.selectionTitle
                                 ? ColorConstants.blue
                                 : AppThemes.getCardColor()),
                         child: commonPrefixSuffixTextWidget(
                           context,
-                          widget.items[index1]
+                          widget.items[widget.items.length-1]
                           ['prefix_icon'], // Accessing the image
                           "svg",
                           16,
-                          widget.items[index1]
+                          widget.items[widget.items.length-1]
                           ['title'], // Accessing the title
                               () {
-                            widget.onTapped(index1);
+                                showDialog(
+                                  context: context,
+                                  builder: (BuildContext context) {
+                                    return CreateProjectPopup(
+                                      onTap: (value) {
+
+                                      },
+                                    );
+                                  },
+                                );
                           },
-                          widget.items[index1]
+                          widget.items[widget.items.length-1]
                           ['suffix_icon'], // Accessing the image
                           "svg",
-                          widget.items[index1]['prefix_icon_color'],
-                          widget.items[index1]['suffix_icon_color'],
-                          widget.items[index1]['title_color'],
+                          widget.items[widget.items.length-1]['prefix_icon_color'],
+                          widget.items[widget.items.length-1]['suffix_icon_color'],
+                          widget.items[widget.items.length-1]['title_color'],
                           widget.selectionTitle,
                           20,
                           20,
                           16,
                           16,
                         ),
-                      ),
-                      const SizedBox(height: 4),
+                      ):
+                      RContainer(),
                     ],
-                  );
-                },
-              )
+                  )
                   : Container(),
             ),
+
+
 
             const SizedBox(height: 30),
           ],

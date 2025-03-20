@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
@@ -69,16 +70,21 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    RContainer(
-                        marginLeft: 18,
-                        marginRight: 21,
-                        child: RSVGIcon(
-                          imageName: "icon_home",
-                          imagePath: "svg",
-                          height: 24.0,
-                          width: 24.0,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                        )),
+                    GestureDetector(
+                      onTap: (){
+                        Navigator.pop(context);
+                      },
+                      child: RContainer(
+                          marginLeft: 18,
+                          marginRight: 21,
+                          child: RSVGIcon(
+                            imageName: "icon_home",
+                            imagePath: "svg",
+                            height: 24.0,
+                            width: 24.0,
+                            color: Theme.of(context).colorScheme.onPrimary,
+                          )),
+                    ),
                     RText(text: "Database Manager", style: TextStyleTypography.typoBoldStyle16.copyWith(fontStyle: FontStyle.italic), color: Theme.of(context).colorScheme.onPrimary),
                   ],
                 ),

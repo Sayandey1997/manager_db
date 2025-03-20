@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/commonwidget/scrollConfigBehvior.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
@@ -690,7 +691,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     child: Container(
                                                       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                       child: ScrollConfiguration(
-                                                        behavior:customScrollConfigBeh(context),
+                                                        behavior: MyCustomScrollBehavior(),
                                                         child: SingleChildScrollView(
                                                           scrollDirection: Axis.horizontal,
                                                           child: Row(
@@ -889,7 +890,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         child: Container(
                                                                           padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
                                                                           child: ScrollConfiguration(
-                                                                            behavior:customScrollConfigBeh(context),
+                                                                            behavior: MyCustomScrollBehavior(),
                                                                             child: SingleChildScrollView(
                                                                               scrollDirection: Axis.horizontal,
                                                                               child: Row(
