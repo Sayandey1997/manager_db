@@ -201,6 +201,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     for (int i = 0; i < tempList.length; i++) {
       var index = tempList[i].columnModelClass.indexWhere((element) => element.columnId == event.columnId);
+      print("index:::$index");
       if(index != -1){
         tempList[i].columnModelClass.removeAt(index);
         break;

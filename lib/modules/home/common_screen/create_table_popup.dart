@@ -201,7 +201,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       ),
                       widget.tableType=="rename"?Container():PopupMenuButton<int>(
                         tooltip: "",
-                        constraints: BoxConstraints.tightFor(width: 370,height: 200),
+                        constraints: BoxConstraints.tightFor(width: 360,height: 200),
                         offset: Offset(0.0, 49),
                         padding: EdgeInsets.zero, // Remove default button padding
                         onSelected: (int selectedIndex) {

@@ -10,7 +10,7 @@ class MyCustomScrollBehavior extends MaterialScrollBehavior {
     PointerDeviceKind.invertedStylus,
     PointerDeviceKind.stylus,
     PointerDeviceKind.trackpad,
-    PointerDeviceKind.unknown,
-    PointerDeviceKind.values[0],
+    //PointerDeviceKind.unknown,
+    //PointerDeviceKind.values[0],
   };
 }

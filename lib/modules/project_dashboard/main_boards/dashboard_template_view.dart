@@ -331,6 +331,7 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                       // height: (MediaQuery.sizeOf(context).height - 260)
                       //     .clamp(0.0, double.infinity),
                       child: GridView.builder(
+                        physics: NeverScrollableScrollPhysics(),
                         shrinkWrap: true,
                         itemCount: 10,
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

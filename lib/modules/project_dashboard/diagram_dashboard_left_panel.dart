@@ -133,7 +133,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                       const EdgeInsets.only(left: 19.0, right: 19.0),
                       child: ListView.builder(
                         shrinkWrap: true,
-                        physics: AlwaysScrollableScrollPhysics(),
+                        physics: NeverScrollableScrollPhysics(),
                         itemCount: leftMenuList.length,
                         itemBuilder: (context, index) {
                           final section = leftMenuList[index]['section'];
