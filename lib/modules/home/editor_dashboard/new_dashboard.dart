@@ -44,8 +44,8 @@ class _NewDashboardState extends State<NewDashboard>
   ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
   ValueNotifier<bool> isCreateTable = ValueNotifier<bool>(false);
 
-  //ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
-  double leftPanelWidth = 300;
+  ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
+  //double leftPanelWidth = 300;
   double rightPanelWidth = 300;
   double appbarSize = 74;
   ValueNotifier<String> selectionLeftTileType = ValueNotifier<String>("");
@@ -282,78 +282,82 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ValueListenableBuilder<bool>(
-                      valueListenable: _selectionMax,
-                      builder: (context, selectionMax, child) {
-                        return Row(
-                          key: leftPanelRowsKey,
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              color: Theme.of(context).colorScheme.background,
-                              width: selectionMax ? 0 : leftPanelWidth,
-                              child: NewDashboardLeftPanel(
-                                onLeftPanelWidthChanged:(changesWidth){
-                                  print("changesWidth::$changesWidth");
-                                  leftPanelWidth = changesWidth;
-                                },
-                                onCreateTable: (isCreatedTable,node,tableType) {
-                                  showDialog(
-                                    barrierDismissible: false,
-                                    context: context,
-                                    builder: (BuildContext context) {
-                                      return CreateTablePopup(
-                                        node: node,
-                                        tableType: tableType,
-                                        onTap: (value) {},
+                    ValueListenableBuilder<double>(
+                      valueListenable: leftPanelWidth,
+                      builder: (context,leftPanelWidths,child) {
+                        return ValueListenableBuilder<bool>(
+                          valueListenable: _selectionMax,
+                          builder: (context, selectionMax, child) {
+                            return Row(
+                              key: leftPanelRowsKey,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  color: Theme.of(context).colorScheme.background,
+                                  width: selectionMax ? 0 : leftPanelWidths,
+                                  child: NewDashboardLeftPanel(
+                                    onLeftPanelWidthChanged:(changesWidth){
+                                      leftPanelWidth.value = changesWidth;
+                                    },
+                                    onCreateTable: (isCreatedTable,node,tableType) {
+                                      showDialog(
+                                        barrierDismissible: false,
+                                        context: context,
+                                        builder: (BuildContext context) {
+                                          return CreateTablePopup(
+                                            node: node,
+                                            tableType: tableType,
+                                            onTap: (value) {},
+                                          );
+                                        },
                                       );
                                     },
-                                  );
-                                },
-                                onTableMenuItemTapped: (value) {
-                                  if(value!=null && value.isNotEmpty && value=="Edit"){
-                                    activeIndex.value = 1;
-                                    tabController!.animateTo(activeIndex.value);
-                                  }else if(value!=null && value.isNotEmpty && value=="Data View"){
-                                    activeIndex.value = 2;
-                                    tabController!.animateTo(activeIndex.value);
+                                    onTableMenuItemTapped: (value) {
+                                      if(value!=null && value.isNotEmpty && value=="Edit"){
+                                        activeIndex.value = 1;
+                                        tabController!.animateTo(activeIndex.value);
+                                      }else if(value!=null && value.isNotEmpty && value=="Data View"){
+                                        activeIndex.value = 2;
+                                        tabController!.animateTo(activeIndex.value);
 
-                                  }
-                                },
-                                onTableColumnMenuItemTapped:(value){
-                                  if(value!=null && value.isNotEmpty && value=="Edit"){
-                                    activeIndex.value = 1;
-                                    tabController!.animateTo(activeIndex.value);
+                                      }
+                                    },
+                                    onTableColumnMenuItemTapped:(value){
+                                      if(value!=null && value.isNotEmpty && value=="Edit"){
+                                        activeIndex.value = 1;
+                                        tabController!.animateTo(activeIndex.value);
 
-                                  }
-                                },
-                                onTileTapped: (type, name, node, isCreatedTable) {
-                                  selectionLeftTileType.value = type!;
-                                  selectionLeftTileName.value = name!;
-                                  selectionSchema.value = node;
-                                  isCreateTable.value = isCreatedTable;
-                                },
-                                searchController: _searchController,
+                                      }
+                                    },
+                                    onTileTapped: (type, name, node, isCreatedTable) {
+                                      selectionLeftTileType.value = type!;
+                                      selectionLeftTileName.value = name!;
+                                      selectionSchema.value = node;
+                                      isCreateTable.value = isCreatedTable;
+                                    },
+                                    searchController: _searchController,
 
-                              ),
-                            ),
-                            SizedBox(
-                              // Use SizedBox instead of Expanded
-                                width: selectionMax
-                                    ? MediaQuery.sizeOf(context).width
-                                    : (MediaQuery.sizeOf(context).width -
-                                    leftPanelWidth)
-                                    .clamp(0, double.infinity),
-                                child: ValueListenableBuilder<String>(
-                                  valueListenable: selectionLeftTileName,
-                                  builder: (context, _selectionLeftTileName, child) {
-                                    return _bodyWidget(selectionMax);
-                                  },
-                                )),
-                          ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  // Use SizedBox instead of Expanded
+                                    width: selectionMax
+                                        ? MediaQuery.sizeOf(context).width
+                                        : (MediaQuery.sizeOf(context).width -
+                                        leftPanelWidths)
+                                        .clamp(0, double.infinity),
+                                    child: ValueListenableBuilder<String>(
+                                      valueListenable: selectionLeftTileName,
+                                      builder: (context, _selectionLeftTileName, child) {
+                                        return _bodyWidget(selectionMax,leftPanelWidths);
+                                      },
+                                    )),
+                              ],
+                            );
+                          },
                         );
-                      },
+                      }
                     )
                   ],
                 ),
@@ -363,7 +367,8 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
     );
   }
 
-  Widget _bodyWidget(bool selectionMax) {
+  Widget _bodyWidget(bool selectionMax, double leftPanelWidths) {
+    print("changesWidth::$leftPanelWidths");
     return Stack(
       children: [
         Column(
@@ -390,6 +395,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                             onMaxTapped: (onMax) {
                               _selectionMax.value = onMax!;
                             },
+                            leftPanelWidth: leftPanelWidths
                           );
                         },
                       ),
