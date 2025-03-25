@@ -172,12 +172,13 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                       children: [
                                         Container(
                                           padding: EdgeInsets.only(right:4,top:4,bottom: 4.0),
-                                          child: const RSVGIcon(
-                                            imageName: "dot",
-                                            imagePath: "svg",
+                                          child:  Container(
                                             height: 8.0,
                                             width: 8.0,
-                                            color: ColorConstants.transparent, // Custom icon color
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle, // Makes it a dot
+                                              color: ColorConstants.transparent, // Use the same color as before
+                                            ),
                                           ),
                                         ),
                                         //SizedBox(width: 5,),
@@ -218,12 +219,13 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                         //SizedBox(width: 5,),
                                         Container(
                                           padding: EdgeInsets.only(left:4,top:4,bottom: 4.0),
-                                          child: const RSVGIcon(
-                                            imageName: "dot",
-                                            imagePath: "svg",
+                                          child: Container(
                                             height: 8.0,
                                             width: 8.0,
-                                            color: ColorConstants.transparent, // Custom icon color
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle, // Makes it a dot
+                                              color: ColorConstants.transparent, // Use the same color as before
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -395,25 +397,27 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                           },
                                           child: Container(
                                             padding: EdgeInsets.only(right:4,top:4,bottom: 4.0),
-                                            child: RSVGIcon(
-                                              key:leftDotRowKeys[index],
-                                              imageName: "dot",
-                                              imagePath: "svg",
+                                            child: Container(
+                                              key: leftDotRowKeys[index],
                                               height: 8.0,
                                               width: 8.0,
-                                              color: ColorConstants.information0, // Custom icon color
-                                            ),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle, // Makes it a dot
+                                                color: ColorConstants.information0, // Use the same color as before
+                                              ),
+                                            )
                                           ),
                                         ):
                                         Container(
                                           padding: EdgeInsets.only(right:4,top:4,bottom: 4.0),
-                                          child: RSVGIcon(
-                                            key:leftDotRowKeys[index],
-                                            imageName: "dot",
-                                            imagePath: "svg",
+                                          child: Container(
+                                            key: leftDotRowKeys[index],
                                             height: 8.0,
                                             width: 8.0,
-                                            color: ColorConstants.transparent, // Custom icon color
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle, // Makes it a dot
+                                              color: ColorConstants.transparent, // Use the same color as before
+                                            ),
                                           ),
                                         ),
                                         //SizedBox(width: 5,),
@@ -519,25 +523,27 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                           },
                                           child: Container(
                                             padding: EdgeInsets.only(left:4,top:4,bottom: 4.0),
-                                            child: RSVGIcon(
-                                              key:rightDotRowKeys[index],
-                                              imageName: "dot",
-                                              imagePath: "svg",
+                                            child: Container(
+                                              key: rightDotRowKeys[index],
                                               height: 8.0,
                                               width: 8.0,
-                                              color: ColorConstants.information0, // Custom icon color
-                                            ),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle, // Makes it a dot
+                                                color: ColorConstants.information0, // Use the same color as before
+                                              ),
+                                            )
                                           ),
                                         ):Container(
                                           padding: EdgeInsets.only(left:4,top:4,bottom: 4.0),
-                                          child: RSVGIcon(
-                                            key:rightDotRowKeys[index],
-                                            imageName: "dot",
-                                            imagePath: "svg",
+                                          child: Container(
+                                            key: rightDotRowKeys[index],
                                             height: 8.0,
                                             width: 8.0,
-                                            color: ColorConstants.transparent, // Custom icon color
-                                          ),
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle, // Makes it a dot
+                                              color: ColorConstants.transparent, // Use the same color as before
+                                            ),
+                                          )
                                         ),
                                       ],
                                     ),
