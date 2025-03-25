@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:equatable/equatable.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
@@ -7,7 +9,9 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
+import 'package:sql_manager/modules/home/model/table_position_model.dart';
 
 
 class HomeEvent extends Equatable {
@@ -56,11 +60,10 @@ class SelectColumnEvent extends HomeEvent{
 
 class SelectBothColumnAndTable extends HomeEvent{
   final int? selectedRowId;
-  final int? selectedTableIndex;
   final TableModelClass? selectedSchemaTableModel;
-  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel, this.selectedTableIndex);
+  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel);
   @override
-  List<Object?> get props => [selectedRowId,selectedSchemaTableModel,selectedTableIndex];
+  List<Object?> get props => [selectedRowId,selectedSchemaTableModel];
 }
 
 class HoverArrow extends HomeEvent{
@@ -101,6 +104,38 @@ class UpdateRelationEvent extends HomeEvent{
   });
   @override
   List<Object?> get props => [relationIndex,relation,type];
+}
+class TablePositionsEvent extends HomeEvent{
+  final  List<TablePositionModel>? tablePositions;
+  TablePositionsEvent(this.tablePositions);
+  @override
+  List<Object?> get props => [tablePositions];
+}
+class RemoveTablePosition extends HomeEvent{
+  final TablePositionModel tablePositionModel;
+  RemoveTablePosition(this.tablePositionModel);
+  @override
+  List<Object?> get props => [tablePositionModel];
+}
+
+
+class TableColumnHeightWidthEvent extends HomeEvent{
+  final  List<TableColumnHeightWidthModel>? tableColumnHeightWidth;
+  TableColumnHeightWidthEvent(this.tableColumnHeightWidth);
+  @override
+  List<Object?> get props => [tableColumnHeightWidth];
+}
+class RemoveTableColumnHeightWidth extends HomeEvent{
+  final TableColumnHeightWidthModel tableColumnHeightWidthModel;
+  RemoveTableColumnHeightWidth(this.tableColumnHeightWidthModel);
+  @override
+  List<Object?> get props => [tableColumnHeightWidthModel];
+}
+class NodeTapEvent extends HomeEvent{
+  final  List<NodeTapModel>? nodeTapNotifier;
+  NodeTapEvent(this.nodeTapNotifier);
+  @override
+  List<Object?> get props => [nodeTapNotifier];
 }
 
 class DotPanStartNotifierEvent extends HomeEvent{

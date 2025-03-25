@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sql_manager/r_widget/r_dropdown.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 
 
@@ -1084,6 +1085,24 @@ class BatchColor{
   const BatchColor(this.bgColor, this.textColor);
 }
 
+class QDropDownConstant {
+  static const EdgeInsets padding = EdgeInsets.symmetric(horizontal: 12, vertical: 12);
+  static const Alignment alignment = Alignment.center;
+  static const double itemHeight = 25.0;
+  static const String hint = 'Select an item';
+  static const double iconWidth = 0.0;
+  static const bool isRightContent = false;
+  static const double cornerRadius = 8.0;
+  static const bool hasBorder = true;
+  static const bool readOnly = false;
+  static const bool showCheckIcon = true;
+  static const DropDownBroder borderType = DropDownBroder.UnderLine;
+  static const Color defaultTextColor = Color(0xFFC8C8C8);
+  static const Color activeColor = Color(0xFF183053);
+  static const Color defaultColor = Color(0xFFC8C8C8);
+  static const Color initialTextColor = Color(0xFF000000);
+  static const Color defaultBorderColor = Color(0xffC8C8C8);
+}
 ///Alphabets batch Color
 BatchColor batchColor(String? alphabets){
   switch(alphabets.toString().toLowerCase()){

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:equatable/equatable.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
@@ -6,7 +8,9 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
+import 'package:sql_manager/modules/home/model/table_position_model.dart';
 
 class HomeState extends Equatable {
   const HomeState({
@@ -18,7 +22,6 @@ class HomeState extends Equatable {
     this.hoverNodes = const {},
     this.tableHoverNodes = const {},
     this.selectedRowId,
-    this.selectedTableIndex,
     this.hoverArrowTapModel,
     this.hoverArrowPullModel,
     this.pathRelationShipModel,
@@ -29,6 +32,9 @@ class HomeState extends Equatable {
     this.selectionArrowPullModel,
     this.isScalable = true,
     this.tableModelClassList = const [],
+    this.tablePositions = const [],
+    this.tableColumnHeightWidth = const [],
+    this.nodeTapNotifier= const [],
   });
 
   final String? successMessage;
@@ -39,7 +45,6 @@ class HomeState extends Equatable {
   final Map<int, bool> hoverNodes;
   final Map<int, bool> tableHoverNodes;
   final int? selectedRowId;
-  final int? selectedTableIndex;
   final HoverArrowModel? hoverArrowTapModel;
   final HoverArrowModel? hoverArrowPullModel;
   final PathRelationShipModel? pathRelationShipModel;
@@ -50,6 +55,10 @@ class HomeState extends Equatable {
   final SelectionArrowModel? selectionArrowPullModel;
   final bool? isScalable;
   final List<TableModelClass> tableModelClassList;
+  final List<TablePositionModel> tablePositions;
+  final List<TableColumnHeightWidthModel> tableColumnHeightWidth;
+  final List<NodeTapModel> nodeTapNotifier;
+
 
   HomeState copyWith(
           {String? successMessage,
@@ -60,7 +69,6 @@ class HomeState extends Equatable {
           Map<int, bool>? hoverNodes,
           Map<int, bool>? tableHoverNodes,
           int? selectedRowId,
-          int? selectedTableIndex,
           HoverArrowModel? hoverArrowTapModel,
           HoverArrowModel? hoverArrowPullModel,
           PathRelationShipModel? pathRelationShipModel,
@@ -71,7 +79,12 @@ class HomeState extends Equatable {
           SelectionArrowModel? selectionArrowTapModel,
           SelectionArrowModel? selectionArrowPullModel,
           bool? isScalable,
-          List<TableModelClass>? tableModelClassList}) =>
+          List<TableModelClass>? tableModelClassList,
+          List<TablePositionModel>? tablePositions,
+          List<TableColumnHeightWidthModel>? tableColumnHeightWidth,
+          List<NodeTapModel>? nodeTapNotifier
+          }
+      ) =>
       HomeState(
           successMessage: successMessage ?? this.successMessage,
           errorMessage: errorMessage ?? this.errorMessage,
@@ -82,7 +95,6 @@ class HomeState extends Equatable {
           hoverNodes: hoverNodes ?? this.hoverNodes,
           tableHoverNodes: tableHoverNodes ?? this.tableHoverNodes,
           selectedRowId: selectedRowId ?? this.selectedRowId,
-          selectedTableIndex: selectedTableIndex ?? this.selectedTableIndex,
           hoverArrowTapModel: hoverArrowTapModel,
           hoverArrowPullModel: hoverArrowPullModel,
           pathRelationShipModel: pathRelationShipModel,
@@ -97,7 +109,11 @@ class HomeState extends Equatable {
           selectionArrowPullModel:
               selectionArrowPullModel ?? this.selectionArrowPullModel,
           isScalable: isScalable ?? this.isScalable,
-          tableModelClassList: tableModelClassList ?? this.tableModelClassList);
+          tableModelClassList: tableModelClassList ?? this.tableModelClassList,
+          tablePositions: tablePositions ?? this.tablePositions,
+          tableColumnHeightWidth: tableColumnHeightWidth ?? this.tableColumnHeightWidth,
+          nodeTapNotifier: nodeTapNotifier?? this.nodeTapNotifier
+      );
 
   @override
   List<Object?> get props => [
@@ -109,7 +125,6 @@ class HomeState extends Equatable {
         hoverNodes,
         tableHoverNodes,
         selectedRowId,
-        selectedTableIndex,
         hoverArrowTapModel,
         hoverArrowPullModel,
         pathRelationShipModel,
@@ -119,6 +134,9 @@ class HomeState extends Equatable {
         selectionArrowTapModel,
         selectionArrowPullModel,
         isScalable,
-        tableModelClassList
+        tableModelClassList,
+        tablePositions,
+        tableColumnHeightWidth,
+        nodeTapNotifier
       ];
 }
