@@ -26,7 +26,7 @@ class CreateProjectPopup extends StatefulWidget {
 }
 
 class _CreateProjectPopupWidgetState extends State<CreateProjectPopup> {
-  static final _formKey = GlobalKey<FormState>();
+  static final _formCreateProjectPopupKey = GlobalKey<FormState>();
   final _createFieldKey = GlobalKey<FormFieldState>();
   ValueNotifier<bool> isErrorShow = ValueNotifier<bool>(false);
 
@@ -103,7 +103,7 @@ class _CreateProjectPopupWidgetState extends State<CreateProjectPopup> {
                   height: 20,
                 ),
                 Form(
-                  key: _formKey,
+                  key: _formCreateProjectPopupKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -163,7 +163,7 @@ class _CreateProjectPopupWidgetState extends State<CreateProjectPopup> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    if (_formKey.currentState!.validate()) {
+                    if (_formCreateProjectPopupKey.currentState!.validate()) {
                       isErrorShow.value = false;
                       Navigator.pop(context, true);
                     }

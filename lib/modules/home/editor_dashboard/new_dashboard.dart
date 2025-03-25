@@ -14,6 +14,7 @@ import 'package:sql_manager/modules/home/common_screen/common_tooltip.dart';
 import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/common_screen/schema_screen.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_appbar.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_data_view.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_query_section.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
@@ -39,9 +40,11 @@ class _NewDashboardState extends State<NewDashboard>
     with TickerProviderStateMixin {
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
   final GlobalKey columnKey = GlobalKey();
+  final GlobalKey leftPanelRowsKey = GlobalKey();
   ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
   ValueNotifier<bool> isCreateTable = ValueNotifier<bool>(false);
 
+  //ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
   double leftPanelWidth = 300;
   double rightPanelWidth = 300;
   double appbarSize = 74;
@@ -226,6 +229,23 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
           },
         ),
       ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return RText(
+              text: 'Data View',
+              style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: activeIndex == 2
+                      ? Theme.of(context).colorScheme.onPrimary
+                      : Theme.of(context).secondaryHeaderColor
+              ),
+            );
+          },
+        ),
+      ),
     ];
   }
 
@@ -266,6 +286,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                       valueListenable: _selectionMax,
                       builder: (context, selectionMax, child) {
                         return Row(
+                          key: leftPanelRowsKey,
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -273,40 +294,47 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                               color: Theme.of(context).colorScheme.background,
                               width: selectionMax ? 0 : leftPanelWidth,
                               child: NewDashboardLeftPanel(
-                                  onCreateTable: (isCreatedTable,node,tableType) {
-                                    showDialog(
-                                      barrierDismissible: false,
-                                      context: context,
-                                      builder: (BuildContext context) {
-                                        return CreateTablePopup(
-                                          node: node,
-                                          tableType: tableType,
-                                          onTap: (value) {},
-                                        );
-                                      },
-                                    );
-                                  },
-                                  onTableMenuItemTapped: (value) {
-                                    if(value!=null && value.isNotEmpty && value=="Edit"){
-                                      activeIndex.value = 1;
-                                      tabController!.animateTo(activeIndex.value);
+                                onLeftPanelWidthChanged:(changesWidth){
+                                  print("changesWidth::$changesWidth");
+                                  leftPanelWidth = changesWidth;
+                                },
+                                onCreateTable: (isCreatedTable,node,tableType) {
+                                  showDialog(
+                                    barrierDismissible: false,
+                                    context: context,
+                                    builder: (BuildContext context) {
+                                      return CreateTablePopup(
+                                        node: node,
+                                        tableType: tableType,
+                                        onTap: (value) {},
+                                      );
+                                    },
+                                  );
+                                },
+                                onTableMenuItemTapped: (value) {
+                                  if(value!=null && value.isNotEmpty && value=="Edit"){
+                                    activeIndex.value = 1;
+                                    tabController!.animateTo(activeIndex.value);
+                                  }else if(value!=null && value.isNotEmpty && value=="Data View"){
+                                    activeIndex.value = 2;
+                                    tabController!.animateTo(activeIndex.value);
 
-                                    }
-                                  },
-                                  onTableColumnMenuItemTapped:(value){
-                                    if(value!=null && value.isNotEmpty && value=="Edit"){
-                                      activeIndex.value = 1;
-                                      tabController!.animateTo(activeIndex.value);
+                                  }
+                                },
+                                onTableColumnMenuItemTapped:(value){
+                                  if(value!=null && value.isNotEmpty && value=="Edit"){
+                                    activeIndex.value = 1;
+                                    tabController!.animateTo(activeIndex.value);
 
-                                    }
-                                  },
-                                  onTileTapped: (type, name, node, isCreatedTable) {
-                                    selectionLeftTileType.value = type!;
-                                    selectionLeftTileName.value = name!;
-                                    selectionSchema.value = node;
-                                    isCreateTable.value = isCreatedTable;
-                                  },
-                                  searchController: _searchController,
+                                  }
+                                },
+                                onTileTapped: (type, name, node, isCreatedTable) {
+                                  selectionLeftTileType.value = type!;
+                                  selectionLeftTileName.value = name!;
+                                  selectionSchema.value = node;
+                                  isCreateTable.value = isCreatedTable;
+                                },
+                                searchController: _searchController,
 
                               ),
                             ),
@@ -326,7 +354,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                           ],
                         );
                       },
-                    ),
+                    )
                   ],
                 ),
               ),
@@ -421,13 +449,9 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                         valueListenable: activeIndex,
                                         builder: (context, activeIndex, child) {
                                           return activeIndex == 0
-                                              ? Expanded(
-                                              child:
-                                              NewdashboardCommonQuerySection())
-                                              : Expanded(
-                                              child: createCommonTable(
-                                                isCreateTable: true,
-                                              ));
+                                              ? Expanded(child: NewdashboardCommonQuerySection())
+                                              : activeIndex == 1? Expanded(child: createCommonTable(isCreateTable: true,)):
+                                              Expanded(child: NewDashboardCommonDataView());
                                         },
                                       ),
                                     ],
@@ -459,6 +483,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                 ),
                               ),
                             ),
+
                           ],
                         ),
                       ],
@@ -486,6 +511,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
       }
     });
   }
+
 
   @override
   void dispose() {

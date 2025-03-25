@@ -105,7 +105,8 @@ class MyApp extends HookConsumerWidget {
             ),*/
             //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DashbordScreen(): const LoginScreen(),
             //home:isLoading? const LoadingScreen():isLoginApiSuccess?const NewDashboard(): const LoginScreen(),
-            home:isLoading? const LoadingScreen():isLoginApiSuccess?const DiagramDashboard(): const LoginScreen(),
+            //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DiagramDashboard(): const LoginScreen(),
+            home:isLoading? const LoadingScreen():isLoginApiSuccess?const DiagramDashboard(): const DiagramDashboard(),
           );
         }
       )

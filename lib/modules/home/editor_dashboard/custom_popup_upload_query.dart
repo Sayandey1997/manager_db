@@ -16,7 +16,7 @@ class CustomPopupUploadQuery extends StatefulWidget {
 }
 
 class _SelectPopupWidgetState extends State<CustomPopupUploadQuery> {
-  static final _formKey = GlobalKey<FormState>();
+  static final _formCustomPopupUploadQueryKey = GlobalKey<FormState>();
   final _createFieldKey = GlobalKey<FormFieldState>();
   bool isErrorShow = false;
 
@@ -79,7 +79,7 @@ class _SelectPopupWidgetState extends State<CustomPopupUploadQuery> {
                   height: 32,
                 ),
                 Form(
-                  key: _formKey,
+                  key: _formCustomPopupUploadQueryKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,

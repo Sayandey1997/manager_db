@@ -29,12 +29,13 @@ import '../common_screen/hex_color.dart';
 
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 class NewDashboardLeftPanel extends StatefulWidget {
+  final void Function(double)? onLeftPanelWidthChanged;
   final Function(String?)? onTableMenuItemTapped;
   final Function(String?)? onTableColumnMenuItemTapped;
   final Function(bool isCreateTable,TableModelClass? node, String tableType)? onCreateTable;
   TextEditingController? searchController = TextEditingController();
   NewDashboardLeftPanel({super.key,this.onTileTapped, this.onCreateTable, this.searchController, this.onTableMenuItemTapped,
-    this.onTableColumnMenuItemTapped});
+    this.onTableColumnMenuItemTapped, this.onLeftPanelWidthChanged});
 
   final void Function(String?,String?, TableModelClass, bool)? onTileTapped;
 
@@ -52,11 +53,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   Offset tableMenuMouseOffset = Offset.zero;
   Offset colorTagMouseOffset = Offset.zero;
   final ScrollController _scrollController = ScrollController();
-  List<String> tableMenuArray = ['Edit','Rename','Copy', 'Drop'];
+  List<String> tableMenuArray = ['Edit','Rename','Copy', 'Drop', 'Data View'];
   List<String> columnMenuArray = ['Drop', 'Edit'];
   ValueNotifier<bool> isExpanded = ValueNotifier<bool>(false);
   final Map<int, GlobalKey> itemKeys = {};
   final Map<int, GlobalKey> subItemKeys = {};
+
+  ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
 
   @override
   void initState() {
@@ -112,308 +115,289 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     return Column(
       children: [
         Expanded(
-          child: RContainer(
-            height: MediaQuery.of(context).size.height,
-            bgColor: Theme.of(context).backgroundColor,
-            decoration: BoxDecoration(
-              border: Border(
-                right: BorderSide(
-                  color: Theme.of(context).dividerColor,
-                  width: 1.0,
-                ),
-              ),
-            ),
-            child: Column(
-              children: [
-                /*Visibility(
-                  visible: false,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 11.0, right: 11.0, top: 23),
-                    child: RInputText(
-                      labelText: '',
-                      controller: searchController,
-                      prefixIcon: Padding(
-                        padding: const EdgeInsets.only(left: 12.0, right: 8.0),
-                        child: RSVGIcon(
-                          imageName: "icon_search",
-                          imagePath: "svg",
-                          height: 18.0,
-                          width: 18.0,
-                          color: ColorConstants.black22,
-                        ),
+          child: Row(
+            children: [
+              Expanded(
+                child: RContainer(
+                  height: MediaQuery.of(context).size.height,
+                  bgColor: Theme.of(context).backgroundColor,
+                  /*decoration: BoxDecoration(
+                    border: Border(
+                      right: BorderSide(
+                        color: Theme.of(context).dividerColor,
+                        width: 1.0,
                       ),
-                      prefixBoxContraints: const BoxConstraints(
-                        minWidth: 24,
-                        minHeight: 24,
+                    ),
+                  ),*/
+                  child: Column(
+                    children: [
+                      const SizedBox(
+                        height: 23,
                       ),
-                      isEndContainerShow: true,
-                      height: 40,
-                      width: 275,
-                      textColor: ColorConstants.black22,
-                      color: ColorConstants.black4,
-                      contentPadding: const EdgeInsets.only(
-                          left: 14.0, top: 4.0, right: 14, bottom: 4),
-                      enabled: true,
-                      cursorColor: ColorConstants.black4,
-                      bgColor: ColorConstants.black11,
-                      hintTextColor: ColorConstants.black22,
-                      fontSize: 14,
-                      verticalGap: 14,
-                      cornerRadius: 4,
-                      hintTextString: "Search",
-                      borderWidth: 0,
-                      borderColor: ColorConstants.black0,
-                      focusColor: ColorConstants.black0,
-                      fontWeight: FontWeight.w400,
-                      inputType: InputType.Text,
-                      isDropDownShow: false,
-                      inputTextSuffixShow: false,
-                      onChange: (val) {},
-                    ),
-                  ),
-                ),*/
-                const SizedBox(
-                  height: 23,
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.surface,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: Row(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(left: 12.0, right: 8.0),
-                          child: RSVGIcon(
-                            imageName: "schema_icon",
-                            imagePath: "svg",
-                            height: 18.0,
-                            width: 18.0,
-                            color: Theme.of(context).colorScheme.onPrimary,
+                      Padding(
+                        padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.surface,
+                            borderRadius: BorderRadius.circular(4),
                           ),
-                        ),
-                        Expanded(
-                          child: Container(
-                            child: RText(
-                              text: "Schema",
-                              style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                color: Theme.of(context).colorScheme.onPrimary,
-                                fontWeight: FontWeight.w400,
-                                fontSize: 14,
+                          padding: const EdgeInsets.symmetric(vertical: 8.0),
+                          child: Row(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(left: 12.0, right: 8.0),
+                                child: RSVGIcon(
+                                  imageName: "schema_icon",
+                                  imagePath: "svg",
+                                  height: 18.0,
+                                  width: 18.0,
+                                  color: Theme.of(context).colorScheme.onPrimary,
+                                ),
                               ),
-                            ),
+                              Expanded(
+                                child: Container(
+                                  child: RText(
+                                    text: "Schema",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                      color: Theme.of(context).colorScheme.onPrimary,
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 10),
+                              InkWell(
+                                onTap: () {
+                                  isExpanded.value = !isExpanded.value;
+                                },
+                                child: ValueListenableBuilder<bool>(
+                                  valueListenable: isExpanded,
+                                  builder: (context,currentValue,_) {
+                                    return Icon(
+                                      currentValue ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                                      color: Theme.of(context).colorScheme.onPrimary,
+                                      size: 24.0, // Custom arrow size
+                                    );
+                                  }
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+
+
+                            ],
                           ),
                         ),
-                        const SizedBox(width: 10),
-                        InkWell(
-                          onTap: () {
-                            isExpanded.value = !isExpanded.value;
-                          },
-                          child: ValueListenableBuilder<bool>(
+                      ),
+                      const SizedBox(
+                        height: 23,
+                      ),
+                      Expanded(
+                        child: ValueListenableBuilder<bool>(
                             valueListenable: isExpanded,
                             builder: (context,currentValue,_) {
-                              return Icon(
-                                currentValue ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                                size: 24.0, // Custom arrow size
+                              return AnimatedCrossFade(
+                                crossFadeState: currentValue==true ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                                duration: const Duration(milliseconds: 300),
+                                firstChild: Container(),
+                                secondChild: Container(
+                                  constraints: BoxConstraints(
+                                    maxHeight: MediaQuery.of(context).size.height * 0.85, // Adjust as needed
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(left: 18.0, right: 18.0),
+                                        child: Row(
+                                          children: [
+                                            RSVGIcon(
+                                              imageName: "database_icon",
+                                              imagePath: "svg",
+                                              height: 28.0,
+                                              width: 28.0,
+                                              color: AppThemes.commonExpansionTileTextColor, // Custom icon color
+                                            ),
+                                            const SizedBox(
+                                              width: 6,
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                child: RText(
+                                                  text: "Database Name",
+                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                    color: AppThemes.commonExpansionTileTextColor, // Custom text color
+                                                    fontWeight: FontWeight.w500,
+                                                    fontSize: 14,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 15,
+                                      ),
+                                      Padding(
+                                        padding: const EdgeInsets.only(left: 33.0, right: 8.0),
+                                        child: Row(
+                                          children: [
+                                            RSVGIcon(
+                                              imageName: "tables_icon",
+                                              imagePath: "svg",
+                                              height: 17.0,
+                                              width: 17.0,
+                                              color: AppThemes.commonExpansionTileTextColor, // Custom icon color
+                                            ),
+                                            const SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(
+                                              child: Container(
+                                                child: RText(
+                                                  text: "Tables",
+                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                    color: AppThemes.commonExpansionTileTextColor, // Custom text color
+                                                    fontWeight: FontWeight.w500,
+                                                    fontSize: 14,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            Padding(
+                                              padding: const EdgeInsets.only(left:10.0),
+                                              child: RContainerButton(
+                                                text: "Add Table",
+                                                height: 31, // Adjust as needed
+                                                bgColor: ColorConstants.transparent,
+                                                color: ColorConstants.transparent,
+                                                borderRadius: 4.0,
+                                                isIconSvg: true,
+                                                svgIconLeft: RSVGIcon(
+                                                  imageName: "plus",
+                                                  imagePath: "svg",
+                                                  color: AppThemes.commonAddTableTextColor,
+                                                  height: 22,
+                                                  width: 22,
+                                                ),
+                                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                  fontWeight: FontWeight.w700,
+                                                  color: AppThemes.commonAddTableTextColor,
+                                                ),
+                                                onPressed: () {
+                                                  widget.onCreateTable!(true,null,"create");
+                                                },
+                                              ),
+
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 5,
+                                      ),
+                                      BlocBuilder<HomeBloc, HomeState>(
+                                          buildWhen: (previous, current) => previous.tableModelClassList != current.tableModelClassList,
+                                          builder: (context,state) {
+                                            if (state.tableModelClassList!=null && state.tableModelClassList.isNotEmpty) {
+                                              var data = state.tableModelClassList;
+                                              databases = List.from(data);  // Directly assign without fromJson
+                                              filteredDatabasesNotifier.value = List.from(databases);
+                                              if(widget.searchController!=null){
+                                                widget.searchController!.addListener(_filterSearchResults);
+                                              }
+
+                                              return Expanded(
+                                                child: ScrollConfiguration(
+                                                  behavior: MyCustomScrollBehavior(),
+                                                  child: SingleChildScrollView(
+                                                    scrollDirection: Axis.vertical,
+                                                    child: ValueListenableBuilder<List<TableModelClass>>(
+                                                      valueListenable: filteredDatabasesNotifier,
+                                                      builder: (context, filteredDatabases, _) {
+                                                        return ListView.builder(
+                                                          controller: _scrollController,
+                                                          padding: EdgeInsets.zero,
+                                                          shrinkWrap: true,
+                                                          physics: NeverScrollableScrollPhysics(),
+                                                          itemCount: filteredDatabases.length,
+                                                          itemBuilder: (context, index) {
+                                                            int itemId = int.parse(filteredDatabases[index].tableId); // Use unique ID
+                                                            // Assign GlobalKey for main items
+                                                            itemKeys.putIfAbsent(itemId, () => GlobalKey());
+                                                            print("filteredDatabases[index]${filteredDatabases[index].columnModelClass.length}");
+                                                            return Column(
+                                                              children: [
+                                                                Padding(
+                                                                  padding: const EdgeInsets.only(left:11.0, right:11.0),
+                                                                  child: Container(
+                                                                      margin: const EdgeInsets.symmetric(vertical: 2.0),
+                                                                      decoration: BoxDecoration(
+                                                                        color:ColorConstants.transparent,
+                                                                        borderRadius: BorderRadius.circular(4),
+                                                                      ),
+                                                                      child: Column(
+                                                                        children: [
+                                                                          Padding(
+                                                                            padding: const EdgeInsets.only(left:20.0),
+                                                                            child: _buildCustomExpansionTile(filteredDatabases[index], index, filteredDatabases[index],filteredDatabases),
+                                                                          ),
+                                                                        ],
+                                                                      )
+                                                                  ),
+                                                                ),
+                                                              ],
+                                                            );
+                                                          },
+                                                        );
+                                                      },
+                                                    ),
+                                                  ),
+                                                ),
+                                              );
+                                            } else if (state.errorMessage!=null) {
+                                              return Container();
+                                            } else {
+                                              return Container();
+                                            }
+                                          }
+                                      ),
+                                    ],
+                                  ),
+                                ),
+
                               );
                             }
-                          ),
                         ),
-                        const SizedBox(width: 12),
+                      ),
 
-
-                      ],
+                    ],
+                  ),
+                ),
+              ),
+              GestureDetector(
+                onHorizontalDragUpdate: (details) {
+                  // Update width while dragging
+                  double newWidth = leftPanelWidth.value + details.primaryDelta!;
+                  newWidth = newWidth.clamp(300, MediaQuery.sizeOf(context).width - 100); // Min 100px, Max width - 100px
+                  leftPanelWidth.value = newWidth;
+                  widget.onLeftPanelWidthChanged!(leftPanelWidth.value);
+                },
+                child: RContainer(
+                  width:5,
+                  height: MediaQuery.of(context).size.height,
+                  bgColor: Theme.of(context).backgroundColor,
+                  decoration: BoxDecoration(
+                    border: Border(
+                      right: BorderSide(
+                        color: Theme.of(context).dividerColor,
+                        width: 1.0,
+                      ),
                     ),
                   ),
                 ),
-                const SizedBox(
-                  height: 23,
-                ),
-                Expanded(
-                  child: ValueListenableBuilder<bool>(
-                      valueListenable: isExpanded,
-                      builder: (context,currentValue,_) {
-                        return AnimatedCrossFade(
-                          crossFadeState: currentValue==true ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                          duration: const Duration(milliseconds: 300),
-                          firstChild: Container(),
-                          secondChild: Container(
-                            constraints: BoxConstraints(
-                              maxHeight: MediaQuery.of(context).size.height * 0.85, // Adjust as needed
-                            ),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 18.0, right: 18.0),
-                                  child: Row(
-                                    children: [
-                                      RSVGIcon(
-                                        imageName: "database_icon",
-                                        imagePath: "svg",
-                                        height: 28.0,
-                                        width: 28.0,
-                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
-                                      ),
-                                      const SizedBox(
-                                        width: 6,
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          child: RText(
-                                            text: "Database Name",
-                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                              color: AppThemes.commonExpansionTileTextColor, // Custom text color
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 14,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(
-                                  height: 15,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(left: 33.0, right: 8.0),
-                                  child: Row(
-                                    children: [
-                                      RSVGIcon(
-                                        imageName: "tables_icon",
-                                        imagePath: "svg",
-                                        height: 17.0,
-                                        width: 17.0,
-                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
-                                      ),
-                                      const SizedBox(
-                                        width: 10,
-                                      ),
-                                      Expanded(
-                                        child: Container(
-                                          child: RText(
-                                            text: "Tables",
-                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                              color: AppThemes.commonExpansionTileTextColor, // Custom text color
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 14,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Padding(
-                                        padding: const EdgeInsets.only(left:10.0),
-                                        child: RContainerButton(
-                                          text: "Add Table",
-                                          height: 31, // Adjust as needed
-                                          bgColor: ColorConstants.transparent,
-                                          color: ColorConstants.transparent,
-                                          borderRadius: 4.0,
-                                          isIconSvg: true,
-                                          svgIconLeft: RSVGIcon(
-                                            imageName: "plus",
-                                            imagePath: "svg",
-                                            color: AppThemes.commonAddTableTextColor,
-                                            height: 22,
-                                            width: 22,
-                                          ),
-                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                            fontWeight: FontWeight.w700,
-                                            color: AppThemes.commonAddTableTextColor,
-                                          ),
-                                          onPressed: () {
-                                            widget.onCreateTable!(true,null,"create");
-                                          },
-                                        ),
-
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                BlocBuilder<HomeBloc, HomeState>(
-                                    buildWhen: (previous, current) => previous.tableModelClassList != current.tableModelClassList,
-                                    builder: (context,state) {
-                                      if (state.tableModelClassList!=null && state.tableModelClassList.isNotEmpty) {
-                                        var data = state.tableModelClassList;
-                                        databases = List.from(data);  // Directly assign without fromJson
-                                        filteredDatabasesNotifier.value = List.from(databases);
-                                        if(widget.searchController!=null){
-                                          widget.searchController!.addListener(_filterSearchResults);
-                                        }
-
-                                        return Expanded(
-                                          child: ScrollConfiguration(
-                                            behavior: MyCustomScrollBehavior(),
-                                            child: SingleChildScrollView(
-                                              scrollDirection: Axis.vertical,
-                                              child: ValueListenableBuilder<List<TableModelClass>>(
-                                                valueListenable: filteredDatabasesNotifier,
-                                                builder: (context, filteredDatabases, _) {
-                                                  return ListView.builder(
-                                                    controller: _scrollController,
-                                                    padding: EdgeInsets.zero,
-                                                    shrinkWrap: true,
-                                                    physics: NeverScrollableScrollPhysics(),
-                                                    itemCount: filteredDatabases.length,
-                                                    itemBuilder: (context, index) {
-                                                      int itemId = int.parse(filteredDatabases[index].tableId); // Use unique ID
-                                                      // Assign GlobalKey for main items
-                                                      itemKeys.putIfAbsent(itemId, () => GlobalKey());
-                                                      print("filteredDatabases[index]${filteredDatabases[index].columnModelClass.length}");
-                                                      return Column(
-                                                        children: [
-                                                          Padding(
-                                                            padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                                            child: Container(
-                                                                margin: const EdgeInsets.symmetric(vertical: 2.0),
-                                                                decoration: BoxDecoration(
-                                                                  color:ColorConstants.transparent,
-                                                                  borderRadius: BorderRadius.circular(4),
-                                                                ),
-                                                                child: Column(
-                                                                  children: [
-                                                                    Padding(
-                                                                      padding: const EdgeInsets.only(left:20.0),
-                                                                      child: _buildCustomExpansionTile(filteredDatabases[index], index, filteredDatabases[index],filteredDatabases),
-                                                                    ),
-                                                                  ],
-                                                                )
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      );
-                                                    },
-                                                  );
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                        );
-                                      } else if (state.errorMessage!=null) {
-                                        return Container();
-                                      } else {
-                                        return Container();
-                                      }
-                                    }
-                                ),
-                              ],
-                            ),
-                          ),
-
-                        );
-                      }
-                  ),
-                ),
-
-              ],
-            ),
+              )
+            ],
           ),
         ),
       ],
@@ -636,6 +620,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
                                                   }
                                                 }
+                                                else if(selectedIndex==4){
+                                                  widget.onTableMenuItemTapped!("Data View");
+                                                }
                                               },
                                               color: AppThemes.getCardColor(),
                                               shape: RoundedRectangleBorder(
@@ -796,8 +783,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                             Visibility(
                                                               visible: isHovered || selectedRowId == int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId),
                                                               maintainAnimation: true,
-                                                              maintainSize: true,
+                                                              //maintainSize: true,
                                                               maintainState: true,
+                                                              replacement: SizedBox.shrink(),
                                                               child: Row(
                                                                 mainAxisAlignment: MainAxisAlignment.start,
                                                                 crossAxisAlignment: CrossAxisAlignment.center,

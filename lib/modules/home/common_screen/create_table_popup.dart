@@ -27,7 +27,7 @@ class CreateTablePopup extends StatefulWidget {
 }
 
 class _SelectPopupWidgetState extends State<CreateTablePopup> {
-  static final _formKey = GlobalKey<FormState>();
+  static final _formCreateTablePopupKey = GlobalKey<FormState>();
   final _createFieldKey = GlobalKey<FormFieldState>();
   ValueNotifier<bool> isErrorShow = ValueNotifier<bool>(false);
 
@@ -136,7 +136,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                   height: 20,
                 ),
                 Form(
-                  key: _formKey,
+                  key: _formCreateTablePopupKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -335,7 +335,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                 GestureDetector(
                   onTap: () {
                     if(widget.tableType=="create"){
-                      if (_formKey.currentState!.validate()) {
+                      if (_formCreateTablePopupKey.currentState!.validate()) {
                         isErrorShow.value = false;
                         isColumnErrorShow.value = false;
                         tableName = _tableNameTextController.text;
@@ -397,7 +397,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       }
                     }
                     else if(widget.tableType=="update"){
-                      if (_formKey.currentState!.validate()) {
+                      if (_formCreateTablePopupKey.currentState!.validate()) {
                         isErrorShow.value = false;
                         isColumnErrorShow.value = false;
                         tableName = _tableNameTextController.text;
@@ -446,7 +446,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                       }
                     }
                     else if(widget.tableType=="rename"){
-                      if (_formKey.currentState!.validate()) {
+                      if (_formCreateTablePopupKey.currentState!.validate()) {
                         isErrorShow.value = false;
                         tableName = _tableNameTextController.text;
                         numberOfColumn = _numberColumnTextController.text;

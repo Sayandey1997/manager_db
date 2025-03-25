@@ -27,7 +27,7 @@ class RCommonPopupTextField extends StatefulWidget {
 
 class _RCommonPopupTextFieldState extends State<RCommonPopupTextField> {
   final _createFieldKey = GlobalKey<FormFieldState>();
-   final _formKey = GlobalKey<FormState>();
+   final _formRCommonPopupTextFieldKey = GlobalKey<FormState>();
    final TextEditingController _controller = TextEditingController();
    bool isError = false;
 
@@ -93,7 +93,7 @@ class _RCommonPopupTextFieldState extends State<RCommonPopupTextField> {
                 ),
                 SizedBox(height: 6,),
                 Form(
-                  key: _formKey,
+                  key: _formRCommonPopupTextFieldKey,
                   child: RInputText(
                     key: _createFieldKey,
                     controller: _controller,
@@ -125,7 +125,7 @@ class _RCommonPopupTextFieldState extends State<RCommonPopupTextField> {
             InkWell(
               onTap: (){
                 if(widget.isValidationRequired){
-                  if(_formKey.currentState!.validate()){
+                  if(_formRCommonPopupTextFieldKey.currentState!.validate()){
                     setState(() {
                       isError = false;
                     });

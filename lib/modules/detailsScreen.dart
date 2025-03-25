@@ -3017,12 +3017,12 @@ class QuerySaveDilog extends StatelessWidget {
   });
 
   final TextEditingController saveNameCon;
-   final  _formKey = GlobalKey<FormState>();
+   final  _formQuerySaveDilogKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     return Form(
-      key: _formKey,
+      key: _formQuerySaveDilogKey,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment:

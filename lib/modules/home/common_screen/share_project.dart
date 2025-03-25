@@ -27,7 +27,7 @@ class ShareProjectPopup extends StatefulWidget {
 }
 
 class _CreateProjectPopupWidgetState extends State<ShareProjectPopup> {
-  static final _formKey = GlobalKey<FormState>();
+  static final _formShareProjectPopupKey = GlobalKey<FormState>();
   final _createFieldKey = GlobalKey<FormFieldState>();
   ValueNotifier<bool> isErrorShow = ValueNotifier<bool>(false);
   final ValueNotifier<String> _selectedOption = ValueNotifier<String>("Editor");
@@ -105,7 +105,7 @@ class _CreateProjectPopupWidgetState extends State<ShareProjectPopup> {
                   height: 20,
                 ),
                 Form(
-                  key: _formKey,
+                  key: _formShareProjectPopupKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -189,7 +189,7 @@ class _CreateProjectPopupWidgetState extends State<ShareProjectPopup> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    if (_formKey.currentState!.validate()) {
+                    if (_formShareProjectPopupKey.currentState!.validate()) {
                       isErrorShow.value = false;
                       Navigator.pop(context, true);
                     }
