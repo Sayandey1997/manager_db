@@ -1,6 +1,6 @@
-/*
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard.dart';
 import 'package:sql_manager/modules/home/hive_db_provider.dart';
 import 'package:sql_manager/modules/project_dashboard/diagram_dashboard.dart';
 import 'package:sql_manager/modules/project_dashboard/main_boards/project_dashboard.dart';
@@ -15,11 +15,11 @@ class CustomNavigationHelper {
 
   static final GlobalKey<NavigatorState> rootNavigatorKey =
       GlobalKey<NavigatorState>();
-  final GlobalKey<NavigatorState> _shellNavigatorKey =
-      GlobalKey<NavigatorState>();
+
 
   static const String diagramDashboardPath = '/diagramdashboard';
-  static const String editorDashboardPath = '/editordashboard';
+  static const String diagramEditorPath = '/diagrameditor';
+
 
   factory CustomNavigationHelper() {
     return _instance;
@@ -38,7 +38,6 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: diagramDashboardPath,
           pageBuilder: (context, state) {
-            final bool? isLogin = state.extra as bool?;
             return getPage(
               child:DiagramDashboard(),
               state: state,
@@ -47,14 +46,16 @@ class CustomNavigationHelper {
         ),
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
-          path: editorDashboardPath,
+          path: '${CustomNavigationHelper.diagramEditorPath}/:id',
           pageBuilder: (context, state) {
+            print("state.extra: ${state.extra}");
             return getPage(
-              child: ProjectDashboard(),
+              child:NewDashboard(),
               state: state,
             );
           },
         ),
+
 
 
       ],
@@ -72,4 +73,3 @@ class CustomNavigationHelper {
     );
   }
 }
-*/

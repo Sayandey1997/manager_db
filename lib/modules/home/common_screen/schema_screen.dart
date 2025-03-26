@@ -1,10 +1,5 @@
 import 'dart:math';
-
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
@@ -14,10 +9,8 @@ import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/common_screen/custom_delete_dialog.dart';
 import 'package:sql_manager/modules/home/common_screen/l_shape_arrow_painter.dart';
 import 'package:sql_manager/modules/home/common_screen/schema_common_column.dart';
-import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
 import 'package:sql_manager/modules/home/model/hover_arrow_model.dart';
-import 'package:sql_manager/modules/home/model/hover_dot_model.dart';
 import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
@@ -45,8 +38,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
   final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
 
-  final ValueNotifier<List<NodeTapModel?>> nodeTapNotifier = ValueNotifier<List<NodeTapModel?>>([]);
-  final ValueNotifier<List<List<NodeTapModel?>>> nodeAllTapNotifier = ValueNotifier<List<List<NodeTapModel?>>>([]);
+  List<NodeTapModel?> nodeTapNotifier= [];
 
   Offset? dragStartOffset;
   int? draggingIndex;
@@ -387,12 +379,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                 );
                                                               } else {
                                                                 adjustedStart = Offset(
-                                                                  ((firstOffsetX-(selectionMax?-180:(widget.leftPanelWidth*0.38)) - translationX) / scale + horizontalScrollOffset / scale) +
+                                                                  ((firstOffsetX-(selectionMax?-182:(widget.leftPanelWidth-182)) - translationX) / scale + horizontalScrollOffset / scale) +
                                                                       (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
                                                                   ((firstOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale + verticalScrollOffset / scale),
                                                                 );
                                                                 adjustedEnd = Offset(
-                                                                  ((lastOffsetX-(selectionMax?-180:(widget.leftPanelWidth*0.38)) - translationX) / scale + horizontalScrollOffset / scale) +
+                                                                  ((lastOffsetX-(selectionMax?-182:(widget.leftPanelWidth-182)) - translationX) / scale + horizontalScrollOffset / scale) +
                                                                       (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
                                                                   ((lastOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale + verticalScrollOffset / scale),
                                                                 );
@@ -539,14 +531,14 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       onDotPanStart: (offset, dotType, schemaIndex, nodeIndex) {
 
                                                       },
-                                                      onDotPanUpdate: (offset, dotType, schemaIndex, nodeIndex) {
-                                                        nodeTapNotifier.value=[];
+                                                      onDotPanUpdate: (offset, dotType, schemaIndex, nodeIndex, tableId, columnId) {
+                                                        nodeTapNotifier=[];
                                                         // Add the dot to the most recent group or start a new one
                                                         if (dotPositionsNotifier.value.isEmpty || dotPanEndNotifier.value.last != null) {
                                                           // Start a new group
                                                           dotPositionsNotifier.value = [
                                                             ...dotPositionsNotifier.value,
-                                                            [PositionDotTypeModel(offset, dotType, schemaIndex, nodeIndex)]
+                                                            [PositionDotTypeModel(offset: offset, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,tableId: tableId,columnId: columnId)]
                                                           ];
                                                           dotPanEndNotifier.value = [
                                                             ...dotPanEndNotifier.value,
@@ -555,13 +547,15 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         } else {
                                                           // Add to the current group
                                                           final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
-                                                          updatedPositions.last.add(PositionDotTypeModel(offset, dotType, schemaIndex, nodeIndex));
+                                                          updatedPositions.last.add(PositionDotTypeModel(offset: offset, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
                                                           dotPositionsNotifier.value = updatedPositions;
                                                         }
                                                       },
-                                                      onDotPanEnd: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition) {
+                                                      onDotPanEnd: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId) {
                                                         final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
-                                                        updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1");
+                                                        updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
+                                                            leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
+                                                        tableId: tableId,columnId: columnId);
                                                         dotPanEndNotifier.value = updatedPanEndNotifier;
 
 
@@ -577,7 +571,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       },
                                                       onNodeTap: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition) {
                                                         // Create a copy of the current nodeTapNotifier list
-                                                        final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier.value);
+                                                        final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier);
                                                         // Add the new NodeTapModel to the list if it doesn't already exist
                                                         if (!updatedNodeTapNotifier.any((model) => model?.schemaIndex == schemaIndex)) {
                                                           updatedNodeTapNotifier.add(NodeTapModel(
@@ -599,14 +593,14 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         }
 
                                                         // Update the nodeTapNotifier with the modified list
-                                                        nodeTapNotifier.value = updatedNodeTapNotifier;
+                                                        nodeTapNotifier = updatedNodeTapNotifier;
                                                         var homeState = context.read<HomeBloc>().state;
                                                         final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
                                                         if (updatedNodeTapNotifier.length == 2) {
                                                           updatedNodeAllTapNotifier.add(updatedNodeTapNotifier);
                                                           BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(updatedNodeAllTapNotifier));
                                                           // Clear nodeTapNotifier
-                                                          nodeTapNotifier.value = [];
+                                                          nodeTapNotifier = [];
                                                         }
                                                       },
                                                     );
@@ -781,7 +775,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
   void _showTooltip(BuildContext context, Offset localPosition, int index, String type) {
     _overlayEntry = _createOverlayEntry(context, localPosition, index, type);
-    Overlay.of(context)?.insert(_overlayEntry!);
+    Overlay.of(context).insert(_overlayEntry!);
   }
 
   void _hideTooltip() {

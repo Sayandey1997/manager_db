@@ -386,7 +386,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                     widget.onLeftPanelWidthChanged!(leftPanelWidth.value);
                   },
                   child: RContainer(
-                    width:5,
+                    width:3,
                     height: MediaQuery.of(context).size.height,
                     bgColor: Theme.of(context).backgroundColor,
                     decoration: BoxDecoration(

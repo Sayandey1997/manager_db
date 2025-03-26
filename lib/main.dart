@@ -3,8 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
 import 'package:sql_manager/common_all/commonwidgetclass/NoDataFound.dart';
 import 'package:sql_manager/login/login_Screen.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
@@ -20,8 +22,9 @@ import 'package:sql_manager/util/utility.dart';
 import 'dart:io' show Platform;
 import 'modules/home/editor_dashboard/new_dashboard.dart';
 
-final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+//final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 Future<void> main() async {
+  await CustomNavigationHelper.initialize();
   WidgetsFlutterBinding.ensureInitialized();
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
@@ -89,12 +92,24 @@ class MyApp extends HookConsumerWidget {
       ],
       child:  BlocBuilder<ThemeBloc,ThemeState>(
         builder: (context,state) {
-          return MaterialApp(
+          return MaterialApp.router(
+            builder: (context, child) {
+              child = EasyLoading.init()(context, child);
+              return child;
+            },
+            debugShowCheckedModeBanner: false,
+            title: 'Kuick Studio',
+            theme: state.themeData,
+            routerConfig: CustomNavigationHelper.router,
+          );
+
+
+            /*MaterialApp(
             debugShowCheckedModeBanner: false,
             navigatorKey: rootNavigatorKey,
             title: 'SQL manager',
             theme: state.themeData,
-            /*theme: ThemeData(
+            *//*theme: ThemeData(
                 primarySwatch:Colors.grey,
                 primaryColor: black87,
                 appBarTheme: AppBarTheme(backgroundColor: black87,foregroundColor:white),
@@ -102,12 +117,12 @@ class MyApp extends HookConsumerWidget {
                     style: ElevatedButton.styleFrom(backgroundColor:black,foregroundColor: white)
                 ),
                 textButtonTheme: TextButtonThemeData(style:TextButton.styleFrom(foregroundColor:black))
-            ),*/
+            ),*//*
             //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DashbordScreen(): const LoginScreen(),
             //home:isLoading? const LoadingScreen():isLoginApiSuccess?const NewDashboard(): const LoginScreen(),
             //home:isLoading? const LoadingScreen():isLoginApiSuccess?const DiagramDashboard(): const LoginScreen(),
             home:isLoading? const LoadingScreen():isLoginApiSuccess?const DiagramDashboard(): const DiagramDashboard(),
-          );
+          );*/
         }
       )
     );
