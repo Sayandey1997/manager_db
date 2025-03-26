@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/main.dart';
 
@@ -11,7 +12,7 @@ class AppThemes {
   /// 10  
  static TextStyle frontStyle10({Color? color, FontWeight? fontWeight}) {
     return TextStyle(
-      color: Theme.of(rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
+      color: Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
       fontWeight: fontWeight,
       fontSize: 10
     );
@@ -19,7 +20,7 @@ class AppThemes {
   /// 12
  static TextStyle frontStyle12({Color? color, FontWeight? fontWeight}) {
     return TextStyle(
-      color:color?? Theme.of(rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
+      color:color?? Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
       fontWeight: fontWeight,
       fontSize: 12
     );
@@ -27,7 +28,7 @@ class AppThemes {
  /// 14
  static TextStyle frontStyle14({Color? color, FontWeight? fontWeight,}) {
     return TextStyle(
-      color:color?? Theme.of(rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
+      color:color?? Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
       fontWeight: fontWeight,
       fontSize: 14
     );
@@ -35,7 +36,7 @@ class AppThemes {
  /// 16
  static TextStyle frontStyle16({Color? color, FontWeight? fontWeight,}) {
     return TextStyle(
-      color: color??Theme.of(rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
+      color: color??Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).colorScheme.onPrimary,
       fontWeight: fontWeight,
       fontSize: 16
     );
@@ -44,7 +45,7 @@ class AppThemes {
   static TextStyle frontStyle18({Color? color, FontWeight? fontWeight}) {
     return TextStyle(
       color:color?? Theme.of(
-          rootNavigatorKey.currentState!.context)
+          CustomNavigationHelper.rootNavigatorKey.currentState!.context)
           .highlightColor,
       fontWeight: fontWeight,
       fontSize: 18,
@@ -52,51 +53,51 @@ class AppThemes {
   }
 /// get theme data
  static ThemeData get getThemeData{
-   return Theme.of(rootNavigatorKey.currentState!.context);
+   return Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context);
 }
  /// get primary color
  static Color getPrimaryColor(){
-   return Theme.of(rootNavigatorKey.currentState!.context).primaryColor;
+   return Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).primaryColor;
  }
 
 
 
  /// get card color
  static Color getCardColor(){
-   return Theme.of(rootNavigatorKey.currentState!.context).cardColor;
+   return Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).cardColor;
  }
 
  /// get shadow color
  static Color getShadowColor(){
-   return Theme.of(rootNavigatorKey.currentState!.context).shadowColor;
+   return Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).shadowColor;
  }
 
  /// get divider color
  static Color getDividerColor(){
-   return Theme.of(rootNavigatorKey.currentState!.context).dividerColor;
+   return Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).dividerColor;
  }
 
  /// get highlightColor
  static Color getTextIconColor(){
-   return Theme.of(rootNavigatorKey.currentState!.context).colorScheme.onPrimary;
+   return Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).colorScheme.onPrimary;
  }
 /// get background color
  static Color getBackgroundColor(){
-   return Theme.of(rootNavigatorKey.currentState!.context).scaffoldBackgroundColor;
+   return Theme.of(CustomNavigationHelper.rootNavigatorKey.currentState!.context).scaffoldBackgroundColor;
  }
 
 
   // get icon color
   static Color getIconColor() {
     return Theme.of(
-        rootNavigatorKey.currentState!.context)
+        CustomNavigationHelper.rootNavigatorKey.currentState!.context)
         .focusColor;
   }
 
   // get tab text color
   static Color getTabTextColor() {
     return Theme.of(
-        rootNavigatorKey.currentState!.context)
+        CustomNavigationHelper.rootNavigatorKey.currentState!.context)
         .unselectedWidgetColor;
   }
 

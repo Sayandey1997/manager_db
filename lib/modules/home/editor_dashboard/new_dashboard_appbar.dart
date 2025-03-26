@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
@@ -72,7 +73,9 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                   children: [
                     GestureDetector(
                       onTap: (){
-                        Navigator.pop(context);
+                        CustomNavigationHelper.router.go(
+                          CustomNavigationHelper.diagramDashboardPath,
+                        );
                       },
                       child: RContainer(
                           marginLeft: 18,
