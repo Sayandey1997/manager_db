@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/commonwidget/scrollConfigBehvior.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
@@ -354,10 +355,16 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                               //projectBloc,
                               widget.onMenuTapped),
                           onTap: (){
-                            Navigator.push(
+                            CustomNavigationHelper.router.go(
+                              '${CustomNavigationHelper.diagramEditorPath}',
+                              extra: {
+                                'id': "12",
+                              }
+                            );
+                           /* Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => NewDashboard()),
-                            );
+                            );*/
                           },
                         ),
                       ),

@@ -25,8 +25,8 @@ class SchemaCommonColumn extends StatefulWidget {
   final int schemaIndex;
   final List<TableModelClass>? allTable;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
-  final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanUpdate;
-  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onDotPanEnd;
+  final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex, String tableId, String columnId)? onDotPanUpdate;
+  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId)? onDotPanEnd;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onNodeTap;
 
   const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate,
@@ -372,7 +372,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated left position
-                                                widget.onDotPanUpdate!(globalPosition,"left", widget.schemaIndex, index);
+                                                widget.onDotPanUpdate!(globalPosition,"left", widget.schemaIndex, index, widget.selectionSchemaTable!.tableId, widget.selectionSchemaTable!.columnModelClass[index].columnId);
                                               }
                                             }
                                           },
@@ -384,6 +384,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
                                             }else{
                                               widget.onDotPanEnd!(
@@ -392,6 +394,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
                                             }
                                           },
@@ -481,7 +485,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated right position
-                                                widget.onDotPanUpdate!(globalPosition, "right", widget.schemaIndex, index);
+                                                widget.onDotPanUpdate!(globalPosition, "right", widget.schemaIndex, index, widget.selectionSchemaTable!.tableId, widget.selectionSchemaTable!.columnModelClass[index].columnId);
                                               }
                                             }
                                           },
@@ -509,6 +513,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
                                             }else{
                                               widget.onDotPanEnd!(
@@ -517,6 +523,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
                                             }
 

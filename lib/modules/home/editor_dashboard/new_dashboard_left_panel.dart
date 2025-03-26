@@ -375,23 +375,26 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                   ),
                 ),
               ),
-              GestureDetector(
-                onHorizontalDragUpdate: (details) {
-                  // Update width while dragging
-                  double newWidth = leftPanelWidth.value + details.primaryDelta!;
-                  newWidth = newWidth.clamp(300, MediaQuery.sizeOf(context).width - 100); // Min 100px, Max width - 100px
-                  leftPanelWidth.value = newWidth;
-                  widget.onLeftPanelWidthChanged!(leftPanelWidth.value);
-                },
-                child: RContainer(
-                  width:5,
-                  height: MediaQuery.of(context).size.height,
-                  bgColor: Theme.of(context).backgroundColor,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      right: BorderSide(
-                        color: Theme.of(context).dividerColor,
-                        width: 1.0,
+              MouseRegion(
+                cursor: SystemMouseCursors.resizeColumn,
+                child: GestureDetector(
+                  onHorizontalDragUpdate: (details) {
+                    // Update width while dragging
+                    double newWidth = leftPanelWidth.value + details.primaryDelta!;
+                    newWidth = newWidth.clamp(300, MediaQuery.sizeOf(context).width/2); // Min 100px, Max width - 100px
+                    leftPanelWidth.value = newWidth;
+                    widget.onLeftPanelWidthChanged!(leftPanelWidth.value);
+                  },
+                  child: RContainer(
+                    width:3,
+                    height: MediaQuery.of(context).size.height,
+                    bgColor: Theme.of(context).backgroundColor,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        right: BorderSide(
+                          color: Theme.of(context).dividerColor,
+                          width: 1.0,
+                        ),
                       ),
                     ),
                   ),
