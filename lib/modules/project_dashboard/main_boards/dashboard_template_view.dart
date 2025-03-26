@@ -356,7 +356,7 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                               widget.onMenuTapped),
                           onTap: (){
                             CustomNavigationHelper.router.go(
-                              '${CustomNavigationHelper.diagramEditorPath}/diagramid',
+                              '${CustomNavigationHelper.diagramEditorPath}',
                               extra: {
                                 'id': "12",
                               }

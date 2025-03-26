@@ -46,7 +46,7 @@ class CustomNavigationHelper {
         ),
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
-          path: '${CustomNavigationHelper.diagramEditorPath}/:id',
+          path: '${CustomNavigationHelper.diagramEditorPath}',
           pageBuilder: (context, state) {
             print("state.extra: ${state.extra}");
             return getPage(
