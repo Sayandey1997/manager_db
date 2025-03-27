@@ -20,6 +20,9 @@ import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 
+final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
+final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
+
 class SchemaScreen extends StatefulWidget {
   final Function(bool isCreateTable)? onCreateTable;
   final void Function(bool?)? onMaxTapped;
@@ -34,9 +37,7 @@ class SchemaScreen extends StatefulWidget {
 class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
 
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
-  final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 
-  final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
 
   List<NodeTapModel?> nodeTapNotifier= [];
 
@@ -188,6 +189,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
               if (state.tableModelClassList!=null && state.tableModelClassList.isNotEmpty) {
                 return SingleChildScrollView(
                   controller: _horizontalScrollController,
+                  physics: NeverScrollableScrollPhysics(),
                   scrollDirection: Axis.horizontal,
                   child: state.tableModelClassList != null ?
                   BlocBuilder<HomeBloc, HomeState>(
@@ -569,7 +571,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
                                                         BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
                                                       },
-                                                      onNodeTap: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition) {
+                                                      onNodeTap: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId) {
                                                         // Create a copy of the current nodeTapNotifier list
                                                         final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier);
                                                         // Add the new NodeTapModel to the list if it doesn't already exist
@@ -580,7 +582,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               nodeIndex: nodeIndex,
                                                               leftDotPosition: leftDotPosition,
                                                               rightDotPosition: rightDotPosition,
-                                                              relation: "1:1"));
+                                                              relation: "1:1",
+                                                              tableId: tableId,
+                                                              columnId: columnId
+                                                          ));
                                                         } else {
                                                           updatedNodeTapNotifier.clear();
                                                           updatedNodeTapNotifier.add(NodeTapModel(
@@ -589,7 +594,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               nodeIndex: nodeIndex,
                                                               leftDotPosition: leftDotPosition,
                                                               rightDotPosition: rightDotPosition,
-                                                              relation: "1:1"));
+                                                              relation: "1:1",
+                                                              tableId: tableId,
+                                                              columnId: columnId
+                                                          ));
                                                         }
 
                                                         // Update the nodeTapNotifier with the modified list
@@ -747,11 +755,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       final globalPosition = renderBox.localToGlobal(details.localPosition);
       final newPosition = globalPosition + dragStartOffset!;
 
-      // Restrict the new position to ensure it doesn't go out of bounds (left, top)
-     /* final constrainedPosition = Offset(
-        newPosition.dx.clamp(0.0, MediaQuery.of(context).size.width * 10000000), // Keep the x within the screen width
-        newPosition.dy.clamp(0.0, MediaQuery.of(context).size.height * 10000000), // Keep the y within the screen height
-      );*/
       final constrainedPosition = TablePositionModel(
           positionOffset: Offset(
             newPosition.dx.clamp(0.0, MediaQuery.of(context).size.width * 10000000), // Keep the x within the screen width
@@ -762,9 +765,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
       // Update the position
       final getTablePositions = List<TablePositionModel>.from(homeState.tablePositions ?? []);
-      //getTablePositions..[draggingIndex!] = constrainedPosition;
       BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(List.from(getTablePositions)..[draggingIndex!] = constrainedPosition));
-      //positions.value = List.from(getTablePositions)..[draggingIndex!] = constrainedPosition;
+
     }
   }
 

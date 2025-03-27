@@ -28,6 +28,7 @@ class HomeState extends Equatable {
     this.nodeTapModelWithRelationPath = const [],
     this.dotPanStartNotifierState = const [],
     this.dotPanEndNotifierState = const [],
+    this.dotPositionsNotifierState = const [],
     this.selectionArrowTapModel,
     this.selectionArrowPullModel,
     this.isScalable = true,
@@ -51,6 +52,7 @@ class HomeState extends Equatable {
   final List<List<NodeTapModel?>> nodeTapModelWithRelationPath;
   final List<DotPanEndModel?> dotPanStartNotifierState;
   final List<DotPanEndModel?> dotPanEndNotifierState;
+  final List<List<PositionDotTypeModel>> dotPositionsNotifierState;
   final SelectionArrowModel? selectionArrowTapModel;
   final SelectionArrowModel? selectionArrowPullModel;
   final bool? isScalable;
@@ -104,6 +106,8 @@ class HomeState extends Equatable {
               dotPanStartNotifierState ?? this.dotPanStartNotifierState,
           dotPanEndNotifierState:
               dotPanEndNotifierState ?? this.dotPanEndNotifierState,
+          dotPositionsNotifierState:
+              dotPositionsNotifierState ?? this.dotPositionsNotifierState,
           selectionArrowTapModel:
               selectionArrowTapModel ?? this.selectionArrowTapModel,
           selectionArrowPullModel:
@@ -131,6 +135,7 @@ class HomeState extends Equatable {
         nodeTapModelWithRelationPath,
         dotPanStartNotifierState,
         dotPanEndNotifierState,
+        dotPositionsNotifierState,
         selectionArrowTapModel,
         selectionArrowPullModel,
         isScalable,

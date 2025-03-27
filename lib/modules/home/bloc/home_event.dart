@@ -131,12 +131,20 @@ class RemoveTableColumnHeightWidth extends HomeEvent{
   @override
   List<Object?> get props => [tableColumnHeightWidthModel];
 }
-class NodeTapEvent extends HomeEvent{
-  final  List<NodeTapModel>? nodeTapNotifier;
-  NodeTapEvent(this.nodeTapNotifier);
+
+class RemoveTableNodeTapModelWithRelationPath extends HomeEvent{
+  final List<NodeTapModel> nodeTapModelWithRelationPath;
+  RemoveTableNodeTapModelWithRelationPath(this.nodeTapModelWithRelationPath);
   @override
-  List<Object?> get props => [nodeTapNotifier];
+  List<Object?> get props => [nodeTapModelWithRelationPath];
 }
+class RemoveColumnNodeTapModelWithRelationPath extends HomeEvent{
+  final List<NodeTapModel> nodeTapModelWithRelationPath;
+  RemoveColumnNodeTapModelWithRelationPath(this.nodeTapModelWithRelationPath);
+  @override
+  List<Object?> get props => [nodeTapModelWithRelationPath];
+}
+
 
 class DotPanStartNotifierEvent extends HomeEvent{
   final  List<DotPanEndModel?>? dotPanStartNotifierList;
@@ -149,6 +157,12 @@ class DotPanEndNotifierEvent extends HomeEvent{
   DotPanEndNotifierEvent(this.dotPanEndNotifierList);
   @override
   List<Object?> get props => [dotPanEndNotifierList];
+}
+class DotPositionsNotifierEvent extends HomeEvent{
+  final  List<List<PositionDotTypeModel>> dotPositionsNotifierList;
+  DotPositionsNotifierEvent(this.dotPositionsNotifierList);
+  @override
+  List<Object?> get props => [dotPositionsNotifierList];
 }
 
 class SelectionTapArrow extends HomeEvent{

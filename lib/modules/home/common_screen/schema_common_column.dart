@@ -27,7 +27,7 @@ class SchemaCommonColumn extends StatefulWidget {
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex, String tableId, String columnId)? onDotPanUpdate;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId)? onDotPanEnd;
-  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition,)? onNodeTap;
+  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId)? onNodeTap;
 
   const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate,
     required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart, required this.allTable});
@@ -434,7 +434,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;
                                                 final offset = renderBox.localToGlobal(Offset.zero);
-                                                widget.onNodeTap!("both",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy));
+                                                widget.onNodeTap!("both",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy),widget.allTable![widget.schemaIndex].tableId,widget.allTable![widget.schemaIndex].columnModelClass[index].columnId);
                                               }
                                             },
                                             child: Container(

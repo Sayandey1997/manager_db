@@ -7,6 +7,7 @@ import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
 import 'package:sql_manager/modules/home/model/node_tap_model.dart';
+import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
 import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
@@ -24,6 +25,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<UpdateRelationEvent>(_onUpdateTapRelation);
     on<DotPanStartNotifierEvent>(_onDotPanStartNotifier);
     on<DotPanEndNotifierEvent>(_onDotPanEndNotifier);
+    on<DotPositionsNotifierEvent>(_onDotPositionsNotifier);
+
     on<SelectionTapArrow>(_onArrowTapSelect);
     on<SelectionPullingArrow>(_onArrowPullSelect);
     on<UpdateScalableEvent>(_onScalableUpdate);
@@ -31,7 +34,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<RemoveTablePosition>(_onRemoveTablePosition);
     on<TableColumnHeightWidthEvent>(_onTableColumnHeightWidthEvent);
     on<RemoveTableColumnHeightWidth>(_onRemoveTableColumnHeightWidth);
-    on<NodeTapEvent>(_onNodeTapEvent);
+    on<RemoveTableNodeTapModelWithRelationPath>(_onRemoveTableNodeTapModelWithRelationPath);
+    on<RemoveColumnNodeTapModelWithRelationPath>(_onRemoveColumnNodeTapModelWithRelationPath);
+
 
     on<CreateNewTable>(_onCreateNewTable);
     on<UpdateTableColumn>(_onUpdateColumn);
@@ -109,6 +114,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               leftDotPosition: model.leftDotPosition,
               rightDotPosition: model.rightDotPosition,
               relation: event.relation,
+              tableId: model.tableId,
+              columnId: model.columnId
             );
             tempTapModelList.add(tempModel);
           }
@@ -142,6 +149,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     }
 
+  }
+  FutureOr<void> _onDotPositionsNotifier(DotPositionsNotifierEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(dotPositionsNotifierState: event.dotPositionsNotifierList));
   }
 
   FutureOr<void> _onDotPanEndNotifier(DotPanEndNotifierEvent event, Emitter<HomeState> emit) async{
@@ -242,9 +252,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(tableColumnHeightWidth: event.tableColumnHeightWidth));
   }
 
-  FutureOr<void> _onNodeTapEvent(NodeTapEvent event, Emitter<HomeState> emit) {
-    emit(state.copyWith(nodeTapNotifier: event.nodeTapNotifier));
-  }
+
 
   FutureOr<void> _onRemoveTableColumnHeightWidth(RemoveTableColumnHeightWidth event, Emitter<HomeState> emit) {
     var tempList = [...state.tableColumnHeightWidth];
@@ -254,4 +262,54 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(tableColumnHeightWidth: [...tempList]));
     }
   }
+
+  FutureOr<void> _onRemoveColumnNodeTapModelWithRelationPath(
+      RemoveColumnNodeTapModelWithRelationPath event, Emitter<HomeState> emit) {
+
+    var tempList = [...state.nodeTapModelWithRelationPath];
+
+    // Collect all tableIds from the event list for comparison
+    Set<String> columnIdsToRemove = event.nodeTapModelWithRelationPath
+        .map((e) => e.columnId)
+        .toSet();
+
+    for (int i = tempList.length - 1; i >= 0; i--) {
+      if (tempList[i].any((node) => columnIdsToRemove.contains(node!.columnId))) {
+        add(SelectionTapArrow(SelectionArrowModel(1, false)));
+      }
+    }
+
+
+    // Remove elements where any node in the list has a matching tableId
+    tempList.removeWhere((element) =>
+        element.any((node) => columnIdsToRemove.contains(node!.columnId))
+    );
+
+    // Emit the updated state only if a change occurs
+    if (tempList.length != state.nodeTapModelWithRelationPath.length) {
+      emit(state.copyWith(nodeTapModelWithRelationPath: tempList));
+    }
+  }
+
+  FutureOr<void> _onRemoveTableNodeTapModelWithRelationPath(
+      RemoveTableNodeTapModelWithRelationPath event, Emitter<HomeState> emit) {
+
+    var tempList = [...state.nodeTapModelWithRelationPath];
+
+    // Collect all tableIds from the event list for comparison
+    Set<String> tableIdsToRemove = event.nodeTapModelWithRelationPath
+        .map((e) => e.tableId)
+        .toSet();
+
+    // Remove elements where any node in the list has a matching tableId
+    tempList.removeWhere((element) =>
+        element.any((node) => tableIdsToRemove.contains(node!.tableId))
+    );
+
+    // Emit the updated state only if a change occurs
+    if (tempList.length != state.nodeTapModelWithRelationPath.length) {
+      emit(state.copyWith(nodeTapModelWithRelationPath: tempList));
+    }
+  }
+
 }

@@ -10,8 +10,12 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
+import 'package:sql_manager/modules/home/common_screen/schema_screen.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
+import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
+import 'package:sql_manager/modules/home/model/node_tap_model.dart';
+import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
 import 'package:sql_manager/modules/home/model/table_position_model.dart';
@@ -595,6 +599,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
                                                   var positions = [...homeState.tablePositions];
                                                   var tableHeightWidth = [...homeState.tableColumnHeightWidth];
+                                                  var nodeTapNotifier = [...homeState.nodeTapModelWithRelationPath];
                                                   if(node!=null){
                                                     TableModelClass tableModelClass = TableModelClass(
                                                         tableName: node.tableName,
@@ -612,12 +617,16 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       BlocProvider.of<HomeBloc>(context)
                                                           .add(RemoveTablePosition(tablePosition));
                                                     }
+
                                                     if(tableHeightWidth.any((element) => element.tableId == node.tableId)){
                                                       TableColumnHeightWidthModel tableColumnHeightWidthModel = tableHeightWidth.firstWhere((element) => element.tableId == node.tableId);
 
                                                       BlocProvider.of<HomeBloc>(context)
                                                           .add(RemoveTableColumnHeightWidth(tableColumnHeightWidthModel));
                                                     }
+
+                                                    removeTapTableNotifierAndDispatch(node, context);
+                                                    removePullTableNotifierAndDispatch(node, context);
 
 
 
@@ -826,6 +835,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                       if(selectedIndex==0){
                                                                         BlocProvider.of<HomeBloc>(context)
                                                                             .add(RemoveTableColumn(rawFilterDatabase[index].columnModelClass[index1].columnId));
+                                                                        removeTapColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
+
                                                                       }else if(selectedIndex==1){
                                                                         BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));
                                                                         widget.onTableColumnMenuItemTapped!("Edit");
@@ -931,6 +942,91 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     );
   }
 
+  void removePullTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+    //for pull update remove
+    var nodePullUpdateNotifier = [...dotPositionsNotifier.value];
+    // Find the elements that will be removed
+    List<List<PositionDotTypeModel?>> removedElements = nodePullUpdateNotifier.where((element) => element.isNotEmpty &&
+        (element.first.tableId == node.tableId || element.last.tableId == node.tableId))
+        .toList();
+    // Remove the elements from nodeTapNotifier
+    nodePullUpdateNotifier.removeWhere((element) => element.isNotEmpty &&
+        (element.first.tableId == node.tableId || element.last.tableId == node.tableId));
+    // Convert removed elements into a single list (flattened) and remove null values
+    List<PositionDotTypeModel> flattenedList = removedElements.expand((e) => e).whereType<PositionDotTypeModel>().toList();
+    // Collect all tableIds from the event list for comparison
+    Set<String> tableIdsToRemove = flattenedList
+        .map((e) => e.tableId)
+        .toSet();
+
+    // Remove elements where any node in the list has a matching tableId
+    nodePullUpdateNotifier.removeWhere((element) =>
+        element.any((node) => tableIdsToRemove.contains(node.tableId))
+    );
+    dotPositionsNotifier.value = nodePullUpdateNotifier;
+
+
+    //for pull end remove
+    var nodePullEndNotifier = [...dotPanEndNotifier.value];
+    List<DotPanEndModel?> removedElementsEnd = nodePullEndNotifier.where((element) => element != null && element.tableId == node.tableId).toList();
+    nodePullEndNotifier.removeWhere((element) => element != null && element.tableId == node.tableId);
+    Set<String> tableIdsToRemoveEnd = removedElementsEnd.where((e) => e != null).map((e) => e!.tableId).toSet();
+    nodePullEndNotifier.removeWhere((element) => element != null && tableIdsToRemoveEnd.contains(element.tableId)
+    );
+    dotPanEndNotifier.value=nodePullEndNotifier;
+
+    BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
+  }
+  void removeTapTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+    var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+
+    var nodeTapNotifier = [...homeState.nodeTapModelWithRelationPath];
+
+    // Find the elements that will be removed
+    List<List<NodeTapModel?>> removedElements = nodeTapNotifier
+        .where((element) =>
+    element.isNotEmpty &&
+        (element.first!.tableId == node.tableId || element.last!.tableId == node.tableId))
+        .toList();
+
+    // Remove the elements from nodeTapNotifier
+    nodeTapNotifier.removeWhere((element) =>
+    element.isNotEmpty &&
+        (element.first!.tableId == node.tableId || element.last!.tableId == node.tableId));
+
+    // Convert removed elements into a single list (flattened) and remove null values
+    List<NodeTapModel> flattenedList = removedElements.expand((e) => e).whereType<NodeTapModel>().toList();
+
+    // Dispatch the event if there are removed elements
+    if (flattenedList.isNotEmpty) {
+      context.read<HomeBloc>().add(RemoveTableNodeTapModelWithRelationPath(flattenedList));
+    }
+  }
+  void removeTapColumnNotifierAndDispatch(String columnId, BuildContext context) {
+    var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+
+    var nodeTapNotifier = [...homeState.nodeTapModelWithRelationPath];
+
+    // Find the elements that will be removed
+    List<List<NodeTapModel?>> removedElements = nodeTapNotifier
+        .where((element) =>
+    element.isNotEmpty &&
+        (element.first!.columnId == columnId || element.last!.columnId == columnId))
+        .toList();
+
+    // Remove the elements from nodeTapNotifier
+    nodeTapNotifier.removeWhere((element) =>
+    element.isNotEmpty &&
+        (element.first!.columnId == columnId || element.last!.columnId == columnId));
+
+    // Convert removed elements into a single list (flattened) and remove null values
+    List<NodeTapModel> flattenedList = removedElements.expand((e) => e).whereType<NodeTapModel>().toList();
+
+    // Dispatch the event if there are removed elements
+    if (flattenedList.isNotEmpty) {
+      context.read<HomeBloc>().add(RemoveColumnNodeTapModelWithRelationPath(flattenedList));
+    }
+  }
   void showColorTagOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {
     ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);
 
