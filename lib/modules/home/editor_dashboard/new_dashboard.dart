@@ -13,6 +13,7 @@ import 'package:sql_manager/modules/home/bloc/home_state.dart';
 import 'package:sql_manager/modules/home/common_screen/common_tooltip.dart';
 import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/common_screen/schema_screen.dart';
+import 'package:sql_manager/modules/home/common_screen/table_details_screen.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_appbar.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_data_view.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_query_section.dart';
@@ -200,14 +201,28 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
         child: ValueListenableBuilder<int>(
           valueListenable: activeIndex,
           builder: (context, activeIndex, child) {
-            return RText(
-              text: 'Query',
-              style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                fontWeight: FontWeight.w600,
-                color: activeIndex == 0
-                    ? Theme.of(context).colorScheme.onPrimary
-                    : Theme.of(context).secondaryHeaderColor
-              ),
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "query",
+                    imagePath: "svg",
+                    height: 15.0,
+                    width: 15.0,
+                    color: activeIndex ==0
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Query',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: activeIndex == 0
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
             );
           },
         ),
@@ -217,14 +232,28 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
         child: ValueListenableBuilder<int>(
           valueListenable: activeIndex,
           builder: (context, activeIndex, child) {
-            return RText(
-              text: 'Table',
-              style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                fontWeight: FontWeight.w600,
-                color: activeIndex == 1
-                    ? Theme.of(context).colorScheme.onPrimary
-                    : Theme.of(context).secondaryHeaderColor
-              ),
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "table",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==1
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Table',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                    fontWeight: FontWeight.w600,
+                    color: activeIndex == 1
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
             );
           },
         ),
@@ -234,14 +263,214 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
         child: ValueListenableBuilder<int>(
           valueListenable: activeIndex,
           builder: (context, activeIndex, child) {
-            return RText(
-              text: 'Data View',
-              style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: activeIndex == 2
-                      ? Theme.of(context).colorScheme.onPrimary
-                      : Theme.of(context).secondaryHeaderColor
-              ),
+            return Row(
+              children: [
+                RSVGIcon(
+                  imageName: "browser",
+                  imagePath: "svg",
+                  height: 14.0,
+                  width: 14.0,
+                  color: activeIndex ==2
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Browse',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 2
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "structure",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==3
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Structure',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 3
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "sql",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==4
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'SQL',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 4
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "search2",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==5
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Search',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 5
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "insert",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==6
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Insert',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 6
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "export",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==7
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Export',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 7
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "import",
+                    imagePath: "svg",
+                    height: 14.0,
+                    width: 14.0,
+                    color: activeIndex ==8
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Import',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 8
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
             );
           },
         ),
@@ -317,7 +546,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                       if(value!=null && value.isNotEmpty && value=="Edit"){
                                         activeIndex.value = 1;
                                         tabController!.animateTo(activeIndex.value);
-                                      }else if(value!=null && value.isNotEmpty && value=="Data View"){
+                                      }else if(value!=null && value.isNotEmpty && value=="Browse"){
                                         activeIndex.value = 2;
                                         tabController!.animateTo(activeIndex.value);
 
@@ -368,7 +597,6 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
   }
 
   Widget _bodyWidget(bool selectionMax, double leftPanelWidths) {
-    print("changesWidth::$leftPanelWidths");
     return Stack(
       children: [
         Column(
@@ -431,12 +659,18 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).dividerColor,
                                 ),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    _customTabView(context),
-                                  ],
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Padding(
+                                        padding: const EdgeInsets.only(left:0.0, right:15.0),
+                                        child: _customTabView(context),
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -457,7 +691,8 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                           return activeIndex == 0
                                               ? Expanded(child: NewdashboardCommonQuerySection())
                                               : activeIndex == 1? Expanded(child: createCommonTable(isCreateTable: true,)):
-                                              Expanded(child: NewDashboardCommonDataView());
+                                              activeIndex == 2?Expanded(child: NewDashboardCommonBrowse()):
+                                              Expanded(child: TableDetailScreen());
                                         },
                                       ),
                                     ],

@@ -63,7 +63,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(hoverNodes: updatedHoverState));
   }
   FutureOr<void> _onHoverTable(HoverTableEvent event, Emitter<HomeState> emit) {
-    print("event.tableId ${event.tableId}${event.isEntering}");
     final updatedHoverState = Map<int, bool>.from(state.tableHoverNodes);
     updatedHoverState[event.tableId] = event.isEntering; /*!(updatedHoverState[event.nodeId] ?? false);*/
     emit(state.copyWith(tableHoverNodes: updatedHoverState));

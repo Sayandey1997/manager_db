@@ -744,7 +744,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             if(selectedState.selectedSchemaTableModel!=null){
                                               selectedTableId= int.parse(selectedState.selectedSchemaTableModel!.tableId) ??-1;
                                             }
-                                            print("rawFilterDatabase::${selectedState.selectedRowId}");
                                             int? selectedRowId = selectedState.selectedRowId??-1;
                                             return InkWell(
                                               onTap: () {
