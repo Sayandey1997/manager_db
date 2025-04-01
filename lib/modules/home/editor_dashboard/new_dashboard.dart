@@ -18,6 +18,9 @@ import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_appbar.d
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_data_view.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_query_section.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_left_panel.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_search_view.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_sql_view.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_structure_view.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
@@ -25,6 +28,7 @@ import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/modules/home/tooltip/models/just_the_controller.dart';
 import 'package:sql_manager/r_widget/r_checkBox.dart';
+import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_tabbar.dart';
@@ -43,7 +47,7 @@ class _NewDashboardState extends State<NewDashboard>
   final GlobalKey columnKey = GlobalKey();
   final GlobalKey leftPanelRowsKey = GlobalKey();
   ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
-  ValueNotifier<bool> isCreateTable = ValueNotifier<bool>(false);
+  ValueNotifier<bool> _isBottomPanel = ValueNotifier<bool>(false);
 
   ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
   //double leftPanelWidth = 300;
@@ -197,6 +201,257 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
   List<Tab> getTemplateTabsTitle() {
     return [
       Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "browser",
+                    imagePath: "svg",
+                    height: 14.0,
+                    width: 14.0,
+                    color: activeIndex ==0
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Browse',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex == 0
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "structure",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==1
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Structure',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex ==1
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "sql",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==2
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'SQL',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex ==2
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "table",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==3
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Table',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex ==3
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "search2",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==4
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Search',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex ==4
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "insert",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==5
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Insert',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex ==5
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "export",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: activeIndex ==6
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Export',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex ==6
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<int>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "import",
+                    imagePath: "svg",
+                    height: 14.0,
+                    width: 14.0,
+                    color: activeIndex ==7
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Import',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex ==7
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+
+
+
+     /* Tab(
         height: 31,
         child: ValueListenableBuilder<int>(
           valueListenable: activeIndex,
@@ -474,7 +729,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
             );
           },
         ),
-      ),
+      ),*/
     ];
   }
 
@@ -495,7 +750,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
       child: Scaffold(
           appBar: NewDashboardAppbar(
             onCreateTable: (isCreatedTable) {
-              isCreateTable.value = isCreatedTable;
+              //isCreateTable.value = isCreatedTable;
             },
             onSearchController: (searchController,searchValue){
               _searchController.text = searchValue;
@@ -544,26 +799,23 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                                     },
                                     onTableMenuItemTapped: (value) {
                                       if(value!=null && value.isNotEmpty && value=="Edit"){
-                                        activeIndex.value = 1;
+                                        activeIndex.value = 3;
                                         tabController!.animateTo(activeIndex.value);
                                       }else if(value!=null && value.isNotEmpty && value=="Browse"){
-                                        activeIndex.value = 2;
+                                        activeIndex.value = 1;
                                         tabController!.animateTo(activeIndex.value);
 
                                       }
                                     },
                                     onTableColumnMenuItemTapped:(value){
                                       if(value!=null && value.isNotEmpty && value=="Edit"){
-                                        activeIndex.value = 1;
+                                        activeIndex.value = 3;
                                         tabController!.animateTo(activeIndex.value);
 
                                       }
                                     },
-                                    onTileTapped: (type, name, node, isCreatedTable) {
-                                      selectionLeftTileType.value = type!;
-                                      selectionLeftTileName.value = name!;
-                                      selectionSchema.value = node;
-                                      isCreateTable.value = isCreatedTable;
+                                    onTileTapped: (isBottomPanel) {
+                                      _isBottomPanel.value = isBottomPanel;
                                     },
                                     searchController: _searchController,
 
@@ -618,7 +870,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
                         builder: (context) {
                           return SchemaScreen(
                             onCreateTable: (isCreatedTable) {
-                              isCreateTable.value = isCreatedTable;
+                              //isCreateTable.value = isCreatedTable;
                             },
                             onMaxTapped: (onMax) {
                               _selectionMax.value = onMax!;
@@ -636,103 +888,116 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
         ),
         Visibility(
           visible: !selectionMax,
-          child: ValueListenableBuilder<double>(
-            valueListenable: bottomPanelHeight,
-            builder: (context, height, child) {
-              WidgetsBinding.instance
-                  .addPostFrameCallback((_) => updatePanelHeight());
-              return Positioned(
-                bottom: 0,
-                left: 0,
-                right: 0,
-                child: Column(
-                  children: [
-                    Stack(
-                      children: [
-                        Stack(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 3.0),
-                              child: Container(
-                                width: double.infinity,
-                                height: height,
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).dividerColor,
-                                ),
-                                child: SingleChildScrollView(
-                                  scrollDirection: Axis.horizontal,
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(left:0.0, right:15.0),
-                                        child: _customTabView(context),
+          child: ValueListenableBuilder<bool>(
+              valueListenable: _isBottomPanel,
+              builder: (context, bottomPanelVisible, child) {
+              return Visibility(
+                visible: bottomPanelVisible,
+                child: ValueListenableBuilder<double>(
+                  valueListenable: bottomPanelHeight,
+                  builder: (context, height, child) {
+                    WidgetsBinding.instance
+                        .addPostFrameCallback((_) => updatePanelHeight());
+                    return Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: Column(
+                        children: [
+                          Stack(
+                            children: [
+                              Stack(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 3.0),
+                                    child: Container(
+                                      width: double.infinity,
+                                      height: height,
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context).dividerColor,
                                       ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(top: 35.0),
-                              child: Container(
-                                  width: double.infinity,
-                                  height: height,
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).backgroundColor,
-                                  ),
-                                  child: Column(
-                                    key: columnKey,
-                                    children: [
-                                      ValueListenableBuilder<int>(
-                                        valueListenable: activeIndex,
-                                        builder: (context, activeIndex, child) {
-                                          return activeIndex == 0
-                                              ? Expanded(child: NewdashboardCommonQuerySection())
-                                              : activeIndex == 1? Expanded(child: createCommonTable(isCreateTable: true,)):
-                                              activeIndex == 2?Expanded(child: NewDashboardCommonBrowse()):
-                                              Expanded(child: TableDetailScreen());
-                                        },
+                                      child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Row(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Padding(
+                                              padding: const EdgeInsets.only(left:0.0, right:15.0),
+                                              child: _customTabView(context),
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                    ],
-                                  )),
-                            ),
-                            GestureDetector(
-                              onVerticalDragUpdate: (details) {
-                                // Update height while dragging
-                                double newHeight = bottomPanelHeight.value -
-                                    details.primaryDelta!;
-                                newHeight = newHeight.clamp(
-                                    64,
-                                    MediaQuery.sizeOf(context).height -
-                                        200); // Min 100px, Max 500px
-                                bottomPanelHeight.value = newHeight;
-                              },
-                              child: Align(
-                                alignment: Alignment.topRight,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(right: 35.0),
-                                  child: Container(
-                                    width: 44,
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).indicatorColor,
-                                      borderRadius: BorderRadius.circular(3),
                                     ),
                                   ),
-                                ),
-                              ),
-                            ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 35.0),
+                                    child: Container(
+                                        width: double.infinity,
+                                        height: height,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).backgroundColor,
+                                        ),
+                                        child: Column(
+                                          key: columnKey,
+                                          children: [
+                                            ValueListenableBuilder<int>(
+                                              valueListenable: activeIndex,
+                                              builder: (context, activeIndex, child) {
+                                                return activeIndex == 0?Expanded(child: NewDashboardCommonBrowse()):
+                                                    activeIndex == 1?Expanded(child: NewDashboardStructureView()):
+                                                    activeIndex == 2?Expanded(child: NewdashboardCommonQuerySection()):
+                                                    activeIndex == 3? Expanded(child: createCommonTable(isCreateTable: true,)):
+                                                        RContainer(
+                                                          decoration: BoxDecoration(
+                                                            color: Theme.of(context).backgroundColor,
+                                                          ),
+                                                        );
 
-                          ],
-                        ),
-                      ],
-                    ),
-                  ],
+                                              },
+                                            ),
+                                          ],
+                                        )),
+                                  ),
+                                  GestureDetector(
+                                    onVerticalDragUpdate: (details) {
+                                      // Update height while dragging
+                                      double newHeight = bottomPanelHeight.value -
+                                          details.primaryDelta!;
+                                      newHeight = newHeight.clamp(
+                                          200,
+                                          MediaQuery.sizeOf(context).height -
+                                              200); // Min 100px, Max 500px
+                                      bottomPanelHeight.value = newHeight;
+                                    },
+                                    child: Align(
+                                      alignment: Alignment.topRight,
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(right: 35.0),
+                                        child: Container(
+                                          width: 44,
+                                          height: 6,
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context).indicatorColor,
+                                            borderRadius: BorderRadius.circular(3),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+
+                                ],
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
               );
-            },
+            }
           ),
         ),
       ],
@@ -747,7 +1012,7 @@ If you ever need to put a backslash ("\\") or a single quote ("'") amongst those
         double newHeight = renderBox.size.height;
         if (bottomPanelHeight.value != newHeight) {
           bottomPanelHeight.value =
-              newHeight.clamp(64, MediaQuery.of(context).size.height - 200);
+              newHeight.clamp(200, MediaQuery.of(context).size.height - 200);
         }
       }
     });

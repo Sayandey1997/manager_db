@@ -81,9 +81,25 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                           }),
                           //dividerThickness: 4,
                           border: TableBorder(
+                            verticalInside: BorderSide(
+                              color: Theme.of(context).secondaryHeaderColor, // Change divider color
+                              width: .5, // Adjust thickness
+                            ),
                             horizontalInside: BorderSide(
                               color: Theme.of(context).backgroundColor, // Change divider color
-                              width: 4, // Adjust thickness
+                              width: 2, // Adjust thickness
+                            ),
+                            left: BorderSide(
+                              color: Theme.of(context).backgroundColor, // Change divider color
+                              width: .5, // Adjust thickness
+                            ),
+                            right: BorderSide(
+                              color:Theme.of(context).backgroundColor, // Change divider color
+                              width: .5, // Adjust thickness
+                            ),
+                            bottom:BorderSide(
+                              color: Theme.of(context).backgroundColor, // Change divider color
+                              width: .5, // Adjust thickness
                             ),
                           ),
                           columns: [
@@ -162,7 +178,123 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                         ),
                       ),
                       Expanded(child: tableWidget()),
-                      Text("Suman")
+                      Container(
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).backgroundColor,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(top:20.0,left: 115),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  RCheckBox(
+                                    value: false,
+                                    onChanged: (value) {},
+                                    width: 16,
+                                    height: 16,
+                                    border: true,
+                                    selectionColor: Theme.of(context).secondaryHeaderColor,
+                                    unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                                    selectionTickColor:Theme.of(context).colorScheme.onPrimary,
+                                  ),
+                                  SizedBox(width:5),
+                                  RText(text: "Check all",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 13,
+                                        color: Theme.of(context).colorScheme.onPrimary
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.only(top:10.0,bottom:20,left: 135),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  RText(
+                                    text: "with selected",
+                                    style: TextStyleTypography.typoNormalStyle12.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                        color: Theme.of(context).secondaryHeaderColor
+                                    ),),
+                                  SizedBox(width: 14.0,),
+                                  RSVGIcon(
+                                      imageName: "copy",
+                                      imagePath: "svg",
+                                      width: 14,
+                                      height: 14,
+                                      color: Theme.of(context).colorScheme.onPrimary
+                                  ),SizedBox(width:5),
+                                  RText(text: "Copy",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 13,
+                                        color: Theme.of(context).colorScheme.onPrimary
+                                    ),
+                                  ),
+                                  SizedBox(width:14),
+                                  RSVGIcon(
+                                      imageName: "edit_icon",
+                                      imagePath: "svg",
+                                      width: 14,
+                                      height: 14,
+                                      color: Theme.of(context).colorScheme.onPrimary
+                                  ),
+                                  SizedBox(width:5),
+                                  RText(text: "Edit",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 13,
+                                        color: Theme.of(context).colorScheme.onPrimary
+                                    ),
+                                  ),
+                                  SizedBox(width:14),
+                                  RSVGIcon(
+                                      imageName: "deletes",
+                                      imagePath: "svg",
+                                      width: 12,
+                                      height: 14,
+                                      color: Theme.of(context).colorScheme.onPrimary
+                                  ),
+                                  SizedBox(width:5),
+                                  RText(text: "Delete",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 13,
+                                        color: Theme.of(context).colorScheme.onPrimary
+                                    ),
+                                  ),
+                                  SizedBox(width:14),
+                                  RSVGIcon(
+                                      imageName: "export",
+                                      imagePath: "svg",
+                                      width: 12,
+                                      height: 14,
+                                      color: Theme.of(context).colorScheme.onPrimary
+                                  ),
+                                  SizedBox(width:5),
+                                  RText(text: "Export",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 13,
+                                        color: Theme.of(context).colorScheme.onPrimary
+                                    ),
+                                  ),
+                                  SizedBox(width:14),
+                                ],
+                              ),
+                            )
+                          ]
+                        )
+                      ),
                     ],
                   ),
                 ),
@@ -197,6 +329,18 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
               horizontalInside: BorderSide(
                 color: Theme.of(context).backgroundColor, // Change divider color
                 width: 4, // Adjust thickness
+              ),
+              left: BorderSide(
+                color: Theme.of(context).backgroundColor, // Change divider color
+                width: .5, // Adjust thickness
+              ),
+              right: BorderSide(
+                color: Theme.of(context).backgroundColor, // Change divider color
+                width: .5, // Adjust thickness
+              ),
+              bottom:BorderSide(
+                color: Theme.of(context).backgroundColor, // Change divider color
+                width: .5, // Adjust thickness
               ),
             ),
             columns: [
