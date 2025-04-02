@@ -19,6 +19,7 @@ class HomeState extends Equatable {
     this.selectedSchemaTableModel,
     this.isFetchingData,
     this.expandedNodes = const {},
+    this.sqlColumnSelectionNode = const {},
     this.hoverNodes = const {},
     this.tableHoverNodes = const {},
     this.selectedRowId,
@@ -43,6 +44,7 @@ class HomeState extends Equatable {
   final TableModelClass? selectedSchemaTableModel;
   final bool? isFetchingData;
   final Map<int, bool> expandedNodes;
+  final Map<int, bool> sqlColumnSelectionNode;
   final Map<int, bool> hoverNodes;
   final Map<int, bool> tableHoverNodes;
   final int? selectedRowId;
@@ -68,6 +70,7 @@ class HomeState extends Equatable {
             TableModelClass? selectedSchemaTableModel,
           bool? isFetchingData,
           Map<int, bool>? expandedNodes,
+          Map<int, bool>?  sqlColumnSelectionNode,
           Map<int, bool>? hoverNodes,
           Map<int, bool>? tableHoverNodes,
           int? selectedRowId,
@@ -94,6 +97,7 @@ class HomeState extends Equatable {
               selectedSchemaTableModel ?? this.selectedSchemaTableModel,
           isFetchingData: isFetchingData ?? this.isFetchingData,
           expandedNodes: expandedNodes ?? this.expandedNodes,
+          sqlColumnSelectionNode: sqlColumnSelectionNode ?? this.sqlColumnSelectionNode,
           hoverNodes: hoverNodes ?? this.hoverNodes,
           tableHoverNodes: tableHoverNodes ?? this.tableHoverNodes,
           selectedRowId: selectedRowId ?? this.selectedRowId,
@@ -126,6 +130,7 @@ class HomeState extends Equatable {
         selectedSchemaTableModel,
         isFetchingData,
         expandedNodes,
+        sqlColumnSelectionNode,
         hoverNodes,
         tableHoverNodes,
         selectedRowId,

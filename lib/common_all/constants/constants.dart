@@ -57,7 +57,7 @@ class Constants {
   static List<String> canvasWidgets = ['QSlider','QStack','QDrawer','QTabBar','QAccordion'];
 
 
-
+  static ValueNotifier<double> querySectionHeight = ValueNotifier<double>(200);
   static bool enableQuickLoad = false;
 
   static bool isInMobileResponsive = false;
@@ -658,7 +658,26 @@ class ColorConstants {
   static const Color quickSilver = Color(0xffA9A8A3);
   static const Color oldSilver = Color(0xff848380);
   static const Color colorB310CA = Color(0xffB310CA);
+}
 
+class QueryColorConstants {
+  static const Color colorDA38F1 = Color(0xffDA38F1);
+  static const Color color5297E8 = Color(0xff5297E8);
+  static const Color colorF138AA = Color(0xffF138AA);
+  static const Color color43E46 = Color(0xffF43E46);
+  static const Color color29BB81 = Color(0xff29BB81);
+}
+class QueryConstants{
+  static ValueNotifier<String> queryNotifier = ValueNotifier('');
+  List<String> keywords = ["SELECT", "FROM", "WHERE", "ON", "JOIN", "GROUP BY", "ORDER BY","AND","WHERE","LEFT JOIN",
+  "RIGHT JOIN","OR"];
+  static Map<String, Color> highlightCharacters ={
+    for (var word in ['Select', 'Insert', 'Update', 'Delete', 'Where', 'From', 'ON', 'JOIN', 'GROUP BY', 'ORDER BY', 'AND', 'LEFT JOIN',
+      'And','Or','Between','Like','Not'
+    ]) word: QueryColorConstants.colorDA38F1,
+    for (var word in ['>', '<', '=', '!=', '<=','>=']) word: QueryColorConstants.colorF138AA,
+
+  };
 }
 
 /// for Box Shadow

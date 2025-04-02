@@ -36,6 +36,13 @@ class ToggleExpansionEvent extends HomeEvent {
   @override
   List<Object?> get props => [nodeId];
 }
+class SqlColumnSelectionEvent extends HomeEvent {
+  final int nodeId;
+  final bool nodeValue;
+  SqlColumnSelectionEvent(this.nodeId, this.nodeValue);
+  @override
+  List<Object?> get props => [nodeId, nodeValue];
+}
 class HoverNodeEvent extends HomeEvent {
   final int nodeId;
   final bool isEntering;

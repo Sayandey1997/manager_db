@@ -14,6 +14,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc() : super(const HomeState(isFetchingData: false)) {
     on<SelectTableEvent>(_onSelect);
     on<ToggleExpansionEvent>(_onExpandedTile);
+    on<SqlColumnSelectionEvent>(_onSqlColumnSelection);
     on<HoverNodeEvent>(_onHoverTile);
     on<HoverTableEvent>(_onHoverTable);
     on<SelectColumnEvent>(_onRowSelect);
@@ -56,6 +57,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     emit(state.copyWith(expandedNodes: updatedExpansionState));
   }
+  FutureOr<void> _onSqlColumnSelection(SqlColumnSelectionEvent event, Emitter<HomeState> emit) {
+    final updatedSqlColumnSelectionState = Map<int, bool>.from(state.sqlColumnSelectionNode);
+    updatedSqlColumnSelectionState[event.nodeId] = event.nodeValue??false;
+
+    emit(state.copyWith(sqlColumnSelectionNode: updatedSqlColumnSelectionState));
+  }
+
   FutureOr<void> _onHoverTile(HoverNodeEvent event, Emitter<HomeState> emit) {
     final updatedHoverState = Map<int, bool>.from(state.hoverNodes);
     updatedHoverState[event.nodeId] = event.isEntering; /*!(updatedHoverState[event.nodeId] ?? false);*/
