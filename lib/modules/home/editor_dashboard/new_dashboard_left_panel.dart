@@ -626,7 +626,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     }
 
                                                     removeTapTableNotifierAndDispatch(node, context);
-                                                    //removePullTableNotifierAndDispatch(node, context);
+                                                    removePullTableNotifierAndDispatch(node, context);
 
 
 
@@ -941,38 +941,23 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   }
 
   void removePullTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
-    //for pull update remove
-    var nodePullUpdateNotifier = [...dotPositionsNotifier.value];
-    // Find the elements that will be removed
-    List<List<PositionDotTypeModel?>> removedElements = nodePullUpdateNotifier.where((element) => element.isNotEmpty &&
-        (element.first.tableId == node.tableId || element.last.tableId == node.tableId))
+    List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+        .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
         .toList();
-    // Remove the elements from nodeTapNotifier
-    nodePullUpdateNotifier.removeWhere((element) => element.isNotEmpty &&
-        (element.first.tableId == node.tableId || element.last.tableId == node.tableId));
-    // Convert removed elements into a single list (flattened) and remove null values
-    List<PositionDotTypeModel> flattenedList = removedElements.expand((e) => e).whereType<PositionDotTypeModel>().toList();
-    // Collect all tableIds from the event list for comparison
-    Set<String> tableIdsToRemove = flattenedList
-        .map((e) => e.tableId)
-        .toSet();
+    print("Before nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodePullUpdateNotifier.removeWhere((sublist) =>
+        sublist.any((nodePull) => nodePull.tableId == node.tableId));
 
-    // Remove elements where any node in the list has a matching tableId
-    nodePullUpdateNotifier.removeWhere((element) =>
-        element.any((node) => tableIdsToRemove.contains(node.tableId))
-    );
     dotPositionsNotifier.value = nodePullUpdateNotifier;
-
+    print("After nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
 
     //for pull end remove
     var nodePullEndNotifier = [...dotPanEndNotifier.value];
-    List<DotPanEndModel?> removedElementsEnd = nodePullEndNotifier.where((element) => element != null && element.tableId == node.tableId).toList();
-    nodePullEndNotifier.removeWhere((element) => element != null && element.tableId == node.tableId);
-    Set<String> tableIdsToRemoveEnd = removedElementsEnd.where((e) => e != null).map((e) => e!.tableId).toSet();
-    nodePullEndNotifier.removeWhere((element) => element != null && tableIdsToRemoveEnd.contains(element.tableId)
-    );
+    print("Before Removal: ${nodePullEndNotifier.length}");
+    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.tableId);
     dotPanEndNotifier.value=nodePullEndNotifier;
-
+    print("After Removal: ${nodePullEndNotifier.length}");
     BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
   }
 
@@ -984,13 +969,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
         .map((sublist) => sublist.whereType<NodeTapModel>().toList()) // Remove null values
         .toList();
 
-    print("Before Removal: $nodeTapNotifier");
-
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodeTapNotifier.removeWhere((sublist) =>
         sublist.any((nodeTap) => nodeTap.tableId == node.tableId));
-
-    print("After Removal: $nodeTapNotifier");
 
     // Dispatch event if changes occurred
     context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapNotifier));

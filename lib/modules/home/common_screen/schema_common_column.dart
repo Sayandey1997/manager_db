@@ -384,8 +384,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
+                                                widget.allTable![endSchemaIndex].tableId,
+                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId
                                               );
                                             }else{
                                               widget.onDotPanEnd!(
@@ -513,8 +513,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
+                                                widget.allTable![endSchemaIndex].tableId,
+                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId
                                               );
                                             }else{
                                               widget.onDotPanEnd!(

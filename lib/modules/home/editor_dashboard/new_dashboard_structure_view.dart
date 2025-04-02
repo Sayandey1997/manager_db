@@ -36,7 +36,8 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
     {'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},
     {'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},
     {'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},
-    {'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},{'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},
+    {'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},
+    {'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},
     {'#': '1', 'Name': 'driver_lead_id', 'Type': 'bigint', 'Collation':"latin1_swedish_ci",'Attributes':"On Updated CURRENT_TIMESTAMP",'Null': 'No', 'Default': 'None',"Common":"","Extra":"DEFAULT_GENERATED ON UPDATE"},
 
 
@@ -133,7 +134,15 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                     color: Theme.of(context).colorScheme.onPrimary
                                 ),
                               ),
-                            ))
+                            )),
+                            DataColumn(label: RText(
+                              text: "Action",
+                              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: 13,
+                                  color: Theme.of(context).colorScheme.onPrimary
+                              ),
+                            ),),
                           ],
                           rows: data.asMap().entries.map((entry) {
                             int rowIndex = entry.key;
@@ -161,7 +170,26 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                         fontWeight: FontWeight.w400,
                                         color: Theme.of(context).secondaryHeaderColor
                                     ),),
-                                ))
+                                )),
+                                DataCell(Row(
+                                  children: [
+                                    RSVGIcon(
+                                        imageName: "edit_icon",
+                                        imagePath: "svg",
+                                        width: 17,
+                                        height: 17,
+                                        color: Theme.of(context).colorScheme.onPrimary
+                                    ),
+                                    SizedBox(width:14),
+                                    RSVGIcon(
+                                        imageName: "deletes",
+                                        imagePath: "svg",
+                                        width: 17,
+                                        height: 17,
+                                        color: Theme.of(context).colorScheme.onPrimary
+                                    ),
+                                  ],
+                                )),
                               ],
                             );
                           }).toList(),
@@ -200,7 +228,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                   unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
                                                   selectionTickColor:Theme.of(context).colorScheme.onPrimary,
                                                 ),
-                                                SizedBox(width:5),
+                                                SizedBox(width:10),
                                                 RText(text: "Check all",
                                                   style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                       fontWeight: FontWeight.w500,
@@ -290,7 +318,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       color: Theme.of(context).colorScheme.onPrimary
                                                   ),
                                                 ),
-                                                SizedBox(width:5),
+                                                SizedBox(width:10),
                                                 Padding(
                                                   padding: const EdgeInsets.only(top:7.0),
                                                   child: RText(text: "Print",
@@ -312,7 +340,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       color: Theme.of(context).colorScheme.onPrimary
                                                   ),
                                                 ),
-                                                SizedBox(width:5),
+                                                SizedBox(width:10),
                                                 Padding(
                                                   padding: const EdgeInsets.only(top:7.0),
                                                   child: RText(text: "Move Column",
@@ -687,7 +715,15 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                       color: Theme.of(context).colorScheme.onPrimary
                   ),
                 ),
-              ))
+              )),
+              DataColumn(label: RText(
+                text: "Action",
+                style: TextStyleTypography.typoNormalStyle14.copyWith(
+                    fontWeight: FontWeight.w500,
+                    fontSize: 13,
+                    color: Theme.of(context).colorScheme.onPrimary
+                ),
+              ),),
             ],
             rows: data.asMap().entries.map((entry) {
               int rowIndex = entry.key;
@@ -715,7 +751,26 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           fontWeight: FontWeight.w400,
                           color: Theme.of(context).secondaryHeaderColor
                       ),),
-                  ))
+                  )),
+                  DataCell(Row(
+                    children: [
+                      RSVGIcon(
+                          imageName: "edit_icon",
+                          imagePath: "svg",
+                          width: 17,
+                          height: 17,
+                          color: Theme.of(context).colorScheme.onPrimary
+                      ),
+                      SizedBox(width:14),
+                      RSVGIcon(
+                          imageName: "deletes",
+                          imagePath: "svg",
+                          width: 17,
+                          height: 17,
+                          color: Theme.of(context).colorScheme.onPrimary
+                      ),
+                    ],
+                  )),
                 ],
               );
             }).toList(),
