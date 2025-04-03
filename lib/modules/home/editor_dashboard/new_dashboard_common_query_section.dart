@@ -7,6 +7,7 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/highlight_text_controller.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_container_button.dart';
@@ -30,12 +31,10 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   final List<String> tabs = ['tabler_icon_search', 'folder2', 'rounded_tick','rounded_cross','clear','battery'];
   double _textFieldWidth = 300;  // Default width
   ScrollController appBarController1= ScrollController();
-  late TextEditingController _controller;
-
-
+  
   // Calculate the number of lines in the code
   int _calculateLines() {
-    final text = _controller.text;
+    final text = QueryConstants.queryController.text;
     if (text.isEmpty) return 1;  // Always show at least one line
 
     final span = TextSpan(
@@ -56,10 +55,9 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   }
   @override
   void initState() {
-    _controller = HighlightTextController(highlightWordsAndChars: QueryConstants.highlightCharacters);
     // Update the line count on initial load
     lineCountNotifier.value = _calculateLines();
-    _controller.addListener(() {
+    QueryConstants.queryController.addListener(() {
       // Update the line count whenever the text changes
       lineCountNotifier.value = _calculateLines();
     });
@@ -128,12 +126,13 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           valueListenable: Constants.querySectionHeight,
                                           builder: (context,querySectionHeights,child) {
                                           return TextField(
-                                            controller: _controller,
+                                            controller: QueryConstants.queryController,
                                             maxLines: null,  // Allow unlimited lines
                                             style: TextStyle(
                                               fontSize: 14,
                                               color: Theme.of(context).colorScheme.onPrimary,
                                               height: 2,
+                                              fontWeight: FontWeight.normal
                                             ),
                                             decoration: InputDecoration(
                                               border: InputBorder.none,
@@ -211,8 +210,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+"Select *";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+"Select *";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -229,8 +228,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+"Select";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+"Select";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -247,8 +246,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+"Insert";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+"Insert";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -265,8 +264,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+"Update";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+"Update";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -284,8 +283,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+"Delete";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+"Delete";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -303,8 +302,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+" Where";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+" Where";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -321,8 +320,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+" From";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+" From";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -339,8 +338,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: Theme.of(context).colorScheme.onPrimary,
                                         ),
                                         onPressed: () {
-                                          var text=_controller.text;
-                                          _controller.text=text+" ${state.tableModelClassList[index ?? 0].tableName}";
+                                          var text=QueryConstants.queryController.text;
+                                          QueryConstants.queryController.text=text+" ${state.tableModelClassList[index ?? 0].tableName}";
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -363,7 +362,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                       SizedBox(width: 5,),
                                       GestureDetector(
                                         onTap:(){
-                                          _controller.text="";
+                                          QueryConstants.queryController.text="";
                                         },
                                         child: Container(
                                           height:30,
@@ -398,7 +397,34 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           width: 12.0,
                                           color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
                                         ),
-                                      )
+                                      ),
+                                      SizedBox(width: 5,),
+                                      RContainerButton(
+                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                        text: "Go",
+                                        height: 30,
+                                        width: 57,
+                                        bgColor:  AppThemes.commonTableButtonColor,
+                                        borderRadius: 4.0,
+                                        isIconSvg: false,
+                                        svgIconLeft: Padding(
+                                          padding: const EdgeInsets.only(left:5.0),
+                                          child: RSVGIcon(
+                                            imageName: "contact_plus",
+                                            imagePath: "svg",
+                                            color:Theme.of(context).colorScheme.onPrimary,
+                                            height: 15,
+                                            width: 15,
+                                          ),
+                                        ),
+                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                            fontWeight: FontWeight.w400,
+                                            color: ColorConstants.white
+                                        ),
+                                        onPressed: () {
+
+                                        },
+                                      ),
                                     ],
                                   );
                                 }
@@ -483,8 +509,8 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
       padding: EdgeInsets.only(left:3.0, right:3.0,top: 3.0, bottom: i ==state.tableModelClassList[index??0].columnModelClass.length-1? 3.0 : 2.0),
       child: GestureDetector(
         onTap: (){
-          var text=_controller.text;
-          _controller.text=text+" ${state.tableModelClassList[index??0].columnModelClass[i].columnName}";
+          var text=QueryConstants.queryController.text;
+          QueryConstants.queryController.text=text+" ${state.tableModelClassList[index??0].columnModelClass[i].columnName}";
 
           for(int i=0; i<state.tableModelClassList[index??0].columnModelClass.length; i++){
             context.read<HomeBloc>().add(SqlColumnSelectionEvent(int.parse(state.tableModelClassList[index??0].columnModelClass[i].columnId), false));
@@ -520,70 +546,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
 
 }
 
-class HighlightTextController extends TextEditingController {
-  final Map<String, Color> highlightWordsAndChars;
 
-  HighlightTextController({required this.highlightWordsAndChars});
-
-  @override
-  TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) {
-    List<TextSpan> spans = [];
-    String text = this.text; // Get full text
-    RegExp numberRegex = RegExp(r'^\d+$'); // Matches whole numbers only
-
-    int i = 0;
-    while (i < text.length) {
-      bool matched = false;
-
-      // Check for word matches first (handles multi-character words)
-      for (var word in highlightWordsAndChars.keys) {
-        if (text.substring(i).startsWith(word)) {
-          spans.add(TextSpan(
-            text: word,
-            style: TextStyle(
-              color: highlightWordsAndChars[word],
-              fontWeight: FontWeight.bold,
-            ),
-          ));
-          i += word.length;
-          matched = true;
-          break; // Move to next part of text
-        }
-      }
-
-      // Check if the current part is a number
-      if (!matched) {
-        String remainingText = text.substring(i);
-        Match? numberMatch = numberRegex.firstMatch(remainingText);
-
-        if (numberMatch != null) {
-          String number = numberMatch.group(0)!; // Extract matched number
-          spans.add(TextSpan(
-            text: number,
-            style: TextStyle(color: QueryColorConstants.color29BB81, fontWeight: FontWeight.bold),
-          ));
-          i += number.length;
-          matched = true;
-        }
-      }
-
-
-      // If no word matched, check for single characters
-      if (!matched) {
-        String char = text[i];
-        spans.add(TextSpan(
-          text: char,
-          style: highlightWordsAndChars.containsKey(char)
-              ? TextStyle(color: highlightWordsAndChars[char], fontWeight: FontWeight.bold)
-              : style,
-        ));
-        i++; // Move to next character
-      }
-    }
-
-    return TextSpan(children: spans, style: style);
-  }
-}
 
 
 

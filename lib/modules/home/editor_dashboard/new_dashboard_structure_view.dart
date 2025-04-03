@@ -199,7 +199,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           child: Stack(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.only(bottom: 125.0),
+                                padding: const EdgeInsets.only(bottom: 70.0),
                                 child: tableWidget(),
                               ),
                               Positioned(
@@ -213,108 +213,18 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           Padding(
-                                            padding: const EdgeInsets.only(top:20.0,left: 25),
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                RCheckBox(
-                                                  value: false,
-                                                  onChanged: (value) {},
-                                                  width: 16,
-                                                  height: 16,
-                                                  border: true,
-                                                  selectionColor: Theme.of(context).secondaryHeaderColor,
-                                                  unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                                                  selectionTickColor:Theme.of(context).colorScheme.onPrimary,
-                                                ),
-                                                SizedBox(width:10),
-                                                RText(text: "Check all",
-                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                      fontWeight: FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Theme.of(context).colorScheme.onPrimary
-                                                  ),
-                                                )
-                                              ],
-                                            ),
-                                          ),
-                                          Padding(
-                                            padding: const EdgeInsets.only(top:10.0,left: 45),
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                RText(
-                                                  text: "with selected",
-                                                  style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                      fontWeight: FontWeight.w400,
-                                                      color: Theme.of(context).secondaryHeaderColor
-                                                  ),),
-                                                SizedBox(width: 14.0,),
-                                                RSVGIcon(
-                                                    imageName: "browser",
-                                                    imagePath: "svg",
-                                                    width: 14,
-                                                    height: 14,
-                                                    color: Theme.of(context).colorScheme.onPrimary
-                                                ),SizedBox(width:5),
-                                                RText(text: "Browse",
-                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                      fontWeight: FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Theme.of(context).colorScheme.onPrimary
-                                                  ),
-                                                ),
-                                                SizedBox(width:14),
-                                                RSVGIcon(
-                                                    imageName: "edit_icon",
-                                                    imagePath: "svg",
-                                                    width: 14,
-                                                    height: 14,
-                                                    color: Theme.of(context).colorScheme.onPrimary
-                                                ),
-                                                SizedBox(width:5),
-                                                RText(text: "Change",
-                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                      fontWeight: FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Theme.of(context).colorScheme.onPrimary
-                                                  ),
-                                                ),
-                                                SizedBox(width:14),
-                                                RSVGIcon(
-                                                    imageName: "deletes",
-                                                    imagePath: "svg",
-                                                    width: 12,
-                                                    height: 14,
-                                                    color: Theme.of(context).colorScheme.onPrimary
-                                                ),
-                                                SizedBox(width:5),
-                                                RText(text: "Drop",
-                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                      fontWeight: FontWeight.w500,
-                                                      fontSize: 13,
-                                                      color: Theme.of(context).colorScheme.onPrimary
-                                                  ),
-                                                ),
-                                                SizedBox(width:14),
-                                              ],
-                                            ),
-                                          ),
-                                          Padding(
                                             padding: const EdgeInsets.only(top:15.0,bottom:10,left: 25),
                                             child: Row(
                                               mainAxisAlignment: MainAxisAlignment.start,
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Padding(
-                                                  padding: const EdgeInsets.only(top:10.0),
+                                                  padding: const EdgeInsets.only(top:9.0),
                                                   child: RSVGIcon(
                                                       imageName: "print",
                                                       imagePath: "svg",
-                                                      width: 14,
-                                                      height: 14,
+                                                      width: 16,
+                                                      height: 16,
                                                       color: Theme.of(context).colorScheme.onPrimary
                                                   ),
                                                 ),
@@ -672,109 +582,198 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
       behavior: MyCustomScrollBehavior(),
       child: SingleChildScrollView(
         scrollDirection: Axis.vertical,
-        child: Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).backgroundColor,
-          ),
-          child: DataTable(
-            headingRowHeight: 0,
-            headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).backgroundColor),
-            dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
-              if (states.contains(MaterialState.hovered)) {
-                return Theme.of(context).colorScheme.onSurface; // Change on hover
-              }
-              return Theme.of(context).colorScheme.onSurface; // Default row color
-            }),
-            //dividerThickness: 4,
-            border: TableBorder(
-              horizontalInside: BorderSide(
-                color: Theme.of(context).backgroundColor, // Change divider color
-                width: 4, // Adjust thickness
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).backgroundColor,
               ),
-              left: BorderSide(
-                color: Theme.of(context).backgroundColor, // Change divider color
-                width: .5, // Adjust thickness
-              ),
-              right: BorderSide(
-                color: Theme.of(context).backgroundColor, // Change divider color
-                width: .5, // Adjust thickness
-              ),
-              bottom:BorderSide(
-                color: Theme.of(context).backgroundColor, // Change divider color
-                width: .5, // Adjust thickness
-              ),
-            ),
-            columns: [
-              DataColumn(label: SizedBox(width: 0,)), // Empty for icons
-              ...data.first.keys.map((key) => DataColumn(
-                label: RText(
-                  text: key,
-                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                      fontWeight: FontWeight.w500,
-                      fontSize: 13,
-                      color: Theme.of(context).colorScheme.onPrimary
+              child: DataTable(
+                headingRowHeight: 0,
+                headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).backgroundColor),
+                dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
+                  if (states.contains(MaterialState.hovered)) {
+                    return Theme.of(context).colorScheme.onSurface; // Change on hover
+                  }
+                  return Theme.of(context).colorScheme.onSurface; // Default row color
+                }),
+                //dividerThickness: 4,
+                border: TableBorder(
+                  horizontalInside: BorderSide(
+                    color: Theme.of(context).backgroundColor, // Change divider color
+                    width: 4, // Adjust thickness
+                  ),
+                  left: BorderSide(
+                    color: Theme.of(context).backgroundColor, // Change divider color
+                    width: .5, // Adjust thickness
+                  ),
+                  right: BorderSide(
+                    color: Theme.of(context).backgroundColor, // Change divider color
+                    width: .5, // Adjust thickness
+                  ),
+                  bottom:BorderSide(
+                    color: Theme.of(context).backgroundColor, // Change divider color
+                    width: .5, // Adjust thickness
                   ),
                 ),
-              )),
-              DataColumn(label: RText(
-                text: "Action",
-                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13,
-                    color: Theme.of(context).colorScheme.onPrimary
-                ),
-              ),),
-            ],
-            rows: data.asMap().entries.map((entry) {
-              int rowIndex = entry.key;
-              var row = entry.value;
-              return DataRow(
-                cells: [
-                  DataCell(Row(
-                    children: [
-                      RCheckBox(
-                        value: false,
-                        onChanged: (value) {},
-                        width: 16,
-                        height: 16,
-                        border: true,
-                        selectionColor: Theme.of(context).secondaryHeaderColor,
-                        unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                        selectionTickColor:Theme.of(context).colorScheme.onPrimary,
-                      )
-                    ],
-                  )),
-                  ...row.values.map((value) => DataCell(
-                    RText(
-                      text: value.toString(),
+                columns: [
+                  DataColumn(label: SizedBox(width: 0,)), // Empty for icons
+                  ...data.first.keys.map((key) => DataColumn(
+                    label: RText(
+                      text: key,
                       style: TextStyleTypography.typoNormalStyle14.copyWith(
-                          fontWeight: FontWeight.w400,
-                          color: Theme.of(context).secondaryHeaderColor
-                      ),),
-                  )),
-                  DataCell(Row(
-                    children: [
-                      RSVGIcon(
-                          imageName: "edit_icon",
-                          imagePath: "svg",
-                          width: 17,
-                          height: 17,
+                          fontWeight: FontWeight.w500,
+                          fontSize: 13,
                           color: Theme.of(context).colorScheme.onPrimary
                       ),
-                      SizedBox(width:14),
-                      RSVGIcon(
-                          imageName: "deletes",
-                          imagePath: "svg",
-                          width: 17,
-                          height: 17,
-                          color: Theme.of(context).colorScheme.onPrimary
-                      ),
-                    ],
+                    ),
                   )),
+                  DataColumn(label: RText(
+                    text: "Action",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),),
                 ],
-              );
-            }).toList(),
-          ),
+                rows: data.asMap().entries.map((entry) {
+                  int rowIndex = entry.key;
+                  var row = entry.value;
+                  return DataRow(
+                    cells: [
+                      DataCell(Row(
+                        children: [
+                          RCheckBox(
+                            value: false,
+                            onChanged: (value) {},
+                            width: 16,
+                            height: 16,
+                            border: true,
+                            selectionColor: Theme.of(context).secondaryHeaderColor,
+                            unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                            selectionTickColor:Theme.of(context).colorScheme.onPrimary,
+                          )
+                        ],
+                      )),
+                      ...row.values.map((value) => DataCell(
+                        RText(
+                          text: value.toString(),
+                          style: TextStyleTypography.typoNormalStyle14.copyWith(
+                              fontWeight: FontWeight.w400,
+                              color: Theme.of(context).secondaryHeaderColor
+                          ),),
+                      )),
+                      DataCell(Row(
+                        children: [
+                          RSVGIcon(
+                              imageName: "edit_icon",
+                              imagePath: "svg",
+                              width: 17,
+                              height: 17,
+                              color: Theme.of(context).colorScheme.onPrimary
+                          ),
+                          SizedBox(width:14),
+                          RSVGIcon(
+                              imageName: "deletes",
+                              imagePath: "svg",
+                              width: 17,
+                              height: 17,
+                              color: Theme.of(context).colorScheme.onPrimary
+                          ),
+                        ],
+                      )),
+                    ],
+                  );
+                }).toList(),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.only(top:20.0,left: 25),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  RCheckBox(
+                    value: false,
+                    onChanged: (value) {},
+                    width: 16,
+                    height: 16,
+                    border: true,
+                    selectionColor: Theme.of(context).secondaryHeaderColor,
+                    unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                    selectionTickColor:Theme.of(context).colorScheme.onPrimary,
+                  ),
+                  SizedBox(width:10),
+                  RText(text: "Check all",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),
+                  SizedBox(width:28),
+                  RText(
+                    text: "with selected",
+                    style: TextStyleTypography.typoNormalStyle12.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: Theme.of(context).secondaryHeaderColor
+                    ),),
+                  SizedBox(width: 14.0,),
+                  RSVGIcon(
+                      imageName: "browser",
+                      imagePath: "svg",
+                      width: 14,
+                      height: 14,
+                      color: Theme.of(context).colorScheme.onPrimary
+                  ),SizedBox(width:5),
+                  RText(text: "Browse",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),
+                  SizedBox(width:14),
+                  RSVGIcon(
+                      imageName: "edit_icon",
+                      imagePath: "svg",
+                      width: 14,
+                      height: 14,
+                      color: Theme.of(context).colorScheme.onPrimary
+                  ),
+                  SizedBox(width:5),
+                  RText(text: "Change",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),
+                  SizedBox(width:14),
+                  RSVGIcon(
+                      imageName: "deletes",
+                      imagePath: "svg",
+                      width: 12,
+                      height: 14,
+                      color: Theme.of(context).colorScheme.onPrimary
+                  ),
+                  SizedBox(width:5),
+                  RText(text: "Drop",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),
+                  SizedBox(width:14),
+
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );

@@ -388,7 +388,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         BlocProvider.of<HomeBloc>(context)
                             .add(CreateNewTable(tableModelClass));
 
-
+                        widget.onTap!("created");
                         Navigator.pop(context, true);
                       }
                       else {

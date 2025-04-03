@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/highlight_text_controller.dart';
 import 'package:sql_manager/r_widget/r_dropdown.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 
@@ -668,14 +669,14 @@ class QueryColorConstants {
   static const Color color29BB81 = Color(0xff29BB81);
 }
 class QueryConstants{
-  static ValueNotifier<String> queryNotifier = ValueNotifier('');
+  static TextEditingController queryController = HighlightTextController(highlightWordsAndChars: QueryConstants.highlightCharacters);
   List<String> keywords = ["SELECT", "FROM", "WHERE", "ON", "JOIN", "GROUP BY", "ORDER BY","AND","WHERE","LEFT JOIN",
   "RIGHT JOIN","OR"];
   static Map<String, Color> highlightCharacters ={
     for (var word in ['Select', 'Insert', 'Update', 'Delete', 'Where', 'From', 'ON', 'JOIN', 'GROUP BY', 'ORDER BY', 'AND', 'LEFT JOIN',
       'And','Or','Between','Like','Not'
     ]) word: QueryColorConstants.colorDA38F1,
-    for (var word in ['>', '<', '=', '!=', '<=','>=']) word: QueryColorConstants.colorF138AA,
+    for (var word in ['>', '<', '=', '!=', '<=','>=','*']) word: QueryColorConstants.colorF138AA,
 
   };
 }
