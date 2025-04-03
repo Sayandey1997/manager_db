@@ -144,7 +144,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               rightDotPosition: item.rightDotPosition,
               relation: event.relation,
               tableId: item.tableId,
-              columnId: item.columnId
+              columnId: item.columnId,
+              firstTableId: item.firstTableId,
+              firstColumnId: item.firstColumnId
           );
 
           tempList[event.relationIndex] = tempItem;

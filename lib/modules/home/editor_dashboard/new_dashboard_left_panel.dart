@@ -834,7 +834,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         BlocProvider.of<HomeBloc>(context)
                                                                             .add(RemoveTableColumn(rawFilterDatabase[index].columnModelClass[index1].columnId));
                                                                         removeTapColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
-
+                                                                        removePullColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
                                                                       }else if(selectedIndex==1){
                                                                         BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));
                                                                         widget.onTableColumnMenuItemTapped!("Edit");
@@ -948,14 +948,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodePullUpdateNotifier.removeWhere((sublist) =>
         sublist.any((nodePull) => nodePull.tableId == node.tableId));
-
     dotPositionsNotifier.value = nodePullUpdateNotifier;
     print("After nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
 
     //for pull end remove
     var nodePullEndNotifier = [...dotPanEndNotifier.value];
     print("Before Removal: ${nodePullEndNotifier.length}");
-    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.tableId);
+    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.tableId || model?.firstTableId == node.tableId);
     dotPanEndNotifier.value=nodePullEndNotifier;
     print("After Removal: ${nodePullEndNotifier.length}");
     BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
@@ -984,17 +983,36 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
         .map((sublist) => sublist.whereType<NodeTapModel>().toList()) // Remove null values
         .toList();
 
-    print("Before Removal: $nodeTapNotifier");
-
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodeTapNotifier.removeWhere((sublist) =>
         sublist.any((nodeTap) => nodeTap.columnId == columnId));
 
-    print("After Removal: $nodeTapNotifier");
 
     // Dispatch event if changes occurred
     context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapNotifier));
   }
+
+  void removePullColumnNotifierAndDispatch(String columnId, BuildContext context) {
+    List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+        .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+        .toList();
+    print("Before nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodePullUpdateNotifier.removeWhere((sublist) =>
+        sublist.any((nodePull) => nodePull.columnId == columnId));
+
+    dotPositionsNotifier.value = nodePullUpdateNotifier;
+    print("After nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
+
+    //for pull end remove
+    var nodePullEndNotifier = [...dotPanEndNotifier.value];
+    print("Before Removal: ${nodePullEndNotifier.length}");
+    nodePullEndNotifier.removeWhere((model) => model?.columnId == columnId || model?.firstColumnId == columnId);
+    dotPanEndNotifier.value=nodePullEndNotifier;
+    print("After Removal: ${nodePullEndNotifier.length}");
+    BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
+  }
+
   void showColorTagOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {
     ValueNotifier<int?> selectedItemNotifier = ValueNotifier<int?>(null);
 

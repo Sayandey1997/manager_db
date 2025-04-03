@@ -248,7 +248,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                       children: [
                                         BlocBuilder<HomeBloc, HomeState>(
                                           builder: (context, state) {
-                                            print("state.nodeTapModelWithRelationPath.length::${state.nodeTapModelWithRelationPath.length}");
                                             // Render all arrow paths
                                             return Stack(
                                               children: [
@@ -357,7 +356,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             final _dotPanEndNotifier = allPanEnds[index];
 
 
-                                                            if (dotOffset.length < 2) return Container();
+                                                            if (dotOffset.isEmpty) return Container();
 
                                                             if (_dotPanEndNotifier == null) {
                                                               var horizontalScrollOffset = _horizontalScrollController.offset;
@@ -411,9 +410,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             }
                                                             else {
                                                               if (_dotPanEndNotifier.dotType == "draw") {
-                                                                print("dotOffset::::${dotOffset}");
-                                                                print("dotOffset.length::::${dotOffset.length}");
-                                                                print("_dotPanEndNotifier::::${_dotPanEndNotifier}");
                                                                 int firstTableIndex =findTableIndex(currentPositions,dotOffset.first.tableId);
                                                                 int lastTableIndex =findTableIndex(currentPositions,_dotPanEndNotifier.tableId);
                                                                 int firstNodeIndex= findTableNodeIndex(state.tableModelClassList,dotOffset.first.tableId,dotOffset.first.columnId);
@@ -567,11 +563,15 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                           dotPositionsNotifier.value = updatedPositions;
                                                         }
                                                       },
-                                                      onDotPanEnd: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId) {
+                                                      onDotPanEnd: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId, firstTableId, firstColumnId) {
+                                                        final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
+                                                        updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                        dotPositionsNotifier.value = updatedPositions;
+
                                                         final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
                                                         updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
                                                             leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
-                                                        tableId: tableId,columnId: columnId);
+                                                            tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
                                                         dotPanEndNotifier.value = updatedPanEndNotifier;
 
 
@@ -582,9 +582,27 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         if (updatedPanEndNotifier.isNotEmpty) {
                                                           updatedNodeAllTapNotifier.add(updatedPanEndNotifier.last!);
                                                         }
-                                                        print("updatedNodeAllEndNotifier::$updatedNodeAllTapNotifier");
 
                                                         BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
+
+
+                                                        if(dotType=="clear"){
+                                                          List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+                                                              .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+                                                              .toList();
+                                                          nodePullUpdateNotifier.removeWhere((sublist) {
+                                                            if (sublist.isEmpty) return false;
+
+                                                            String firstTableId = sublist.first.tableId;
+                                                            return sublist.every((nodePull) => nodePull.tableId == firstTableId);
+                                                          });
+                                                          dotPositionsNotifier.value = nodePullUpdateNotifier;
+
+                                                          var nodePullEndNotifier = [...dotPanEndNotifier.value];
+                                                          nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
+                                                          dotPanEndNotifier.value=nodePullEndNotifier;
+                                                        }
+
                                                       },
                                                       onNodeTap: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId) {
                                                         // Create a copy of the current nodeTapNotifier list
@@ -625,7 +643,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                           // Clear nodeTapNotifier
                                                           nodeTapNotifier = [];
                                                         }
-                                                        print("updatedNodeAllTapNotifier::$updatedNodeAllTapNotifier");
                                                       },
                                                     );
                                                   },
@@ -653,6 +670,18 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
         )
     );
   }
+  void removePullTableNotifierAndDispatch(tableId, BuildContext context) {
+    List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+        .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+        .toList();
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodePullUpdateNotifier.removeWhere((sublist) =>
+        sublist.any((nodePull) => nodePull.tableId == tableId));
+
+    dotPositionsNotifier.value = nodePullUpdateNotifier;
+
+  }
+
 
   int findTableIndex(List<TablePositionModel> currentPositions, String tableId) {
     return currentPositions.indexWhere((table) => table.tableId == tableId);

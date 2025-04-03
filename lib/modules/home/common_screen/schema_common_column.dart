@@ -26,7 +26,8 @@ class SchemaCommonColumn extends StatefulWidget {
   final List<TableModelClass>? allTable;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex, String tableId, String columnId)? onDotPanUpdate;
-  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId)? onDotPanEnd;
+  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId,
+      String firstTableId, String firstColumnId)? onDotPanEnd;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId)? onNodeTap;
 
   const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate,
@@ -385,7 +386,9 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
                                                 widget.allTable![endSchemaIndex].tableId,
-                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId
+                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
                                             }else{
                                               widget.onDotPanEnd!(
@@ -394,6 +397,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId,
                                                 widget.selectionSchemaTable!.tableId,
                                                 widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
@@ -514,7 +519,9 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
                                                 widget.allTable![endSchemaIndex].tableId,
-                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId
+                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
                                             }else{
                                               widget.onDotPanEnd!(
@@ -523,6 +530,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
+                                                widget.selectionSchemaTable!.tableId,
+                                                widget.selectionSchemaTable!.columnModelClass[index].columnId,
                                                 widget.selectionSchemaTable!.tableId,
                                                 widget.selectionSchemaTable!.columnModelClass[index].columnId
                                               );
