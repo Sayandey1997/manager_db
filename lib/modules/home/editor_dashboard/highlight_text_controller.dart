@@ -13,9 +13,7 @@ class HighlightTextController extends TextEditingController {
   TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) {
     List<TextSpan> spans = [];
     String text = this.text; // Get full text
-
-    RegExp numberRegex = RegExp(r'\s\b\d+(\.\d+)?\b|\s\.\d+\b'); // Matches whole int and decimal number only
-
+    RegExp numberRegex = RegExp(r'\s(?<![a-zA-Z])\b\d+(\.\d+)?\b(?![a-zA-Z])|(?<![a-zA-Z])\B\.\d+\b(?![a-zA-Z])'); // Matches whole int and decimal number only
     RegExp quotedTextRegex = RegExp(r'"[^"]*"');
     RegExp singleQuoteRegex = RegExp(r"'[^']*'");
     RegExp wordWithDotRegex = RegExp(r'\b\w+\.\w+\b'); // Matches words with dots (e.g., "abc.def")
@@ -94,7 +92,7 @@ class HighlightTextController extends TextEditingController {
 
 
       // Check for word matches (handles multi-character words)
-      if (!matched) {
+      /*if (!matched) {
         for (var word in highlightWordsAndChars.keys) {
           if (text.substring(i).startsWith(word)) {
             spans.add(TextSpan(
@@ -107,6 +105,30 @@ class HighlightTextController extends TextEditingController {
             i += word.length;
             matched = true;
             break;
+          }
+        }
+      }*/
+      if (!matched) {
+        for (var word in highlightWordsAndChars.keys) {
+          if (text.length >= i + word.length &&
+              text.substring(i, i + word.length) == word) {
+
+            // Ensure it's not inside another word
+            bool isStartValid = (i == 0 || !RegExp(r'\w').hasMatch(text[i - 1]));
+            bool isEndValid = (i + word.length == text.length || !RegExp(r'\w').hasMatch(text[i + word.length]));
+
+            if (isStartValid && isEndValid) {
+              spans.add(TextSpan(
+                text: word,
+                style: TextStyle(
+                  color: highlightWordsAndChars[word],
+                  fontWeight: FontWeight.normal,
+                ),
+              ));
+              i += word.length;
+              matched = true;
+              break;
+            }
           }
         }
       }

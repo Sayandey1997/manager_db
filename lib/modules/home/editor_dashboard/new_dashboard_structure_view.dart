@@ -12,8 +12,9 @@ import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
 
 class NewDashboardStructureView extends StatefulWidget implements PreferredSizeWidget {
+  final void Function(int)? onGoTap;
 
-  const NewDashboardStructureView({super.key});
+  const NewDashboardStructureView({super.key, this.onGoTap});
 
   @override
   State<NewDashboardStructureView> createState() => _NewDashboardStructureViewState();
@@ -550,7 +551,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       color: ColorConstants.white
                                                   ),
                                                   onPressed: () {
-
+                                                    widget.onGoTap!(1);
                                                   },
                                                 ),
                                                 SizedBox(width:14),

@@ -601,6 +601,7 @@ class ColorConstants {
   static const Color information6 = Color(0xFF135FB4);
   static const Color information7 = Color(0xFF3C8AE1);
   static const Color information8 = Color(0xFF63A4ED);
+  static const Color information9 = Color(0xFF5297E8);
 
   static const Color warning = Color(0xFFED6D03);
   static const Color warning1 = Color(0xFFF18A35);
@@ -668,10 +669,8 @@ class QueryColorConstants {
   static const Color color43E46 = Color(0xffF43E46);
   static const Color color29BB81 = Color(0xff29BB81);
 }
-class QueryConstants{
+/*class QueryConstants{
   static TextEditingController queryController = HighlightTextController(highlightWordsAndChars: QueryConstants.highlightCharacters);
-  List<String> keywords = ["SELECT", "FROM", "WHERE", "ON", "JOIN", "GROUP BY", "ORDER BY","AND","WHERE","LEFT JOIN",
-  "RIGHT JOIN","OR"];
   static Map<String, Color> highlightCharacters ={
     for (var word in ['Select', 'Insert', 'Update', 'Delete', 'Where', 'From', 'ON', 'JOIN', 'GROUP BY', 'ORDER BY', 'AND', 'LEFT JOIN',
       'And','Or','Between','Like','Not'
@@ -679,6 +678,49 @@ class QueryConstants{
     for (var word in ['>', '<', '=', '!=', '<=','>=','*']) word: QueryColorConstants.colorF138AA,
 
   };
+}*/
+
+class QueryConstants {
+  static TextEditingController queryController = HighlightTextController(
+      highlightWordsAndChars: QueryConstants.highlightCharacters
+  );
+
+  static final Set<String> validKeywords = {
+    'select', 'insert', 'update', 'delete', 'where', 'from', 'on', 'join',
+    'group by', 'order by', 'and','left join', 'or', 'between', 'like', 'not'
+  };
+
+  static final Map<String, Color> highlightCharacters = {
+    for (var word in validKeywords)
+      ...generateAllCaseVariations(word, QueryColorConstants.colorDA38F1),
+
+    for (var word in ['>', '<', '=', '!=', '<=', '>=', '*'])
+      word: QueryColorConstants.colorF138AA,
+  };
+
+  static Map<String, Color> generateAllCaseVariations(String word, Color color) {
+    print("Word::${word}");
+    return {
+      for (var variant in _generateAllCapitalizations(word))
+        if (validKeywords.contains(variant.toLowerCase())) variant: color,
+    };
+  }
+
+  static Set<String> _generateAllCapitalizations(String word) {
+    int n = word.length;
+    int totalCombinations = 1 << n; // 2^n combinations
+    Set<String> variations = {};
+
+    for (int i = 0; i < totalCombinations; i++) {
+      String variation = List.generate(n, (j) =>
+      (i & (1 << j)) == 0 ? word[j].toLowerCase() : word[j].toUpperCase()
+      ).join();
+
+      variations.add(variation);
+    }
+
+    return variations;
+  }
 }
 
 /// for Box Shadow

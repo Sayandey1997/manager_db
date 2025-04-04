@@ -443,6 +443,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               },
                               child: InkWell(
                                 onTap: () {
+                                  QueryConstants.queryController.text="Select * From ${node.tableName}";
                                   for(int i=0; i<rawFilterDatabase.length; i++){
                                     if(rawFilterDatabase[i].columnModelClass!=null){
                                       for(int j=0; j<rawFilterDatabase[i].columnModelClass.length; j++){
@@ -744,6 +745,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             int? selectedRowId = selectedState.selectedRowId??-1;
                                             return InkWell(
                                               onTap: () {
+                                                QueryConstants.queryController.text="Select * From ${rawFilterDatabase[index].tableName}";
                                                 widget.onTileTapped!(true);
                                                 BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));
                                               },

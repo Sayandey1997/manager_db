@@ -502,7 +502,6 @@ class _NewDashboardState extends State<NewDashboard>
                                             ValueListenableBuilder<TabIndexData>(
                                               valueListenable: activeIndex,
                                               builder: (context, activeIndex, child) {
-                                                print("activeIndex::${activeIndex.label}");
                                                 return activeIndex.index == 0?Expanded(child: NewDashboardCommonBrowse()):
                                                   activeIndex.index == 1 && activeIndex.label=="Edit"?Expanded(child: NewDashboardCommonTableView()):
                                                   activeIndex.index == 1?Expanded(child: NewDashboardStructureView()):
