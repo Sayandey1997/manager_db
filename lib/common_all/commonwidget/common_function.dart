@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_row.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
-
+BuildContext? get ctx => CustomNavigationHelper.router.routerDelegate.navigatorKey.currentContext;
 bool checkEmpty(mixedVar) {
   //print('checkEmpty in 1');
   if (mixedVar is List || mixedVar is Map) {

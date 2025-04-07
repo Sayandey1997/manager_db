@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/auth/bloc/auth_bloc.dart';
+import 'package:sql_manager/auth/bloc/auth_event.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/common_screen/create_project_popup.dart';
@@ -49,8 +51,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
   bool isMemberEmailErrorShow = false;
   bool isRoleMemberNameErrorShow = false;
   bool isRoleMemberEmailErrorShow = false;
-  String? editSelectedRole;
-  String? editSelectedStatus;
   bool isEditMember = false;
   bool isEditroleMember = false;
   List<String> stringItems = ["Admin, Product Manager, Website Manager",'Admin', 'Product Manager', 'Website Manager'];
@@ -62,8 +62,16 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
 
   @override
   void initState() {
-    editSelectedRole = stringItems[0];
-    editSelectedStatus= statusItem[0];
+    var loginBloc = BlocProvider.of<LoginBloc>(context);
+    loginBloc.add(OnLoginEvent(
+      userDetails: {"email": "asd@yopmail.com", "password": "123456","isRemember":true},
+      params: {
+        "inputData": {
+          "username": "asd@yopmail.com",
+          "password": "123456"
+        }
+      }
+    ));
     super.initState();
   }
 

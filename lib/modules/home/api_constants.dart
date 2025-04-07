@@ -1,6 +1,10 @@
-import '../../common_all/constants/constants.dart';
-
 class Urls {
-  static String IMAGE_URL = "https://filecdn.dinetest.com/";
-  static String imagePlaceHolder = "https://imgcdn.kuick.com/cms-designer/placeholder.svg";
+  static String baseUrl = "https://sankar.kuickstudio.dinetestapi.com/";
+
+}
+class ApiKeys {
+  static const String login = 'api/redoqcms/user/check-login';
+}
+class ApiHeaders {
+  static Map<String, String> headers = {};
 }

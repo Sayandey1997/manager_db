@@ -7,6 +7,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:sql_manager/Common/helper/navigation_helper.dart';
+import 'package:sql_manager/auth/bloc/auth_bloc.dart';
 import 'package:sql_manager/common_all/commonwidgetclass/NoDataFound.dart';
 import 'package:sql_manager/login/login_Screen.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
@@ -88,7 +89,10 @@ class MyApp extends HookConsumerWidget {
         ),
         BlocProvider(
           create: (context) => ThemeBloc()..add(GetThemeEvent()),
-        )
+        ),
+        BlocProvider(
+          create: (context) => LoginBloc(),
+        ),
       ],
       child:  BlocBuilder<ThemeBloc,ThemeState>(
         builder: (context,state) {

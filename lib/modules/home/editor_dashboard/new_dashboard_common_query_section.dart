@@ -159,24 +159,10 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
 
                                                         ),
                                                         onChanged: (value) {
-                                                          _validateQuery(value);
+                                                          //_validateQuery(value);
                                                         },
                                                         cursorColor: Theme.of(context).colorScheme.onPrimary,
                                                       ),
-                                                      ValueListenableBuilder<String>(
-                                                          valueListenable: QueryConstants.queryValidationMessage,
-                                                          builder: (context, value, child) {
-                                                            return Container(
-                                                              padding: const EdgeInsets.only(right: 12.0, top: 5, bottom: 5),
-                                                              child: value=="Query is valid!"?Container():
-                                                              Text(
-                                                                value,
-                                                                style: TextStyle(color: value=="Query is valid!" ? QueryColorConstants.color29BB81 : Theme.of(context).colorScheme.error,
-                                                                    fontSize: 14, height: 2),
-                                                              ),
-                                                            );
-                                                          }
-                                                      )
                                                     ],
                                                   );
                                                 }
@@ -215,6 +201,20 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                             ),
                           ],
                         ),
+                        ValueListenableBuilder<String>(
+                            valueListenable: QueryConstants.queryValidationMessage,
+                            builder: (context, value, child) {
+                              return Container(
+                                padding: const EdgeInsets.only(right: 12.0, top: 5, bottom: 5),
+                                child: value=="Query is valid!"?Container():
+                                Text(
+                                  value,
+                                  style: TextStyle(color: value=="Query is valid!" ? QueryColorConstants.color29BB81 : Theme.of(context).colorScheme.error,
+                                      fontSize: 14, height: 2),
+                                ),
+                              );
+                            }
+                        ),
                         Padding(
                           padding: const EdgeInsets.only(top: 12, bottom: 12),
                           child: ScrollConfiguration(
@@ -251,7 +251,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+"Select *";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -270,7 +269,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+"Select";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -289,7 +287,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+"Insert";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -308,7 +305,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+"Update";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -328,7 +324,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+"Delete";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -348,7 +343,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+" Where";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -367,7 +361,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+" From";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -386,7 +379,6 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         onPressed: () {
                                           var text=QueryConstants.queryController.text;
                                           QueryConstants.queryController.text=text+" ${state.tableModelClassList[index ?? 0].tableName}";
-                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                       SizedBox(width: 5,),
@@ -470,7 +462,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                             color: ColorConstants.white
                                         ),
                                         onPressed: () {
-
+                                          _validateQuery(QueryConstants.queryController.text);
                                         },
                                       ),
                                     ],
