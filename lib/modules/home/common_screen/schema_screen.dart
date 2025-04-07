@@ -15,10 +15,14 @@ import 'package:sql_manager/modules/home/model/node_tap_model.dart';
 import 'package:sql_manager/modules/home/model/path_relationShip_model.dart';
 import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/selection_arrow_model.dart';
+import 'package:sql_manager/modules/home/model/table_model_class.dart';
 import 'package:sql_manager/modules/home/model/table_position_model.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
+
+final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
+final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
 
 class SchemaScreen extends StatefulWidget {
   final Function(bool isCreateTable)? onCreateTable;
@@ -34,9 +38,7 @@ class SchemaScreen extends StatefulWidget {
 class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
 
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
-  final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 
-  final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
 
   List<NodeTapModel?> nodeTapNotifier= [];
 
@@ -188,6 +190,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
               if (state.tableModelClassList!=null && state.tableModelClassList.isNotEmpty) {
                 return SingleChildScrollView(
                   controller: _horizontalScrollController,
+                  physics: NeverScrollableScrollPhysics(),
                   scrollDirection: Axis.horizontal,
                   child: state.tableModelClassList != null ?
                   BlocBuilder<HomeBloc, HomeState>(
@@ -251,16 +254,19 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 for (int index = 0; index < state.nodeTapModelWithRelationPath.length; index++)
                                                   (() {
                                                     final _nodeTapNotifier = state.nodeTapModelWithRelationPath[index];
-
-                                                    if (_nodeTapNotifier.isEmpty || _nodeTapNotifier.length < 2) {
+                                                    int firstTableIndex =findTableIndex(currentPositions,_nodeTapNotifier.first!.tableId);
+                                                    int lastTableIndex =findTableIndex(currentPositions,_nodeTapNotifier.last!.tableId);
+                                                    int firstNodeIndex= findTableNodeIndex(state.tableModelClassList,_nodeTapNotifier.first!.tableId,_nodeTapNotifier.first!.columnId);
+                                                    int lastNodeIndex= findTableNodeIndex(state.tableModelClassList,_nodeTapNotifier.last!.tableId,_nodeTapNotifier.last!.columnId);
+                                                    if (_nodeTapNotifier.isEmpty) {
                                                       return Container();
                                                     } else {
                                                       return Listener(
                                                         onPointerHover: (details) {
                                                           final localPosition = details.localPosition;
                                                           final painter = LShapeArrowPainter(
-                                                            start: currentPositions[_nodeTapNotifier.first!.schemaIndex].positionOffset + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                            end: currentPositions[_nodeTapNotifier.last!.schemaIndex].positionOffset + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                            start: currentPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
+                                                            end: currentPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                             positions: currentPositions,
                                                             obstacles: columnHeightWidth,
                                                             tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
@@ -278,8 +284,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               final localPosition = details.localPosition;
                                                               // Perform hit testing
                                                               final painter = LShapeArrowPainter(
-                                                                start: currentPositions[_nodeTapNotifier.first!.schemaIndex].positionOffset + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                                end: currentPositions[_nodeTapNotifier.last!.schemaIndex].positionOffset + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                                start: currentPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
+                                                                end: currentPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                 positions: currentPositions,
                                                                 obstacles: columnHeightWidth,
                                                                 tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
@@ -312,8 +318,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
                                                               return CustomPaint(
                                                                 painter: LShapeArrowPainter(
-                                                                  start: currentPositions[_nodeTapNotifier.first!.schemaIndex].positionOffset + Offset(202, (27 + (_nodeTapNotifier.first!.nodeIndex + 1) * 36)),
-                                                                  end: currentPositions[_nodeTapNotifier.last!.schemaIndex].positionOffset + Offset(0, (27 + (_nodeTapNotifier.last!.nodeIndex + 1) * 36)),
+                                                                  start: currentPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
+                                                                  end: currentPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                   positions: currentPositions,
                                                                   obstacles: columnHeightWidth,
                                                                   tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
@@ -349,7 +355,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             final dotOffset = allDotGroups[index];
                                                             final _dotPanEndNotifier = allPanEnds[index];
 
-                                                            if (dotOffset.length < 2) return Container();
+
+                                                            if (dotOffset.isEmpty) return Container();
 
                                                             if (_dotPanEndNotifier == null) {
                                                               var horizontalScrollOffset = _horizontalScrollController.offset;
@@ -403,6 +410,11 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             }
                                                             else {
                                                               if (_dotPanEndNotifier.dotType == "draw") {
+                                                                int firstTableIndex =findTableIndex(currentPositions,dotOffset.first.tableId);
+                                                                int lastTableIndex =findTableIndex(currentPositions,_dotPanEndNotifier.tableId);
+                                                                int firstNodeIndex= findTableNodeIndex(state.tableModelClassList,dotOffset.first.tableId,dotOffset.first.columnId);
+                                                                int lastNodeIndex= findTableNodeIndex(state.tableModelClassList,_dotPanEndNotifier.tableId,_dotPanEndNotifier.columnId);
+
                                                                 if(_dotPanEndNotifier.schemaIndex == dotOffset.first.schemaIndex) {
                                                                   return Container();
                                                                 }
@@ -410,10 +422,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                   onPointerHover: (details) {
                                                                     final localPosition = details.localPosition;
                                                                     final painter = LShapeArrowPainter(
-                                                                      start: currentPositions[dotOffset.first.schemaIndex].positionOffset +
-                                                                          Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
-                                                                      end: currentPositions[_dotPanEndNotifier.schemaIndex].positionOffset +
-                                                                          Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
+                                                                      start: currentPositions[firstTableIndex].positionOffset +
+                                                                          Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
+                                                                      end: currentPositions[lastTableIndex].positionOffset +
+                                                                          Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                       positions: currentPositions,
                                                                       obstacles: columnHeightWidth,
                                                                       tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
@@ -431,10 +443,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                       final localPosition = details.localPosition;
                                                                       // Perform hit testing
                                                                       final painter = LShapeArrowPainter(
-                                                                        start: currentPositions[dotOffset.first.schemaIndex].positionOffset +
-                                                                            Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
-                                                                        end: currentPositions[_dotPanEndNotifier.schemaIndex].positionOffset +
-                                                                            Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
+                                                                        start: currentPositions[firstTableIndex].positionOffset +
+                                                                            Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
+                                                                        end: currentPositions[lastTableIndex].positionOffset +
+                                                                            Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                         positions: currentPositions,
                                                                         obstacles: columnHeightWidth,
                                                                         tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
@@ -469,10 +481,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                           }
                                                                           return CustomPaint(
                                                                             painter: LShapeArrowPainter(
-                                                                              start: currentPositions[dotOffset.first.schemaIndex].positionOffset +
-                                                                                  Offset(202, (27 + (dotOffset.first.nodeIndex + 1) * 36)),
-                                                                              end: currentPositions[_dotPanEndNotifier.schemaIndex].positionOffset +
-                                                                                  Offset(0, (27 + (_dotPanEndNotifier.nodeIndex + 1) * 36)),
+                                                                              start: currentPositions[firstTableIndex].positionOffset +
+                                                                                  Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
+                                                                              end: currentPositions[lastTableIndex].positionOffset +
+                                                                                  Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                               positions: currentPositions,
                                                                               obstacles: columnHeightWidth,
                                                                               tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
@@ -551,11 +563,15 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                           dotPositionsNotifier.value = updatedPositions;
                                                         }
                                                       },
-                                                      onDotPanEnd: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId) {
+                                                      onDotPanEnd: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId, firstTableId, firstColumnId) {
+                                                        final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
+                                                        updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                        dotPositionsNotifier.value = updatedPositions;
+
                                                         final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
                                                         updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
                                                             leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
-                                                        tableId: tableId,columnId: columnId);
+                                                            tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
                                                         dotPanEndNotifier.value = updatedPanEndNotifier;
 
 
@@ -568,8 +584,27 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         }
 
                                                         BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
+
+
+                                                        if(dotType=="clear"){
+                                                          List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+                                                              .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+                                                              .toList();
+                                                          nodePullUpdateNotifier.removeWhere((sublist) {
+                                                            if (sublist.isEmpty) return false;
+
+                                                            String firstTableId = sublist.first.tableId;
+                                                            return sublist.every((nodePull) => nodePull.tableId == firstTableId);
+                                                          });
+                                                          dotPositionsNotifier.value = nodePullUpdateNotifier;
+
+                                                          var nodePullEndNotifier = [...dotPanEndNotifier.value];
+                                                          nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
+                                                          dotPanEndNotifier.value=nodePullEndNotifier;
+                                                        }
+
                                                       },
-                                                      onNodeTap: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition) {
+                                                      onNodeTap: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId) {
                                                         // Create a copy of the current nodeTapNotifier list
                                                         final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier);
                                                         // Add the new NodeTapModel to the list if it doesn't already exist
@@ -580,7 +615,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               nodeIndex: nodeIndex,
                                                               leftDotPosition: leftDotPosition,
                                                               rightDotPosition: rightDotPosition,
-                                                              relation: "1:1"));
+                                                              relation: "1:1",
+                                                              tableId: tableId,
+                                                              columnId: columnId
+                                                          ));
                                                         } else {
                                                           updatedNodeTapNotifier.clear();
                                                           updatedNodeTapNotifier.add(NodeTapModel(
@@ -589,7 +627,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               nodeIndex: nodeIndex,
                                                               leftDotPosition: leftDotPosition,
                                                               rightDotPosition: rightDotPosition,
-                                                              relation: "1:1"));
+                                                              relation: "1:1",
+                                                              tableId: tableId,
+                                                              columnId: columnId
+                                                          ));
                                                         }
 
                                                         // Update the nodeTapNotifier with the modified list
@@ -628,6 +669,30 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
             }
         )
     );
+  }
+  void removePullTableNotifierAndDispatch(tableId, BuildContext context) {
+    List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+        .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+        .toList();
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodePullUpdateNotifier.removeWhere((sublist) =>
+        sublist.any((nodePull) => nodePull.tableId == tableId));
+
+    dotPositionsNotifier.value = nodePullUpdateNotifier;
+
+  }
+
+
+  int findTableIndex(List<TablePositionModel> currentPositions, String tableId) {
+    return currentPositions.indexWhere((table) => table.tableId == tableId);
+  }
+  int findTableNodeIndex(List<TableModelClass> tableModelClassList, String tableId, String columnId) {
+    // Find the table with the matching tableId
+    TableModelClass? table = tableModelClassList.firstWhere(
+          (table) => table.tableId == tableId,
+    );
+    // Find the index of the column in the table's columnModelClass list
+    return table.columnModelClass.indexWhere((column) => column.columnId == columnId);
   }
 
   double lessScaleInterpolateValue(double scale) {
@@ -747,11 +812,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       final globalPosition = renderBox.localToGlobal(details.localPosition);
       final newPosition = globalPosition + dragStartOffset!;
 
-      // Restrict the new position to ensure it doesn't go out of bounds (left, top)
-     /* final constrainedPosition = Offset(
-        newPosition.dx.clamp(0.0, MediaQuery.of(context).size.width * 10000000), // Keep the x within the screen width
-        newPosition.dy.clamp(0.0, MediaQuery.of(context).size.height * 10000000), // Keep the y within the screen height
-      );*/
       final constrainedPosition = TablePositionModel(
           positionOffset: Offset(
             newPosition.dx.clamp(0.0, MediaQuery.of(context).size.width * 10000000), // Keep the x within the screen width
@@ -762,9 +822,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
       // Update the position
       final getTablePositions = List<TablePositionModel>.from(homeState.tablePositions ?? []);
-      //getTablePositions..[draggingIndex!] = constrainedPosition;
       BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(List.from(getTablePositions)..[draggingIndex!] = constrainedPosition));
-      //positions.value = List.from(getTablePositions)..[draggingIndex!] = constrainedPosition;
+
     }
   }
 
