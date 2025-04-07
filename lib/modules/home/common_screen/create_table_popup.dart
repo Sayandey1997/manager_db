@@ -343,11 +343,12 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         if (numberOfColumn == null || numberOfColumn!.isEmpty) {
                           numberOfColumn = '0';
                         }
+                        int counter = 0;
                         List<ColumnModelClass> newList = [];
                         for (int i = 0; i < int.parse(numberOfColumn!); i++) {
                           newList.add(ColumnModelClass(
                               columnName: "Column_" + (i + 1).toString(),
-                              columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
+                              columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
                               columnType: "VARCHAR",
                               columnLength: "",
                               columnDefault: "",
@@ -372,8 +373,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                             tableName: tableName!,
                             numberOfColumn: numberOfColumn!,
                             bg_color: "",
-                            tableId:
-                            DateTime.now().millisecondsSinceEpoch.toString(),
+                            tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
                             columnModelClass: newList);
                         var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
                         TablePositionModel tablePositionmodel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableModelClass.tableId);
@@ -388,7 +388,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         BlocProvider.of<HomeBloc>(context)
                             .add(CreateNewTable(tableModelClass));
 
-
+                        widget.onTap!("created");
                         Navigator.pop(context, true);
                       }
                       else {

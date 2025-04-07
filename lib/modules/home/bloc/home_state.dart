@@ -19,6 +19,7 @@ class HomeState extends Equatable {
     this.selectedSchemaTableModel,
     this.isFetchingData,
     this.expandedNodes = const {},
+    this.sqlColumnSelectionNode = const {},
     this.hoverNodes = const {},
     this.tableHoverNodes = const {},
     this.selectedRowId,
@@ -28,6 +29,7 @@ class HomeState extends Equatable {
     this.nodeTapModelWithRelationPath = const [],
     this.dotPanStartNotifierState = const [],
     this.dotPanEndNotifierState = const [],
+    this.dotPositionsNotifierState = const [],
     this.selectionArrowTapModel,
     this.selectionArrowPullModel,
     this.isScalable = true,
@@ -42,6 +44,7 @@ class HomeState extends Equatable {
   final TableModelClass? selectedSchemaTableModel;
   final bool? isFetchingData;
   final Map<int, bool> expandedNodes;
+  final Map<int, bool> sqlColumnSelectionNode;
   final Map<int, bool> hoverNodes;
   final Map<int, bool> tableHoverNodes;
   final int? selectedRowId;
@@ -51,6 +54,7 @@ class HomeState extends Equatable {
   final List<List<NodeTapModel?>> nodeTapModelWithRelationPath;
   final List<DotPanEndModel?> dotPanStartNotifierState;
   final List<DotPanEndModel?> dotPanEndNotifierState;
+  final List<List<PositionDotTypeModel>> dotPositionsNotifierState;
   final SelectionArrowModel? selectionArrowTapModel;
   final SelectionArrowModel? selectionArrowPullModel;
   final bool? isScalable;
@@ -66,6 +70,7 @@ class HomeState extends Equatable {
             TableModelClass? selectedSchemaTableModel,
           bool? isFetchingData,
           Map<int, bool>? expandedNodes,
+          Map<int, bool>?  sqlColumnSelectionNode,
           Map<int, bool>? hoverNodes,
           Map<int, bool>? tableHoverNodes,
           int? selectedRowId,
@@ -92,6 +97,7 @@ class HomeState extends Equatable {
               selectedSchemaTableModel ?? this.selectedSchemaTableModel,
           isFetchingData: isFetchingData ?? this.isFetchingData,
           expandedNodes: expandedNodes ?? this.expandedNodes,
+          sqlColumnSelectionNode: sqlColumnSelectionNode ?? this.sqlColumnSelectionNode,
           hoverNodes: hoverNodes ?? this.hoverNodes,
           tableHoverNodes: tableHoverNodes ?? this.tableHoverNodes,
           selectedRowId: selectedRowId ?? this.selectedRowId,
@@ -104,6 +110,8 @@ class HomeState extends Equatable {
               dotPanStartNotifierState ?? this.dotPanStartNotifierState,
           dotPanEndNotifierState:
               dotPanEndNotifierState ?? this.dotPanEndNotifierState,
+          dotPositionsNotifierState:
+              dotPositionsNotifierState ?? this.dotPositionsNotifierState,
           selectionArrowTapModel:
               selectionArrowTapModel ?? this.selectionArrowTapModel,
           selectionArrowPullModel:
@@ -122,6 +130,7 @@ class HomeState extends Equatable {
         selectedSchemaTableModel,
         isFetchingData,
         expandedNodes,
+        sqlColumnSelectionNode,
         hoverNodes,
         tableHoverNodes,
         selectedRowId,
@@ -131,6 +140,7 @@ class HomeState extends Equatable {
         nodeTapModelWithRelationPath,
         dotPanStartNotifierState,
         dotPanEndNotifierState,
+        dotPositionsNotifierState,
         selectionArrowTapModel,
         selectionArrowPullModel,
         isScalable,

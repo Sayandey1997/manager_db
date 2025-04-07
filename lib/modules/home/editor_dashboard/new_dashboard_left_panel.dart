@@ -10,8 +10,12 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/bloc/home_event.dart';
 import 'package:sql_manager/modules/home/bloc/home_state.dart';
+import 'package:sql_manager/modules/home/common_screen/schema_screen.dart';
 import 'package:sql_manager/modules/home/model/column_model_class.dart';
 import 'package:sql_manager/modules/home/model/database_model.dart';
+import 'package:sql_manager/modules/home/model/dot_pan_end_model.dart';
+import 'package:sql_manager/modules/home/model/node_tap_model.dart';
+import 'package:sql_manager/modules/home/model/position_dot_type_model.dart';
 import 'package:sql_manager/modules/home/model/table_column_height_width_model.dart';
 import 'package:sql_manager/modules/home/model/table_model_class.dart';
 import 'package:sql_manager/modules/home/model/table_position_model.dart';
@@ -37,7 +41,7 @@ class NewDashboardLeftPanel extends StatefulWidget {
   NewDashboardLeftPanel({super.key,this.onTileTapped, this.onCreateTable, this.searchController, this.onTableMenuItemTapped,
     this.onTableColumnMenuItemTapped, this.onLeftPanelWidthChanged});
 
-  final void Function(String?,String?, TableModelClass, bool)? onTileTapped;
+  final void Function(bool)? onTileTapped;
 
   @override
   State<NewDashboardLeftPanel> createState() => _NewDashboardLeftPanelState();
@@ -53,7 +57,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   Offset tableMenuMouseOffset = Offset.zero;
   Offset colorTagMouseOffset = Offset.zero;
   final ScrollController _scrollController = ScrollController();
-  List<String> tableMenuArray = ['Edit','Rename','Copy', 'Drop', 'Data View'];
+  List<String> tableMenuArray = ['Edit','Rename','Copy', 'Drop'];
   List<String> columnMenuArray = ['Drop', 'Edit'];
   ValueNotifier<bool> isExpanded = ValueNotifier<bool>(false);
   final Map<int, GlobalKey> itemKeys = {};
@@ -325,7 +329,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                             int itemId = int.parse(filteredDatabases[index].tableId); // Use unique ID
                                                             // Assign GlobalKey for main items
                                                             itemKeys.putIfAbsent(itemId, () => GlobalKey());
-                                                            print("filteredDatabases[index]${filteredDatabases[index].columnModelClass.length}");
                                                             return Column(
                                                               children: [
                                                                 Padding(
@@ -433,15 +436,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             }
                             return MouseRegion(
                               onEnter: (event){
-                                print("onEnter");
                                 context.read<HomeBloc>().add(HoverTableEvent(int.parse(node.tableId), true));
                               },
                               onExit: (event){
-                                print("onExit");
                                 context.read<HomeBloc>().add(HoverTableEvent(int.parse(node.tableId), false));
                               },
                               child: InkWell(
                                 onTap: () {
+                                  QueryConstants.queryController.text="Select * From ${node.tableName};";
                                   for(int i=0; i<rawFilterDatabase.length; i++){
                                     if(rawFilterDatabase[i].columnModelClass!=null){
                                       for(int j=0; j<rawFilterDatabase[i].columnModelClass.length; j++){
@@ -449,6 +451,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       }
                                     }
                                   }
+                                  widget.onTileTapped!(true);
                                   BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
                                 },
                                 child: Container(
@@ -514,6 +517,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     }
                                                   }
                                                 }
+                                                widget.onTileTapped!(true);
                                                 BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
                                               },
                                               child: Icon(
@@ -530,8 +534,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               offset: Offset(10, 0),
                                               padding: EdgeInsets.zero, // Remove default button padding
                                               onSelected: (int selectedIndex) {
-                                                print("update::::");
                                                 if(selectedIndex==0){
+                                                  widget.onTileTapped!(true);
                                                   widget.onTableMenuItemTapped!("Edit"); //onTableMenuItemTapped
                                                   for(int i=0; i<rawFilterDatabase.length; i++){
                                                     if(rawFilterDatabase[i].columnModelClass!=null){
@@ -592,9 +596,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
                                                 }
                                                 else if(selectedIndex==3){
+                                                  widget.onTileTapped!(false);
                                                   var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
                                                   var positions = [...homeState.tablePositions];
                                                   var tableHeightWidth = [...homeState.tableColumnHeightWidth];
+                                                  var nodeTapNotifier = [...homeState.nodeTapModelWithRelationPath];
                                                   if(node!=null){
                                                     TableModelClass tableModelClass = TableModelClass(
                                                         tableName: node.tableName,
@@ -612,6 +618,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       BlocProvider.of<HomeBloc>(context)
                                                           .add(RemoveTablePosition(tablePosition));
                                                     }
+
                                                     if(tableHeightWidth.any((element) => element.tableId == node.tableId)){
                                                       TableColumnHeightWidthModel tableColumnHeightWidthModel = tableHeightWidth.firstWhere((element) => element.tableId == node.tableId);
 
@@ -619,12 +626,12 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                           .add(RemoveTableColumnHeightWidth(tableColumnHeightWidthModel));
                                                     }
 
+                                                    removeTapTableNotifierAndDispatch(node, context);
+                                                    removePullTableNotifierAndDispatch(node, context);
+
 
 
                                                   }
-                                                }
-                                                else if(selectedIndex==4){
-                                                  widget.onTableMenuItemTapped!("Data View");
                                                 }
                                               },
                                               color: AppThemes.getCardColor(),
@@ -735,10 +742,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             if(selectedState.selectedSchemaTableModel!=null){
                                               selectedTableId= int.parse(selectedState.selectedSchemaTableModel!.tableId) ??-1;
                                             }
-                                            print("rawFilterDatabase::${selectedState.selectedRowId}");
                                             int? selectedRowId = selectedState.selectedRowId??-1;
                                             return InkWell(
                                               onTap: () {
+                                                QueryConstants.queryController.text="Select * From ${rawFilterDatabase[index].tableName};";
+                                                widget.onTileTapped!(true);
                                                 BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));
                                               },
                                               child: Container(
@@ -823,9 +831,12 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                     offset: Offset(10, 0),
                                                                     padding: EdgeInsets.zero, // Remove default button padding
                                                                     onSelected: (int selectedIndex) {
+                                                                      widget.onTileTapped!(true);
                                                                       if(selectedIndex==0){
                                                                         BlocProvider.of<HomeBloc>(context)
                                                                             .add(RemoveTableColumn(rawFilterDatabase[index].columnModelClass[index1].columnId));
+                                                                        removeTapColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
+                                                                        removePullColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
                                                                       }else if(selectedIndex==1){
                                                                         BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));
                                                                         widget.onTableColumnMenuItemTapped!("Edit");
@@ -929,6 +940,79 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
           );
         }
     );
+  }
+
+  void removePullTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+    List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+        .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+        .toList();
+    print("Before nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodePullUpdateNotifier.removeWhere((sublist) =>
+        sublist.any((nodePull) => nodePull.tableId == node.tableId));
+    dotPositionsNotifier.value = nodePullUpdateNotifier;
+    print("After nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
+
+    //for pull end remove
+    var nodePullEndNotifier = [...dotPanEndNotifier.value];
+    print("Before Removal: ${nodePullEndNotifier.length}");
+    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.tableId || model?.firstTableId == node.tableId);
+    dotPanEndNotifier.value=nodePullEndNotifier;
+    print("After Removal: ${nodePullEndNotifier.length}");
+    BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
+  }
+
+  void removeTapTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+    var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+
+    // Convert nullable lists to non-nullable lists properly
+    List<List<NodeTapModel>> nodeTapNotifier = homeState.nodeTapModelWithRelationPath
+        .map((sublist) => sublist.whereType<NodeTapModel>().toList()) // Remove null values
+        .toList();
+
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodeTapNotifier.removeWhere((sublist) =>
+        sublist.any((nodeTap) => nodeTap.tableId == node.tableId));
+
+    // Dispatch event if changes occurred
+    context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapNotifier));
+  }
+  void removeTapColumnNotifierAndDispatch(String columnId, BuildContext context) {
+    var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+
+    // Convert nullable lists to non-nullable lists properly
+    List<List<NodeTapModel>> nodeTapNotifier = homeState.nodeTapModelWithRelationPath
+        .map((sublist) => sublist.whereType<NodeTapModel>().toList()) // Remove null values
+        .toList();
+
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodeTapNotifier.removeWhere((sublist) =>
+        sublist.any((nodeTap) => nodeTap.columnId == columnId));
+
+
+    // Dispatch event if changes occurred
+    context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapNotifier));
+  }
+
+  void removePullColumnNotifierAndDispatch(String columnId, BuildContext context) {
+    List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+        .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+        .toList();
+    print("Before nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
+    // Remove only the sublist where any NodeTapModel matches the provided tableId
+    nodePullUpdateNotifier.removeWhere((sublist) =>
+        sublist.any((nodePull) => nodePull.columnId == columnId));
+
+    dotPositionsNotifier.value = nodePullUpdateNotifier;
+    print("After nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
+
+    //for pull end remove
+    var nodePullEndNotifier = [...dotPanEndNotifier.value];
+    print("Before Removal: ${nodePullEndNotifier.length}");
+    nodePullEndNotifier.removeWhere((model) => model?.columnId == columnId || model?.firstColumnId == columnId);
+    dotPanEndNotifier.value=nodePullEndNotifier;
+    print("After Removal: ${nodePullEndNotifier.length}");
+    BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
   }
 
   void showColorTagOverlay(Offset tableMenuMouseOffset, List<String> tableMenuArray, int? selectedTableId) {
@@ -1057,7 +1141,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                 overlayColorTag!.remove();
               }
             }
-            print("Overlay closed");
           },
         );
   }

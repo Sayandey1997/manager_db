@@ -63,8 +63,6 @@ class LShapeArrowPainter extends CustomPainter {
     Offset adjustedStart = start;
     Offset adjustedEnd = end;
 
-    print("relation:::$relation");
-
     if (!isTemporaryPath) {
       if (start.dx > end.dx) {
         double dxDifference = start.dx - end.dx;
