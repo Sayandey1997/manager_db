@@ -10,6 +10,7 @@ import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/common_screen/schema_screen.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_appbar.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_bottombar.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_data_view.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_query_section.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_table.dart';
@@ -313,94 +314,101 @@ class _NewDashboardState extends State<NewDashboard>
               _searchController.text = searchValue;
             },
           ),
-          body: Container(
-            //color: ColorConstants.blackOlive,
-            child: ScrollConfiguration(
-              behavior: MyCustomScrollBehavior(),
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    ValueListenableBuilder<double>(
-                      valueListenable: leftPanelWidth,
-                      builder: (context,leftPanelWidths,child) {
-                        return ValueListenableBuilder<bool>(
-                          valueListenable: _selectionMax,
-                          builder: (context, selectionMax, child) {
-                            return Row(
-                              key: leftPanelRowsKey,
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  color: Theme.of(context).colorScheme.background,
-                                  width: selectionMax ? 0 : leftPanelWidths,
-                                  child: NewDashboardLeftPanel(
-                                    onLeftPanelWidthChanged:(changesWidth){
-                                      leftPanelWidth.value = changesWidth;
-                                    },
-                                    onCreateTable: (isCreatedTable,node,tableType) {
-                                      showDialog(
-                                        barrierDismissible: false,
-                                        context: context,
-                                        builder: (BuildContext context) {
-                                          return CreateTablePopup(
-                                            node: node,
-                                            tableType: tableType,
-                                            onTap: (value) {
-                                              if(value=="created"){
-                                                activeIndex.value = TabIndexData(0,"");
-                                                tabController!.animateTo(activeIndex.value.index);
-                                              }
+          body: Column(
+            children: [
+              Expanded(
+                child: Container(
+                  //color: ColorConstants.blackOlive,
+                  child: ScrollConfiguration(
+                    behavior: MyCustomScrollBehavior(),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ValueListenableBuilder<double>(
+                            valueListenable: leftPanelWidth,
+                            builder: (context,leftPanelWidths,child) {
+                              return ValueListenableBuilder<bool>(
+                                valueListenable: _selectionMax,
+                                builder: (context, selectionMax, child) {
+                                  return Row(
+                                    key: leftPanelRowsKey,
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        color: Theme.of(context).colorScheme.background,
+                                        width: selectionMax ? 0 : leftPanelWidths,
+                                        child: NewDashboardLeftPanel(
+                                          onLeftPanelWidthChanged:(changesWidth){
+                                            leftPanelWidth.value = changesWidth;
+                                          },
+                                          onCreateTable: (isCreatedTable,node,tableType) {
+                                            showDialog(
+                                              barrierDismissible: false,
+                                              context: context,
+                                              builder: (BuildContext context) {
+                                                return CreateTablePopup(
+                                                  node: node,
+                                                  tableType: tableType,
+                                                  onTap: (value) {
+                                                    if(value=="created"){
+                                                      activeIndex.value = TabIndexData(0,"");
+                                                      tabController!.animateTo(activeIndex.value.index);
+                                                    }
+                                                  },
+                                                );
+                                              },
+                                            );
+                                          },
+                                          onTableMenuItemTapped: (value) {
+                                            if(value!=null && value.isNotEmpty && value=="Edit"){
+                                              activeIndex.value = TabIndexData(1,"Edit");
+                                              tabController!.animateTo(1);
+                                            }
+                                          },
+                                          onTableColumnMenuItemTapped:(value){
+                                            if(value!=null && value.isNotEmpty && value=="Edit"){
+                                              activeIndex.value = TabIndexData(1,"Edit");
+                                              tabController!.animateTo(1);
+                                            }
+                                          },
+                                          onTileTapped: (isBottomPanel) {
+                                            _isBottomPanel.value = isBottomPanel;
+                                          },
+                                          searchController: _searchController,
+                
+                                        ),
+                                      ),
+                                      SizedBox(
+                                        // Use SizedBox instead of Expanded
+                                          width: selectionMax
+                                              ? MediaQuery.sizeOf(context).width
+                                              : (MediaQuery.sizeOf(context).width -
+                                              leftPanelWidths)
+                                              .clamp(0, double.infinity),
+                                          child: ValueListenableBuilder<String>(
+                                            valueListenable: selectionLeftTileName,
+                                            builder: (context, _selectionLeftTileName, child) {
+                                              return _bodyWidget(selectionMax,leftPanelWidths);
                                             },
-                                          );
-                                        },
-                                      );
-                                    },
-                                    onTableMenuItemTapped: (value) {
-                                      if(value!=null && value.isNotEmpty && value=="Edit"){
-                                        activeIndex.value = TabIndexData(1,"Edit");
-                                        tabController!.animateTo(1);
-                                      }
-                                    },
-                                    onTableColumnMenuItemTapped:(value){
-                                      if(value!=null && value.isNotEmpty && value=="Edit"){
-                                        activeIndex.value = TabIndexData(1,"Edit");
-                                        tabController!.animateTo(1);
-                                      }
-                                    },
-                                    onTileTapped: (isBottomPanel) {
-                                      _isBottomPanel.value = isBottomPanel;
-                                    },
-                                    searchController: _searchController,
-
-                                  ),
-                                ),
-                                SizedBox(
-                                  // Use SizedBox instead of Expanded
-                                    width: selectionMax
-                                        ? MediaQuery.sizeOf(context).width
-                                        : (MediaQuery.sizeOf(context).width -
-                                        leftPanelWidths)
-                                        .clamp(0, double.infinity),
-                                    child: ValueListenableBuilder<String>(
-                                      valueListenable: selectionLeftTileName,
-                                      builder: (context, _selectionLeftTileName, child) {
-                                        return _bodyWidget(selectionMax,leftPanelWidths);
-                                      },
-                                    )),
-                              ],
-                            );
-                          },
-                        );
-                      }
-                    )
-                  ],
+                                          )),
+                                    ],
+                                  );
+                                },
+                              );
+                            }
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
               ),
-            ),
+              NewDashboardBottombar()
+            ],
           )),
     );
   }

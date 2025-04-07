@@ -681,6 +681,7 @@ class QueryColorConstants {
 }*/
 
 class QueryConstants {
+  static ValueNotifier<String> queryValidationMessage = ValueNotifier<String>("Query is valid!");
   static TextEditingController queryController = HighlightTextController(
       highlightWordsAndChars: QueryConstants.highlightCharacters
   );

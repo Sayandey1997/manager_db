@@ -16,6 +16,7 @@ import 'package:sql_manager/r_widget/r_container_button.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
+import 'package:sqlparser/sqlparser.dart' as sql;
 
 class NewDashboardCommonBrowse extends StatefulWidget implements PreferredSizeWidget {
 
@@ -160,7 +161,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       maxLines: 1,
                                       readOnly:true,
                                       style: TextStyle(
-                                        fontSize: 13,
+                                        fontSize: 14,
                                         color: Theme.of(context).colorScheme.onPrimary,
                                         height: 2,
                                         fontWeight: FontWeight.w600
@@ -228,24 +229,63 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             Expanded(
                                                               child: Padding(
                                                                 padding: const EdgeInsets.only(right: 18.0, top: 0, bottom: 0),
-                                                                child: TextField(
-                                                                  controller: QueryConstants.queryController,
-                                                                  maxLines: null,  // Allow unlimited lines
-                                                                  style: TextStyle(
-                                                                      fontSize: 14,
-                                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                                      height: 2,
-                                                                      fontWeight: FontWeight.w600
-                                                                  ),
-                                                                  decoration: InputDecoration(
-                                                                    border: InputBorder.none,
-                                                                    contentPadding: EdgeInsets.only(left: 11.0, right: 11.0, top:11, bottom: 11),
-                                                                    constraints: BoxConstraints(
-                                                                        minHeight: querySectionHeights
-                                                                    ),
+                                                                child: BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
+                                                                  int index=-1;
+                                                                  if(state.tableModelClassList.isNotEmpty){
+                                                                    if(state.selectedSchemaTableModel!=null){
+                                                                      index = state.tableModelClassList.indexWhere((element) => element.tableId == state.selectedSchemaTableModel!.tableId);
+                                                                    }
+                                                                  }
+                                                                  return  state.tableModelClassList.isEmpty || state.tableModelClassList==null || index==-1 ? SizedBox() :
+                                                                  BlocBuilder<HomeBloc, HomeState>(
+                                                                      buildWhen: (previous, current) =>
+                                                                      previous.sqlColumnSelectionNode != current.sqlColumnSelectionNode,
+                                                                      builder: (context, sqlColumnSelectionState) {
+                                                                        return Column(
+                                                                          mainAxisAlignment: MainAxisAlignment.start,
+                                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                                          children: [
+                                                                            TextField(
+                                                                              controller: QueryConstants.queryController,
+                                                                              maxLines: null,  // Allow unlimited lines
+                                                                              style: TextStyle(
+                                                                                  fontSize: 14,
+                                                                                  color: Theme.of(context).colorScheme.onPrimary,
+                                                                                  height: 2,
+                                                                                  fontWeight: FontWeight.w600
+                                                                              ),
+                                                                              decoration: InputDecoration(
+                                                                                border: InputBorder.none,
+                                                                                contentPadding: EdgeInsets.only(left: 11.0, right: 11.0, top:11, bottom: 11),
+                                                                                constraints: BoxConstraints(
+                                                                                    minHeight: querySectionHeights
+                                                                                ),
 
-                                                                  ),
-                                                                  cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                                                              ),
+                                                                              onChanged: (value) {
+                                                                                _validateQuery(value);
+                                                                              },
+                                                                              cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                                                            ),
+                                                                            ValueListenableBuilder<String>(
+                                                                                valueListenable: QueryConstants.queryValidationMessage,
+                                                                                builder: (context, value, child) {
+                                                                                  return Container(
+                                                                                    padding: const EdgeInsets.only(right: 12.0, top: 5, bottom: 5),
+                                                                                    child: value=="Query is valid!"?Container():
+                                                                                    Text(
+                                                                                      value,
+                                                                                      style: TextStyle(color: value=="Query is valid!" ? QueryColorConstants.color29BB81 : Theme.of(context).colorScheme.error,
+                                                                                          fontSize: 14, height: 2),
+                                                                                    ),
+                                                                                  );
+                                                                                }
+                                                                            )
+                                                                          ],
+                                                                        );
+                                                                      }
+                                                                    );
+                                                                  }
                                                                 )
                                                               ),
                                                             ),
@@ -313,6 +353,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Select *";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -331,6 +372,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Select";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -349,6 +391,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Insert";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -367,6 +410,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Update";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -386,6 +430,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Delete";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -405,6 +450,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+" Where";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -423,6 +469,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+" From";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -441,6 +488,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     onPressed: () {
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+" ${state.tableModelClassList[index ?? 0].tableName}";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -464,6 +512,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   GestureDetector(
                                                                     onTap:(){
                                                                       QueryConstants.queryController.text="";
+                                                                      _validateQuery(QueryConstants.queryController.text);
                                                                     },
                                                                     child: Container(
                                                                       height:30,
@@ -1495,7 +1544,105 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
     );
   }
 
+  void _validateQuery(String query) {
+    final engine = sql.SqlEngine();
 
+    // Get state from Bloc
+    final state = BlocProvider.of<HomeBloc>(context).state;
+
+    int index = -1;
+    if (state.tableModelClassList.isNotEmpty && state.selectedSchemaTableModel != null) {
+      index = state.tableModelClassList.indexWhere(
+            (element) => element.tableId == state.selectedSchemaTableModel!.tableId,
+      );
+    }
+
+    if (index == -1) {
+      QueryConstants.queryValidationMessage.value = 'Table not found.';
+      return;
+    }
+
+    final tableModel = state.tableModelClassList[index];
+    print('- ${tableModel.tableName}');
+    final columns = tableModel.columnModelClass.map((col) {
+      final columnType = _mapToBasicType(col.columnType);
+      final columnName= col.columnName;
+      print('- ${columnName}');
+      return sql.TableColumn(
+        columnName,
+        sql.ResolvedType(type: columnType),
+      );
+    }).toList();
+
+    final table = sql.Table(
+      name: tableModel.tableName,
+      resolvedColumns: columns,
+    );
+
+    engine.registerTable(table);
+    final result = engine.analyze(query);
+    if (result.errors.isEmpty) {
+      QueryConstants.queryValidationMessage.value = "Query is valid!";
+    } else {
+      QueryConstants.queryValidationMessage.value = "Invalid SQL:\n" +
+          result.errors.map((e) => e.message).join("\n");
+    }
+  }
+  sql.BasicType _mapToBasicType(String type) {
+    switch (type.toUpperCase()) {
+      case 'INT':
+      case 'TINYINT':
+      case 'SMALLINT':
+      case 'MEDIUMINT':
+      case 'BIGINT':
+      case 'YEAR':
+      case 'BOOLEAN':
+      case 'BIT':
+      case 'SERIAL':
+        return sql.BasicType.int;
+
+      case 'DECIMAL':
+      case 'FLOAT':
+      case 'DOUBLE':
+      case 'REAL':
+        return sql.BasicType.real;
+
+      case 'VARCHAR':
+      case 'CHAR':
+      case 'TEXT':
+      case 'TINYTEXT':
+      case 'MEDIUMTEXT':
+      case 'LONGTEXT':
+      case 'ENUM':
+      case 'SET':
+      case 'JSON':
+      case 'DATE':
+      case 'DATETIME':
+      case 'TIMESTAMP':
+      case 'TIME':
+        return sql.BasicType.text;
+
+    // Unsupported binary/geospatial types – fallback as text or ignore
+      case 'BINARY':
+      case 'VARBINARY':
+      case 'TINYBLOB':
+      case 'BLOB':
+      case 'MEDIUMBLOB':
+      case 'LONGBLOB':
+      case 'GEOMETRY':
+      case 'POINT':
+      case 'LINESTRING':
+      case 'POLYGON':
+      case 'MULTIPOINT':
+      case 'MULTILINESTRING':
+      case 'MULTIPOLYGON':
+      case 'GEOMETRYCOLLECTION':
+        return sql.BasicType.text; // or throw UnsupportedError if needed
+
+      default:
+        return sql.BasicType.text; // fallback
+    }
+  }
 }
 
 
