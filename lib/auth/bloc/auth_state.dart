@@ -1,17 +1,30 @@
+import 'package:equatable/equatable.dart';
 import 'package:sql_manager/auth/model/login_model.dart';
 
-abstract class LoginState {}
+class LoginState extends Equatable {
+  const LoginState({
+    this.loginModel,
+    this.workSpaceItems
+  });
 
-class LoginInitialState extends LoginState {}
+  final LoginModel? loginModel;
+  final List<Workspace>? workSpaceItems;
 
-class LoginLoadedState extends LoginState {
-  final LoginModel loginDataModel;
+  LoginState copyWith(
+      {
+        LoginModel? loginModel,
+        List<Workspace>? workSpaceItems
 
-  LoginLoadedState({required this.loginDataModel});
-}
+      }
+      ) =>
+      LoginState(
+        loginModel: loginModel ?? this.loginModel,
+        workSpaceItems: workSpaceItems ?? this.workSpaceItems
+      );
 
-class LoginFailureState extends LoginState {
-  final String? message;
-
-  LoginFailureState(this.message);
+  @override
+  List<Object?> get props => [
+    loginModel,
+    workSpaceItems
+  ];
 }

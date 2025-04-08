@@ -82,51 +82,71 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
       child: Scaffold(
         backgroundColor: ColorConstants.transparent,
         appBar: DiagramDashboardAppbarPanel(),
-        body: RContainer(
-          //bgColor: AppThemes.getCardColor(),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ValueListenableBuilder<String>(
-                valueListenable: leftItemName,
-                builder: (context, leftItemsName, child) {
-                  return  RContainer(
-                    bgColor: Theme.of(context).backgroundColor,
-                    width: 260,
-                    decoration: BoxDecoration(
-                      border: Border(
-                        right: BorderSide(
-                          color: Theme.of(context).dividerColor,
-                          width: 1,
-                        ),
-                      ),
-                    ),
-                    child: DiagramDashboardLeftPanel(
-                        onLogoutTapped: () async {},
-                        onTapped: (index,sectionName, itemName) {
-                          debugPrint('##### $itemName');
-                          leftItemClickIndex.value = index;
-                          leftItemSection.value = sectionName;
-                          leftItemName.value = itemName;
+        body: BlocConsumer<ConnectivityBloc, ConnectivityState>(
+          listener: (context, state) {
+            if (state is ConnectivityLoadSuccess) {
+              if (state.isConnected == false) {
+                showToastMessage(context, false, "No Network Connection");
+              }
+            }
+          },
+          builder: (context, state) {
+            if (state is ConnectivityLoadSuccess) {
+              // isNetworkConnected = state.isConnected;
+              if (state.isConnected == true) {
+                return RContainer(
+                  //bgColor: AppThemes.getCardColor(),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ValueListenableBuilder<String>(
+                        valueListenable: leftItemName,
+                        builder: (context, leftItemsName, child) {
+                          return  RContainer(
+                            bgColor: Theme.of(context).backgroundColor,
+                            width: 260,
+                            decoration: BoxDecoration(
+                              border: Border(
+                                right: BorderSide(
+                                  color: Theme.of(context).dividerColor,
+                                  width: 1,
+                                ),
+                              ),
+                            ),
+                            child: DiagramDashboardLeftPanel(
+                                onLogoutTapped: () async {},
+                                onTapped: (index,sectionName, itemName) {
+                                  debugPrint('##### $itemName');
+                                  leftItemClickIndex.value = index;
+                                  leftItemSection.value = sectionName;
+                                  leftItemName.value = itemName;
+                                },
+                                leftItemsName:leftItemName.value
+                            ),
+                          );
                         },
-                        leftItemsName:leftItemName.value
-                    ),
-                  );
-                },
-              ),
+                      ),
 
-              ValueListenableBuilder<String>(
-                valueListenable: leftItemName,
-                builder: (context, leftItemsName, child) {
-                  return _bodyWidget(leftItemsName, onNewProjectTap);
+                      ValueListenableBuilder<String>(
+                        valueListenable: leftItemName,
+                        builder: (context, leftItemsName, child) {
+                          return _bodyWidget(leftItemsName, onNewProjectTap);
 
-                },
-              ),
+                        },
+                      ),
 
 
-            ],
-          ),
-        ),
+                    ],
+                  ),
+                );
+              } else {
+                return const SizedBox();
+              }
+            } else {
+              return const SizedBox();
+            }
+          },
+        )
       ),
     );
   }

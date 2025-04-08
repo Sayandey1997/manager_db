@@ -679,7 +679,7 @@ class QueryConstants {
 
   static final Set<String> validKeywords = {
     'select', 'insert', 'update', 'delete', 'where', 'from', 'on', 'join',
-    'group by', 'order by', 'and','left join', 'or', 'between', 'like', 'not'
+    'group by', 'order by', 'and','left join', 'or', 'between', 'like', 'not', 'set'
   };
 
   static final Map<String, Color> highlightCharacters = {

@@ -351,6 +351,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
+                                                                      QueryConstants.queryController.text="";
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Select *";
                                                                     },
@@ -369,6 +370,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
+                                                                      QueryConstants.queryController.text="";
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Select";
                                                                     },
@@ -387,6 +389,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
+                                                                      QueryConstants.queryController.text="";
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Insert";
                                                                     },
@@ -405,6 +408,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
+                                                                      QueryConstants.queryController.text="";
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Update";
                                                                     },
@@ -424,6 +428,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
+                                                                      QueryConstants.queryController.text="";
                                                                       var text=QueryConstants.queryController.text;
                                                                       QueryConstants.queryController.text=text+"Delete";
                                                                     },
@@ -443,8 +448,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
-                                                                      var text=QueryConstants.queryController.text;
-                                                                      QueryConstants.queryController.text=text+" Where";
+                                                                      _insertText(" Where");
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -461,8 +465,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
-                                                                      var text=QueryConstants.queryController.text;
-                                                                      QueryConstants.queryController.text=text+" From";
+                                                                      _insertText(" From");
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -479,8 +482,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       color: Theme.of(context).colorScheme.onPrimary,
                                                                     ),
                                                                     onPressed: () {
-                                                                      var text=QueryConstants.queryController.text;
-                                                                      QueryConstants.queryController.text=text+" ${state.tableModelClassList[index ?? 0].tableName}";
+                                                                      _insertText(" ${state.tableModelClassList[index ?? 0].tableName}");
                                                                     },
                                                                   ),
                                                                   SizedBox(width: 5,),
@@ -1285,9 +1287,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
       padding: EdgeInsets.only(left:3.0, right:3.0,top: 3.0, bottom: i ==state.tableModelClassList[index??0].columnModelClass.length-1? 3.0 : 2.0),
       child: GestureDetector(
         onTap: (){
-          var text=QueryConstants.queryController.text;
-          QueryConstants.queryController.text=text+" ${state.tableModelClassList[index??0].columnModelClass[i].columnName}";
-
+          _insertText(" ${state.tableModelClassList[index??0].columnModelClass[i].columnName}");
           for(int i=0; i<state.tableModelClassList[index??0].columnModelClass.length; i++){
             context.read<HomeBloc>().add(SqlColumnSelectionEvent(int.parse(state.tableModelClassList[index??0].columnModelClass[i].columnId), false));
           }
@@ -1536,7 +1536,24 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
       ),
     );
   }
+  void _insertText(String textToInsert) {
+    final text = QueryConstants.queryController.text;
+    final selection = QueryConstants.queryController.selection;
 
+    // If there's no valid cursor position, append to the end
+    final isValidSelection = selection.start >= 0 && selection.end >= 0;
+
+    final start = isValidSelection ? selection.start : text.length;
+    final end = isValidSelection ? selection.end : text.length;
+
+    final newText = text.replaceRange(start, end, textToInsert);
+    final newSelectionIndex = start + textToInsert.length;
+
+    QueryConstants.queryController.value = TextEditingValue(
+      text: newText,
+      selection: TextSelection.collapsed(offset: newSelectionIndex),
+    );
+  }
   void _validateQuery(String query) {
     final engine = sql.SqlEngine();
 

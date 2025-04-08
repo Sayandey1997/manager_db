@@ -16,6 +16,7 @@ import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/bloc/event.dart';
 import 'package:sql_manager/modules/home/theme/bloc/state.dart';
 import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
+import 'package:sql_manager/modules/network_connectivity/connectivity_event.dart';
 import 'package:sql_manager/modules/project_dashboard/diagram_dashboard.dart';
 import 'package:sql_manager/providers_all/common_functionality_providers.dart';
 import 'package:sql_manager/util/shared_prefernces_storedata.dart';
@@ -85,7 +86,8 @@ class MyApp extends HookConsumerWidget {
           create: (context) => HomeBloc(),
         ),
         BlocProvider(
-          create: (context) => ConnectivityBloc(),
+          create: (context) =>
+          ConnectivityBloc()..add(ConnectivityStarted()),
         ),
         BlocProvider(
           create: (context) => ThemeBloc()..add(GetThemeEvent()),
