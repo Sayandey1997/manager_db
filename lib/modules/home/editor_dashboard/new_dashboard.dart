@@ -9,6 +9,7 @@ import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
 import 'package:sql_manager/modules/home/common_screen/create_table_popup.dart';
 import 'package:sql_manager/modules/home/common_screen/schema_screen.dart';
+import 'package:sql_manager/modules/home/editor_dashboard/create_table_common_view.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_appbar.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_bottombar.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard_common_data_view.dart';
@@ -103,11 +104,42 @@ class _NewDashboardState extends State<NewDashboard>
             return Row(
               children: [
                 RSVGIcon(
+                    imageName: "table",
+                    imagePath: "svg",
+                    height: 14.0,
+                    width: 14.0,
+                    color: activeIndex.index ==1
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Table',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex.index ==1
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<TabIndexData>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
                     imageName: "structure",
                     imagePath: "svg",
                     height: 13.0,
                     width: 13.0,
-                    color: activeIndex.index ==1
+                    color: activeIndex.index ==2
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -116,7 +148,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'Structure',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==1
+                      color: activeIndex.index ==2
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -138,7 +170,7 @@ class _NewDashboardState extends State<NewDashboard>
                     imagePath: "svg",
                     height: 13.0,
                     width: 13.0,
-                    color: activeIndex.index ==2
+                    color: activeIndex.index ==3
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -147,7 +179,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'SQL',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==2
+                      color: activeIndex.index ==3
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -281,13 +313,14 @@ class _NewDashboardState extends State<NewDashboard>
           },
         ),
       ),
+
     ];
   }
 
   void _handleTabSelection(TabController? tabController) {
     print("activeIndex.value.label::${activeIndex.value.label}");
-    if(tabController!.index==1 && activeIndex.value.label=="Edit"){
-      activeIndex.value = TabIndexData(1, "Edit");
+    if(tabController!.index==2 && activeIndex.value.label=="Edit"){
+      activeIndex.value = TabIndexData(2, "Edit");
     }
     else{
       activeIndex.value = TabIndexData(tabController.index,"");
@@ -365,14 +398,14 @@ class _NewDashboardState extends State<NewDashboard>
                                           },
                                           onTableMenuItemTapped: (value) {
                                             if(value!=null && value.isNotEmpty && value=="Edit"){
-                                              activeIndex.value = TabIndexData(1,"Edit");
-                                              tabController!.animateTo(1);
+                                              activeIndex.value = TabIndexData(2,"Edit");
+                                              tabController!.animateTo(2);
                                             }
                                           },
                                           onTableColumnMenuItemTapped:(value){
                                             if(value!=null && value.isNotEmpty && value=="Edit"){
-                                              activeIndex.value = TabIndexData(1,"Edit");
-                                              tabController!.animateTo(1);
+                                              activeIndex.value = TabIndexData(2,"Edit");
+                                              tabController!.animateTo(2);
                                             }
                                           },
                                           onTileTapped: (isBottomPanel) {
@@ -511,9 +544,10 @@ class _NewDashboardState extends State<NewDashboard>
                                               valueListenable: activeIndex,
                                               builder: (context, activeIndex, child) {
                                                 return activeIndex.index == 0?Expanded(child: NewDashboardCommonBrowse()):
-                                                  activeIndex.index == 1 && activeIndex.label=="Edit"?Expanded(child: NewDashboardCommonTableView()):
-                                                  activeIndex.index == 1?Expanded(child: NewDashboardStructureView()):
-                                                  activeIndex.index == 2?Expanded(child: NewdashboardCommonQuerySection()):
+                                                  activeIndex.index == 1?Expanded(child: CreateTableCommonView()):
+                                                  activeIndex.index == 2 && activeIndex.label=="Edit"?Expanded(child: NewDashboardCommonTableView()):
+                                                  activeIndex.index == 2?Expanded(child: NewDashboardStructureView()):
+                                                  activeIndex.index == 3?Expanded(child: NewdashboardCommonQuerySection()):
                                                   RContainer(
                                                     decoration: BoxDecoration(
                                                       color: Theme.of(context).backgroundColor,

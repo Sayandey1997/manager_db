@@ -676,11 +676,37 @@ class QueryConstants {
   static TextEditingController queryController = HighlightTextController(
       highlightWordsAndChars: QueryConstants.highlightCharacters
   );
+  static final Set<String> clauses ={
+    'select', 'insert', 'update', 'delete', 'from', 'where', 'group by', 'order by',
+    'having', 'limit', 'offset', 'values', 'set', 'into'
+  };
+  static final Set<String> joins ={
+    'join', 'inner join', 'left join', 'right join', 'full outer join', 'cross join',
+    'left outer join', 'right outer join'
+  };
+  static final Set<String> logicalOperators ={
+    'and', 'or', 'not', 'in', 'between', 'like', 'is', 'is null', 'is not null'
+  };
+  static final Set<String> aggregateFunctions ={
+    'count', 'sum', 'avg', 'min', 'max'
+  };
+  static final Set<String> controlFlow ={
+    'case', 'when', 'then', 'else', 'end'
+  };
+  static final Set<String> otherKeywords ={
+    'distinct', 'as', 'asc', 'desc', 'null', 'true', 'false', 'exists', 'all', 'any', 'union', 'intersect', 'except'
+  };
+
 
   static final Set<String> validKeywords = {
-    'select', 'insert', 'update', 'delete', 'where', 'from', 'on', 'join',
-    'group by', 'order by', 'and','left join', 'or', 'between', 'like', 'not', 'set'
+    ...clauses,
+    ...joins,
+    ...logicalOperators,
+    ...aggregateFunctions,
+    ...controlFlow,
+    ...otherKeywords,
   };
+
 
   static final Map<String, Color> highlightCharacters = {
     for (var word in validKeywords)
