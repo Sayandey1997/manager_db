@@ -1,0 +1,173 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
+import 'package:sql_manager/auth/bloc/auth_bloc.dart';
+import 'package:sql_manager/auth/bloc/auth_event.dart';
+import 'package:sql_manager/auth/bloc/auth_state.dart';
+import 'package:sql_manager/auth/login.dart';
+import 'package:sql_manager/auth/ui/auth_common.dart';
+import 'package:sql_manager/auth/ui/otp_dialog.dart';
+import 'package:sql_manager/common_all/commonwidget/common_function.dart';
+import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
+import 'package:sql_manager/modules/network_connectivity/connectivity_state.dart';
+
+
+class OTPPage extends StatefulWidget {
+  final bool isSignup;
+   const OTPPage({
+    super.key,this.isSignup=true,
+  });
+  @override
+  State<OTPPage> createState() => _OTPPageState();
+}
+
+class _OTPPageState extends State<OTPPage> {
+  bool? isNetworkConnected;
+  String? otp;
+
+  String? email;
+  String? token;
+  int? otpLen;
+  int? userId;
+  @override
+  void initState() {
+    if(widget.isSignup){
+      if(context.read<SignupBloc>().state is SignupLoadedState){
+        final signupData = (context.read<SignupBloc>().state as SignupLoadedState).signupModel;
+        email = signupData.data?.userDetails?.userEmail;
+        token = signupData.data?.token;
+        userId = signupData.data?.userDetails?.userId;
+        otpLen = signupData.otpLen;
+      }else{
+        CustomNavigationHelper.router.go(CustomNavigationHelper.signupPath,extra:true);
+      }
+    }else{
+      if(context.read<ForgetPasswordBloc>().state is ForgetPasswordLoadedState){
+        final forgetPassword = (context.read<ForgetPasswordBloc>().state as ForgetPasswordLoadedState).forgetPasswordModel;
+        email = forgetPassword.data?.userDetails?.userEmail;
+        token = forgetPassword.data?.token;
+        userId = forgetPassword.data?.userDetails?.userId;
+        otpLen = forgetPassword.otpLen;
+      }
+    }
+    super.initState();
+  }
+  @override
+  void dispose() {
+    EasyLoading.dismiss();
+    super.dispose();
+  }
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocConsumer<ConnectivityBloc, ConnectivityState>(
+        listener: (context, state) {
+          if (state is ConnectivityLoadSuccess) {
+            if (state.isConnected == false) {
+              showToastMessage(context, false, "No Network Connection");
+            }
+          }
+        },
+        builder: (context, state) {
+          if (state is ConnectivityLoadSuccess) {
+            isNetworkConnected = state.isConnected;
+            if (state.isConnected == true) {
+              return MultiBlocListener(
+                listeners: [
+                  BlocListener<OTPVerifyBloc, OTPVerifyState>(
+                    listener: (context, state) {
+                      if (state is OTPVerifyInitialState) {
+                        EasyLoading.show();
+                      }
+                      if (state is OTPVerifyLoadedState) {
+                        EasyLoading.dismiss();
+                        CustomNavigationHelper.router.go(CustomNavigationHelper.changePasswordPath, extra:widget.isSignup);
+                      }
+                      if (state is OTPVerifyFailureState) {
+                         EasyLoading.dismiss();
+                      }
+                    },
+                  ),
+                ],
+                child:AuthBgUI(
+                  child: SizedBox(
+                    width:otpLen == 4 ? 460 : 590,
+                    child: OTPDialogWidget(
+                      otpValues:otp,
+                      backgroundColor: Theme.of(context).cardColor,
+                      borderColor: ColorConstants.dialogBackgroundColor,
+                      emailText: email,
+                      otpLength:otpLen??4,
+                      onVerifyCodeClick: (otp) {
+                        _onVerifyCode(context, otp);
+                        },
+                      onResendCodeClick: () {_onResendOTP(context);},
+                      onBackClick:widget.isSignup?(){
+                        isBack.value=true;
+                        CustomNavigationHelper.router.go(CustomNavigationHelper.signupPath,extra: false);
+                      }:null
+                    ),
+                  ),
+                )
+              );
+            } else {
+              return const SizedBox();
+            }
+          } else {
+            return const SizedBox();
+          }
+        },
+      ),
+    );
+  }
+
+  void _onVerifyCode(BuildContext context, String otp) {
+     if (isNetworkConnected??false) {
+      OTPVerifyBloc otpVerify = BlocProvider.of<OTPVerifyBloc>(context);
+      this.otp = otp;
+    otpVerify.add(
+      OnVerifyOTPRequestEvent(
+        params: {
+          "inputData": {
+            "userEmail": email,
+            "otp": otp,
+            "token": token,
+            "userId": userId
+          }
+        }
+        ,
+      ),
+    );
+    }else{
+      showToastMessage(context, false, "No Network Connection");
+    }
+  }
+
+  void _onResendOTP(BuildContext context) {
+    if (isNetworkConnected??false) {
+      if(widget.isSignup){
+          Map<String, dynamic>  params= {
+            "inputData": {
+              "userEmail":email
+            }
+          };
+          context.read<SignupBloc>().add(OnSignupEvent(params: params));
+      }else{
+        var forgotOTPBloc = BlocProvider.of<ForgetPasswordBloc>(context);
+        forgotOTPBloc.add(OnForgetPasswordEvent(
+            params:{
+              "inputData": {
+                "userEmail": email
+              }
+            }
+        ),
+        );
+      }
+    }else{
+      showToastMessage(context, false, "No Network Connection");
+    }
+  }
+
+}

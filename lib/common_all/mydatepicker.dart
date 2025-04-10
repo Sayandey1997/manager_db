@@ -1088,7 +1088,7 @@ class _CalendarRangePickerDialogState extends ConsumerState<_CalendarRangePicker
                         InkWell(
                           child: Container(
                             height: 100,width: 100,
-                            decoration: containerDecoration(radious: 0,bgColor: rangeType==1?rangeSelectedBgColor:rangeDeSelectedBgColor),
+                            decoration: containerDecoration(radius: 0,bgColor: rangeType==1?rangeSelectedBgColor:rangeDeSelectedBgColor),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -1110,7 +1110,7 @@ class _CalendarRangePickerDialogState extends ConsumerState<_CalendarRangePicker
                         InkWell(
                           child: Container(
                             height: 100,width: 100,
-                            decoration: containerDecoration(radious: 0,bgColor: rangeType==2?rangeSelectedBgColor:rangeDeSelectedBgColor),
+                            decoration: containerDecoration(radius: 0,bgColor: rangeType==2?rangeSelectedBgColor:rangeDeSelectedBgColor),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,
@@ -1132,7 +1132,7 @@ class _CalendarRangePickerDialogState extends ConsumerState<_CalendarRangePicker
                         InkWell(
                           child: Container(
                             height: 100,width: 100,
-                            decoration: containerDecoration(radious: 0,bgColor: rangeType==3?rangeSelectedBgColor:rangeDeSelectedBgColor),
+                            decoration: containerDecoration(radius: 0,bgColor: rangeType==3?rangeSelectedBgColor:rangeDeSelectedBgColor),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               mainAxisAlignment: MainAxisAlignment.center,

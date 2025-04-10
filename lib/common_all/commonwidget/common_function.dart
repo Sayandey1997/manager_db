@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:sql_manager/Common/helper/navigation_helper.dart';
+import 'package:sql_manager/modules/home/hive_db_provider.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
+import 'package:sql_manager/r_widget/r_common_dialog.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_row.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
@@ -30,6 +32,16 @@ bool checkEmpty(mixedVar) {
     }
   }
   return false;
+}
+formattedTime({required int timeInSecond}) {
+  int sec = timeInSecond % 60;
+  int min = (timeInSecond / 60).floor();
+  String minute = min.toString().length <= 1 ? "0$min" : "$min";
+  String second = sec.toString().length <= 1 ? "0$sec" : "$sec";
+  return "${minute}m : ${second}s";
+}
+bool isSvgImage(String? imageUrl){
+  return imageUrl!=null && (imageUrl.toString().toLowerCase().contains(".svg"));
 }
 Widget commonPrefixSuffixTextWidget(BuildContext context, String iconName, String imagePath, double width, String text, Function onTap, String suffixIconName, String suffixImagePath, String prefixIconColor,
     String suffixIconColor,String titleColor, String selectionTitle, double prefixIconHeight, double prefixIconWidth,
@@ -112,6 +124,78 @@ void showToastMessage(BuildContext context, bool isSuccess, String? message, {Co
     SnackBar(
       content: RText(text: message ?? "", color: textColor ?? Theme.of(context).colorScheme.onPrimary, style: textStyle ?? AppThemes.frontStyle14()),
       backgroundColor: color ?? (isSuccess ? Colors.green : Colors.red),
+    ),
+  );
+}
+
+String? checkStatus(String statusCode, String status, String message) {
+  // print("checkStatus ---> statusCode $statusCode status $status message $message");
+  String resultStatus;
+  if (statusCode == "200" && status == "success") {
+    resultStatus = "success";
+    // showToastMessage(ctx!, true, message);
+    return resultStatus;
+  } else if (statusCode == "401") {
+    resultStatus = "failure";
+    doLogout(ctx!, message, "2");
+    return resultStatus;
+  } else if (statusCode == "200" && status == "error") {
+    resultStatus = "failure";
+    showToastMessage(ctx!, false, message);
+    return resultStatus;
+  } else {
+    resultStatus = "failure";
+    showToastMessage(ctx!, false, "Something went wrong!");
+    return resultStatus;
+  }
+}
+void doLogout(BuildContext context, String headerText, String alertType) {
+  Future<void>.delayed(
+    const Duration(),
+        () => showDialog(
+      context: context,
+      barrierDismissible: alertType == "1",
+      builder: (ctx) {
+        // return RAlertDialog(
+        //   dialogHeight: 380,
+        //   dialogWidth: 380,
+        //   headerText: headerText,
+        //   alertType: alertType,
+        //   onTapFunction: () async {
+        //     Future.delayed(Duration.zero, () async {
+        //       await HiveDBService().hiveDeleteString('token');
+        //       await HiveDBService().clearAll();
+        //       if(Navigator.canPop(context)){
+        //         Navigator.pop(context);
+        //       }
+        //       CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
+        //     });
+        //   },
+        // );
+        return RCommonDialog(
+          showDismissButton: alertType == "1",
+          icon: 'power',
+          description: 'You will be logged out!',
+          title:alertType!="1"?headerText: 'Are you Sure?',
+          cancelButtonText: 'Cancel',
+          confirmButtonText: 'Confirm',
+          cancelOnTap: () {
+            if (Navigator.canPop(context)) {
+              Navigator.pop(context);
+            }
+          },
+          confirmOnTap: () async {
+            Future.delayed(Duration.zero, () async {
+              await HiveDBService().hiveDeleteString('token');
+              await HiveDBService().clearAll();
+              if(Navigator.canPop(context)){
+                Navigator.pop(context);
+              }
+              CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
+            });
+          },
+        );
+      },
     ),
   );
 }

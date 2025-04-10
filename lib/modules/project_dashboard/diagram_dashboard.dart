@@ -16,6 +16,8 @@ import 'package:sql_manager/modules/project_dashboard/diagram_dashboard_left_pan
 import 'package:sql_manager/modules/project_dashboard/main_boards/project_dashboard.dart';
 import 'package:sql_manager/r_widget/r_common_popup_text_field.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
+import 'package:sql_manager/workspace/bloc/work_space_bloc.dart';
+import 'package:sql_manager/workspace/bloc/work_space_event.dart';
 
 
 
@@ -29,7 +31,7 @@ class DiagramDashboard extends StatefulWidget {
   State<DiagramDashboard> createState() => _DiagramDashboardWidgetState();
 }
 
-class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerProviderStateMixin {
+class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerProviderStateMixin, WidgetsBindingObserver {
   var leftTabIndex = 0;
   var isLeftPanelShow = false;
   var isRightPanelShow = false;
@@ -62,8 +64,8 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
 
   @override
   void initState() {
-    var loginBloc = BlocProvider.of<LoginBloc>(context);
-    loginBloc.add(OnLoginEvent(
+    var workSpaceBloc = BlocProvider.of<WorkSpaceBloc>(context);
+    workSpaceBloc.add(OnWorkSpaceEvent(
       userDetails: {"email": "asd@yopmail.com", "password": "123456","isRemember":true},
       params: {
         "inputData": {
@@ -73,6 +75,20 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
       }
     ));
     super.initState();
+  }
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _profileOverlayEntry?.remove();
+    _removeOverlay();
+    super.dispose();
+  }
+
+  @override
+  Future<bool> didPopRoute() async {
+    // This can block system-level or browser back
+    print("Back button intercepted");
+    return true; // Return true to indicate "we handled it"
   }
 
   @override
@@ -114,7 +130,9 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
                               ),
                             ),
                             child: DiagramDashboardLeftPanel(
-                                onLogoutTapped: () async {},
+                                onLogoutTapped: () async {
+                                  doLogout(context, "Are you sure?", "1");
+                                },
                                 onTapped: (index,sectionName, itemName) {
                                   debugPrint('##### $itemName');
                                   leftItemClickIndex.value = index;
@@ -255,14 +273,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
       _profileOverlayEntry!.remove();
       _profileOverlayEntry = null;
     }
-  }
-
-  @override
-  void dispose() {
-    _profileOverlayEntry?.remove();
-    _removeOverlay();
-
-    super.dispose();
   }
 }
 

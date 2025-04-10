@@ -1644,32 +1644,29 @@ class Carbon {
 
 BoxDecoration containerDecoration({
   Color bgColor = Colors.white,
+  Color borderColor = Colors.grey,
   String imagePath = "",
   Gradient? gradient,
-  bool isBorder=true,
+  bool isBorder = true,
   bool hasOutline = false,
-  double radious=5,
-
+  double radius = 5,
+  List<BoxShadow>? boxShadow
 }) {
   return BoxDecoration(
+    boxShadow:boxShadow,
     color: bgColor,
-    gradient:gradient ,
-    borderRadius:isBorder? BorderRadius.all(Radius.circular(radious)):null,
-    /* boxShadow: [
-      BoxShadow(
-        color: Colors.grey.shade400,
-        blurRadius: 10.0, // soften the shadow
-        spreadRadius: -5.0, //extend the shadow
-        offset: Offset(
-          1.0, // Move to right 10  horizontally
-          1.0, // Move to bottom 10 Vertically
-        ),
-      ),
-    ], */
-    border: hasOutline? Border.all(
-      color: Colors.grey.shade300,
+    gradient: gradient,
+    borderRadius: isBorder
+        ? BorderRadius.all(
+      Radius.circular(radius),
+    )
+        : null,
+    border: hasOutline
+        ? Border.all(
+      color: borderColor,
       width: 0.5,
-    ) : null,
+    )
+        : null,
     image: imagePath != ""
         ? DecorationImage(
       fit: BoxFit.cover,

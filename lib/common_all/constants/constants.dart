@@ -1,12 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/highlight_text_controller.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
+import 'package:sql_manager/r_widget/q_otp/models/commondata.dart';
+import 'package:sql_manager/r_widget/q_otp/models/dialog_config.dart';
+import 'package:sql_manager/r_widget/q_otp/otp_Widget.dart';
 import 'package:sql_manager/r_widget/r_dropdown.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 
-
+enum Environment { dev, prod }
 
 class Constants {
+  static Environment environment = Environment.dev;
   static double dividerHeightSmall = 10.0;
   static double buttonHeightMobile = 40;
   static double editorLeftPanel = 283.0;
@@ -551,6 +558,7 @@ class ColorConstants {
   static const Color black32 = Color(0xFF37383B);
   static const Color black33 = Color(0xFF575757);
   static const Color black34 = Color(0xFF9D9D9D);
+  static const Color black35 = Color(0xFFA4A4A4);
 
 
   static const Color white = Color(0xFFFFFFFF);
@@ -754,6 +762,7 @@ class BoxShadowConstants {
 }
 
 /// for OTP Field
+/// for OTP Field
 class OTPFieldData {
   ///PinTheme
   static BorderRadius borderRadius = BorderRadius.circular(8);
@@ -763,22 +772,25 @@ class OTPFieldData {
   static double fieldMiddleSpace = 20;
   static EdgeInsets fieldOuterPadding = const EdgeInsets.symmetric(vertical: 25, horizontal: 30);
   static Color? cursorColor = ColorConstants.secondaryColor4;
-  static Color inactiveColor = ColorConstants.white2;
-  static Color inactiveOtpColor = ColorConstants.white2;
+  static Color inactiveColor = AppThemes.getDividerColor();
+  static Color inactiveOtpColor = AppThemes.getDividerColor();
   static Color activeColor = ColorConstants.secondaryColor4;
-  static Color selectedColor = ColorConstants.white2;
-  static Color disabledColor = ColorConstants.white2;
+  static Color selectedColor = AppThemes.getBackgroundColor();
+  static Color disabledColor = AppThemes.getDividerColor();
   static Color activeFillColor = const Color(0xFF2F2F2F);
   static Color selectedFillColor = const Color(0xFF2F2F2F);
   static Color inactiveFillColor = const Color(0xFF2F2F2F);
-  static Color textColor = ColorConstants.white2;
+  static Color textColor = AppThemes.getTextIconColor();
   static Color errorBorderColor = ColorConstants.alert;
   static Color errorTextColor = ColorConstants.alert;
-  static TextStyle errorTextStyle = TextStyleTypography.typoNormalStyle14;
+  static TextStyle errorTextStyle = AppThemes.frontStyle14();
+  static HapticFeedbackTypes hapticFeedbackTypes = HapticFeedbackTypes.light;
+  static PinCodeFieldShape shape = PinCodeFieldShape.box;
+  static AnimationType animationType = AnimationType.none;
   static AutovalidateMode autoValidateMode = AutovalidateMode.onUserInteraction;
-
+  static StreamController<ErrorAnimationType>? errorAnimationController;
   static bool autoUnFocus = true;
-
+  static DialogConfig? dialogConfig;
 
   ///PinTheme
   static bool animatedFocus = false;
@@ -1217,4 +1229,5 @@ class HiveConstants {
   static const String remPassword = 'remPassword';
   static String userId = 'userId';
   static String userName = 'username';
+  static const String tempEmail = 'tempEmail';
 }

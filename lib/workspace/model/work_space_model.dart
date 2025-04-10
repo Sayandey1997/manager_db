@@ -1,27 +1,23 @@
-// To parse this JSON data, do
-//
-//     final loginModel = loginModelFromJson(jsonString);
-
 import 'dart:convert';
 
-LoginModel loginModelFromJson(String str) => LoginModel.fromJson(json.decode(str));
+WorkSpaceModel workSpaceModelFromJson(String str) => WorkSpaceModel.fromJson(json.decode(str));
 
-String loginModelToJson(LoginModel data) => json.encode(data.toJson());
+String workSpaceModelToJson(WorkSpaceModel data) => json.encode(data.toJson());
 
-class LoginModel {
+class WorkSpaceModel {
   String? status;
   String? msg;
   String? token;
   Data? data;
 
-  LoginModel({
+  WorkSpaceModel({
     this.status,
     this.msg,
     this.token,
     this.data,
   });
 
-  factory LoginModel.fromJson(Map<String, dynamic> json) => LoginModel(
+  factory WorkSpaceModel.fromJson(Map<String, dynamic> json) => WorkSpaceModel(
     status: json["status"],
     msg: json["msg"],
     token: json["token"],

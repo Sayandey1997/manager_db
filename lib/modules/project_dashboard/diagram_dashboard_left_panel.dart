@@ -5,6 +5,7 @@ import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart'
 import 'package:sql_manager/common_all/commonwidget/scrollConfigBehvior.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/common_screen/create_project_popup.dart';
+import 'package:sql_manager/modules/home/hive_db_provider.dart';
 import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_popupmenubutton.dart';
@@ -26,6 +27,7 @@ class DiagramDashboardLeftPanel extends StatefulWidget {
 }
 
 class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
+  ValueNotifier<String> _profileName = ValueNotifier<String>("Profile name");
   ValueNotifier<String> _selectionTitle = ValueNotifier<String>("My Diagrams");
   List<Map<String, dynamic>> leftMenuList = [
     {
@@ -107,7 +109,12 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
 
   @override
   void initState() {
+    getPreference();
     super.initState();
+  }
+  getPreference() async {
+    String userName = (await HiveDBService().hiveGetString('userName')) ?? '';
+    _profileName.value=userName;
   }
 
   @override
@@ -261,12 +268,17 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                     ),
                   ),
                 ), // Widget displayed at the start
-                title: RText(
-                  text: "Profile name",
-                  style: AppThemes.frontStyle14().copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: Theme.of(context).colorScheme.onPrimary,
-                  ),
+                title: ValueListenableBuilder(
+                  valueListenable: _profileName,
+                  builder: (context,profileName,child) {
+                    return RText(
+                      text: profileName,
+                      style: AppThemes.frontStyle14().copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: Theme.of(context).colorScheme.onPrimary,
+                      ),
+                    );
+                  }
                 ), // Main title
                 subtitle: RText(
                   text: "Admin",
@@ -341,7 +353,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                     },
                         () {
                       if (widget.onLogoutTapped != null) {
-                        //widget.onLogoutTapped!();
+                        widget.onLogoutTapped!();
                       } else {
                         // Logout not tapped!
                       }

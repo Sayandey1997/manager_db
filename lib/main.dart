@@ -21,10 +21,12 @@ import 'package:sql_manager/modules/project_dashboard/diagram_dashboard.dart';
 import 'package:sql_manager/providers_all/common_functionality_providers.dart';
 import 'package:sql_manager/util/shared_prefernces_storedata.dart';
 import 'package:sql_manager/util/utility.dart';
+import 'package:sql_manager/workspace/bloc/work_space_bloc.dart';
 import 'dart:io' show Platform;
 import 'modules/home/editor_dashboard/new_dashboard.dart';
 
 //final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+String staticConfig = "";
 Future<void> main() async {
   await CustomNavigationHelper.initialize();
   WidgetsFlutterBinding.ensureInitialized();
@@ -93,7 +95,23 @@ class MyApp extends HookConsumerWidget {
           create: (context) => ThemeBloc()..add(GetThemeEvent()),
         ),
         BlocProvider(
+          create: (context) => WorkSpaceBloc(),
+        ),
+
+        BlocProvider(
+          create: (context) => SignupBloc(),
+        ),
+        BlocProvider(
+          create: (context) => OTPVerifyBloc(),
+        ),
+        BlocProvider(
           create: (context) => LoginBloc(),
+        ),
+        BlocProvider(
+          create: (context) => ForgetPasswordBloc(),
+        ),
+        BlocProvider(
+          create: (context) => ChangePasswordBloc(),
         ),
       ],
       child:  BlocBuilder<ThemeBloc,ThemeState>(

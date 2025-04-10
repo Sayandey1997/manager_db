@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sql_manager/auth/bloc/auth_bloc.dart';
-import 'package:sql_manager/auth/bloc/auth_event.dart';
-import 'package:sql_manager/auth/bloc/auth_state.dart';
-import 'package:sql_manager/auth/model/login_model.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/common_all/commonwidget/mouse_scroll_behaviour.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
@@ -14,12 +10,14 @@ import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
 import 'package:sql_manager/modules/network_connectivity/connectivity_state.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
-import 'package:sql_manager/r_widget/r_container_button.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
-
-import 'workspace/workspace_widgets/workspace_items.dart';
+import 'package:sql_manager/workspace/bloc/work_space_bloc.dart';
+import 'package:sql_manager/workspace/bloc/work_space_event.dart';
+import 'package:sql_manager/workspace/bloc/work_space_state.dart';
+import 'package:sql_manager/workspace/model/work_space_model.dart';
+import 'package:sql_manager/workspace/ui/workspace_widgets/workspace_items.dart';
 
 
 class DiagramDashboardAppbarPanel extends StatefulWidget implements PreferredSizeWidget {
@@ -43,14 +41,14 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
   List<String> items = ["Item 1"];
   var userName;
   String currentWorkspaceName = "D D";
-  LoginBloc? loginBloc;
+  WorkSpaceBloc? workSpaceBloc;
   ScrollController _scrollController= new ScrollController();
 
 
   @override
   void initState() {
     super.initState();
-    loginBloc = BlocProvider.of<LoginBloc>(context);
+    workSpaceBloc = BlocProvider.of<WorkSpaceBloc>(context);
 
   }
 
@@ -107,17 +105,17 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                                 )),
                             RText(text: "Database Manager", style: TextStyleTypography.typoBoldStyle16.copyWith(fontStyle: FontStyle.italic), color: Theme.of(context).colorScheme.onPrimary),
                             SizedBox(width: 60,),
-                            BlocBuilder<LoginBloc, LoginState>(
-                              builder: (context, loginState) {
-                                if (loginState.workSpaceItems != null &&
-                                    loginState.workSpaceItems!.isNotEmpty
+                            BlocBuilder<WorkSpaceBloc, WorkSpaceState>(
+                              builder: (context, workSpaceState) {
+                                if (workSpaceState.workSpaceItems != null &&
+                                    workSpaceState.workSpaceItems!.isNotEmpty
                                 ) {
                                   return MouseRegion(
                                     cursor: SystemMouseCursors.click,
                                     child: GestureDetector(
                                       onTap: () {
                                         // workspaceBloc?.add(FetchWorkspaceEvent());
-                                        workSpaceList(loginState.workSpaceItems);
+                                        workSpaceList(workSpaceState.workSpaceItems);
                                         // debugPrint('===========>>>>>>>${state.items.first.workspaceName ?? 'hello'}');
                                       },
                                       child: RContainer(
@@ -144,7 +142,7 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                                                       child: Align(
                                                           alignment: Alignment.center,
                                                           child: Text(
-                                                            nameHeading(loginState.workSpaceItems!.first.cmsWorkspaceName.toString()),
+                                                            nameHeading(workSpaceState.workSpaceItems!.first.cmsWorkspaceName.toString()),
                                                             style: TextStyle(
                                                               color: ColorConstants.white,
                                                               fontWeight: FontWeight.w600,
@@ -429,7 +427,7 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                     padding: const EdgeInsets.symmetric(
                         horizontal: 21, vertical: 21),
                     width: 310,
-                    height: hgt,
+                    height: workspace!.length * 74 + 108 > hgt ? hgt : workspace.length * 74 + 108,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(4),
                       color: AppThemes.getCardColor(),
@@ -469,7 +467,7 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                                       cursor: SystemMouseCursors.click,
                                       child: GestureDetector(
                                         onTap: () {
-                                          loginBloc?.add(
+                                          workSpaceBloc?.add(
                                               WorkspaceUpdatesEvent(index: index));
                                           Navigator.of(context).pop();
                                         },

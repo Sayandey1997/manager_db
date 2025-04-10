@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
+import 'package:sql_manager/r_widget/r_container.dart';
+import 'package:sql_manager/r_widget/r_svgicon.dart';
+import 'package:sql_manager/r_widget/r_text.dart';
+import 'package:sql_manager/util/utility.dart';
+
+
+class RCommonDialog extends StatelessWidget {
+  final bool showDismissButton;
+  final String icon;
+  final String title;
+  final String description;
+  final String cancelButtonText;
+  final String confirmButtonText;
+  final VoidCallback? cancelOnTap;
+  final VoidCallback? confirmOnTap;
+  final String imagePath;
+  const RCommonDialog({super.key, this.icon = 'warning_error',required this.title, this.description = "", this.cancelButtonText = "Cancel", this.confirmButtonText = "Confirm", this.cancelOnTap, this.confirmOnTap, this.imagePath = "svg",  this.showDismissButton=true});
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      alignment: Alignment.center,
+      child: RContainer(
+        height: 236,
+        width: 400,
+        padding: 24,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(4),
+          color: AppThemes.getCardColor(),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              height: 48,
+              width: 48,
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Color(0xFF444444)
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: ColorConstants.black0
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(6.0),
+                child: RSVGIcon(
+                  imageName: icon,
+                  imagePath: imagePath,
+                  color: Color(0xFF949494),
+                ),
+                ),
+              ),
+            ),
+            SizedBox(
+              height: 20,
+            ),
+            // Text('Are you Sure?'),
+            RText(
+              text: title,
+              style: TextStyleTypography.typoNormalStyle18,
+            color: AppThemes.getIconColor(),
+              fontWeight: FontWeight.w500,
+            ),
+            SizedBox(
+              height: 8,
+            ),
+            RText(
+              text: description,
+              style: AppThemes.frontStyle14(),
+            color: AppThemes.getTabTextColor(),
+            ),
+            SizedBox(
+              height: 24,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                if(showDismissButton)...[
+              CommonButton(
+                text: cancelButtonText,
+                onTap: cancelOnTap,
+                color: Theme.of(context).colorScheme.onSecondaryContainer,
+                textColor: Theme.of(context).colorScheme.onPrimary,//AppThemes.getCardColor(),
+              ),
+                  SizedBox(
+                    width: 12,
+                  ),
+                ],
+                CommonButton(text: confirmButtonText,color: ColorConstants.information0,textColor: ColorConstants.white, onTap: confirmOnTap,)
+              ]
+            )
+          ]
+        ),
+      ),
+    );
+  }
+}
+
+class CommonButton extends StatelessWidget {
+  final double height;
+  final double width;
+  final String text;
+  final Color color;
+  final Color textColor;
+  final VoidCallback? onTap;
+
+  const CommonButton({super.key, this.height = 40,  this.width = 170, required this.text, this.color = ColorConstants.white, this.textColor=ColorConstants.black11,this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        alignment: Alignment.center,
+        decoration: containerDecoration(
+          bgColor: color,
+        ),
+        height: height,
+        width: width,
+        child: RText(
+          text: text,
+          style: AppThemes.frontStyle14(),
+          color: textColor,
+          fontWeight: FontWeight.w500,
+        ),
+      ),
+    );
+  }
+}
+
