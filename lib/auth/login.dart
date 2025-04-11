@@ -1,27 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:sql_manager/Common/helper/navigation_helper.dart';
 import 'package:sql_manager/auth/bloc/auth_bloc.dart';
 import 'package:sql_manager/auth/bloc/auth_event.dart';
-import 'package:sql_manager/auth/bloc/auth_state.dart';
-import 'package:sql_manager/auth/model/login_data.dart';
 import 'package:sql_manager/auth/ui/auth_common.dart';
-import 'package:sql_manager/auth/ui/change_password_dialog.dart';
 import 'package:sql_manager/auth/ui/login_widget.dart';
-import 'package:sql_manager/auth/ui/verify_account_dialog.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/hive_db_provider.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
 import 'package:sql_manager/modules/network_connectivity/connectivity_state.dart';
 
 
 enum _CurrentState{
   loginSignUp,
-  createPassword,
-  verifyAccount,
+ /* createPassword,
+  verifyAccount,*/
 }
 ValueNotifier<bool> isBack  = ValueNotifier(false);
 ValueNotifier<String> signupEmailId  = ValueNotifier("");
@@ -32,7 +25,6 @@ class LoginPage extends StatefulWidget {
     this.isLogin = true,
     super.key,
   });
-
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -42,6 +34,11 @@ class _LoginPageState extends State<LoginPage> {
   final double width = 460;
   ValueNotifier<_CurrentState> currentState = ValueNotifier(_CurrentState.loginSignUp);
   String? capturedEmail;
+  @override
+  void initState() {
+    EasyLoading.dismiss();
+    super.initState();
+  }
   @override
   void dispose() {
     EasyLoading.dismiss();
@@ -61,47 +58,7 @@ class _LoginPageState extends State<LoginPage> {
         builder: (context, state) {
           if (state is ConnectivityLoadSuccess) {
             if (state.isConnected == true) {
-              return MultiBlocListener(
-                listeners: [
-                  BlocListener<SignupBloc, SignupState>(
-                    listener: (context, state) {
-                      if (state is SignupInitialState) {
-                        EasyLoading.show();
-                      }
-                      if (state is SignupLoadedState) {
-                        EasyLoading.dismiss();
-                        showToastMessage(context, true, state.signupModel.msg);
-                         HiveDBService().hiveSetString('token',state.signupModel.data?.token ?? "");
-                        HiveDBService().hiveSetString('userName',state.signupModel.data?.userDetails?.userName ?? "");
-                        CustomNavigationHelper.router.go(CustomNavigationHelper.otpPath,extra:true);
-                      }
-                      if (state is SignupFailureState) {
-                        EasyLoading.dismiss();
-                      }
-                    },
-                  ),
-
-                  BlocListener<LoginBloc, LoginState>(
-                    listener: (context, state) async {
-                      if (state is LoginInitialState) {
-                        EasyLoading.show();
-                      }
-                      if (state is LoginLoadedState) {
-                       LoginModel data=state.loginDataModel;
-                         EasyLoading.dismiss();
-                      await setLoginData(token:data.data?.token ,userId:data.data?.userDetails?.userId.toString());
-                       CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
-                        showToastMessage(context, true, "Logged in Successfully");
-                      }
-                      if (state is LoginFailureState) {
-                        EasyLoading.dismiss();
-                         showToastMessage(context, false, state.message);
-                      }
-                    },
-                  ),
-
-                ],
-                child: AuthBgUI(
+              return  AuthBgUI(
                   child:  SizedBox(
                       width: width,
                       child:  ValueListenableBuilder(
@@ -126,7 +83,8 @@ class _LoginPageState extends State<LoginPage> {
                                   },
                                 ),
                               );
-                            case _CurrentState.createPassword:
+
+                        /*    case _CurrentState.createPassword:
                             return AnimatedSize(
                                 duration: Duration(milliseconds: 500),
                                 child: ChangePasswordDialogWidget(
@@ -147,13 +105,12 @@ class _LoginPageState extends State<LoginPage> {
                               return VerifyAccountDialog(
                                 emailText: capturedEmail,
                                 backgroundColor: AppThemes.getCardColor(),
-                              );
+                              );*/
                           }
                         },
                       )
                   ),
-                ),
-              );
+                );
             }
           }
           return const SizedBox();
@@ -161,7 +118,6 @@ class _LoginPageState extends State<LoginPage> {
       ),
     );
   }
-
 }
 
 

@@ -26,18 +26,20 @@ class OTPPage extends StatefulWidget {
 class _OTPPageState extends State<OTPPage> {
   bool? isNetworkConnected;
   String? otp;
-
   String? email;
   String? token;
+  String? newToken;
   int? otpLen;
   int? userId;
   @override
   void initState() {
+    EasyLoading.dismiss();
     if(widget.isSignup){
       if(context.read<SignupBloc>().state is SignupLoadedState){
         final signupData = (context.read<SignupBloc>().state as SignupLoadedState).signupModel;
         email = signupData.data?.userDetails?.userEmail;
         token = signupData.data?.token;
+        newToken = signupData.data?.newToken;
         userId = signupData.data?.userDetails?.userId;
         otpLen = signupData.otpLen;
       }else{
@@ -48,6 +50,7 @@ class _OTPPageState extends State<OTPPage> {
         final forgetPassword = (context.read<ForgetPasswordBloc>().state as ForgetPasswordLoadedState).forgetPasswordModel;
         email = forgetPassword.data?.userDetails?.userEmail;
         token = forgetPassword.data?.token;
+        newToken = forgetPassword.data?.newToken;
         userId = forgetPassword.data?.userDetails?.userId;
         otpLen = forgetPassword.otpLen;
       }
@@ -83,7 +86,6 @@ class _OTPPageState extends State<OTPPage> {
                       }
                       if (state is OTPVerifyLoadedState) {
                         EasyLoading.dismiss();
-                        CustomNavigationHelper.router.go(CustomNavigationHelper.changePasswordPath, extra:widget.isSignup);
                       }
                       if (state is OTPVerifyFailureState) {
                          EasyLoading.dismiss();
@@ -129,11 +131,13 @@ class _OTPPageState extends State<OTPPage> {
       this.otp = otp;
     otpVerify.add(
       OnVerifyOTPRequestEvent(
+        isSignup: widget.isSignup,
         params: {
           "inputData": {
             "userEmail": email,
             "otp": otp,
             "token": token,
+            "new_token": newToken,
             "userId": userId
           }
         }

@@ -153,7 +153,21 @@ class _ForgetPasswordDialogWidgetState extends State<ForgetPasswordDialogWidget>
                               )
                             ],
                           ),
-
+                          // child: RContainer(
+                          //   height: 44,
+                          //   width: double.infinity,
+                          //   alignment: Alignment.center,
+                          //   decoration: BoxDecoration(
+                          //     color: ColorConstants.information0,
+                          //     borderRadius: BorderRadius.circular(4),
+                          //   ),
+                          //   child: RText(
+                          //     text: 'Send Code',
+                          //     textAlign: TextAlign.center,
+                          //     color: ColorConstants.white,
+                          //     style: AppThemes.frontStyle14(),
+                          //   ),
+                          // ),
                         ),
                       ),
                     ],

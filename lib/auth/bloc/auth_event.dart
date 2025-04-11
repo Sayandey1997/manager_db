@@ -18,9 +18,11 @@ abstract class VerifyOTPEvent {
 
 class OnVerifyOTPRequestEvent extends VerifyOTPEvent {
   final Map<String, dynamic> params;
+  final bool? isSignup;
 
   OnVerifyOTPRequestEvent({
     required this.params,
+    required this.isSignup,
   });
 }
 
@@ -41,9 +43,6 @@ class OnChangePasswordEvent extends ChangePasswordEvent {
 abstract class LoginEvent {
   LoginEvent();
 }
-
-class OnLoginInitialEvent extends LoginEvent {}
-
 class OnLoginEvent extends LoginEvent {
   final Map<String, dynamic> params;
   final Map<String, dynamic>? userDetails;
@@ -53,35 +52,10 @@ class OnLoginEvent extends LoginEvent {
     this.userDetails,
   });
 }
-
-
-
-
-
-
-/// registration event
-abstract class RegistrationEvent {
-  RegistrationEvent();
-}
-
-class OnRegistrationInitialEvent extends RegistrationEvent {}
-
-class OnRegistrationEvent extends RegistrationEvent {
-  final Map<String, dynamic> params;
-  final Map<String, dynamic>? userDetails;
-
-  OnRegistrationEvent({
-    required this.params,
-     this.userDetails,
-  });
-}
-
 /// forget password event
 abstract class ForgetPasswordEvent {
   ForgetPasswordEvent();
 }
-
-class OnForgetPasswordInitialEvent extends ForgetPasswordEvent {}
 
 class OnForgetPasswordEvent extends ForgetPasswordEvent {
   final Map<String, dynamic> params;
@@ -91,18 +65,18 @@ class OnForgetPasswordEvent extends ForgetPasswordEvent {
   });
 }
 
-/// request otp event
-abstract class RequestOTPEvent {
-  RequestOTPEvent();
+/// onboarding event
+abstract class OnboardingEvent {
+  OnboardingEvent();
 }
 
-class OnRequestOTPEventInitialEvent extends RequestOTPEvent {}
-
-class OnRequestOTPEvent extends RequestOTPEvent {
+class GetOnboardingEvent extends OnboardingEvent {
   final Map<String, dynamic> params;
 
-  OnRequestOTPEvent({
+  GetOnboardingEvent({
     required this.params,
   });
 }
+
+
 

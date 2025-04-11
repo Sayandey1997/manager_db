@@ -5,13 +5,18 @@ class Urls {
 }
 class ApiKeys {
   static const String workspaceLogin = 'api/redoqcms/user/check-login';
+
   static const String signup = 'api/redoq/user/signup';
   static const String verifyOTP = 'api/redoq/user/verify';
   static const String updateUserDetails = 'api/redoq/user/update';
   static const String login = 'api/redoq/user/login';
   static const String registration = 'api/redoqcms/user/register';
   static const String forgotPassword = 'api/redoq/user/forgotpassword';
+  static const String onboarding = 'api/redoqcms/user/onboarding';
+
+
 }
 class ApiHeaders {
   static Map<String, String> headers = {};
+  static Map<String, String> workSpaceHeaders = {};
 }

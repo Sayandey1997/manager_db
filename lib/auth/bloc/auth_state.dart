@@ -1,10 +1,12 @@
+
+
+
 import 'package:sql_manager/auth/model/change_password_data.dart';
 import 'package:sql_manager/auth/model/forget_password_data.dart';
 import 'package:sql_manager/auth/model/login_data.dart';
+import 'package:sql_manager/auth/model/onboarding_data.dart';
 import 'package:sql_manager/auth/model/otp_verify_data.dart';
-import 'package:sql_manager/auth/model/request_otp_data.dart';
 import 'package:sql_manager/auth/model/signup_data.dart';
-
 
 abstract class SignupState {}
 
@@ -69,38 +71,6 @@ class LoginFailureState extends LoginState {
   LoginFailureState(this.message);
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-abstract class RegistrationState {}
-
-class RegistrationInitialState extends RegistrationState {}
-
-class RegistrationLoadedState extends RegistrationState {
-  final RegistrationModel registrationModel;
-
-  RegistrationLoadedState({required this.registrationModel});
-}
-
-class RegistrationFailureState extends RegistrationState {
-  final String? message;
-
-  RegistrationFailureState(this.message);
-}
-
-
-
-
-
 abstract class ForgetPasswordState {}
 
 class ForgetPasswordInitialState extends ForgetPasswordState {}
@@ -117,20 +87,22 @@ class ForgetPasswordFailureState extends ForgetPasswordState {
   ForgetPasswordFailureState(this.message);
 }
 
-abstract class RequestOTPState {}
 
-class RequestOTPInitialState extends RequestOTPState {}
+abstract class OnBoardingState {}
 
-class RequestOTPLoadedState extends RequestOTPState {
-  final RequestOTPModel requestOTPModel;
+class OnboardingInitialState extends OnBoardingState {}
 
-  RequestOTPLoadedState({required this.requestOTPModel});
+class OnboardingLoadedState extends OnBoardingState {
+  final OnboardingDataModel onboardingModel;
+
+  OnboardingLoadedState({required this.onboardingModel});
 }
 
-class RequestOTPFailureState extends RequestOTPState {
+class OnboardingFailureState extends OnBoardingState {
   final String? message;
 
-  RequestOTPFailureState(this.message);
+  OnboardingFailureState(this.message);
 }
+
 
 

@@ -27,18 +27,20 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   double height = 534;
   double width = 460;
   bool? isNetworkConnected;
-
   String? email;
   String? token;
+  String? newToken;
   int? otpLen;
   int? userId;
   @override
   void initState() {
+    EasyLoading.dismiss();
     if(widget.isSignup){
       if(context.read<SignupBloc>().state is SignupLoadedState){
         final signupData = (context.read<SignupBloc>().state as SignupLoadedState).signupModel;
         email = signupData.data?.userDetails?.userEmail;
         token = signupData.data?.token;
+        newToken = signupData.data?.newToken;
         userId = signupData.data?.userDetails?.userId;
         otpLen = signupData.otpLen;
       }else{
@@ -49,6 +51,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
         final data = (context.read<ForgetPasswordBloc>().state as ForgetPasswordLoadedState).forgetPasswordModel;
         email = data.data?.userDetails?.userEmail;
         token = data.data?.token;
+        newToken = data.data?.newToken;
         userId = data.data?.userDetails?.userId;
         otpLen = data.otpLen;
       }else{
@@ -77,30 +80,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           if (state is ConnectivityLoadSuccess) {
             isNetworkConnected = state.isConnected;
             if (state.isConnected == true) {
-              return MultiBlocListener(
-                listeners: [
-                  BlocListener<ChangePasswordBloc, ChangePasswordState>(
-                    listener: (context, state) {
-                      if (state is ChangePasswordInitialState) {
-                        EasyLoading.show();
-                      }
-                      if (state is ChangePasswordLoadedState) {
-                          EasyLoading.dismiss();
-                          showToastMessage(context, true, state.changePasswordModel.msg);
-                         if(state.changePasswordModel.redirect.toString().toLowerCase()=="home"){
-                            setLoginData(token:state.changePasswordModel.data?.token ,userId:state.changePasswordModel.data?.userDetails?.userId.toString());
-                           CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
-                         }else{
-                           CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
-                         }
-                      }
-                      if (state is ChangePasswordFailureState) {
-                        EasyLoading.dismiss();
-                      }
-                    },
-                  )
-                ],
-                child: AuthBgUI(
+              return  AuthBgUI(
                     child:SizedBox(
                         width: width,
                         child:  ChangePasswordDialogWidget(
@@ -108,28 +88,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           backgroundColor: Theme.of(context).cardColor,
                           borderColor: ColorConstants.dialogBackgroundColor,
                           onSubmitPasswordClick: (password){
-                            if (isNetworkConnected??false) {
-                              var changePasswordBloc = BlocProvider.of<ChangePasswordBloc>(context);
-                              changePasswordBloc.add(
-                                OnChangePasswordEvent(
-                                  params: {
-                                    "inputData": {
-                                      "userId": userId,
-                                      "userEmail": email,
-                                      "userPassword": password,
-                                      "type": "password"
-                                    }
-                                  }
-                                  ,
-                                ),
-                              );
-                            } else {
-                              showToastMessage(context, false, "No Network Connection");
-                            }
+                            onSubmitPassword(context, password);
                           },
                         )
                     )
-                ),
               );
             } else {
               return const SizedBox();
@@ -140,5 +102,26 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
         },
       ),
     );
+  }
+
+  void onSubmitPassword(BuildContext context, String password) {
+     if (isNetworkConnected??false) {
+      var changePasswordBloc = BlocProvider.of<ChangePasswordBloc>(context);
+      changePasswordBloc.add(
+        OnChangePasswordEvent(
+          params: {
+            "inputData": {
+              "userId": userId,
+              "userEmail": email,
+              "userPassword": password,
+              "type": "password"
+            }
+          }
+          ,
+        ),
+      );
+    } else {
+      showToastMessage(context, false, "No Network Connection");
+    }
   }
 }

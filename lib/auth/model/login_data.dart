@@ -34,10 +34,12 @@ class LoginModel {
 
 class Data {
   String? token;
+  String? newToken;
   UserDetails? userDetails;
 
   Data({
     this.token,
+    this.newToken,
     this.userDetails,
   });
 
@@ -47,11 +49,13 @@ class Data {
 
   factory Data.fromMap(Map<String, dynamic> json) => Data(
     token: json["token"],
+    newToken: json["new_token"],
     userDetails: json["userDetails"] == null ? null : UserDetails.fromMap(json["userDetails"]),
   );
 
   Map<String, dynamic> toMap() => {
     "token": token,
+    "new_token": newToken,
     "userDetails": userDetails?.toMap(),
   };
 }

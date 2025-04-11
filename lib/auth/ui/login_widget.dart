@@ -1,4 +1,3 @@
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -110,7 +109,7 @@ class _LoginDialogWidgetState extends State<LoginDialogWidget> {
                       imagePath: "svg",
                       height: 80,
                       width: 156,
-                      //removeImageColor: true,
+                      removeImageColor: true,
                       // color: AppThemes.getShadowColor(),
                     )
                         : RSVGIcon(
@@ -118,7 +117,7 @@ class _LoginDialogWidgetState extends State<LoginDialogWidget> {
                       imagePath: "svg",
                       height: 80,
                       width: 156,
-                      //removeImageColor: true,
+                      removeImageColor: true,
                       // color: AppThemes.getShadowColor(),
                     ),
                     const SizedBox(
@@ -414,7 +413,7 @@ class _commonContainer extends StatelessWidget {
         imagePath: imagePath,
         height: 26,
         width: 26,
-        //removeImageColor: true,
+        removeImageColor: true,
       ),
     );
   }

@@ -113,7 +113,8 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
     super.initState();
   }
   getPreference() async {
-    String userName = (await HiveDBService().hiveGetString('userName')) ?? '';
+    print("getPreference::${await HiveDBService().hiveGetString('userName')}");
+    String userName = (await HiveDBService().hiveGetString('userName')) ?? 'Profile name';
     _profileName.value=userName;
   }
 

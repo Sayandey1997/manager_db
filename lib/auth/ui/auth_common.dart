@@ -1,5 +1,10 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
+import 'package:sql_manager/auth/bloc/auth_bloc.dart';
+import 'package:sql_manager/auth/bloc/auth_event.dart';
+import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/main.dart';
 import 'package:sql_manager/modules/home/api_constants.dart';
 import 'package:sql_manager/modules/home/hive_db_provider.dart';
@@ -10,32 +15,45 @@ import 'package:sql_manager/util/utility.dart';
 
 
 
-Future<void> setLoginData({String? token,String? userId,}) async{
+final BuildContext globalContext=CustomNavigationHelper.rootNavigatorKey.currentState!.context;
+
+void getOnBoarding(String? userId, BuildContext context) {
+  Map<String,dynamic> params={
+    "inputData": {
+      "user_id":userId
+    }
+  };
+  context.read<OnBoardingBloc>().add(GetOnboardingEvent(params: params));
+}
+Future<void> setHeaderData({String? token,String? newToken,String? userId, String? userName}) async{
   Map<String, String> myMap = {};
   myMap['content-type'] = 'application/json';
   myMap['uuid'] = '';
   myMap['appname'] = 'cms';
   myMap['scheme'] = 'https';
-  myMap['token'] = token??"";
-  myMap['userid'] =userId??"";
+  if(!checkEmpty(token)){
+    myMap['token'] = token??"";
+    await HiveDBService().hiveSetString("token",token??"");
+  }
+  if(!checkEmpty(newToken)){
+    myMap['new-token'] = newToken??"";
+    await HiveDBService().hiveSetString("new_token",newToken??"");
+  }
+  if(!checkEmpty(userId)){
+    myMap['userid'] =userId??"";
+    await HiveDBService().hiveSetString("userId", userId??"");
+  }
   myMap['prj'] = "";
-  myMap['config'] =staticConfig;// state.loginDataModel.config.toString();
+  myMap['config'] =staticConfig;
   ApiHeaders.headers = myMap;
   await HiveDBService().hiveSetObject("headers", ApiHeaders.headers);
-  await HiveDBService().hiveSetString("token",token??"");
-  await HiveDBService().hiveSetString("userId", userId??"");
   await HiveDBService().hiveSetString("prj", "");
   await HiveDBService().hiveSetString("email", "");
   await HiveDBService().hiveSetString("password",  "");
-  await HiveDBService().hiveSetString("userName", "");
+  await HiveDBService().hiveSetString("userName", userName??"Profile name");
   await HiveDBService().hiveSetString("profileImage", "");
   await HiveDBService().hiveSetString("config","");
 }
-
-
-
-
-
 
 BoxDecoration getLoginDialogDecoration(BuildContext context){
   return containerDecoration(

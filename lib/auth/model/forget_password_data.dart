@@ -39,10 +39,12 @@ class ForgetPasswordModel {
 class Data {
   UserDetails? userDetails;
   String? token;
+  String? newToken;
 
   Data({
     this.userDetails,
     this.token,
+    this.newToken,
   });
 
   factory Data.fromJson(String str) => Data.fromMap(json.decode(str));
@@ -52,11 +54,13 @@ class Data {
   factory Data.fromMap(Map<String, dynamic> json) => Data(
     userDetails: json["userDetails"] == null ? null : UserDetails.fromMap(json["userDetails"]),
     token: json["token"],
+    newToken: json["new_token"],
   );
 
   Map<String, dynamic> toMap() => {
     "userDetails": userDetails?.toMap(),
     "token": token,
+    "new_token": newToken,
   };
 }
 

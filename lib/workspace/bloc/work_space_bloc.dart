@@ -19,7 +19,7 @@ class WorkSpaceBloc extends Bloc<WorkSpaceEvent, WorkSpaceState> {
     try {
       WorkSpaceModel workSpaceModel = await _workSpaceRepo.getWorkSpaceList(event.params);
       if (workSpaceModel.status == "success") {
-        emit(state.copyWith(workSpaceModel: workSpaceModel, workSpaceItems: workSpaceModel.data!.workspace));
+        emit(state.copyWith(workSpaceModel: workSpaceModel, workSpaceItems: workSpaceModel.data!.workspace??[]));
         /*if(event.userDetails != null){
           if(event.userDetails?['isRemember']==true){
             await HiveDBService().hiveRemSetString(HiveConstants.remEmail,event.userDetails?['email']);
