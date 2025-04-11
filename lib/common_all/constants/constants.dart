@@ -1,12 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:sql_manager/modules/home/editor_dashboard/highlight_text_controller.dart';
+import 'package:sql_manager/modules/home/theme/data.dart';
+import 'package:sql_manager/r_widget/q_otp/models/commondata.dart';
+import 'package:sql_manager/r_widget/q_otp/models/dialog_config.dart';
+import 'package:sql_manager/r_widget/q_otp/otp_Widget.dart';
 import 'package:sql_manager/r_widget/r_dropdown.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
 
-
+enum Environment { dev, prod }
 
 class Constants {
+  static Environment environment = Environment.dev;
   static double dividerHeightSmall = 10.0;
   static double buttonHeightMobile = 40;
   static double editorLeftPanel = 283.0;
@@ -551,6 +558,7 @@ class ColorConstants {
   static const Color black32 = Color(0xFF37383B);
   static const Color black33 = Color(0xFF575757);
   static const Color black34 = Color(0xFF9D9D9D);
+  static const Color black35 = Color(0xFFA4A4A4);
 
 
   static const Color white = Color(0xFFFFFFFF);
@@ -669,27 +677,44 @@ class QueryColorConstants {
   static const Color color43E46 = Color(0xffF43E46);
   static const Color color29BB81 = Color(0xff29BB81);
 }
-/*class QueryConstants{
-  static TextEditingController queryController = HighlightTextController(highlightWordsAndChars: QueryConstants.highlightCharacters);
-  static Map<String, Color> highlightCharacters ={
-    for (var word in ['Select', 'Insert', 'Update', 'Delete', 'Where', 'From', 'ON', 'JOIN', 'GROUP BY', 'ORDER BY', 'AND', 'LEFT JOIN',
-      'And','Or','Between','Like','Not'
-    ]) word: QueryColorConstants.colorDA38F1,
-    for (var word in ['>', '<', '=', '!=', '<=','>=','*']) word: QueryColorConstants.colorF138AA,
 
-  };
-}*/
 
 class QueryConstants {
   static ValueNotifier<String> queryValidationMessage = ValueNotifier<String>("Query is valid!");
   static TextEditingController queryController = HighlightTextController(
       highlightWordsAndChars: QueryConstants.highlightCharacters
   );
+  static final Set<String> clauses ={
+    'select', 'insert', 'update', 'delete', 'from', 'where', 'group by', 'order by',
+    'having', 'limit', 'offset', 'values', 'set', 'into'
+  };
+  static final Set<String> joins ={
+    'join', 'inner join', 'left join', 'right join', 'full outer join', 'cross join',
+    'left outer join', 'right outer join'
+  };
+  static final Set<String> logicalOperators ={
+    'and', 'or', 'not', 'in', 'between', 'like', 'is', 'is null', 'is not null'
+  };
+  static final Set<String> aggregateFunctions ={
+    'count', 'sum', 'avg', 'min', 'max'
+  };
+  static final Set<String> controlFlow ={
+    'case', 'when', 'then', 'else', 'end'
+  };
+  static final Set<String> otherKeywords ={
+    'distinct', 'as', 'asc', 'desc', 'null', 'true', 'false', 'exists', 'all', 'any', 'union', 'intersect', 'except'
+  };
+
 
   static final Set<String> validKeywords = {
-    'select', 'insert', 'update', 'delete', 'where', 'from', 'on', 'join',
-    'group by', 'order by', 'and','left join', 'or', 'between', 'like', 'not'
+    ...clauses,
+    ...joins,
+    ...logicalOperators,
+    ...aggregateFunctions,
+    ...controlFlow,
+    ...otherKeywords,
   };
+
 
   static final Map<String, Color> highlightCharacters = {
     for (var word in validKeywords)
@@ -737,6 +762,7 @@ class BoxShadowConstants {
 }
 
 /// for OTP Field
+/// for OTP Field
 class OTPFieldData {
   ///PinTheme
   static BorderRadius borderRadius = BorderRadius.circular(8);
@@ -746,22 +772,25 @@ class OTPFieldData {
   static double fieldMiddleSpace = 20;
   static EdgeInsets fieldOuterPadding = const EdgeInsets.symmetric(vertical: 25, horizontal: 30);
   static Color? cursorColor = ColorConstants.secondaryColor4;
-  static Color inactiveColor = ColorConstants.white2;
-  static Color inactiveOtpColor = ColorConstants.white2;
+  static Color inactiveColor = AppThemes.getDividerColor();
+  static Color inactiveOtpColor = AppThemes.getDividerColor();
   static Color activeColor = ColorConstants.secondaryColor4;
-  static Color selectedColor = ColorConstants.white2;
-  static Color disabledColor = ColorConstants.white2;
+  static Color selectedColor = AppThemes.getBackgroundColor();
+  static Color disabledColor = AppThemes.getDividerColor();
   static Color activeFillColor = const Color(0xFF2F2F2F);
   static Color selectedFillColor = const Color(0xFF2F2F2F);
   static Color inactiveFillColor = const Color(0xFF2F2F2F);
-  static Color textColor = ColorConstants.white2;
+  static Color textColor = AppThemes.getTextIconColor();
   static Color errorBorderColor = ColorConstants.alert;
   static Color errorTextColor = ColorConstants.alert;
-  static TextStyle errorTextStyle = TextStyleTypography.typoNormalStyle14;
+  static TextStyle errorTextStyle = AppThemes.frontStyle14();
+  static HapticFeedbackTypes hapticFeedbackTypes = HapticFeedbackTypes.light;
+  static PinCodeFieldShape shape = PinCodeFieldShape.box;
+  static AnimationType animationType = AnimationType.none;
   static AutovalidateMode autoValidateMode = AutovalidateMode.onUserInteraction;
-
+  static StreamController<ErrorAnimationType>? errorAnimationController;
   static bool autoUnFocus = true;
-
+  static DialogConfig? dialogConfig;
 
   ///PinTheme
   static bool animatedFocus = false;
@@ -992,16 +1021,7 @@ Widget buildOverflow(
       required Widget child}) {
   switch (overflow) {
     case Overflow.overflowX:
-      return /* Scrollbar(
-        thickness: 12.0,
-        trackVisibility: true,
-        interactive: true,
-        scrollbarOrientation: ScrollbarOrientation.bottom,
-        thumbVisibility: true,
-        notificationPredicate: (ScrollNotification notif) => notif.depth == 1,
-        controller: horizontalScrollController,
-        child: */
-        SingleChildScrollView(
+      return SingleChildScrollView(
           physics: const NeverScrollableScrollPhysics(),
           controller: verticalScrollController,
           scrollDirection: Axis.vertical,
@@ -1013,44 +1033,13 @@ Widget buildOverflow(
           /*),*/
         );
     case Overflow.overflowY:
-      return /*Scrollbar(
-        thickness: 12.0,
-        trackVisibility: true,
-        interactive: true,
-        scrollbarOrientation: ScrollbarOrientation.right,
-        thumbVisibility: true,
-        controller: verticalScrollController,
-        child: */
-        SingleChildScrollView(
+      return SingleChildScrollView(
           controller: verticalScrollController,
           scrollDirection: Axis.vertical,
-          child: /*SingleChildScrollView(
-            physics: const NeverScrollableScrollPhysics(),
-            controller: horizontalScrollController,
-            scrollDirection: Axis.horizontal,
-            child: */
-          child,
-          /* ),*/
-          /* ),*/
+          child: child,
         );
     case Overflow.overflowXY:
-      return /* Scrollbar(
-        thickness: 12.0,
-        trackVisibility: true,
-        interactive: true,
-        scrollbarOrientation: ScrollbarOrientation.right,
-        thumbVisibility: true,
-        controller: verticalScrollController,
-        child: Scrollbar(
-          thickness: 12.0,
-          trackVisibility: true,
-          interactive: true,
-          scrollbarOrientation: ScrollbarOrientation.bottom,
-          thumbVisibility: true,
-          notificationPredicate: (ScrollNotification notif) => notif.depth == 1,
-          controller: horizontalScrollController,
-          child: */
-        SingleChildScrollView(
+      return SingleChildScrollView(
           controller: verticalScrollController,
           scrollDirection: Axis.vertical,
           child: SingleChildScrollView(
@@ -1058,8 +1047,6 @@ Widget buildOverflow(
             scrollDirection: Axis.horizontal,
             child: child,
           ),
-          /* ),
-        ),*/
         );
     default:
       return child;
@@ -1080,16 +1067,7 @@ Widget buildRotedWidget({required Widget child, double? angle,Clip? clipBehavior
   );
 }
 
-// class TopSideClipper extends CustomClipper<Rect> {
-//   @override
-//   Rect getClip(Size size) {
-//     // Define the rectangle to clip: Only the top part is clipped
-//     return Rect.fromLTRB(0, size.height / 2, size.width, size.height);
-//   }
-//
-//   @override
-//   bool shouldReclip(CustomClipper<Rect> oldClipper) => false;
-// }
+
 
 
 
@@ -1244,4 +1222,12 @@ BatchColor batchColor(String? alphabets){
     default:
       return const BatchColor(Color(0xFF000000), Color(0xFFFFFFFF));
   }
+}
+
+class HiveConstants {
+  static const String remEmail = 'remEmail';
+  static const String remPassword = 'remPassword';
+  static String userId = 'userId';
+  static String userName = 'username';
+  static const String tempEmail = 'tempEmail';
 }

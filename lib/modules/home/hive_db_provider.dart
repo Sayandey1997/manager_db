@@ -29,13 +29,7 @@ class HiveDBService {
   HiveDBService._internal();
 
   Future open() async {
-    //print('####OPEN DB####');
     try {
-      // if(!kIsWeb){
-      //   var dir = await getApplicationDocumentsDirectory();
-      //   //print('######PATH ${dir.path}');
-      //   Hive.init(path.join(dir.path,'RedoQDB',));
-      // }
       if (Platform.isAndroid) {
         print("Running on Android");
       } else if (Platform.isIOS) {
@@ -60,16 +54,11 @@ class HiveDBService {
   }
 
   Future close() async {
-    //print('####OPEN DB####');
-    //print('CLOSE');
     try {
       if (allStrings != null && allStrings!.isOpen) {
         await allStrings!.close();
-        //print('CLOSE5');
       }
-    } catch (e) {
-      //print('####OPEN CREATE DB3#### ${e.toString()}');
-    }
+    } catch (e) {}
   }
 
   ///>>>>>

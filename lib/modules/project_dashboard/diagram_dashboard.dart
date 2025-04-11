@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:sql_manager/auth/bloc/auth_bloc.dart';
+import 'package:sql_manager/auth/bloc/auth_event.dart';
 import 'package:sql_manager/common_all/commonwidget/common_function.dart';
 import 'package:sql_manager/common_all/constants/constants.dart';
 import 'package:sql_manager/modules/home/common_screen/create_project_popup.dart';
@@ -14,6 +16,8 @@ import 'package:sql_manager/modules/project_dashboard/diagram_dashboard_left_pan
 import 'package:sql_manager/modules/project_dashboard/main_boards/project_dashboard.dart';
 import 'package:sql_manager/r_widget/r_common_popup_text_field.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
+import 'package:sql_manager/workspace/bloc/work_space_bloc.dart';
+import 'package:sql_manager/workspace/bloc/work_space_event.dart';
 
 
 
@@ -27,7 +31,7 @@ class DiagramDashboard extends StatefulWidget {
   State<DiagramDashboard> createState() => _DiagramDashboardWidgetState();
 }
 
-class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerProviderStateMixin {
+class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerProviderStateMixin, WidgetsBindingObserver {
   var leftTabIndex = 0;
   var isLeftPanelShow = false;
   var isRightPanelShow = false;
@@ -49,8 +53,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
   bool isMemberEmailErrorShow = false;
   bool isRoleMemberNameErrorShow = false;
   bool isRoleMemberEmailErrorShow = false;
-  String? editSelectedRole;
-  String? editSelectedStatus;
   bool isEditMember = false;
   bool isEditroleMember = false;
   List<String> stringItems = ["Admin, Product Manager, Website Manager",'Admin', 'Product Manager', 'Website Manager'];
@@ -62,9 +64,31 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
 
   @override
   void initState() {
-    editSelectedRole = stringItems[0];
-    editSelectedStatus= statusItem[0];
+    var workSpaceBloc = BlocProvider.of<WorkSpaceBloc>(context);
+    workSpaceBloc.add(OnWorkSpaceEvent(
+      userDetails: {"email": "asd@yopmail.com", "password": "123456","isRemember":true},
+      params: {
+        "inputData": {
+          "username": "asd@yopmail.com",
+          "password": "123456"
+        }
+      }
+    ));
     super.initState();
+  }
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _profileOverlayEntry?.remove();
+    _removeOverlay();
+    super.dispose();
+  }
+
+  @override
+  Future<bool> didPopRoute() async {
+    // This can block system-level or browser back
+    print("Back button intercepted");
+    return true; // Return true to indicate "we handled it"
   }
 
   @override
@@ -74,51 +98,73 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
       child: Scaffold(
         backgroundColor: ColorConstants.transparent,
         appBar: DiagramDashboardAppbarPanel(),
-        body: RContainer(
-          //bgColor: AppThemes.getCardColor(),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              ValueListenableBuilder<String>(
-                valueListenable: leftItemName,
-                builder: (context, leftItemsName, child) {
-                  return  RContainer(
-                    bgColor: Theme.of(context).backgroundColor,
-                    width: 260,
-                    decoration: BoxDecoration(
-                      border: Border(
-                        right: BorderSide(
-                          color: Theme.of(context).dividerColor,
-                          width: 1,
-                        ),
-                      ),
-                    ),
-                    child: DiagramDashboardLeftPanel(
-                        onLogoutTapped: () async {},
-                        onTapped: (index,sectionName, itemName) {
-                          debugPrint('##### $itemName');
-                          leftItemClickIndex.value = index;
-                          leftItemSection.value = sectionName;
-                          leftItemName.value = itemName;
+        body: BlocConsumer<ConnectivityBloc, ConnectivityState>(
+          listener: (context, state) {
+            if (state is ConnectivityLoadSuccess) {
+              if (state.isConnected == false) {
+                showToastMessage(context, false, "No Network Connection");
+              }
+            }
+          },
+          builder: (context, state) {
+            if (state is ConnectivityLoadSuccess) {
+              // isNetworkConnected = state.isConnected;
+              if (state.isConnected == true) {
+                return RContainer(
+                  //bgColor: AppThemes.getCardColor(),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      ValueListenableBuilder<String>(
+                        valueListenable: leftItemName,
+                        builder: (context, leftItemsName, child) {
+                          return  RContainer(
+                            bgColor: Theme.of(context).backgroundColor,
+                            width: 260,
+                            decoration: BoxDecoration(
+                              border: Border(
+                                right: BorderSide(
+                                  color: Theme.of(context).dividerColor,
+                                  width: 1,
+                                ),
+                              ),
+                            ),
+                            child: DiagramDashboardLeftPanel(
+                                onLogoutTapped: () async {
+                                  doLogout(context, "Are you sure?", "1");
+                                },
+                                onTapped: (index,sectionName, itemName) {
+                                  debugPrint('##### $itemName');
+                                  leftItemClickIndex.value = index;
+                                  leftItemSection.value = sectionName;
+                                  leftItemName.value = itemName;
+                                },
+                                leftItemsName:leftItemName.value
+                            ),
+                          );
                         },
-                        leftItemsName:leftItemName.value
-                    ),
-                  );
-                },
-              ),
+                      ),
 
-              ValueListenableBuilder<String>(
-                valueListenable: leftItemName,
-                builder: (context, leftItemsName, child) {
-                  return _bodyWidget(leftItemsName, onNewProjectTap);
+                      ValueListenableBuilder<String>(
+                        valueListenable: leftItemName,
+                        builder: (context, leftItemsName, child) {
+                          return _bodyWidget(leftItemsName, onNewProjectTap);
 
-                },
-              ),
+                        },
+                      ),
 
 
-            ],
-          ),
-        ),
+                    ],
+                  ),
+                );
+              } else {
+                return const SizedBox();
+              }
+            } else {
+              return const SizedBox();
+            }
+          },
+        )
       ),
     );
   }
@@ -227,14 +273,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
       _profileOverlayEntry!.remove();
       _profileOverlayEntry = null;
     }
-  }
-
-  @override
-  void dispose() {
-    _profileOverlayEntry?.remove();
-    _removeOverlay();
-
-    super.dispose();
   }
 }
 
