@@ -31,7 +31,7 @@ class DiagramDashboard extends StatefulWidget {
   State<DiagramDashboard> createState() => _DiagramDashboardWidgetState();
 }
 
-class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerProviderStateMixin, WidgetsBindingObserver {
+class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerProviderStateMixin {
   var leftTabIndex = 0;
   var isLeftPanelShow = false;
   var isRightPanelShow = false;
@@ -78,18 +78,11 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
   }
   @override
   void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
     _profileOverlayEntry?.remove();
     _removeOverlay();
     super.dispose();
   }
 
-  @override
-  Future<bool> didPopRoute() async {
-    // This can block system-level or browser back
-    print("Back button intercepted");
-    return true; // Return true to indicate "we handled it"
-  }
 
   @override
   Widget build(BuildContext context) {

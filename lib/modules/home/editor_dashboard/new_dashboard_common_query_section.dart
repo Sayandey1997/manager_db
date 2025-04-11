@@ -82,60 +82,60 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
             behavior: MyCustomScrollBehavior(),
             child: SingleChildScrollView(
               scrollDirection: Axis.vertical,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    flex: 8,
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
+              child: ValueListenableBuilder<double>(
+                  valueListenable: Constants.querySectionHeight,
+                  builder: (context,querySectionHeights,child) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 8,
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
 
-                        return Padding(
-                          padding: const EdgeInsets.only(left:38,right:0.0, top:38, bottom: 38),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Stack(
+                            return Padding(
+                              padding: const EdgeInsets.only(left:38,right:0.0, top:38, bottom: 38),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).colorScheme.surface,
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    child: Row(
-                                      mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        // Line Numbers
-                                        Container(
-                                          padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 12),
-                                          child: ValueListenableBuilder<int>(
-                                            valueListenable: lineCountNotifier,
-                                            builder: (context, lineCount, child) {
-                                              return Column(
-                                                crossAxisAlignment: CrossAxisAlignment.end,
-                                                children: List.generate(
-                                                  lineCount,
-                                                      (index) => Text(
-                                                    '${index + 1}',
-                                                    style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 14, height: 2),
-                                                  ),
-                                                ),
-                                              );
-                                            },
-                                          ),
+                                  Stack(
+                                    children: [
+                                      Container(
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).colorScheme.surface,
+                                          borderRadius: BorderRadius.circular(4),
                                         ),
-                                        // Code Editor (TextField)
-                                        Expanded(
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(right: 18.0, top: 0, bottom: 0),
-                                            child: ValueListenableBuilder<double>(
-                                                valueListenable: Constants.querySectionHeight,
-                                                builder: (context,querySectionHeights,child) {
-                                                return  BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
+                                        child: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            // Line Numbers
+                                            Container(
+                                              padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 11),
+                                              child: ValueListenableBuilder<int>(
+                                                valueListenable: lineCountNotifier,
+                                                builder: (context, lineCount, child) {
+                                                  return Column(
+                                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                                    children: List.generate(
+                                                      lineCount,
+                                                          (index) => Text(
+                                                        '${index + 1}',
+                                                        style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 14, height: 2),
+                                                      ),
+                                                    ),
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                            // Code Editor (TextField)
+                                            Expanded(
+                                              child: Padding(
+                                                padding: const EdgeInsets.only(right: 18.0, top: 1, bottom: 0),
+                                                child: BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
                                                     int index=-1;
                                                     if(state.tableModelClassList.isNotEmpty){
                                                       if(state.selectedSchemaTableModel!=null){
@@ -179,370 +179,374 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                       }
                                                     );
                                                   }
-                                                );
-                                              }
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Positioned(
-                                    right:0,
-                                    bottom:0,
-                                    child: GestureDetector(
-                                      onVerticalDragUpdate: (details) {
-                                        // Update height while dragging
-                                        double newHeight = Constants.querySectionHeight.value +
-                                            details.primaryDelta!;
-                                        newHeight = newHeight.clamp(
-                                            200,
-                                            MediaQuery.sizeOf(context).height -
-                                                100); // Min 100px, Max 500px
-                                        Constants.querySectionHeight.value = newHeight;
-                                      },
-                                      child: RSVGIcon(
-                                        imageName: "left_angle_triangle",
-                                        imagePath: "svg",
-                                        height: 14.0,
-                                        width: 12.0,
-                                        color: Theme.of(context).dividerColor, // Custom icon color
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              ValueListenableBuilder<String>(
-                                  valueListenable: QueryConstants.queryValidationMessage,
-                                  builder: (context, value, child) {
-                                    return Container(
-                                      padding: const EdgeInsets.only(right: 12.0, top: 5, bottom: 5),
-                                      child: value=="Query is valid!"?Container():
-                                      Text(
-                                        value,
-                                        style: TextStyle(color: value=="Query is valid!" ? QueryColorConstants.color29BB81 : Theme.of(context).colorScheme.error,
-                                            fontSize: 14, height: 2),
-                                      ),
-                                    );
-                                  }
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(top: 12, bottom: 12),
-                                child: ScrollConfiguration(
-                                  behavior: MyCustomScrollBehavior(),
-                                  child: SingleChildScrollView(
-                                    scrollDirection: Axis.horizontal,
-                                    child: BlocBuilder<HomeBloc, HomeState>(
-                                        builder: (context, state) {
-                                        int index=-1;
-                                        if(state.tableModelClassList.isNotEmpty){
-                                          if(state.selectedSchemaTableModel!=null){
-                                            index = state.tableModelClassList.indexWhere((element) => element.tableId == state.selectedSchemaTableModel!.tableId);
-                                          }
-                                        }
-                                        return Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            RContainerButton(
-                                              text: "Select*",
-                                              height: 31,
-                                              width: 82,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Select *";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Select",
-                                              height: 31,
-                                              width: 76,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Select";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Insert",
-                                              height: 31,
-                                              width: 73,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Insert";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Update",
-                                              height: 31,
-                                              width: 82,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Update";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-
-                                            RContainerButton(
-                                              text: "Delete",
-                                              height: 31,
-                                              width: 82,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Delete";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-
-                                            RContainerButton(
-                                              text: "Where",
-                                              height: 31,
-                                              width: 70,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                _insertText("Where");
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "From",
-                                              height: 31,
-                                              width: 70,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                _insertText("From");
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Table",
-                                              height: 31,
-                                              width: 70,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                _insertText("${state.tableModelClassList[index ?? 0].tableName}");
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Get auto-saved query",
-                                              height: 31,
-                                              width: 165,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            GestureDetector(
-                                              onTap:(){
-                                                QueryConstants.queryController.text="";
-                                                _validateQuery(QueryConstants.queryController.text);
-                                              },
-                                              child: Container(
-                                                height:30,
-                                                width: 32,
-                                                padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
-                                                decoration: BoxDecoration(
-                                                  color: Theme.of(context).colorScheme.surface,
-                                                  borderRadius: BorderRadius.circular(4),
-                                                ),
-                                                child: RSVGIcon(
-                                                  imageName: "deletes",
-                                                  imagePath: "svg",
-                                                  height: 14.0,
-                                                  width: 12.0,
-                                                  color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
                                                 ),
                                               ),
-                                            ),
-                                            SizedBox(width: 5,),
-                                            Container(
-                                              height:30,
-                                              width: 32,
-                                              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                                              decoration: BoxDecoration(
-                                                color: Theme.of(context).colorScheme.surface,
-                                                borderRadius: BorderRadius.circular(4),
-                                              ),
-                                              child: RSVGIcon(
-                                                imageName: "clear",
-                                                imagePath: "svg",
-                                                height: 14.0,
-                                                width: 12.0,
-                                                color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
-                                              ),
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                              text: "Go",
-                                              height: 30,
-                                              width: 57,
-                                              bgColor:  AppThemes.commonTableButtonColor,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              svgIconLeft: Padding(
-                                                padding: const EdgeInsets.only(left:5.0),
-                                                child: RSVGIcon(
-                                                  imageName: "contact_plus",
-                                                  imagePath: "svg",
-                                                  color:Theme.of(context).colorScheme.onPrimary,
-                                                  height: 15,
-                                                  width: 15,
-                                                ),
-                                              ),
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                  fontWeight: FontWeight.w400,
-                                                  color: ColorConstants.white
-                                              ),
-                                              onPressed: () {
-                                                extractQueryParts(QueryConstants.queryController.text);
-                                                _validateQuery(QueryConstants.queryController.text);
-                                              },
                                             ),
                                           ],
+                                        ),
+                                      ),
+                                      Positioned(
+                                        right:0,
+                                        bottom:0,
+                                        child: GestureDetector(
+                                          onVerticalDragUpdate: (details) {
+                                            // Update height while dragging
+                                            double newHeight = Constants.querySectionHeight.value +
+                                                details.primaryDelta!;
+                                            newHeight = newHeight.clamp(
+                                                200,
+                                                MediaQuery.sizeOf(context).height -
+                                                    100); // Min 100px, Max 500px
+                                            Constants.querySectionHeight.value = newHeight;
+                                          },
+                                          child: RSVGIcon(
+                                            imageName: "left_angle_triangle",
+                                            imagePath: "svg",
+                                            height: 14.0,
+                                            width: 12.0,
+                                            color: Theme.of(context).dividerColor, // Custom icon color
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  ValueListenableBuilder<String>(
+                                      valueListenable: QueryConstants.queryValidationMessage,
+                                      builder: (context, value, child) {
+                                        return Container(
+                                          padding: const EdgeInsets.only(right: 12.0, top: 5, bottom: 5),
+                                          child: value=="Query is valid!"?Container():
+                                          Text(
+                                            value,
+                                            style: TextStyle(color: value=="Query is valid!" ? QueryColorConstants.color29BB81 : Theme.of(context).colorScheme.error,
+                                                fontSize: 14, height: 2),
+                                          ),
                                         );
                                       }
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 12, bottom: 12),
+                                    child: ScrollConfiguration(
+                                      behavior: MyCustomScrollBehavior(),
+                                      child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: BlocBuilder<HomeBloc, HomeState>(
+                                            builder: (context, state) {
+                                            int index=-1;
+                                            if(state.tableModelClassList.isNotEmpty){
+                                              if(state.selectedSchemaTableModel!=null){
+                                                index = state.tableModelClassList.indexWhere((element) => element.tableId == state.selectedSchemaTableModel!.tableId);
+                                              }
+                                            }
+                                            return Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
+                                              mainAxisSize: MainAxisSize.min,
+                                              children: [
+                                                RContainerButton(
+                                                  text: "Select*",
+                                                  height: 31,
+                                                  width: 82,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.queryController.text;
+                                                    QueryConstants.queryController.text=text+"Select *";
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+                                                RContainerButton(
+                                                  text: "Select",
+                                                  height: 31,
+                                                  width: 76,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.queryController.text;
+                                                    QueryConstants.queryController.text=text+"Select";
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+                                                RContainerButton(
+                                                  text: "Insert",
+                                                  height: 31,
+                                                  width: 73,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.queryController.text;
+                                                    QueryConstants.queryController.text=text+"Insert";
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+                                                RContainerButton(
+                                                  text: "Update",
+                                                  height: 31,
+                                                  width: 82,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.queryController.text;
+                                                    QueryConstants.queryController.text=text+"Update";
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+
+                                                RContainerButton(
+                                                  text: "Delete",
+                                                  height: 31,
+                                                  width: 82,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.queryController.text;
+                                                    QueryConstants.queryController.text=text+"Delete";
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+
+                                                RContainerButton(
+                                                  text: "Where",
+                                                  height: 31,
+                                                  width: 70,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    _insertText("Where");
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+                                                RContainerButton(
+                                                  text: "From",
+                                                  height: 31,
+                                                  width: 70,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    _insertText("From");
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+                                                RContainerButton(
+                                                  text: "Table",
+                                                  height: 31,
+                                                  width: 70,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+                                                    _insertText("${state.tableModelClassList[index ?? 0].tableName}");
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+                                                RContainerButton(
+                                                  text: "Get auto-saved query",
+                                                  height: 31,
+                                                  width: 165,
+                                                  bgColor: Theme.of(context).colorScheme.surface,
+                                                  color: Theme.of(context).colorScheme.surface,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                  ),
+                                                  onPressed: () {
+
+                                                  },
+                                                ),
+                                                SizedBox(width: 5,),
+                                                GestureDetector(
+                                                  onTap:(){
+                                                    QueryConstants.queryController.text="";
+                                                    _validateQuery(QueryConstants.queryController.text);
+                                                  },
+                                                  child: Container(
+                                                    height:30,
+                                                    width: 32,
+                                                    padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
+                                                    decoration: BoxDecoration(
+                                                      color: Theme.of(context).colorScheme.surface,
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
+                                                    child: RSVGIcon(
+                                                      imageName: "deletes",
+                                                      imagePath: "svg",
+                                                      height: 14.0,
+                                                      width: 12.0,
+                                                      color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
+                                                    ),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 5,),
+                                                Container(
+                                                  height:30,
+                                                  width: 32,
+                                                  padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                                                  decoration: BoxDecoration(
+                                                    color: Theme.of(context).colorScheme.surface,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                  child: RSVGIcon(
+                                                    imageName: "clear",
+                                                    imagePath: "svg",
+                                                    height: 14.0,
+                                                    width: 12.0,
+                                                    color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
+                                                  ),
+                                                ),
+                                                SizedBox(width: 5,),
+                                                RContainerButton(
+                                                  innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                  text: "Go",
+                                                  height: 30,
+                                                  width: 57,
+                                                  bgColor:  AppThemes.commonTableButtonColor,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  svgIconLeft: Padding(
+                                                    padding: const EdgeInsets.only(left:5.0),
+                                                    child: RSVGIcon(
+                                                      imageName: "contact_plus",
+                                                      imagePath: "svg",
+                                                      color:Theme.of(context).colorScheme.onPrimary,
+                                                      height: 15,
+                                                      width: 15,
+                                                    ),
+                                                  ),
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                      fontWeight: FontWeight.w400,
+                                                      color: ColorConstants.white
+                                                  ),
+                                                  onPressed: () {
+                                                    extractQueryParts(QueryConstants.queryController.text);
+                                                    _validateQuery(QueryConstants.queryController.text);
+                                                  },
+                                                ),
+                                              ],
+                                            );
+                                          }
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                      Expanded(
+                        flex:2,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(left:18.0, right:18, top: 38),
+                                child: Container(
+                                  constraints: BoxConstraints(
+                                    minHeight: 35,
+                                    maxHeight: querySectionHeights,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).colorScheme.surface,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  child: ScrollConfiguration(
+                                    behavior: MyCustomScrollBehavior(),
+                                    child: SingleChildScrollView(
+                                      scrollDirection: Axis.vertical,
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
+                                            //int index=0;
+                                            int index=-1;
+                                            if(state.tableModelClassList.isNotEmpty){
+                                              if(state.selectedSchemaTableModel!=null){
+                                                index = state.tableModelClassList.indexWhere((element) => element.tableId == state.selectedSchemaTableModel!.tableId);
+                                                //if (index== -1) index = 0;
+                                              }
+                                            }
+                                            return
+                                              state.tableModelClassList.isEmpty || state.tableModelClassList==null || index==-1 ? SizedBox() :
+                                              BlocBuilder<HomeBloc, HomeState>(
+                                                  buildWhen: (previous, current) =>
+                                                  previous.sqlColumnSelectionNode != current.sqlColumnSelectionNode,
+                                                  builder: (context, sqlColumnSelectionState) {
+                                                  return Column(
+                                                    mainAxisAlignment: MainAxisAlignment.start,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      for (int i = 0; i < state.tableModelClassList[index??0].columnModelClass.length; i++) ...[
+                                                        buildTableColumns(index, i,state, sqlColumnSelectionState)
+                                                      ],
+                                                    ],
+                                                  );
+                                                }
+                                              );
+                                          }),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                              )
+                              ),
                             ],
                           ),
-                        );
-                      },
-                    ),
-                  ),
-                  Expanded(
-                    flex:2,
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(left:18.0, right:18, top: 38),
-                            child: RContainer(
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.surface,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: ScrollConfiguration(
-                                behavior: MyCustomScrollBehavior(),
-                                child: SingleChildScrollView(
-                                  scrollDirection: Axis.vertical,
-                                  child: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
-                                        //int index=0;
-                                        int index=-1;
-                                        if(state.tableModelClassList.isNotEmpty){
-                                          if(state.selectedSchemaTableModel!=null){
-                                            index = state.tableModelClassList.indexWhere((element) => element.tableId == state.selectedSchemaTableModel!.tableId);
-                                            //if (index== -1) index = 0;
-                                          }
-                                        }
-                                        return
-                                          state.tableModelClassList.isEmpty || state.tableModelClassList==null || index==-1 ? SizedBox() :
-                                          BlocBuilder<HomeBloc, HomeState>(
-                                              buildWhen: (previous, current) =>
-                                              previous.sqlColumnSelectionNode != current.sqlColumnSelectionNode,
-                                              builder: (context, sqlColumnSelectionState) {
-                                              return Column(
-                                                mainAxisAlignment: MainAxisAlignment.start,
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                children: [
-                                                  for (int i = 0; i < state.tableModelClassList[index??0].columnModelClass.length; i++) ...[
-                                                    buildTableColumns(index, i,state, sqlColumnSelectionState)
-                                                  ],
-                                                ],
-                                              );
-                                            }
-                                          );
-                                      }),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  )
-                ],
+                        ),
+                      )
+                    ],
+                  );
+                }
               ),
             ),
           );

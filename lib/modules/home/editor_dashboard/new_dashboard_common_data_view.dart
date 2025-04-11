@@ -213,7 +213,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                               children: [
                                                                 // Line Numbers
                                                                 Container(
-                                                                  padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 12),
+                                                                  padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 11),
                                                                   child: ValueListenableBuilder<int>(
                                                                     valueListenable: lineCountNotifier,
                                                                     builder: (context, lineCount, child) {
@@ -233,7 +233,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                 // Code Editor (TextField)
                                                                 Expanded(
                                                                   child: Padding(
-                                                                    padding: const EdgeInsets.only(right: 18.0, top: 0, bottom: 0),
+                                                                    padding: const EdgeInsets.only(right: 18.0, top: 1, bottom: 0),
                                                                     child: BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
                                                                       int index=-1;
                                                                       if(state.tableModelClassList.isNotEmpty){
@@ -589,7 +589,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                 children: [
                                                   Padding(
                                                     padding: const EdgeInsets.only(left:18.0, right:25, top: 10),
-                                                    child: RContainer(
+                                                    child: Container(
+                                                      constraints: BoxConstraints(
+                                                        minHeight: 35,
+                                                        maxHeight: querySectionHeights,
+                                                      ),
                                                       decoration: BoxDecoration(
                                                         color: Theme.of(context).colorScheme.surface,
                                                         borderRadius: BorderRadius.circular(4),
