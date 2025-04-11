@@ -1,0 +1,192 @@
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:sql_manager/Common/helper/navigation_helper.dart';
+import 'package:sql_manager/auth/bloc/auth_event.dart';
+import 'package:sql_manager/auth/bloc/auth_state.dart';
+import 'package:sql_manager/auth/model/change_password_data.dart';
+import 'package:sql_manager/auth/model/forget_password_data.dart';
+import 'package:sql_manager/auth/model/login_data.dart';
+import 'package:sql_manager/auth/model/onboarding_data.dart';
+import 'package:sql_manager/auth/model/otp_verify_data.dart';
+import 'package:sql_manager/auth/model/signup_data.dart';
+import 'package:sql_manager/auth/repositories/auth_repo.dart';
+import 'package:sql_manager/auth/ui/auth_common.dart';
+import 'package:sql_manager/common_all/commonwidget/common_function.dart';
+import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:sql_manager/modules/home/hive_db_provider.dart';
+
+
+class LoginBloc extends Bloc<LoginEvent, LoginState> {
+  final AuthRepo _authRepo = AuthRepo();
+  LoginBloc() : super(LoginInitialState()) {
+    on<OnLoginEvent>((event, emit) async {
+      emit(LoginInitialState());
+      try {
+        EasyLoading.show();
+        LoginModel loginModel = await _authRepo.doLogin(event.params);
+        if (loginModel.status == "success") {
+          EasyLoading.dismiss();
+          if(event.userDetails != null){
+            if(event.userDetails?['isRemember']==true){
+              await HiveDBService().hiveRemSetString(HiveConstants.remEmail,event.userDetails?['email']);
+              await HiveDBService().hiveRemSetString(HiveConstants.remPassword,event.userDetails?['password']);
+            }else{
+              await HiveDBService().hiveRemSetString(HiveConstants.remEmail,"");
+              await HiveDBService().hiveRemSetString(HiveConstants.remPassword,"");
+            }
+          }
+          LoginModel data=loginModel;
+          await setHeaderData(token:data.data?.token ,newToken:data.data?.newToken ,userId:data.data?.userDetails?.userId.toString(),
+              userName:data.data?.userDetails?.userName.toString());
+          //getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
+          CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
+          showToastMessage(globalContext, true, data.msg);
+          emit(LoginLoadedState(loginDataModel: loginModel));
+        } else {
+          EasyLoading.dismiss();
+          emit(LoginFailureState(loginModel.msg));
+        }
+      } catch (e) {
+        EasyLoading.dismiss();
+        emit(LoginFailureState("error: $e"));
+      }
+    });
+  }
+}
+
+class SignupBloc extends Bloc<SignupEvent,SignupState> {
+  final AuthRepo _authRepo = AuthRepo();
+  SignupBloc() : super(SignupInitialState()) {
+    on<OnSignupEvent>((event, emit) async {
+      emit(SignupInitialState());
+      try {
+        EasyLoading.show();
+        SignupModel data = await _authRepo.doSignup(event.params);
+        if (data.status == "success") {
+          EasyLoading.dismiss();
+          showToastMessage(globalContext, true, data.msg);
+         await setHeaderData(token:data.data?.token ,newToken:data.data?.newToken ,userId:data.data?.userDetails?.userId.toString());
+         //getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
+         CustomNavigationHelper.router.go(CustomNavigationHelper.otpPath,extra:true);
+          emit(SignupLoadedState(signupModel: data));
+        } else {
+          EasyLoading.dismiss();
+          emit(SignupFailureState(data.msg));
+        }
+      } catch (e) {
+        EasyLoading.dismiss();
+        emit(SignupFailureState("error: $e"));
+      }
+    });
+  }
+}
+
+class OTPVerifyBloc extends Bloc<VerifyOTPEvent, OTPVerifyState> {
+  final AuthRepo _authRepo = AuthRepo();
+
+  OTPVerifyBloc() : super(OTPVerifyInitialState()) {
+    on<OnVerifyOTPRequestEvent>((event, emit) async {
+      emit(OTPVerifyInitialState());
+      try {
+        EasyLoading.show();
+        OtpVerifyModel otpVerifyData = await _authRepo.verifyOTP(event.params);
+        if (otpVerifyData.status == "success") {
+          EasyLoading.dismiss();
+          //getOnBoarding(otpVerifyData.data?.userDetails?.userId.toString(), globalContext);
+           await setHeaderData(token:otpVerifyData.data?.token ,newToken:otpVerifyData.data?.newToken ,userId:otpVerifyData.data?.userDetails?.userId.toString());
+          CustomNavigationHelper.router.go(CustomNavigationHelper.changePasswordPath, extra:event.isSignup);
+          emit(OTPVerifyLoadedState(otpVerifyData: otpVerifyData));
+        } else {
+          EasyLoading.dismiss();
+          emit(OTPVerifyFailureState(otpVerifyData.msg));
+        }
+      } catch (e) {
+        EasyLoading.dismiss();
+        emit(OTPVerifyFailureState("error: $e"));
+      }
+    });
+  }
+}
+
+class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> {
+  final AuthRepo _authRepo = AuthRepo();
+
+  ChangePasswordBloc() : super(ChangePasswordInitialState()) {
+    on<OnChangePasswordEvent>((event, emit) async {
+      emit(ChangePasswordInitialState());
+      try {
+        EasyLoading.show();
+        ChangePasswordModel changePasswordModel = await _authRepo.changePassword(event.params);
+        if (changePasswordModel.status == "success") {
+          EasyLoading.dismiss();
+          showToastMessage(globalContext, true, changePasswordModel.msg);
+          await setHeaderData(token:changePasswordModel.data?.token ,newToken:changePasswordModel.data?.newToken ,userId:changePasswordModel.data?.userDetails?.userId.toString(),);
+          //getOnBoarding(changePasswordModel.data?.userDetails?.userId.toString(), globalContext);
+          if(changePasswordModel.redirect.toString().toLowerCase()=="home"){
+            CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
+          }else{
+            CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
+          }
+          emit(ChangePasswordLoadedState(changePasswordModel: changePasswordModel));
+        } else {
+          EasyLoading.dismiss();
+          emit(ChangePasswordFailureState(changePasswordModel.msg));
+        }
+      } catch (e) {
+        EasyLoading.dismiss();
+        emit(ChangePasswordFailureState("error: $e"));
+      }
+    });
+  }
+}
+
+class ForgetPasswordBloc extends Bloc<ForgetPasswordEvent, ForgetPasswordState> {
+  final AuthRepo _authRepo = AuthRepo();
+
+  ForgetPasswordBloc() : super(ForgetPasswordInitialState()) {
+    on<OnForgetPasswordEvent>((event, emit) async {
+      emit(ForgetPasswordInitialState());
+      try {
+        EasyLoading.show();
+        ForgetPasswordModel forgetPasswordModel = await _authRepo.forgotPassword(event.params);
+        if (forgetPasswordModel.status == "success") {
+          EasyLoading.dismiss();
+          //getOnBoarding(forgetPasswordModel.data?.userDetails?.userId.toString(), globalContext);
+          await setHeaderData(token:forgetPasswordModel.data?.token ,newToken:forgetPasswordModel.data?.newToken ,userId:forgetPasswordModel.data?.userDetails?.userId.toString());
+          showToastMessage(globalContext, true, forgetPasswordModel.msg);
+         await HiveDBService().hiveRemSetString(HiveConstants.tempEmail, forgetPasswordModel.data?.userDetails?.userEmail??"");
+          CustomNavigationHelper.router.go(CustomNavigationHelper.otpPath, extra: false);
+          emit(ForgetPasswordLoadedState(forgetPasswordModel: forgetPasswordModel));
+        } else {
+          EasyLoading.dismiss();
+          emit(ForgetPasswordFailureState(forgetPasswordModel.msg));
+        }
+      } catch (e) {
+        EasyLoading.dismiss();
+        emit(ForgetPasswordFailureState("error: $e"));
+      }
+    });
+  }
+}
+
+class OnBoardingBloc extends Bloc<OnboardingEvent, OnBoardingState> {
+  final AuthRepo _authRepo = AuthRepo();
+
+  OnBoardingBloc() : super(OnboardingInitialState()) {
+    on<GetOnboardingEvent>((event, emit) async {
+      emit(OnboardingInitialState());
+      try {
+        OnboardingDataModel onboardingModel = await _authRepo.onBoarding(event.params);
+        if (onboardingModel.status == "success") {
+
+
+          emit(OnboardingLoadedState(onboardingModel: onboardingModel));
+        } else {
+          emit(OnboardingFailureState(onboardingModel.msg));
+        }
+      } catch (e) {
+        emit(OnboardingFailureState("error: $e"));
+      }
+    });
+  }
+}

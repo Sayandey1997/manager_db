@@ -7,6 +7,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:sql_manager/Common/helper/navigation_helper.dart';
+import 'package:sql_manager/auth/bloc/auth_bloc.dart';
 import 'package:sql_manager/common_all/commonwidgetclass/NoDataFound.dart';
 import 'package:sql_manager/login/login_Screen.dart';
 import 'package:sql_manager/modules/home/bloc/home_bloc.dart';
@@ -15,14 +16,17 @@ import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
 import 'package:sql_manager/modules/home/theme/bloc/event.dart';
 import 'package:sql_manager/modules/home/theme/bloc/state.dart';
 import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
+import 'package:sql_manager/modules/network_connectivity/connectivity_event.dart';
 import 'package:sql_manager/modules/project_dashboard/diagram_dashboard.dart';
 import 'package:sql_manager/providers_all/common_functionality_providers.dart';
 import 'package:sql_manager/util/shared_prefernces_storedata.dart';
 import 'package:sql_manager/util/utility.dart';
+import 'package:sql_manager/workspace/bloc/work_space_bloc.dart';
 import 'dart:io' show Platform;
 import 'modules/home/editor_dashboard/new_dashboard.dart';
 
 //final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
+String staticConfig = "";
 Future<void> main() async {
   await CustomNavigationHelper.initialize();
   WidgetsFlutterBinding.ensureInitialized();
@@ -84,11 +88,31 @@ class MyApp extends HookConsumerWidget {
           create: (context) => HomeBloc(),
         ),
         BlocProvider(
-          create: (context) => ConnectivityBloc(),
+          create: (context) =>
+          ConnectivityBloc()..add(ConnectivityStarted()),
         ),
         BlocProvider(
           create: (context) => ThemeBloc()..add(GetThemeEvent()),
-        )
+        ),
+        BlocProvider(
+          create: (context) => WorkSpaceBloc(),
+        ),
+
+        BlocProvider(
+          create: (context) => SignupBloc(),
+        ),
+        BlocProvider(
+          create: (context) => OTPVerifyBloc(),
+        ),
+        BlocProvider(
+          create: (context) => LoginBloc(),
+        ),
+        BlocProvider(
+          create: (context) => ForgetPasswordBloc(),
+        ),
+        BlocProvider(
+          create: (context) => ChangePasswordBloc(),
+        ),
       ],
       child:  BlocBuilder<ThemeBloc,ThemeState>(
         builder: (context,state) {
