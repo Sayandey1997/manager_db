@@ -1,8 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sql_manager/common_all/commonwidget/commons_button.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/r_widget/r_widget_util.dart';
+import 'package:quick_diagram/Common/common_all/commons_button.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/r_widget/r_widget_util.dart';
+
 
 
 class RButton extends StatefulWidget {

@@ -2,23 +2,24 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sql_manager/Common/helper/navigation_helper.dart';
-import 'package:sql_manager/auth/bloc/auth_bloc.dart';
-import 'package:sql_manager/auth/bloc/auth_event.dart';
-import 'package:sql_manager/auth/bloc/auth_state.dart';
-import 'package:sql_manager/auth/login.dart';
-import 'package:sql_manager/auth/ui/auth_common.dart';
-import 'package:sql_manager/common_all/commonwidget/common_function.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/hive_db_provider.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
-import 'package:sql_manager/r_widget/r_checkBox.dart';
-import 'package:sql_manager/r_widget/r_column.dart';
-import 'package:sql_manager/r_widget/r_container.dart';
-import 'package:sql_manager/r_widget/r_input_text.dart';
-import 'package:sql_manager/r_widget/r_row.dart';
-import 'package:sql_manager/r_widget/r_svgicon.dart';
-import 'package:sql_manager/r_widget/r_text.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
+import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:quick_diagram/auth/bloc/auth_event.dart';
+import 'package:quick_diagram/auth/bloc/auth_state.dart';
+import 'package:quick_diagram/auth/login.dart';
+import 'package:quick_diagram/auth/ui/auth_common.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/hive_db_provider.dart';
+import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/r_widget/r_checkBox.dart';
+import 'package:quick_diagram/r_widget/r_column.dart';
+import 'package:quick_diagram/r_widget/r_container.dart';
+import 'package:quick_diagram/r_widget/r_input_text.dart';
+import 'package:quick_diagram/r_widget/r_row.dart';
+import 'package:quick_diagram/r_widget/r_svgicon.dart';
+import 'package:quick_diagram/r_widget/r_text.dart';
+
 
 
 class LoginDialogWidget extends StatefulWidget {

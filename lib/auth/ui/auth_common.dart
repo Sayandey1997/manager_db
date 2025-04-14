@@ -1,17 +1,17 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sql_manager/Common/helper/navigation_helper.dart';
-import 'package:sql_manager/auth/bloc/auth_bloc.dart';
-import 'package:sql_manager/auth/bloc/auth_event.dart';
-import 'package:sql_manager/common_all/commonwidget/common_function.dart';
-import 'package:sql_manager/main.dart';
-import 'package:sql_manager/modules/home/api_constants.dart';
-import 'package:sql_manager/modules/home/hive_db_provider.dart';
-import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
-import 'package:sql_manager/r_widget/r_image.dart';
-import 'package:sql_manager/util/utility.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
+import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:quick_diagram/auth/bloc/auth_event.dart';
+import 'package:quick_diagram/home/api_constants.dart';
+import 'package:quick_diagram/home/hive_db_provider.dart';
+import 'package:quick_diagram/home/theme/bloc/bloc.dart';
+import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/main.dart';
+import 'package:quick_diagram/r_widget/r_image.dart';
+import 'package:quick_diagram/util/utility.dart';
+
 
 
 

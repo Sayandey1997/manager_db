@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/r_widget/r_svgicon.dart';
-import 'package:sql_manager/r_widget/r_text.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/r_widget/r_text.dart';
+
 
 class RContainerButton extends StatefulWidget {
   RContainerButton({

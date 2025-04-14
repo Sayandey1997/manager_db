@@ -1,4 +1,4 @@
-# sql_manager
+# quick_diagram
 
 A new Flutter project.
 

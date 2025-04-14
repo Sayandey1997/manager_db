@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sql_manager/r_widget/r_widget_util.dart';
+import 'package:quick_diagram/r_widget/r_widget_util.dart';
+
 
 
 class RRow extends StatelessWidget {

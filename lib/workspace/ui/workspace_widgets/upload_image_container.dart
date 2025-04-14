@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
-import 'package:sql_manager/r_widget/r_svgicon.dart';
+import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/r_widget/r_svgicon.dart';
+
 
 
 class UploadImageContainer extends StatefulWidget {

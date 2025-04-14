@@ -1,10 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:sql_manager/Common/helper/widget_converter.dart';
-import 'package:sql_manager/common_all/commonwidget/common_function.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/r_widget/r_svgicon.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/widget_converter.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/r_widget/r_svgicon.dart';
+
 
 class RImageNetwork extends StatefulWidget {
   final String url;

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sql_manager/auth/change_password.dart';
-import 'package:sql_manager/auth/forget_password.dart';
-import 'package:sql_manager/auth/login.dart';
-import 'package:sql_manager/auth/otp_page.dart';
-import 'package:sql_manager/modules/home/editor_dashboard/new_dashboard.dart';
-import 'package:sql_manager/modules/home/hive_db_provider.dart';
-import 'package:sql_manager/modules/project_dashboard/diagram_dashboard.dart';
-import 'package:sql_manager/modules/project_dashboard/main_boards/project_dashboard.dart';
+import 'package:quick_diagram/auth/change_password.dart';
+import 'package:quick_diagram/auth/forget_password.dart';
+import 'package:quick_diagram/auth/login.dart';
+import 'package:quick_diagram/auth/otp_page.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard.dart';
+import 'package:quick_diagram/home/hive_db_provider.dart';
+import 'package:quick_diagram/project_dashboard/diagram_dashboard.dart';
+
 
 
 class CustomNavigationHelper {

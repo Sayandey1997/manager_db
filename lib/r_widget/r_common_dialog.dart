@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
-import 'package:sql_manager/r_widget/r_container.dart';
-import 'package:sql_manager/r_widget/r_svgicon.dart';
-import 'package:sql_manager/r_widget/r_text.dart';
-import 'package:sql_manager/util/utility.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/r_widget/r_container.dart';
+import 'package:quick_diagram/r_widget/r_svgicon.dart';
+import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:quick_diagram/util/utility.dart';
+
 
 
 class RCommonDialog extends StatelessWidget {
