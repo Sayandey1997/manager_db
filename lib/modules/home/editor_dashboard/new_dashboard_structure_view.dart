@@ -10,6 +10,7 @@ import 'package:sql_manager/modules/home/theme/data.dart';
 import 'package:sql_manager/r_widget/r_checkBox.dart';
 import 'package:sql_manager/r_widget/r_container_button.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
+import 'package:sql_manager/r_widget/r_popupmenubutton.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
 
@@ -365,125 +366,108 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       ),
                                                     ),
                                                     SizedBox(width:10),
-                                                    PopupMenuButton<int>(
+                                                    RPopupMenuButton(
                                                       tooltip: "",
-                                                      constraints: BoxConstraints.tightFor(width: 177,),
+                                                      constraints: BoxConstraints.tightFor(width: 177),
                                                       offset: Offset(0.0, 45),
-                                                      padding: EdgeInsets.zero, // Remove default button padding
-                                                      onSelected: (int selectedIndex) {
-                                                      },
-                                                      color: AppThemes.getCardColor(),
+                                                      padding: EdgeInsets.zero,
+                                                      backgroundColor: AppThemes.getCardColor(),
                                                       shape: RoundedRectangleBorder(
                                                         borderRadius: BorderRadius.circular(4.0),
                                                       ),
-                                                      itemBuilder: (BuildContext context) {
-                                                        return List.generate(typeMenuArray.length, (indexes) {
-                                                          return PopupMenuItem<int>(
-                                                            height: 25,
-                                                            value: indexes,
-                                                            padding: EdgeInsets.zero, // Remove item padding
-                                                            child: Container(
-                                                              padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
-                                                              child: ScrollConfiguration(
-                                                                behavior: MyCustomScrollBehavior(),
-                                                                child: SingleChildScrollView(
-                                                                  scrollDirection: Axis.horizontal,
-                                                                  child: Row(
-                                                                    children: [
-                                                                      /*(typeMenuArray[indexes] ==
-                                                                        state.tableModelClassList[index??0].columnModelClass[i].columnType)?
-                                                                    Container(
-                                                                      height: 12.0,
-                                                                      width: 12.0,
-                                                                      child: RSVGIcon(
-                                                                        imageName: "tick",
-                                                                        imagePath: "svg",
-                                                                        height: 12.0,
-                                                                        width: 12.0,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
-                                                                    )
-                                                                        :*/ Container(
-                                                                        height: 12.0,
-                                                                        width: 12.0,
-                                                                      ),
-                                                                      SizedBox(width: 8.0,),
-                                                                      Text(
-                                                                        typeMenuArray[indexes],
-                                                                        style: TextStyle(
-                                                                          fontSize: 12,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
-                                                                        ),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          );
-                                                        });
-                                                      },
-                                                      child: IgnorePointer(
-                                                          ignoring: true,
-                                                          child: RInputText(
-                                                            readOnly: true,
-                                                            maxLines: 100,
-                                                            //controller: TextEditingController(text: state.tableModelClassList[index??0].columnModelClass[i].columnType),
-                                                            labelText: '',
-                                                            isEndContainerShow: true,
-                                                            height: 30,
-                                                            width: 172,
-                                                            contentPadding: const EdgeInsets.only(
-                                                                left: 4.0, top: 4.0, right: 4, bottom: 4),
-                                                            enabled: true,
-                                                            textColor: Theme.of(context).colorScheme.onPrimary,
-                                                            cursorColor: Theme.of(context).colorScheme.onPrimary,
-                                                            bgColor: ColorConstants.transparent,
-                                                            hintTextColor: Theme.of(context).hintColor,
-                                                            borderColor: Theme.of(context).dividerColor,
-                                                            focusColor: Theme.of(context).colorScheme.onPrimary,
-                                                            fontSize: 13,
-                                                            verticalGap: 14,
-                                                            cornerRadius: 4,
-                                                            hintTextString: "",
-                                                            borderWidth: 0,
-                                                            fontWeight: FontWeight.w500,
-                                                            inputType: InputType.Text,
-                                                            isDropDownShow: true,
-                                                            inputTextSuffixShow: false,
-                                                            suffixBoxContraints: const BoxConstraints(
-                                                              minWidth: 20,
-                                                              minHeight: 30,
-                                                            ),
-                                                            suffixIcon: Padding(
-                                                              padding: EdgeInsets.only(left: 0.0, right: 0.0),
-                                                              child: InkWell(
-                                                                onTap:(){
+                                                      onTap: List.generate(typeMenuArray.length, (selectedIndex) {
+                                                        return () {
+                                                          // Handle selection
+                                                          print("Selected: ${typeMenuArray[selectedIndex]}");
 
-                                                                },
-                                                                child: Container(
-                                                                  decoration: BoxDecoration(
-                                                                    color: Theme.of(context).dividerColor,
-                                                                  ),
-                                                                  child: RSVGIcon(
-                                                                    imageName: "arrow_down",
-                                                                    imagePath: "svg",
+                                                          // Example: Update controller or Bloc/callback
+                                                          // selectedColumnTypeNotifier.value = typeMenuArray[selectedIndex];
+                                                        };
+                                                      }),
+                                                      children: List.generate(typeMenuArray.length, (index) {
+                                                        return Container(
+                                                          padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                                          child: ScrollConfiguration(
+                                                            behavior: MyCustomScrollBehavior(),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Row(
+                                                                children: [
+                                                                  Container(
                                                                     height: 12.0,
                                                                     width: 12.0,
-                                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                                    // Optional: Add tick icon logic here
+                                                                    // child: selected == typeMenuArray[index]
+                                                                    //   ? RSVGIcon(...)
+                                                                    //   : SizedBox(),
                                                                   ),
+                                                                  SizedBox(width: 8.0),
+                                                                  Text(
+                                                                    typeMenuArray[index],
+                                                                    style: TextStyle(
+                                                                      fontSize: 12,
+                                                                      color: Theme.of(context).colorScheme.onPrimary,
+                                                                    ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        );
+                                                      }),
+                                                      child: IgnorePointer(
+                                                        ignoring: true,
+                                                        child: RInputText(
+                                                          readOnly: true,
+                                                          maxLines: 100,
+                                                          labelText: '',
+                                                          isEndContainerShow: true,
+                                                          height: 30,
+                                                          width: 172,
+                                                          contentPadding: const EdgeInsets.only(left: 4.0, top: 4.0, right: 4, bottom: 4),
+                                                          enabled: true,
+                                                          textColor: Theme.of(context).colorScheme.onPrimary,
+                                                          cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                                          bgColor: ColorConstants.transparent,
+                                                          hintTextColor: Theme.of(context).hintColor,
+                                                          borderColor: Theme.of(context).dividerColor,
+                                                          focusColor: Theme.of(context).colorScheme.onPrimary,
+                                                          fontSize: 13,
+                                                          verticalGap: 14,
+                                                          cornerRadius: 4,
+                                                          hintTextString: "",
+                                                          borderWidth: 0,
+                                                          fontWeight: FontWeight.w500,
+                                                          inputType: InputType.Text,
+                                                          isDropDownShow: true,
+                                                          inputTextSuffixShow: false,
+                                                          suffixBoxContraints: const BoxConstraints(minWidth: 20, minHeight: 30),
+                                                          suffixIcon: Padding(
+                                                            padding: EdgeInsets.only(left: 0.0, right: 0.0),
+                                                            child: InkWell(
+                                                              onTap: () {
+                                                                // Taps are ignored by IgnorePointer
+                                                              },
+                                                              child: Container(
+                                                                decoration: BoxDecoration(
+                                                                  color: Theme.of(context).dividerColor,
+                                                                ),
+                                                                child: RSVGIcon(
+                                                                  imageName: "arrow_down",
+                                                                  imagePath: "svg",
+                                                                  height: 12.0,
+                                                                  width: 12.0,
+                                                                  color: Theme.of(context).colorScheme.onPrimary,
                                                                 ),
                                                               ),
                                                             ),
-                                                            onChange: (val) {
-
-                                                            },
-                                                            onTab: (){
-
-                                                            },
-                                                          )
+                                                          ),
+                                                          onChange: (val) {},
+                                                          onTab: () {},
+                                                        ),
                                                       ),
                                                     ),
+
                                                     SizedBox(width:14),
                                                     RContainerButton(
                                                       innerPadding: EdgeInsets.only(left: 10,right: 10),

@@ -24,6 +24,7 @@ import 'package:sql_manager/r_widget/r_common_overlay.dart';
 import 'package:sql_manager/r_widget/r_container.dart';
 import 'package:sql_manager/r_widget/r_container_button.dart';
 import 'package:sql_manager/r_widget/r_input_text.dart';
+import 'package:sql_manager/r_widget/r_popupmenubutton.dart';
 import 'package:sql_manager/r_widget/r_svgicon.dart';
 import 'package:sql_manager/r_widget/r_text.dart';
 
@@ -528,150 +529,136 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             ),
                                             SizedBox(width:5.0),
 
-                                            PopupMenuButton<int>(
+                                            RPopupMenuButton(
                                               tooltip: "",
                                               constraints: BoxConstraints.tightFor(width: 159),
                                               offset: Offset(10, 0),
-                                              padding: EdgeInsets.zero, // Remove default button padding
-                                              onSelected: (int selectedIndex) {
-                                                if(selectedIndex==0){
-                                                  widget.onTileTapped!(true);
-                                                  widget.onTableMenuItemTapped!("Edit"); //onTableMenuItemTapped
-                                                  for(int i=0; i<rawFilterDatabase.length; i++){
-                                                    if(rawFilterDatabase[i].columnModelClass!=null){
-                                                      for(int j=0; j<rawFilterDatabase[i].columnModelClass.length; j++){
-                                                        BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
+                                              padding: EdgeInsets.zero,
+                                              backgroundColor: AppThemes.getCardColor(),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.circular(4.0),
+                                              ),
+                                              onTap: List.generate(tableMenuArray.length, (selectedIndex) {
+                                                return () {
+                                                  if (selectedIndex == 0) {
+                                                    widget.onTileTapped!(true);
+                                                    widget.onTableMenuItemTapped!("Edit");
+                                                    for (int i = 0; i < rawFilterDatabase.length; i++) {
+                                                      if (rawFilterDatabase[i].columnModelClass != null) {
+                                                        for (int j = 0; j < rawFilterDatabase[i].columnModelClass.length; j++) {
+                                                          BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
+                                                        }
                                                       }
                                                     }
-                                                  }
-                                                  BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
-                                                }
-                                                else if(selectedIndex==1){
-                                                  widget.onCreateTable!(true,node,"rename");
-                                                }
-                                                else if(selectedIndex==2){
-                                                  List<ColumnModelClass> newList = [];
-                                                  for (int i = 0; i < node.columnModelClass.length; i++) {
-                                                    newList.add(ColumnModelClass(
-                                                      columnName: node.columnModelClass[i].columnName,
-                                                      columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
-                                                      columnType: node.columnModelClass[i].columnType,
-                                                      columnLength: node.columnModelClass[i].columnLength,
-                                                      columnDefault: node.columnModelClass[i].columnDefault,
-                                                      columnCollation: node.columnModelClass[i].columnCollation,
-                                                      columnAttributes: node.columnModelClass[i].columnAttributes,
-                                                      columnNull: node.columnModelClass[i].columnNull,
-                                                      columnIndex: node.columnModelClass[i].columnIndex,
-                                                      columnAI: node.columnModelClass[i].columnAI,
-                                                      columnComment: node.columnModelClass[i].columnComment,
-                                                      columnVirtuality: node.columnModelClass[i].columnVirtuality,
-                                                      columnMoveType: node.columnModelClass[i].columnMoveType,
-                                                      columnMediaType: node.columnModelClass[i].columnMediaType,
-                                                      columnDisplayTransformation: node.columnModelClass[i].columnDisplayTransformation,
-                                                      columnDisplayTransformationOption: node.columnModelClass[i].columnDisplayTransformationOption,
-                                                      columnInputTransformation: node.columnModelClass[i].columnInputTransformation,
-                                                      columnInputTransformationOption: node.columnModelClass[i].columnInputTransformationOption,
-                                                    ));
-                                                  }
-                                                  if(node!=null){
-                                                    TableModelClass tableModelClass = TableModelClass(
-                                                        tableName: node.tableName+"-copy",
+                                                    BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));
+                                                  } else if (selectedIndex == 1) {
+                                                    widget.onCreateTable!(true, node, "rename");
+                                                  } else if (selectedIndex == 2) {
+                                                    List<ColumnModelClass> newList = [];
+                                                    for (int i = 0; i < node.columnModelClass.length; i++) {
+                                                      newList.add(ColumnModelClass(
+                                                        columnName: node.columnModelClass[i].columnName,
+                                                        columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
+                                                        columnType: node.columnModelClass[i].columnType,
+                                                        columnLength: node.columnModelClass[i].columnLength,
+                                                        columnDefault: node.columnModelClass[i].columnDefault,
+                                                        columnCollation: node.columnModelClass[i].columnCollation,
+                                                        columnAttributes: node.columnModelClass[i].columnAttributes,
+                                                        columnNull: node.columnModelClass[i].columnNull,
+                                                        columnIndex: node.columnModelClass[i].columnIndex,
+                                                        columnAI: node.columnModelClass[i].columnAI,
+                                                        columnComment: node.columnModelClass[i].columnComment,
+                                                        columnVirtuality: node.columnModelClass[i].columnVirtuality,
+                                                        columnMoveType: node.columnModelClass[i].columnMoveType,
+                                                        columnMediaType: node.columnModelClass[i].columnMediaType,
+                                                        columnDisplayTransformation: node.columnModelClass[i].columnDisplayTransformation,
+                                                        columnDisplayTransformationOption: node.columnModelClass[i].columnDisplayTransformationOption,
+                                                        columnInputTransformation: node.columnModelClass[i].columnInputTransformation,
+                                                        columnInputTransformationOption: node.columnModelClass[i].columnInputTransformationOption,
+                                                      ));
+                                                    }
+
+                                                    if (node != null) {
+                                                      TableModelClass tableModelClass = TableModelClass(
+                                                        tableName: node.tableName + "-copy",
                                                         numberOfColumn: node.numberOfColumn,
                                                         bg_color: "",
                                                         tableId: DateTime.now().millisecondsSinceEpoch.toString(),
-                                                        columnModelClass: newList);
+                                                        columnModelClass: newList,
+                                                      );
 
+                                                      var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
+                                                      TablePositionModel tablePositionModel = TablePositionModel(
+                                                          positionOffset: Offset(0.0, 0.0), tableId: tableModelClass.tableId);
+                                                      var positions = [...homeState.tablePositions, tablePositionModel];
+                                                      BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(positions));
+
+                                                      TableColumnHeightWidthModel tableColumnHeightWidthModel =
+                                                      TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202), tableId: tableModelClass.tableId);
+                                                      var tableColumnHeightWidth = [...homeState.tableColumnHeightWidth, tableColumnHeightWidthModel];
+                                                      BlocProvider.of<HomeBloc>(context).add(TableColumnHeightWidthEvent(tableColumnHeightWidth));
+
+                                                      BlocProvider.of<HomeBloc>(context).add(CreateNewTable(tableModelClass));
+                                                    }
+                                                  } else if (selectedIndex == 3) {
+                                                    widget.onTileTapped!(false);
                                                     var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
-                                                    TablePositionModel tablePositionmodel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableModelClass.tableId);
-                                                    var positions = [...homeState.tablePositions, tablePositionmodel];
-                                                    BlocProvider.of<HomeBloc>(context).add(TablePositionsEvent(positions));
+                                                    var positions = [...homeState.tablePositions];
+                                                    var tableHeightWidth = [...homeState.tableColumnHeightWidth];
+                                                    var nodeTapNotifier = [...homeState.nodeTapModelWithRelationPath];
 
-                                                    TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableModelClass.tableId);
-                                                    var tableColumnHeightWidth = [...homeState.tableColumnHeightWidth, tableColumnHeightWidthModel];
-                                                    BlocProvider.of<HomeBloc>(context).add(TableColumnHeightWidthEvent(tableColumnHeightWidth));
-
-                                                    BlocProvider.of<HomeBloc>(context)
-                                                        .add(CreateNewTable(tableModelClass));
-                                                  }
-
-                                                }
-                                                else if(selectedIndex==3){
-                                                  widget.onTileTapped!(false);
-                                                  var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
-                                                  var positions = [...homeState.tablePositions];
-                                                  var tableHeightWidth = [...homeState.tableColumnHeightWidth];
-                                                  var nodeTapNotifier = [...homeState.nodeTapModelWithRelationPath];
-                                                  if(node!=null){
-                                                    TableModelClass tableModelClass = TableModelClass(
+                                                    if (node != null) {
+                                                      TableModelClass tableModelClass = TableModelClass(
                                                         tableName: node.tableName,
                                                         numberOfColumn: node.numberOfColumn,
                                                         bg_color: "",
                                                         tableId: node.tableId,
-                                                        columnModelClass: node.columnModelClass);
-                                                    BlocProvider.of<HomeBloc>(context)
-                                                        .add(RemoveTable(tableModelClass));
+                                                        columnModelClass: node.columnModelClass,
+                                                      );
+                                                      BlocProvider.of<HomeBloc>(context).add(RemoveTable(tableModelClass));
 
+                                                      if (positions.any((element) => element.tableId == node.tableId)) {
+                                                        TablePositionModel tablePosition =
+                                                        positions.firstWhere((element) => element.tableId == node.tableId);
+                                                        BlocProvider.of<HomeBloc>(context).add(RemoveTablePosition(tablePosition));
+                                                      }
 
-                                                    if(positions.any((element) => element.tableId == node.tableId)){
-                                                      TablePositionModel tablePosition = positions.firstWhere((element) => element.tableId == node.tableId);
+                                                      if (tableHeightWidth.any((element) => element.tableId == node.tableId)) {
+                                                        TableColumnHeightWidthModel tableColumnHeightWidthModel =
+                                                        tableHeightWidth.firstWhere((element) => element.tableId == node.tableId);
+                                                        BlocProvider.of<HomeBloc>(context).add(RemoveTableColumnHeightWidth(tableColumnHeightWidthModel));
+                                                      }
 
-                                                      BlocProvider.of<HomeBloc>(context)
-                                                          .add(RemoveTablePosition(tablePosition));
+                                                      removeTapTableNotifierAndDispatch(node, context);
+                                                      removePullTableNotifierAndDispatch(node, context);
                                                     }
-
-                                                    if(tableHeightWidth.any((element) => element.tableId == node.tableId)){
-                                                      TableColumnHeightWidthModel tableColumnHeightWidthModel = tableHeightWidth.firstWhere((element) => element.tableId == node.tableId);
-
-                                                      BlocProvider.of<HomeBloc>(context)
-                                                          .add(RemoveTableColumnHeightWidth(tableColumnHeightWidthModel));
-                                                    }
-
-                                                    removeTapTableNotifierAndDispatch(node, context);
-                                                    removePullTableNotifierAndDispatch(node, context);
-
-
-
                                                   }
-                                                }
-                                              },
-                                              color: AppThemes.getCardColor(),
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius: BorderRadius.circular(4.0),
-                                              ),
-                                              itemBuilder: (BuildContext context) {
-                                                return List.generate(tableMenuArray.length, (index) {
-                                                  return PopupMenuItem<int>(
-                                                    height: 25,
-                                                    value: index,
-                                                    padding: EdgeInsets.zero, // Remove item padding
-                                                    child: Container(
-                                                      padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
-                                                      child: ScrollConfiguration(
-                                                        behavior: MyCustomScrollBehavior(),
-                                                        child: SingleChildScrollView(
-                                                          scrollDirection: Axis.horizontal,
-                                                          child: Row(
-                                                            children: [
-                                                              Container(
-                                                                height: 12.0,
-                                                                width: 12.0,
-                                                              ),
-                                                              SizedBox(width: 8.0,),
-                                                              Text(
-                                                                tableMenuArray[index],
-                                                                style: TextStyle(
-                                                                  fontSize: 12,
-                                                                  color: Theme.of(context).colorScheme.onPrimary,
-                                                                ),
-                                                              ),
-                                                            ],
+                                                };
+                                              }),
+                                              children: List.generate(tableMenuArray.length, (index) {
+                                                return Container(
+                                                  padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                                  child: ScrollConfiguration(
+                                                    behavior: MyCustomScrollBehavior(),
+                                                    child: SingleChildScrollView(
+                                                      scrollDirection: Axis.horizontal,
+                                                      child: Row(
+                                                        children: [
+                                                          Container(height: 12.0, width: 12.0),
+                                                          SizedBox(width: 8.0),
+                                                          Text(
+                                                            tableMenuArray[index],
+                                                            style: TextStyle(
+                                                              fontSize: 12,
+                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                            ),
                                                           ),
-                                                        ),
+                                                        ],
                                                       ),
                                                     ),
-                                                  );
-                                                });
-                                              },
+                                                  ),
+                                                );
+                                              }),
                                               child: IgnorePointer(
                                                 ignoring: true,
                                                 child: MouseRegion(
@@ -679,7 +666,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     tableMenuMouseOffset = event.position;
                                                   },
                                                   child: InkWell(
-                                                    onTap:(){
+                                                    onTap: () {
                                                       //_showCustomPopupMenu(context, itemKeys[int.parse(node.tableId)]);
                                                     },
                                                     child: Container(
@@ -689,13 +676,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         borderRadius: BorderRadius.circular(4),
                                                       ),
                                                       child: Padding(
-                                                        padding: const EdgeInsets.only(left:4.0, top:4.0, bottom: 4.0),
+                                                        padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
                                                         child: RSVGIcon(
                                                           imageName: "vertical_dot",
                                                           imagePath: "svg",
                                                           height: 14.0,
                                                           width: 5.0,
-                                                          color: AppThemes.commonExpansionTileTextColor, // Custom icon color
+                                                          color: AppThemes.commonExpansionTileTextColor,
                                                         ),
                                                       ),
                                                     ),
@@ -703,6 +690,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 ),
                                               ),
                                             ),
+
                                             SizedBox(width:5.0),
                                           ],
                                         ),
@@ -825,61 +813,62 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                     color: AppThemes.commonExpansionTileTextColor, // Custom icon color
                                                                   ),
                                                                   SizedBox(width:8.0),
-                                                                  PopupMenuButton<int>(
+                                                                  RPopupMenuButton(
                                                                     tooltip: "",
                                                                     constraints: BoxConstraints.tightFor(width: 159),
                                                                     offset: Offset(10, 0),
-                                                                    padding: EdgeInsets.zero, // Remove default button padding
-                                                                    onSelected: (int selectedIndex) {
-                                                                      widget.onTileTapped!(true);
-                                                                      if(selectedIndex==0){
-                                                                        BlocProvider.of<HomeBloc>(context)
-                                                                            .add(RemoveTableColumn(rawFilterDatabase[index].columnModelClass[index1].columnId));
-                                                                        removeTapColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
-                                                                        removePullColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
-                                                                      }else if(selectedIndex==1){
-                                                                        BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));
-                                                                        widget.onTableColumnMenuItemTapped!("Edit");
-                                                                      }
-                                                                    },
-                                                                    color: AppThemes.getCardColor(),
+                                                                    padding: EdgeInsets.zero,
+                                                                    backgroundColor: AppThemes.getCardColor(),
                                                                     shape: RoundedRectangleBorder(
                                                                       borderRadius: BorderRadius.circular(4.0),
                                                                     ),
-                                                                    itemBuilder: (BuildContext context) {
-                                                                      return List.generate(columnMenuArray.length, (index) {
-                                                                        return PopupMenuItem<int>(
-                                                                          height: 25,
-                                                                          value: index,
-                                                                          padding: EdgeInsets.zero, // Remove item padding
-                                                                          child: Container(
-                                                                            padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8), // Minimal padding
-                                                                            child: ScrollConfiguration(
-                                                                              behavior: MyCustomScrollBehavior(),
-                                                                              child: SingleChildScrollView(
-                                                                                scrollDirection: Axis.horizontal,
-                                                                                child: Row(
-                                                                                  children: [
-                                                                                    Container(
-                                                                                      height: 12.0,
-                                                                                      width: 12.0,
-                                                                                    ),
-                                                                                    SizedBox(width: 8.0,),
-                                                                                    Text(
-                                                                                      columnMenuArray[index],
-                                                                                      style: TextStyle(
-                                                                                        fontSize: 12,
-                                                                                        color: Theme.of(context).colorScheme.onPrimary,
-                                                                                      ),
-                                                                                    ),
-                                                                                  ],
+                                                                    onTap: List.generate(columnMenuArray.length, (tapIndex) {
+                                                                      return () {
+                                                                        widget.onTileTapped!(true);
+                                                                        if (tapIndex == 0) {
+                                                                          BlocProvider.of<HomeBloc>(context).add(
+                                                                            RemoveTableColumn(rawFilterDatabase[index].columnModelClass[index1].columnId),
+                                                                          );
+                                                                          removeTapColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
+                                                                          removePullColumnNotifierAndDispatch(rawFilterDatabase[index].columnModelClass[index1].columnId, context);
+                                                                        } else if (tapIndex == 1) {
+                                                                          BlocProvider.of<HomeBloc>(context).add(
+                                                                            SelectBothColumnAndTable(
+                                                                              int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId),
+                                                                              parentNode,
+                                                                            ),
+                                                                          );
+                                                                          widget.onTableColumnMenuItemTapped!("Edit");
+                                                                        }
+                                                                      };
+                                                                    }),
+                                                                    children: List.generate(columnMenuArray.length, (menuIndex) {
+                                                                      return Container(
+                                                                        padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                                                        child: ScrollConfiguration(
+                                                                          behavior: MyCustomScrollBehavior(),
+                                                                          child: SingleChildScrollView(
+                                                                            scrollDirection: Axis.horizontal,
+                                                                            child: Row(
+                                                                              children: [
+                                                                                Container(
+                                                                                  height: 12.0,
+                                                                                  width: 12.0,
                                                                                 ),
-                                                                              ),
+                                                                                SizedBox(width: 8.0),
+                                                                                Text(
+                                                                                  columnMenuArray[menuIndex],
+                                                                                  style: TextStyle(
+                                                                                    fontSize: 12,
+                                                                                    color: Theme.of(context).colorScheme.onPrimary,
+                                                                                  ),
+                                                                                ),
+                                                                              ],
                                                                             ),
                                                                           ),
-                                                                        );
-                                                                      });
-                                                                    },
+                                                                        ),
+                                                                      );
+                                                                    }),
                                                                     child: IgnorePointer(
                                                                       ignoring: true,
                                                                       child: MouseRegion(
@@ -887,7 +876,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                           tableMenuMouseOffset = event.position;
                                                                         },
                                                                         child: InkWell(
-                                                                          onTap:(){
+                                                                          onTap: () {
                                                                             //_showCustomColumnPopupMenu(context, subItemKeys[int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId)]);
                                                                           },
                                                                           child: Container(
@@ -897,13 +886,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                               borderRadius: BorderRadius.circular(4),
                                                                             ),
                                                                             child: Padding(
-                                                                              padding: const EdgeInsets.only(left:4.0, top:4.0, bottom: 4.0),
+                                                                              padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
                                                                               child: RSVGIcon(
                                                                                 imageName: "vertical_dot",
                                                                                 imagePath: "svg",
                                                                                 height: 14.0,
                                                                                 width: 8.0,
-                                                                                color: AppThemes.commonExpansionTileTextColor, // Custom icon color
+                                                                                color: AppThemes.commonExpansionTileTextColor,
                                                                               ),
                                                                             ),
                                                                           ),
@@ -911,6 +900,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                       ),
                                                                     ),
                                                                   ),
+
+
                                                                   SizedBox(width:5.0),
                                                                 ],
                                                               ),
