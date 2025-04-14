@@ -147,7 +147,7 @@
     },
     {
       "name": "flutter",
-      "rootUri": "file:///C:/Users/suman/fvm/versions/3.19.2/packages/flutter",
+      "rootUri": "file:///C:/Users/suman/flutter/SDK/packages/flutter",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -189,13 +189,13 @@
     },
     {
       "name": "flutter_test",
-      "rootUri": "file:///C:/Users/suman/fvm/versions/3.19.2/packages/flutter_test",
+      "rootUri": "file:///C:/Users/suman/flutter/SDK/packages/flutter_test",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
     {
       "name": "flutter_web_plugins",
-      "rootUri": "file:///C:/Users/suman/fvm/versions/3.19.2/packages/flutter_web_plugins",
+      "rootUri": "file:///C:/Users/suman/flutter/SDK/packages/flutter_web_plugins",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -387,7 +387,7 @@
     },
     {
       "name": "sky_engine",
-      "rootUri": "file:///C:/Users/suman/fvm/versions/3.19.2/bin/cache/pkg/sky_engine",
+      "rootUri": "file:///C:/Users/suman/flutter/SDK/bin/cache/pkg/sky_engine",
       "packageUri": "lib/",
       "languageVersion": "3.2"
     },
@@ -578,7 +578,7 @@
       "languageVersion": "3.3"
     }
   ],
-  "generated": "2025-04-14T10:55:43.637406Z",
+  "generated": "2025-04-14T11:33:00.566200Z",
   "generator": "pub",
   "generatorVersion": "3.3.0"
 }
