@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/r_widget/r_container.dart';
-import 'package:sql_manager/r_widget/r_input_text.dart';
-import 'package:sql_manager/r_widget/r_svgicon.dart';
-import 'package:sql_manager/r_widget/r_text.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/r_widget/r_container.dart';
+import 'package:quick_diagram/r_widget/r_svgicon.dart';
+import 'package:quick_diagram/r_widget/r_text.dart';
+
 
 
 class CustomPopupUploadQuery extends StatefulWidget {
@@ -16,7 +16,7 @@ class CustomPopupUploadQuery extends StatefulWidget {
 }
 
 class _SelectPopupWidgetState extends State<CustomPopupUploadQuery> {
-  static final _formKey = GlobalKey<FormState>();
+  static final _formCustomPopupUploadQueryKey = GlobalKey<FormState>();
   final _createFieldKey = GlobalKey<FormFieldState>();
   bool isErrorShow = false;
 
@@ -64,7 +64,7 @@ class _SelectPopupWidgetState extends State<CustomPopupUploadQuery> {
                             ),
                           ),
                           padding: 3,
-                          child: const RSVGIcon(
+                          child: RSVGIcon(
                             imageName: "remove",
                             imagePath: "svg",
                             height: 24.0,
@@ -79,7 +79,7 @@ class _SelectPopupWidgetState extends State<CustomPopupUploadQuery> {
                   height: 32,
                 ),
                 Form(
-                  key: _formKey,
+                  key: _formCustomPopupUploadQueryKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.start,
@@ -112,10 +112,17 @@ class _SelectPopupWidgetState extends State<CustomPopupUploadQuery> {
                                 width: 1, // Border width
                               ),
                             ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(4), // Same radius for enabled state
+                              borderSide: BorderSide(
+                                color: QInputTextConstant.defaultDisableColor, // Same color when enabled
+                                width: 1,
+                              ),
+                            ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(4), // Same radius for focused state
                               borderSide: BorderSide(
-                                color: QInputTextConstant.defaultDisableColor, // Highlight color when focused
+                                color: QInputTextConstant.defaultDisableColor, // Same color when focused
                                 width: 1,
                               ),
                             ),
@@ -123,6 +130,7 @@ class _SelectPopupWidgetState extends State<CustomPopupUploadQuery> {
                           ),
                         ),
                       )
+
 
                     ],
                   ),

@@ -3,7 +3,10 @@ import 'dart:ui';
 import 'package:collection/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/model/table_position_model.dart';
+
 
 class LShapeArrowPainter extends CustomPainter {
   final Offset start;
@@ -13,8 +16,8 @@ class LShapeArrowPainter extends CustomPainter {
   final Color hoverPathColor;
   final Color hoverShadowColor;
   final double strokeWidth;
-  final List<Size> obstacles; // Sizes of the obstacles
-  final List<Offset> positions; // Positions of the obstacles
+  final List<TableColumnHeightWidthModel> obstacles; // Sizes of the obstacles
+  final List<TablePositionModel> positions; // Positions of the obstacles
   final double pathPadding;
   final double arrowSize;
   final double tableWidth;
@@ -50,8 +53,7 @@ class LShapeArrowPainter extends CustomPainter {
 
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = isSelected? selectionColor :
-      isHovered? hoverPathColor : isSelected? selectionColor:strokeColor
+      ..color = isSelected? selectionColor : isHovered? hoverPathColor : strokeColor
       ..strokeWidth = strokeWidth
       ..style = PaintingStyle.stroke;
 
@@ -61,8 +63,6 @@ class LShapeArrowPainter extends CustomPainter {
     // Adjust start and end offsets when start.dx > end.dx
     Offset adjustedStart = start;
     Offset adjustedEnd = end;
-
-    print("relation:::$relation");
 
     if (!isTemporaryPath) {
       if (start.dx > end.dx) {
@@ -91,10 +91,10 @@ class LShapeArrowPainter extends CustomPainter {
     final obstacleRects = List<Rect>.generate(
       obstacles.length,
           (i) => Rect.fromLTWH(
-        positions[i].dx,
-        positions[i].dy,
-        obstacles[i].width,
-        obstacles[i].height,
+        positions[i].positionOffset.dx,
+        positions[i].positionOffset.dy,
+        obstacles[i].tableColumnHeightWidth.width,
+        obstacles[i].tableColumnHeightWidth.height,
       ),
     );
 
