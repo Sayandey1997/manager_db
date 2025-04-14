@@ -40,6 +40,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
               userName:data.data?.userDetails?.userName.toString());
           //getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
           CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
+
           showToastMessage(globalContext, true, data.msg);
           emit(LoginLoadedState(loginDataModel: loginModel));
         } else {
