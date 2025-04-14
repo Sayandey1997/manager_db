@@ -9,7 +9,6 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:quick_diagram/util/utility.dart';
 
 
-
 class AdditionalDetailsDialog extends StatefulWidget {
   final Color? backgroundColor;
   final Color? borderColor;

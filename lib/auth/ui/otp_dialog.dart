@@ -12,7 +12,6 @@ import 'package:quick_diagram/r_widget/r_common_dialog.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 
-
 class OTPDialogWidget extends StatefulWidget {
   final String? otpValues;
   final Color? backgroundColor;

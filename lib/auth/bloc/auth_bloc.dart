@@ -4,6 +4,7 @@ import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/auth/bloc/auth_event.dart';
 import 'package:quick_diagram/auth/bloc/auth_state.dart';
+import 'package:quick_diagram/auth/login.dart';
 import 'package:quick_diagram/auth/model/change_password_data.dart';
 import 'package:quick_diagram/auth/model/forget_password_data.dart';
 import 'package:quick_diagram/auth/model/login_data.dart';
@@ -14,7 +15,6 @@ import 'package:quick_diagram/auth/repositories/auth_repo.dart';
 import 'package:quick_diagram/auth/ui/auth_common.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
-
 
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
@@ -37,15 +37,17 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
             }
           }
           LoginModel data=loginModel;
-          await setHeaderData(token:data.data?.token ,newToken:data.data?.newToken ,userId:data.data?.userDetails?.userId.toString(),
-              userName:data.data?.userDetails?.userName.toString());
-          //getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
-          CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
-
+          await setHeaderData(token:data.data?.token ,newToken:data.data?.newToken ,userId:data.data?.userDetails?.userId.toString());
+          getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
           showToastMessage(globalContext, true, data.msg);
           emit(LoginLoadedState(loginDataModel: loginModel));
         } else {
           EasyLoading.dismiss();
+          showToastMessage(globalContext, false, loginModel.msg);
+          if(loginModel.redirectId==-1){
+            signupEmailId.value = loginModel.data?.userDetails?.userEmail??"";
+            CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath,extra: false);
+          }
           emit(LoginFailureState(loginModel.msg));
         }
       } catch (e) {
@@ -55,7 +57,6 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     });
   }
 }
-
 class SignupBloc extends Bloc<SignupEvent,SignupState> {
   final AuthRepo _authRepo = AuthRepo();
   SignupBloc() : super(SignupInitialState()) {
@@ -68,11 +69,14 @@ class SignupBloc extends Bloc<SignupEvent,SignupState> {
           EasyLoading.dismiss();
           showToastMessage(globalContext, true, data.msg);
          await setHeaderData(token:data.data?.token ,newToken:data.data?.newToken ,userId:data.data?.userDetails?.userId.toString());
-         //getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
-         CustomNavigationHelper.router.go(CustomNavigationHelper.otpPath,extra:true);
+          getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
           emit(SignupLoadedState(signupModel: data));
         } else {
           EasyLoading.dismiss();
+          if(data.redirectId==-1){
+            signupEmailId.value = data.data?.userDetails?.userEmail??"";
+            CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
+          }
           emit(SignupFailureState(data.msg));
         }
       } catch (e) {
@@ -82,7 +86,6 @@ class SignupBloc extends Bloc<SignupEvent,SignupState> {
     });
   }
 }
-
 class OTPVerifyBloc extends Bloc<VerifyOTPEvent, OTPVerifyState> {
   final AuthRepo _authRepo = AuthRepo();
 
@@ -94,12 +97,16 @@ class OTPVerifyBloc extends Bloc<VerifyOTPEvent, OTPVerifyState> {
         OtpVerifyModel otpVerifyData = await _authRepo.verifyOTP(event.params);
         if (otpVerifyData.status == "success") {
           EasyLoading.dismiss();
-          //getOnBoarding(otpVerifyData.data?.userDetails?.userId.toString(), globalContext);
-           await setHeaderData(token:otpVerifyData.data?.token ,newToken:otpVerifyData.data?.newToken ,userId:otpVerifyData.data?.userDetails?.userId.toString());
-          CustomNavigationHelper.router.go(CustomNavigationHelper.changePasswordPath, extra:event.isSignup);
+          await setHeaderData(token:otpVerifyData.data?.token ,newToken:otpVerifyData.data?.newToken ,userId:otpVerifyData.data?.userDetails?.userId.toString());
+          if(event.isSignup==true){
+            getOnBoarding(otpVerifyData.data?.userDetails?.userId.toString(), globalContext);
+          }else{
+            CustomNavigationHelper.router.go(CustomNavigationHelper.changePasswordPath, extra:event.isSignup);
+          }
           emit(OTPVerifyLoadedState(otpVerifyData: otpVerifyData));
         } else {
           EasyLoading.dismiss();
+          showToastMessage(globalContext, false, otpVerifyData.msg);
           emit(OTPVerifyFailureState(otpVerifyData.msg));
         }
       } catch (e) {
@@ -109,7 +116,6 @@ class OTPVerifyBloc extends Bloc<VerifyOTPEvent, OTPVerifyState> {
     });
   }
 }
-
 class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> {
   final AuthRepo _authRepo = AuthRepo();
 
@@ -122,15 +128,16 @@ class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> 
         if (changePasswordModel.status == "success") {
           EasyLoading.dismiss();
           showToastMessage(globalContext, true, changePasswordModel.msg);
-          await setHeaderData(token:changePasswordModel.data?.token ,newToken:changePasswordModel.data?.newToken ,userId:changePasswordModel.data?.userDetails?.userId.toString(),);
-          //getOnBoarding(changePasswordModel.data?.userDetails?.userId.toString(), globalContext);
-          if(changePasswordModel.redirect.toString().toLowerCase()=="home"){
-            CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
-          }else{
+          await setHeaderData(token:changePasswordModel.data?.token ,newToken:changePasswordModel.data?.newToken ,userId:changePasswordModel.data?.userDetails?.userId.toString());
+          if(event.isSignup==true){
+            getOnBoarding(changePasswordModel.data?.userDetails?.userId.toString(), globalContext);
+          }
+          else{
             CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
           }
           emit(ChangePasswordLoadedState(changePasswordModel: changePasswordModel));
         } else {
+          showToastMessage(globalContext, false, changePasswordModel.msg);
           EasyLoading.dismiss();
           emit(ChangePasswordFailureState(changePasswordModel.msg));
         }
@@ -141,7 +148,6 @@ class ChangePasswordBloc extends Bloc<ChangePasswordEvent, ChangePasswordState> 
     });
   }
 }
-
 class ForgetPasswordBloc extends Bloc<ForgetPasswordEvent, ForgetPasswordState> {
   final AuthRepo _authRepo = AuthRepo();
 
@@ -153,7 +159,7 @@ class ForgetPasswordBloc extends Bloc<ForgetPasswordEvent, ForgetPasswordState> 
         ForgetPasswordModel forgetPasswordModel = await _authRepo.forgotPassword(event.params);
         if (forgetPasswordModel.status == "success") {
           EasyLoading.dismiss();
-          //getOnBoarding(forgetPasswordModel.data?.userDetails?.userId.toString(), globalContext);
+         // getOnBoarding(forgetPasswordModel.data?.userDetails?.userId.toString(), globalContext);
           await setHeaderData(token:forgetPasswordModel.data?.token ,newToken:forgetPasswordModel.data?.newToken ,userId:forgetPasswordModel.data?.userDetails?.userId.toString());
           showToastMessage(globalContext, true, forgetPasswordModel.msg);
          await HiveDBService().hiveRemSetString(HiveConstants.tempEmail, forgetPasswordModel.data?.userDetails?.userEmail??"");
@@ -161,6 +167,7 @@ class ForgetPasswordBloc extends Bloc<ForgetPasswordEvent, ForgetPasswordState> 
           emit(ForgetPasswordLoadedState(forgetPasswordModel: forgetPasswordModel));
         } else {
           EasyLoading.dismiss();
+          showToastMessage(globalContext, false, forgetPasswordModel.msg);
           emit(ForgetPasswordFailureState(forgetPasswordModel.msg));
         }
       } catch (e) {
@@ -170,7 +177,6 @@ class ForgetPasswordBloc extends Bloc<ForgetPasswordEvent, ForgetPasswordState> 
     });
   }
 }
-
 class OnBoardingBloc extends Bloc<OnboardingEvent, OnBoardingState> {
   final AuthRepo _authRepo = AuthRepo();
 
@@ -180,8 +186,20 @@ class OnBoardingBloc extends Bloc<OnboardingEvent, OnBoardingState> {
       try {
         OnboardingDataModel onboardingModel = await _authRepo.onBoarding(event.params);
         if (onboardingModel.status == "success") {
-
-
+          switch (onboardingModel.redirectId) {
+            case 1:
+              CustomNavigationHelper.router.go(CustomNavigationHelper.otpPath,extra:true);
+              break;
+            case 2:
+              CustomNavigationHelper.router.go(CustomNavigationHelper.changePasswordPath,extra: true);
+              break;
+            case 6||8:
+              await HiveDBService().hiveSetString("isLogin","true");
+              CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
+              break;
+              default:
+                CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
+          }
           emit(OnboardingLoadedState(onboardingModel: onboardingModel));
         } else {
           emit(OnboardingFailureState(onboardingModel.msg));

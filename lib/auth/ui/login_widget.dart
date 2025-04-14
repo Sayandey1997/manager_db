@@ -1,3 +1,4 @@
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -19,7 +20,6 @@ import 'package:quick_diagram/r_widget/r_input_text.dart';
 import 'package:quick_diagram/r_widget/r_row.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
-
 
 
 class LoginDialogWidget extends StatefulWidget {
@@ -50,29 +50,37 @@ class _LoginDialogWidgetState extends State<LoginDialogWidget> {
   @override
   void initState() {
     super.initState();
-    if(kDebugMode&&widget.isLogin==true&&Constants.environment==Environment.dev){
-        _emailTextController.text = "asd@yopmail.com";
-        _passwordTextController.text = "123456";
-        isChecked.value = true;
-    }
+    // if(kDebugMode&&widget.isLogin==true&&Constants.environment==Environment.dev){
+    //     _emailTextController.text = "asd@yopmail.com";
+    //     _passwordTextController.text = "123456";
+    //     isChecked.value = true;
+    // }
     if(widget.isLogin??false){
-      signupEmailId.value="";
       SchedulerBinding.instance.addPostFrameCallback((_) async {
         email = await HiveDBService().hiveRemGetString(HiveConstants.remEmail);
         password = await HiveDBService().hiveRemGetString(HiveConstants.remPassword);
-        if(!checkEmpty(email) && !checkEmpty(password)){
+        if(!checkEmpty(signupEmailId.value)){
+          _emailTextController.text = signupEmailId.value;
+        }else if(!checkEmpty(email) && !checkEmpty(password)){
           isChecked.value = true;
           _emailTextController.text = email??"";
           _passwordTextController.text = password??"";
         }
+        signupEmailId.value="";
       });
     }else if(isBack.value){
       email=signupEmailId.value;
       if(context.read<SignupBloc>().state is SignupLoadedState){
         final signupData = (context.read<SignupBloc>().state as SignupLoadedState).signupModel;
         _emailTextController.text= signupData.data?.userDetails?.userEmail??"";
+      }else{
+        SchedulerBinding.instance.addPostFrameCallback((_) async {
+          if(!checkEmpty(signupEmailId.value)){
+            _emailTextController.text = signupEmailId.value;
+          }
+          signupEmailId.value="";
+        });
       }
-
     }
   }
   @override
@@ -145,7 +153,7 @@ class _LoginDialogWidgetState extends State<LoginDialogWidget> {
                     const SizedBox(
                       height: 26,
                     ),
-                    RInputText(
+                    /*RInputText(
                       labelText: "Email*",
                       cornerRadius: 4,
                       controller: _emailTextController,
@@ -176,6 +184,40 @@ class _LoginDialogWidgetState extends State<LoginDialogWidget> {
                       errorMessage: "Please enter valid email address",
                       onValued: (val) {},
                     ),
+*/
+                    RInputText(
+                      labelText: "Email*",
+                      cornerRadius: 4,
+                      controller: _emailTextController,
+                      height:100,
+                      width: 360,
+                      textColor: Theme.of(context).colorScheme.onPrimary,
+                      paddingBottom: 0,
+                      //color: AppThemes.getIconColor(),//AppThemes.getIconColor(),//Theme.of(context).colorScheme.onPrimary,
+                      paddingTop: 0,
+                      customize: 1,
+                      labelTextSize: 14,
+                      borderColor: AppThemes.getTabTextColor(),//Theme.of(context).dividerColor,
+                      borderWidth: 1,
+                      contentPadding: const EdgeInsets.only(left: 12, right: 12,),
+                      enabled: true,
+                      cursorColor: Theme.of(context).colorScheme.onPrimary,
+                      bgColor: ColorConstants.transparent,
+                      fillColor: Theme.of(context).colorScheme.onSecondaryContainer,//Theme.of(context).cardColor,
+                      textFieldDecorationFilled: true,
+                      focusColor: Theme.of(context).colorScheme.onPrimary,
+                      hintTextColor: AppThemes.getTabTextColor(),//Theme.of(context).hintColor,
+                      //visibilityOnOffSwitch: true,
+                      hintTextString: 'Enter your email',
+                      fontSize: 14,
+                      borderType: BorderType.Default,
+                      isValidationRequired: true,
+                      errorMessage: "Please enter valid email address",
+                      customErrorMessage: "Please enter valid email address",
+                      fontWeight: FontWeight.w400,
+                      inputType: InputType.Email,
+                      onValued: (val) {},
+                    ),
                     const SizedBox(
                       height: 12,
                     ),
@@ -204,7 +246,7 @@ class _LoginDialogWidgetState extends State<LoginDialogWidget> {
                         focusColor: Theme.of(context).colorScheme.onPrimary,
                         hintTextColor: AppThemes.getTabTextColor(),//Theme.of(context).hintColor,
                         visibilityOnOffSwitch: true,
-                        hintTextString: '**********',
+                        hintTextString: 'Enter your password',
                         fontSize: 14,
                         borderType: BorderType.Default,
                         isValidationRequired: true,

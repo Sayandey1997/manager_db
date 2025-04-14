@@ -9,7 +9,6 @@ import 'package:quick_diagram/r_widget/r_input_text.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 
-
 class ForgetPasswordDialogWidget extends StatefulWidget {
   Color? backgroundColor;
   Color? borderColor;
@@ -124,52 +123,32 @@ class _ForgetPasswordDialogWidgetState extends State<ForgetPasswordDialogWidget>
                         onValued: (val) {},
                       ),
                       const SizedBox(height: 12,),
-                      MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: InkWell(
-                          onTap: () {
-                            if(_formKey.currentState!.validate()){
-                              widget.onSendCodeClick!(_emailTextController.text);
-                            }
-                          },
-                          child: Row(
-                            children: [
-                              CommonButton(
-                                height: 44,
-                                width: 175,
-                                color: Theme.of(context).colorScheme.onSecondaryContainer,
-                                textColor: AppThemes.getIconColor(),
-                                text: 'Back',
-                                onTap: () {
-                                  CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
-                                },
-                              ),
-                              const SizedBox( width: 10,),
-                              CommonButton(
-                                height: 44,
-                                width: 175,
-                                text: 'Send Code',
-                                color: ColorConstants.information0,
-                                textColor: ColorConstants.white,
-                              )
-                            ],
+                      Row(
+                        children: [
+                          CommonButton(
+                            height: 44,
+                            width: 175,
+                            color: Theme.of(context).colorScheme.onSecondaryContainer,
+                            textColor: AppThemes.getIconColor(),
+                            text: 'Back',
+                            onTap: () {
+                              CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
+                            },
                           ),
-                          // child: RContainer(
-                          //   height: 44,
-                          //   width: double.infinity,
-                          //   alignment: Alignment.center,
-                          //   decoration: BoxDecoration(
-                          //     color: ColorConstants.information0,
-                          //     borderRadius: BorderRadius.circular(4),
-                          //   ),
-                          //   child: RText(
-                          //     text: 'Send Code',
-                          //     textAlign: TextAlign.center,
-                          //     color: ColorConstants.white,
-                          //     style: AppThemes.frontStyle14(),
-                          //   ),
-                          // ),
-                        ),
+                          const SizedBox( width: 10,),
+                          CommonButton(
+                            height: 44,
+                            width: 175,
+                            text: 'Send Code',
+                            color: ColorConstants.information0,
+                            textColor: ColorConstants.white,
+                            onTap:() {
+                              if(_formKey.currentState!.validate()){
+                                widget.onSendCodeClick!(_emailTextController.text);
+                              }
+                            } ,
+                          )
+                        ],
                       ),
                     ],
                   ),

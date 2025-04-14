@@ -74,6 +74,9 @@ class MyApp extends StatelessWidget {
           BlocProvider(
             create: (context) => ChangePasswordBloc(),
           ),
+          BlocProvider(
+            create: (context) => OnBoardingBloc(),
+          ),
         ],
         child:  BlocBuilder<ThemeBloc,ThemeState>(
             builder: (context,state) {

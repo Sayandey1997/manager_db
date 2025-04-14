@@ -9,7 +9,6 @@ import 'package:quick_diagram/r_widget/r_input_text.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 
-
 class ChangePasswordDialogWidget extends StatefulWidget {
   final bool isSignup;
   final Color? backgroundColor;
@@ -116,7 +115,7 @@ class _ChangePasswordDialogWidgetState extends State<ChangePasswordDialogWidget>
                         focusColor: Theme.of(context).colorScheme.onPrimary,
                         hintTextColor: AppThemes.getTabTextColor(),//Theme.of(context).hintColor,
                         visibilityOnOffSwitch: true,
-                        hintTextString: '**********',
+                        hintTextString: 'Enter your password',
                         fontSize: 14,
                         borderType: BorderType.Default,
                         isValidationRequired: true,
@@ -162,7 +161,7 @@ class _ChangePasswordDialogWidgetState extends State<ChangePasswordDialogWidget>
                         focusColor: Theme.of(context).colorScheme.onPrimary,
                         hintTextColor: AppThemes.getTabTextColor(),//Theme.of(context).hintColor,
                         visibilityOnOffSwitch: true,
-                        hintTextString: '**********',
+                        hintTextString: 'Confirm your password',
                         fontSize: 14,
                         borderType: BorderType.Default,
                         isValidationRequired: true,

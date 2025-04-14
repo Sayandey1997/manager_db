@@ -12,7 +12,6 @@ import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 
 
-
 class ForgetPasswordPage extends StatefulWidget {
    String email;
    ForgetPasswordPage({

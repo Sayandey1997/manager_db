@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
@@ -14,7 +15,6 @@ import 'package:quick_diagram/util/utility.dart';
 
 
 
-
 final BuildContext globalContext=CustomNavigationHelper.rootNavigatorKey.currentState!.context;
 
 void getOnBoarding(String? userId, BuildContext context) {
@@ -23,9 +23,10 @@ void getOnBoarding(String? userId, BuildContext context) {
       "user_id":userId
     }
   };
+  print("OnBoarding::");
   context.read<OnBoardingBloc>().add(GetOnboardingEvent(params: params));
 }
-Future<void> setHeaderData({String? token,String? newToken,String? userId, String? userName}) async{
+Future<void> setHeaderData({String? token,String? newToken,String? userId}) async{
   Map<String, String> myMap = {};
   myMap['content-type'] = 'application/json';
   myMap['uuid'] = '';
@@ -50,7 +51,7 @@ Future<void> setHeaderData({String? token,String? newToken,String? userId, Strin
   await HiveDBService().hiveSetString("prj", "");
   await HiveDBService().hiveSetString("email", "");
   await HiveDBService().hiveSetString("password",  "");
-  await HiveDBService().hiveSetString("userName", userName??"Profile name");
+  await HiveDBService().hiveSetString("userName", "");
   await HiveDBService().hiveSetString("profileImage", "");
   await HiveDBService().hiveSetString("config","");
 }
