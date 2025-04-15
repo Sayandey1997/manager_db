@@ -14,6 +14,10 @@ class ApiKeys {
   static const String forgotPassword = 'api/redoq/user/forgotpassword';
   static const String onboarding = 'api/redoqcms/user/onboarding';
 
+  static const String showDatabases = 'api/quickdiagram/db/show-databases';
+  static const String showTables = 'api/quickdiagram/db/show-tables';
+  static const String showColumns = 'api/quickdiagram/db/describe-table';
+
 
 }
 class ApiHeaders {

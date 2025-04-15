@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
+import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
 import 'package:quick_diagram/home/model/path_relationShip_model.dart';
 import 'package:quick_diagram/home/model/position_dot_type_model.dart';
@@ -29,7 +30,12 @@ class SelectTableEvent extends HomeEvent {
   List<Object?> get props => [selectedSchemaTableModel];
 }
 
-
+class DatabaseToggleExpansionEvent extends HomeEvent {
+  final int nodeId;
+  DatabaseToggleExpansionEvent(this.nodeId);
+  @override
+  List<Object?> get props => [nodeId];
+}
 class ToggleExpansionEvent extends HomeEvent {
   final int nodeId;
   ToggleExpansionEvent(this.nodeId);
@@ -228,6 +234,44 @@ class RemoveTableColumn extends HomeEvent {
 
   @override
   List<Object?> get props => [columnId];
+}
+
+class DatabaseListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  DatabaseListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class DatabaseLoadingEvent extends HomeEvent{
+  final bool? isDBLoading;
+  DatabaseLoadingEvent(this.isDBLoading);
+  @override
+  List<Object?> get props => [isDBLoading];
+}
+class TablesListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  TablesListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class TablesLoadingEvent extends HomeEvent{
+  final bool? isTablesLoading;
+  TablesLoadingEvent(this.isTablesLoading);
+  @override
+  List<Object?> get props => [isTablesLoading];
+}
+
+class ColumnsListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ColumnsListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class ColumnsLoadingEvent extends HomeEvent{
+  final bool? isColumnsLoading;
+  ColumnsLoadingEvent(this.isColumnsLoading);
+  @override
+  List<Object?> get props => [isColumnsLoading];
 }
 
 

@@ -3,11 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
+import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_database_model.dart';
+import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
 import 'package:quick_diagram/home/model/selection_arrow_model.dart';
+import 'package:quick_diagram/home/repositories/home_repo.dart';
 
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
+  final HomeRepo _homeRepo = HomeRepo();
   HomeBloc() : super(const HomeState(isFetchingData: false)) {
     on<SelectTableEvent>(_onSelect);
     on<ToggleExpansionEvent>(_onExpandedTile);
@@ -41,6 +46,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<RemoveTable>(_onRemoveTable);
     on<RemoveTableColumn>(_onRemoveColumn);
     on<UpdateTable>(_onUpdateTable);
+
+    on<DatabaseListEvent>(_onDatabaseListEvent);
+    on<DatabaseLoadingEvent>(_onDatabaseLoadingEvent);
+    on<TablesListEvent>(_onTablesListEvent);
+    on<TablesLoadingEvent>(_onTablesLoadingEvent);
+    on<ColumnsListEvent>(_onColumnsListEvent);
+    on<ColumnsLoadingEvent>(_onColumnsLoadingEvent);
+    on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
   }
 
 
@@ -318,4 +331,84 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     }
   }
 
+
+  Future<FutureOr<void>> _onDatabaseListEvent(DatabaseListEvent event, Emitter<HomeState> emit) async {
+    try {
+      _onDatabaseLoadingEvent(DatabaseLoadingEvent(true), emit);
+      NewDatabaseModel newDatabaseModel = await _homeRepo.getDB(event.params);
+      if (newDatabaseModel.status == "success") {
+        _onDatabaseLoadingEvent(DatabaseLoadingEvent(false), emit);
+        emit(state.copyWith(databaseList: newDatabaseModel.data));
+      }else{
+        _onDatabaseLoadingEvent(DatabaseLoadingEvent(false), emit);
+      }
+    } catch (e) {
+      _onDatabaseLoadingEvent(DatabaseLoadingEvent(false), emit);
+    }
+
+  }
+
+  FutureOr<void> _onDatabaseLoadingEvent(DatabaseLoadingEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(isDBLoading: event.isDBLoading));
+  }
+
+  Future<FutureOr<void>> _onTablesListEvent(TablesListEvent event, Emitter<HomeState> emit) async {
+    try {
+      _onTablesLoadingEvent(TablesLoadingEvent(true), emit);
+      NewTableModelClass newTableModelClass = await _homeRepo.getTable(event.params);
+      if (newTableModelClass.status == "success") {
+        _onTablesLoadingEvent(TablesLoadingEvent(false), emit);
+        emit(state.copyWith(tablesList: newTableModelClass.data));
+      }else{
+        _onTablesLoadingEvent(TablesLoadingEvent(false), emit);
+      }
+    } catch (e) {
+      _onTablesLoadingEvent(TablesLoadingEvent(false), emit);
+    }
+  }
+
+  FutureOr<void> _onTablesLoadingEvent(TablesLoadingEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(isTableLoading: event.isTablesLoading));
+  }
+
+
+
+  Future<FutureOr<void>> _onColumnsListEvent(ColumnsListEvent event, Emitter<HomeState> emit) async {
+    try {
+
+
+      _onColumnsLoadingEvent(ColumnsLoadingEvent(true), emit);
+      NewColumnModel newColumnModel = await _homeRepo.getColumn(event.params);
+      if (newColumnModel.status == "success") {
+
+        _onColumnsLoadingEvent(ColumnsLoadingEvent(false), emit);
+        print('event column===${event.params['inputData']['table_id']}');
+        Map<int, List<Columns>> _columnListMap = Map<int, List<Columns>>.from(state.columnListMap);
+        _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data??[];
+
+        print('event===${_columnListMap}');
+
+
+        emit(state.copyWith(columnListMap:_columnListMap ));
+      }else{
+        _onColumnsLoadingEvent(ColumnsLoadingEvent(false), emit);
+      }
+    } catch (e) {
+      _onColumnsLoadingEvent(ColumnsLoadingEvent(false), emit);
+    }
+  }
+
+
+
+  FutureOr<void> _onColumnsLoadingEvent(ColumnsLoadingEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(isColumnLoading: event.isColumnsLoading));
+  }
+
+  FutureOr<void> _onDatabaseToggleExpansionEvent(DatabaseToggleExpansionEvent event, Emitter<HomeState> emit) {
+    print("DatabaseToggleExpansionEvent${event.nodeId}");
+    final updatedExpansionState = Map<int, bool>.from(state.databaseExpandedNodes);
+    updatedExpansionState[event.nodeId] = !(updatedExpansionState[event.nodeId] ?? false);
+
+    emit(state.copyWith(databaseExpandedNodes: updatedExpansionState));
+  }
 }

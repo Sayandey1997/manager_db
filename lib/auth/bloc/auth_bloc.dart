@@ -37,7 +37,8 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
             }
           }
           LoginModel data=loginModel;
-          await setHeaderData(token:data.data?.token ,newToken:data.data?.newToken ,userId:data.data?.userDetails?.userId.toString());
+          await setHeaderData(token:data.data?.token ,newToken:data.data?.newToken ,userId:data.data?.userDetails?.userId.toString(),
+          username: data.data?.userDetails?.userName.toString());
           getOnBoarding(data.data?.userDetails?.userId.toString(), globalContext);
           showToastMessage(globalContext, true, data.msg);
           emit(LoginLoadedState(loginDataModel: loginModel));

@@ -63,10 +63,12 @@ class Data {
 class UserDetails {
   int? userId;
   String? userEmail;
+  String? userName;
 
   UserDetails({
     this.userId,
     this.userEmail,
+    this.userName
   });
 
   factory UserDetails.fromJson(String str) => UserDetails.fromMap(json.decode(str));
@@ -76,10 +78,12 @@ class UserDetails {
   factory UserDetails.fromMap(Map<String, dynamic> json) => UserDetails(
     userId: json["userId"],
     userEmail: json["userEmail"],
+    userName: json["userName"],
   );
 
   Map<String, dynamic> toMap() => {
     "userId": userId,
     "userEmail": userEmail,
+    "userName": userName,
   };
 }

@@ -26,7 +26,7 @@ void getOnBoarding(String? userId, BuildContext context) {
   print("OnBoarding::");
   context.read<OnBoardingBloc>().add(GetOnboardingEvent(params: params));
 }
-Future<void> setHeaderData({String? token,String? newToken,String? userId}) async{
+Future<void> setHeaderData({String? token,String? newToken,String? userId, String? username}) async{
   Map<String, String> myMap = {};
   myMap['content-type'] = 'application/json';
   myMap['uuid'] = '';
@@ -51,7 +51,7 @@ Future<void> setHeaderData({String? token,String? newToken,String? userId}) asyn
   await HiveDBService().hiveSetString("prj", "");
   await HiveDBService().hiveSetString("email", "");
   await HiveDBService().hiveSetString("password",  "");
-  await HiveDBService().hiveSetString("userName", "");
+  await HiveDBService().hiveSetString("userName", username??"Profile name");
   await HiveDBService().hiveSetString("profileImage", "");
   await HiveDBService().hiveSetString("config","");
 }

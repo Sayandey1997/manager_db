@@ -1,0 +1,73 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:http/http.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/home/api_constants.dart';
+import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_database_model.dart';
+import 'package:quick_diagram/home/model/new_table_model_class.dart';
+
+
+class HomeRepo {
+  Future<NewDatabaseModel> getDB(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showDatabases), headers: ApiHeaders.headers, body: jsonEncode(params));
+      NewDatabaseModel dataModel = NewDatabaseModel.fromJson(jsonDecode(response.body));
+      print("response::${jsonDecode(response.body)}");
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return NewDatabaseModel.fromJson({});
+    }
+  }
+  Future<NewTableModelClass> getTable(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showTables), headers: ApiHeaders.headers, body: jsonEncode(params));
+      NewTableModelClass dataModel = NewTableModelClass.fromJson(jsonDecode(response.body));
+      print("response::${jsonDecode(response.body)}");
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return NewTableModelClass.fromJson({});
+    }
+  }
+  Future<NewColumnModel> getColumn(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      print("params::${params}");
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showColumns), headers: ApiHeaders.headers, body: jsonEncode(params));
+      NewColumnModel dataModel = NewColumnModel.fromJson(jsonDecode(response.body));
+      print("response::${jsonDecode(response.body)}");
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return NewColumnModel.fromJson({});
+    }
+  }
+}
