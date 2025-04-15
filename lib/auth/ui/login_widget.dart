@@ -207,7 +207,6 @@ class _LoginDialogWidgetState extends State<LoginDialogWidget> {
                       textFieldDecorationFilled: true,
                       focusColor: Theme.of(context).colorScheme.onPrimary,
                       hintTextColor: AppThemes.getTabTextColor(),//Theme.of(context).hintColor,
-                      //visibilityOnOffSwitch: true,
                       hintTextString: 'Enter your email',
                       fontSize: 14,
                       borderType: BorderType.Default,
