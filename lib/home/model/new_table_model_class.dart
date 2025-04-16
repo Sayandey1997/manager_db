@@ -42,7 +42,7 @@ class NewTableModelClass extends Equatable {
 
 class Tables extends Equatable {
   final String? tablesInSqlApp;
-  final int? id;
+  final String? id;
 
   const Tables({
     this.tablesInSqlApp,

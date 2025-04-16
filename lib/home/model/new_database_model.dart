@@ -42,7 +42,7 @@ class NewDatabaseModel extends Equatable {
 
 class Database extends Equatable {
   final String? database;
-  final int? id;
+  final String? id;
 
   const Database({
     this.database,

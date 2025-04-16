@@ -56,7 +56,7 @@ class HomeRepo {
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
       print("params::${params}");
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showColumns), headers: ApiHeaders.headers, body: jsonEncode(params));
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showRelations), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewColumnModel dataModel = NewColumnModel.fromJson(jsonDecode(response.body));
       print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {

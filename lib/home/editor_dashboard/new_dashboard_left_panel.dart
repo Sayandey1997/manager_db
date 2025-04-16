@@ -11,8 +11,10 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
+import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
+import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
 import 'package:quick_diagram/home/model/position_dot_type_model.dart';
 import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
@@ -30,7 +32,14 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 import '../common_screen/hex_color.dart';
 
 
-
+String dbName = 'dbName';
+String dbId = 'dbId';
+String tableName = 'tableName';
+String tableId = 'tableId';
+String tableItem = '';
+String columnName = 'columnName';
+String columnId = 'columnId';
+String columnItem = '';
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 class NewDashboardLeftPanel extends StatefulWidget {
   final void Function(double)? onLeftPanelWidthChanged;
@@ -60,8 +69,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   List<String> tableMenuArray = ['Edit','Rename','Copy', 'Drop'];
   List<String> columnMenuArray = ['Drop', 'Edit'];
   ValueNotifier<bool> isExpanded = ValueNotifier<bool>(false);
-  final Map<int, GlobalKey> itemKeys = {};
-  final Map<int, GlobalKey> subItemKeys = {};
+
 
   ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
 
@@ -244,9 +252,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                     return  BlocBuilder<HomeBloc, HomeState>(
                                                                         buildWhen: (previous, current) => previous.databaseExpandedNodes != current.databaseExpandedNodes,
                                                                         builder: (context, extendedState) {
-                                                                          print("extendedState.databaseExpandedNodes[dbIndex] ${extendedState.databaseExpandedNodes[filteredDatabases[dbIndex].id]}");
                                                                           bool databaseExpanded = extendedState.databaseExpandedNodes[filteredDatabases[dbIndex].id] ?? false;
-                                                                          print("databaseExpanded $databaseExpanded");
                                                                         return Column(
                                                                           children: [
                                                                             Padding(
@@ -276,21 +282,33 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             ),
                                                                                           ),
                                                                                           Spacer(),
+                                                                                          databaseExpanded ?
+                                                                                          InkWell(
+                                                                                            onTap: () {
+                                                                                              context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
+                                                                                            },
+                                                                                            child:  Icon(
+                                                                                              Icons.keyboard_arrow_up,
+                                                                                              color: AppThemes.commonExpansionTileTextColor,
+                                                                                              size: 24.0, // Custom arrow size
+                                                                                            ),
+                                                                                          ):
                                                                                           InkWell(
                                                                                             onTap: () {
                                                                                               context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
                                                                                               homeBloc!.add(TablesListEvent(params: {
                                                                                                 "inputData": {
-                                                                                                "db_name": filteredDatabases[dbIndex].database,
+                                                                                                  "db_name": filteredDatabases[dbIndex].database,
+                                                                                                  "db_id": filteredDatabases[dbIndex].id
                                                                                                 }
                                                                                               }));
                                                                                             },
                                                                                             child:  Icon(
-                                                                                              databaseExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                                                                                             Icons.keyboard_arrow_down,
                                                                                               color: AppThemes.commonExpansionTileTextColor,
                                                                                               size: 24.0, // Custom arrow size
                                                                                             ),
-                                                                                          ),
+                                                                                          )
                                                                                         ],
                                                                                       ),
                                                                                     ),
@@ -373,7 +391,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                         firstChild: Container(), // Empty when collapsed
                                                                                         secondChild:  Padding(
                                                                                           padding: const EdgeInsets.only(left:10.0),
-                                                                                          child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].database),
+                                                                                          child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].database,filteredDatabases[dbIndex].id),
                                                                                         ),
                                                                                         crossFadeState: databaseExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
                                                                                         duration: const Duration(milliseconds: 300), // Custom animation duration
@@ -486,64 +504,74 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     );
   }
 
-  Widget _buildDatabaseExpansionTile(String? databaseName) {
+  Widget _buildDatabaseExpansionTile(String? databaseName, String? databaseId) {
     return BlocBuilder<HomeBloc,HomeState>(
       buildWhen: (previous, current) =>
-      previous.tablesList != current.tablesList || previous.isTableLoading != current.isTableLoading,
+      previous.tableListMap != current.tableListMap || previous.isTableLoading != current.isTableLoading,
         builder: (context,states) {
-          if (states.tablesList!=null && states.tablesList.isNotEmpty) {
+          if (states.tableListMap!=null && states.tableListMap.isNotEmpty) {
             return ListView.builder(
               controller: _scrollController,
               padding: EdgeInsets.zero,
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
-              itemCount: states.tablesList.length,
+              itemCount: states.tableListMap[databaseId]!.length,
               itemBuilder: (context, tableIndex) {
                 return  BlocBuilder<HomeBloc,HomeState>(
                     buildWhen: (previous, current) =>
                     previous.tableHoverNodes != current.tableHoverNodes,
                     builder: (context,states) {
-                      bool isTableHovered = states.tableHoverNodes[states.tablesList[tableIndex].id] ?? false;
+                      bool isTableHovered = states.tableHoverNodes[states.tableListMap[databaseId]![tableIndex].id] ?? false;
                       return BlocBuilder<HomeBloc, HomeState>(
                           buildWhen: (previous, current) =>
                           previous.expandedNodes != current.expandedNodes,
                           builder: (context, state) {
-                             bool isExpanded = state.expandedNodes[states.tablesList[tableIndex].id] ?? false;
+                             bool isExpanded = state.expandedNodes[states.tableListMap[databaseId]![tableIndex].id] ?? false;
                             return Container(
                               child: Column(
                                 children: [
                                   // Header Row with Custom Icon and Title
                                   BlocBuilder<HomeBloc, HomeState>(
                                       buildWhen: (previous, current) =>
-                                      previous.selectedSchemaTableModel != current.selectedSchemaTableModel || previous.selectedRowId != current.selectedRowId,
+                                      previous.selectedTable != current.selectedTable,
                                       builder: (context, selectedState) {
-                                        int? selectedTableId=-1;
-                                        if(selectedState.selectedSchemaTableModel!=null){
-                                          selectedTableId= int.parse(selectedState.selectedSchemaTableModel!.tableId)??-1;
+                                        String? selectedTableId="-1";
+                                        if(selectedState.selectedTable!=null){
+                                          selectedTableId= selectedState.selectedTable!.id;
                                         }
                                         return MouseRegion(
                                           onEnter: (event){
-                                            context.read<HomeBloc>().add(HoverTableEvent(states.tablesList[tableIndex].id!, true));
+                                            context.read<HomeBloc>().add(HoverTableEvent(databaseId!,states.tableListMap[databaseId]![tableIndex].id!, true));
                                           },
                                           onExit: (event){
-                                            context.read<HomeBloc>().add(HoverTableEvent(states.tablesList[tableIndex].id!, false));
+                                            context.read<HomeBloc>().add(HoverTableEvent(databaseId!, states.tableListMap[databaseId]![tableIndex].id!, false));
                                           },
                                           child: InkWell(
-                                            onTap: () {
-                                              /*QueryConstants.queryController.text="Select * From ${node.tableName};";
-                                              for(int i=0; i<rawFilterDatabase.length; i++){
-                                                if(rawFilterDatabase[i].columnModelClass!=null){
-                                                  for(int j=0; j<rawFilterDatabase[i].columnModelClass.length; j++){
-                                                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
+                                            onTap: () async {
+                                              dbName = databaseName??"";
+                                              dbId=databaseId??"";
+                                              tableName=states.tableListMap[databaseId]![tableIndex].tablesInSqlApp??"";
+                                              tableId=states.tableListMap[databaseId]![tableIndex].id??"";
+
+                                              homeBloc!.add(ColumnsListEvent(
+                                                  params: {
+                                                    "inputData": {
+                                                      "db_name": dbName,
+                                                      "table_name": tableName,
+                                                      "table_id": tableId
+                                                    }
                                                   }
-                                                }
-                                              }
+                                              ));
+
+                                              QueryConstants.queryController.text="Select * From ${states.tableListMap[databaseId]![tableIndex].tablesInSqlApp};";
                                               widget.onTileTapped!(true);
-                                              BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));*/
+                                              BlocProvider.of<HomeBloc>(context).add(SelectNewTableEvent(selectedTable: states.tableListMap[databaseId]![tableIndex]));
+
+
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                color: isTableHovered?Theme.of(context).colorScheme.surface : selectedTableId == states.tablesList[tableIndex].id!? Theme.of(context).colorScheme.surface : ColorConstants.transparent,
+                                                color: isTableHovered?Theme.of(context).colorScheme.surface : selectedTableId == states.tableListMap[databaseId]![tableIndex].id!? Theme.of(context).colorScheme.surface : ColorConstants.transparent,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               padding: const EdgeInsets.symmetric(vertical: 6.0, horizontal: 8.0),
@@ -562,7 +590,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       children: [
                                                         Container(
                                                           child: RText(
-                                                            text: states.tablesList[tableIndex].tablesInSqlApp??"",
+                                                            text: states.tableListMap[databaseId]![tableIndex].tablesInSqlApp??"",
                                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                               color: AppThemes.commonExpansionTileTextColor, // Custom text color
                                                               fontWeight: FontWeight.w500,
@@ -586,7 +614,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   ),
 
                                                   Visibility(
-                                                    visible: isTableHovered || selectedTableId == states.tablesList[tableIndex].id!,
+                                                    visible: isTableHovered || selectedTableId == states.tableListMap[databaseId]![tableIndex].id!,
                                                     maintainAnimation: true,
                                                     maintainSize: true,
                                                     maintainState: true,
@@ -594,32 +622,33 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       mainAxisAlignment: MainAxisAlignment.start,
                                                       crossAxisAlignment: CrossAxisAlignment.center,
                                                       children: [
+                                                        isExpanded?
                                                         InkWell(
                                                           onTap: () {
-                                                            context.read<HomeBloc>().add(ToggleExpansionEvent(int.parse(states.tablesList[tableIndex].id!.toString())));
+                                                            context.read<HomeBloc>().add(ToggleExpansionEvent(states.tableListMap[databaseId]![tableIndex].id!.toString()));
+                                                          },
+                                                          child: Icon(
+                                                           Icons.keyboard_arrow_up,
+                                                            color: AppThemes.commonExpansionTileTextColor,
+                                                            size: 24.0, // Custom arrow size
+                                                          ),
+                                                        ):
+                                                        InkWell(
+                                                          onTap: () {
+                                                            context.read<HomeBloc>().add(ToggleExpansionEvent(states.tableListMap[databaseId]![tableIndex].id!.toString()));
                                                             homeBloc!.add(ColumnsListEvent(
                                                                 params: {
                                                                   "inputData": {
-                                                                  "db_name": databaseName,
-                                                                  "table_name": states.tablesList[tableIndex].tablesInSqlApp,
-                                                                  "table_id": states.tablesList[tableIndex].id
+                                                                    "db_name": databaseName,
+                                                                    "table_name": states.tableListMap[databaseId]![tableIndex].tablesInSqlApp,
+                                                                    "table_id": states.tableListMap[databaseId]![tableIndex].id
                                                                   }
                                                                 }
-                                                              )
+                                                            )
                                                             );
-                                                           /* context.read<HomeBloc>().add(ToggleExpansionEvent(int.parse(node.tableId)));
-                                                            for(int i=0; i<rawFilterDatabase.length; i++){
-                                                              if(rawFilterDatabase[i].columnModelClass!=null){
-                                                                for(int j=0; j<rawFilterDatabase[i].columnModelClass.length; j++){
-                                                                  BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, rawFilterDatabase[i]));
-                                                                }
-                                                              }
-                                                            }
-                                                            widget.onTileTapped!(true);
-                                                            BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: node));*/
                                                           },
                                                           child: Icon(
-                                                            isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                                                            Icons.keyboard_arrow_down,
                                                             color: AppThemes.commonExpansionTileTextColor,
                                                             size: 24.0, // Custom arrow size
                                                           ),
@@ -761,30 +790,19 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                           }),
                                                           child: IgnorePointer(
                                                             ignoring: true,
-                                                            child: MouseRegion(
-                                                              onHover: (event) {
-                                                                tableMenuMouseOffset = event.position;
-                                                              },
-                                                              child: InkWell(
-                                                                onTap: () {
-                                                                  //_showCustomPopupMenu(context, itemKeys[int.parse(node.tableId)]);
-                                                                },
-                                                                child: Container(
-                                                                  key: itemKeys[states.tablesList[tableIndex].id!],
-                                                                  decoration: BoxDecoration(
-                                                                    color: ColorConstants.transparent,
-                                                                    borderRadius: BorderRadius.circular(4),
-                                                                  ),
-                                                                  child: Padding(
-                                                                    padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
-                                                                    child: RSVGIcon(
-                                                                      imageName: "vertical_dot",
-                                                                      imagePath: "svg",
-                                                                      height: 14.0,
-                                                                      width: 5.0,
-                                                                      color: AppThemes.commonExpansionTileTextColor,
-                                                                    ),
-                                                                  ),
+                                                            child: Container(
+                                                              decoration: BoxDecoration(
+                                                                color: ColorConstants.transparent,
+                                                                borderRadius: BorderRadius.circular(4),
+                                                              ),
+                                                              child: Padding(
+                                                                padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+                                                                child: RSVGIcon(
+                                                                  imageName: "vertical_dot",
+                                                                  imagePath: "svg",
+                                                                  height: 14.0,
+                                                                  width: 5.0,
+                                                                  color: AppThemes.commonExpansionTileTextColor,
                                                                 ),
                                                               ),
                                                             ),
@@ -809,7 +827,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                     firstChild: Container(), // Empty when collapsed
                                     secondChild:  Padding(
                                       padding: const EdgeInsets.only(left:10.0),
-                                      child: _buildColumnsExpansionTile(states.tablesList[tableIndex].id),
+                                      child: _buildColumnsExpansionTile(states.tableListMap[databaseId]![tableIndex].id, states.tableListMap[databaseId]![tableIndex].tablesInSqlApp,
+                                          states.tableListMap[databaseId]![tableIndex], databaseName, databaseId),
                                     ),
                                     crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
                                     duration: const Duration(milliseconds: 300), // Custom animation duration
@@ -843,11 +862,10 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
       }
     );
   }
-  Widget _buildColumnsExpansionTile(int? tableId) {
+  Widget _buildColumnsExpansionTile(String? tableId, String? tableName, Tables tablesItem, String? databaseName, String? databaseId) {
     return BlocBuilder<HomeBloc,HomeState>(
         buildWhen: (previous, current) => previous.columnListMap != current.columnListMap || previous.isColumnLoading != current.isColumnLoading,
         builder: (context,states) {
-          print('==================${states.columnListMap}');
           if (states.columnListMap!=null && states.columnListMap.isNotEmpty) {
             return ListView.builder(
               controller: _scrollController,
@@ -862,19 +880,22 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                     builder: (context,states) {
                       bool isHovered = states.hoverNodes[states.columnListMap[tableId]![columnIndex].id] ?? false;
                       return BlocBuilder<HomeBloc, HomeState>(
-                          buildWhen: (previous, current) =>
-                          previous.selectedSchemaTableModel != current.selectedSchemaTableModel || previous.selectedRowId != current.selectedRowId,
+                          buildWhen: (previous, current) => previous.selectedRowId != current.selectedRowId,
                           builder: (context, selectedState) {
-                            int? selectedTableId=-1;
-                            if(selectedState.selectedSchemaTableModel!=null){
-                              selectedTableId= int.parse(selectedState.selectedSchemaTableModel!.tableId) ??-1;
-                            }
-                            int? selectedRowId = selectedState.selectedRowId??-1;
+                            String? selectedRowId = selectedState.selectedRowId??"-1";
                             return InkWell(
-                              onTap: () {
-                                /*QueryConstants.queryController.text="Select * From ${rawFilterDatabase[index].tableName};";
-                                widget.onTileTapped!(true);
-                                BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.parse(rawFilterDatabase[index].columnModelClass[index1].columnId), parentNode));*/
+                              onTap: () async {
+                                dbName = databaseName??"";
+                                dbId=databaseId??"";
+                                tableName=tableName??"";
+                                tableId=tableId??"";
+                                tableItem=tablesItem.toString();
+                                columnName=states.columnListMap[tableId]![columnIndex].field??"";
+                                columnId=states.columnListMap[tableId]![columnIndex].id??"";
+                                columnItem=states.columnListMap[tableId]![columnIndex].toString();
+
+                                QueryConstants.queryController.text="Select * From $tableName;";
+                                BlocProvider.of<HomeBloc>(context).add(SelectBothNewColumnAndTable(states.columnListMap[tableId]![columnIndex].id, tablesItem));
                               },
                               child: Container(
                                 margin: const EdgeInsets.symmetric(vertical: 2.0),
@@ -1069,7 +1090,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     );
   }
 
-  Widget _buildCustomExpansionTile(TableModelClass node, int index, TableModelClass parentNode, List<TableModelClass> rawFilterDatabase) {
+  /*Widget _buildCustomExpansionTile(TableModelClass node, int index, TableModelClass parentNode, List<TableModelClass> rawFilterDatabase) {
     return BlocBuilder<HomeBloc,HomeState>(
         buildWhen: (previous, current) =>
         previous.tableHoverNodes != current.tableHoverNodes,
@@ -1588,25 +1609,23 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
           );
         }
     );
-  }
+  }*/
 
   void removePullTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
     List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
         .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
         .toList();
-    print("Before nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodePullUpdateNotifier.removeWhere((sublist) =>
         sublist.any((nodePull) => nodePull.tableId == node.tableId));
     dotPositionsNotifier.value = nodePullUpdateNotifier;
-    print("After nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
 
     //for pull end remove
     var nodePullEndNotifier = [...dotPanEndNotifier.value];
-    print("Before Removal: ${nodePullEndNotifier.length}");
+
     nodePullEndNotifier.removeWhere((model) => model?.tableId == node.tableId || model?.firstTableId == node.tableId);
     dotPanEndNotifier.value=nodePullEndNotifier;
-    print("After Removal: ${nodePullEndNotifier.length}");
+
     BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
   }
 
@@ -1646,20 +1665,16 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
         .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
         .toList();
-    print("Before nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodePullUpdateNotifier.removeWhere((sublist) =>
         sublist.any((nodePull) => nodePull.columnId == columnId));
 
     dotPositionsNotifier.value = nodePullUpdateNotifier;
-    print("After nodePullUpdateNotifier Removal: ${nodePullUpdateNotifier.length}");
 
     //for pull end remove
     var nodePullEndNotifier = [...dotPanEndNotifier.value];
-    print("Before Removal: ${nodePullEndNotifier.length}");
     nodePullEndNotifier.removeWhere((model) => model?.columnId == columnId || model?.firstColumnId == columnId);
     dotPanEndNotifier.value=nodePullEndNotifier;
-    print("After Removal: ${nodePullEndNotifier.length}");
     BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
   }
 

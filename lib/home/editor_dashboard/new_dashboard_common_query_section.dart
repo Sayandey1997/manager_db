@@ -565,9 +565,9 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
           _insertText("${state.tableModelClassList[index??0].columnModelClass[i].columnName}");
 
           for(int i=0; i<state.tableModelClassList[index??0].columnModelClass.length; i++){
-            context.read<HomeBloc>().add(SqlColumnSelectionEvent(int.parse(state.tableModelClassList[index??0].columnModelClass[i].columnId), false));
+            context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.tableModelClassList[index??0].columnModelClass[i].columnId, false));
           }
-          context.read<HomeBloc>().add(SqlColumnSelectionEvent(int.parse(state.tableModelClassList[index??0].columnModelClass[i].columnId), true));
+          context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.tableModelClassList[index??0].columnModelClass[i].columnId, true));
 
         },
         child: Container(

@@ -14,10 +14,7 @@ import 'package:quick_diagram/home/model/table_position_model.dart';
 
 class HomeState extends Equatable {
   const HomeState({
-    this.successMessage,
-    this.errorMessage,
     this.selectedSchemaTableModel,
-    this.isFetchingData,
     this.expandedNodes = const {},
     this.sqlColumnSelectionNode = const {},
     this.hoverNodes = const {},
@@ -40,22 +37,19 @@ class HomeState extends Equatable {
     this.databaseList = const [],
     this.isDBLoading = false,
     this.tablesList= const [],
+    this.tableListMap= const {},
     this.isTableLoading = false,
     this.columnList= const [],
+    this.columnListMap= const {},
     this.isColumnLoading = false,
     this.databaseExpandedNodes= const {},
-    this.columnListMap= const {},
+    this.selectedTable
+
   });
 
-  final String? successMessage;
-  final String? errorMessage;
   final TableModelClass? selectedSchemaTableModel;
-  final bool? isFetchingData;
-  final Map<int, bool> expandedNodes;
-  final Map<int, bool> sqlColumnSelectionNode;
-  final Map<int, bool> hoverNodes;
-  final Map<int, bool> tableHoverNodes;
-  final int? selectedRowId;
+  final Map<String, bool> expandedNodes;
+  final Map<String, bool> sqlColumnSelectionNode;
   final HoverArrowModel? hoverArrowTapModel;
   final HoverArrowModel? hoverArrowPullModel;
   final PathRelationShipModel? pathRelationShipModel;
@@ -71,27 +65,36 @@ class HomeState extends Equatable {
   final List<TableColumnHeightWidthModel> tableColumnHeightWidth;
   final List<NodeTapModel> nodeTapNotifier;
 
+  //for database list
   final List<Database> databaseList;
   final bool? isDBLoading;
+  //for  table list
   final List<Tables> tablesList;
+  final Map<String, List<Tables>> tableListMap;
   final bool? isTableLoading;
+  //for column list
   final List<Columns> columnList;
-  final Map<int,List<Columns>> columnListMap;
+  final Map<String,List<Columns>> columnListMap;
   final bool? isColumnLoading;
-  final Map<int, bool> databaseExpandedNodes;
+  final Map<String, bool> databaseExpandedNodes;
+  // for table selection
+  final Tables? selectedTable;
+  final String? selectedRowId;
+  //for table hover
+  final Map<String, bool> tableHoverNodes;
+  //for column hover
+  final Map<String, bool> hoverNodes;
 
 
 
   HomeState copyWith(
-          {String? successMessage,
-          String? errorMessage,
-            TableModelClass? selectedSchemaTableModel,
-          bool? isFetchingData,
-          Map<int, bool>? expandedNodes,
-          Map<int, bool>?  sqlColumnSelectionNode,
-          Map<int, bool>? hoverNodes,
-          Map<int, bool>? tableHoverNodes,
-          int? selectedRowId,
+          {
+          TableModelClass? selectedSchemaTableModel,
+          Map<String, bool>? expandedNodes,
+          Map<String, bool>?  sqlColumnSelectionNode,
+          Map<String, bool>? hoverNodes,
+          Map<String, bool>? tableHoverNodes,
+          String? selectedRowId,
           HoverArrowModel? hoverArrowTapModel,
           HoverArrowModel? hoverArrowPullModel,
           PathRelationShipModel? pathRelationShipModel,
@@ -109,19 +112,19 @@ class HomeState extends Equatable {
           List<Database>? databaseList,
           bool? isDBLoading,
           List<Tables>? tablesList,
+          Map<String, List<Tables>>? tableListMap,
           bool? isTableLoading,
           List<Columns>? columnList,
+          Map<String, List<Columns>>? columnListMap,
           bool? isColumnLoading,
-          Map<int, bool>? databaseExpandedNodes,
-          Map<int, List<Columns>>? columnListMap
+          Map<String, bool>? databaseExpandedNodes,
+          Tables? selectedTable
+
           }
       ) =>
       HomeState(
-          successMessage: successMessage ?? this.successMessage,
-          errorMessage: errorMessage ?? this.errorMessage,
           selectedSchemaTableModel:
               selectedSchemaTableModel ?? this.selectedSchemaTableModel,
-          isFetchingData: isFetchingData ?? this.isFetchingData,
           expandedNodes: expandedNodes ?? this.expandedNodes,
           sqlColumnSelectionNode: sqlColumnSelectionNode ?? this.sqlColumnSelectionNode,
           hoverNodes: hoverNodes ?? this.hoverNodes,
@@ -150,19 +153,22 @@ class HomeState extends Equatable {
           databaseList: databaseList?? this.databaseList,
           isDBLoading: isDBLoading?? this.isDBLoading,
           tablesList: tablesList?? this.tablesList,
+          tableListMap: tableListMap?? this.tableListMap,
           isTableLoading: isTableLoading?? this.isTableLoading,
           columnList: columnList?? this.columnList,
+          columnListMap: columnListMap?? this.columnListMap,
           isColumnLoading: isColumnLoading?? this.isColumnLoading,
           databaseExpandedNodes: databaseExpandedNodes?? this.databaseExpandedNodes,
-          columnListMap: columnListMap?? this.columnListMap
+          selectedTable: selectedTable?? this.selectedTable
+
       );
 
   @override
-  List<Object?> get props => [successMessage, errorMessage, selectedSchemaTableModel, isFetchingData, expandedNodes,
+  List<Object?> get props => [selectedSchemaTableModel,expandedNodes,
         sqlColumnSelectionNode, hoverNodes, tableHoverNodes, selectedRowId, hoverArrowTapModel, hoverArrowPullModel,
         pathRelationShipModel, nodeTapModelWithRelationPath, dotPanStartNotifierState, dotPanEndNotifierState,
         dotPositionsNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable, tableModelClassList,
-        tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tablesList, isTableLoading,
-        columnList, isColumnLoading, databaseExpandedNodes, columnListMap
+        tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tablesList, tableListMap,
+        isTableLoading, columnList,columnListMap, isColumnLoading, databaseExpandedNodes, selectedTable
   ];
 }

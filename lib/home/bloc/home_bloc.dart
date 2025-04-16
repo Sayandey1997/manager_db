@@ -13,7 +13,7 @@ import 'package:quick_diagram/home/repositories/home_repo.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final HomeRepo _homeRepo = HomeRepo();
-  HomeBloc() : super(const HomeState(isFetchingData: false)) {
+  HomeBloc() : super(const HomeState()) {
     on<SelectTableEvent>(_onSelect);
     on<ToggleExpansionEvent>(_onExpandedTile);
     on<SqlColumnSelectionEvent>(_onSqlColumnSelection);
@@ -54,6 +54,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<ColumnsListEvent>(_onColumnsListEvent);
     on<ColumnsLoadingEvent>(_onColumnsLoadingEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
+    on<SelectNewTableEvent>(_onSelectNewTable);
+    on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
   }
 
 
@@ -62,26 +64,26 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   FutureOr<void> _onExpandedTile(ToggleExpansionEvent event, Emitter<HomeState> emit) {
-    final updatedExpansionState = Map<int, bool>.from(state.expandedNodes);
+    final updatedExpansionState = Map<String, bool>.from(state.expandedNodes);
     updatedExpansionState[event.nodeId] = !(updatedExpansionState[event.nodeId] ?? false);
 
     emit(state.copyWith(expandedNodes: updatedExpansionState));
   }
   FutureOr<void> _onSqlColumnSelection(SqlColumnSelectionEvent event, Emitter<HomeState> emit) {
-    final updatedSqlColumnSelectionState = Map<int, bool>.from(state.sqlColumnSelectionNode);
+    final updatedSqlColumnSelectionState = Map<String, bool>.from(state.sqlColumnSelectionNode);
     updatedSqlColumnSelectionState[event.nodeId] = event.nodeValue??false;
 
     emit(state.copyWith(sqlColumnSelectionNode: updatedSqlColumnSelectionState));
   }
 
   FutureOr<void> _onHoverTile(HoverNodeEvent event, Emitter<HomeState> emit) {
-    final updatedHoverState = Map<int, bool>.from(state.hoverNodes);
+    final updatedHoverState = Map<String, bool>.from(state.hoverNodes);
     updatedHoverState[event.nodeId] = event.isEntering; /*!(updatedHoverState[event.nodeId] ?? false);*/
 
     emit(state.copyWith(hoverNodes: updatedHoverState));
   }
   FutureOr<void> _onHoverTable(HoverTableEvent event, Emitter<HomeState> emit) {
-    final updatedHoverState = Map<int, bool>.from(state.tableHoverNodes);
+    final updatedHoverState = Map<String, bool>.from(state.tableHoverNodes);
     updatedHoverState[event.tableId] = event.isEntering; /*!(updatedHoverState[event.nodeId] ?? false);*/
     emit(state.copyWith(tableHoverNodes: updatedHoverState));
   }
@@ -139,7 +141,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         }
       }
       tempList[event.relationIndex] = tempTapModelList;
-      print('The tempList is $tempList');
       emit(state.copyWith(nodeTapModelWithRelationPath: tempList));
     }else{
       List<DotPanEndModel?>? tempList = [...state.dotPanEndNotifierState ?? []];
@@ -233,7 +234,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     for (int i = 0; i < tempList.length; i++) {
       var index = tempList[i].columnModelClass.indexWhere((element) => element.columnId == event.columnId);
-      print("index:::$index");
       if(index != -1){
         tempList[i].columnModelClass.removeAt(index);
         break;
@@ -358,7 +358,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       NewTableModelClass newTableModelClass = await _homeRepo.getTable(event.params);
       if (newTableModelClass.status == "success") {
         _onTablesLoadingEvent(TablesLoadingEvent(false), emit);
-        emit(state.copyWith(tablesList: newTableModelClass.data));
+        Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+        _tableListMap[event.params['inputData']['db_id']] = newTableModelClass.data??[];
+        emit(state.copyWith(tableListMap: _tableListMap ));
+
       }else{
         _onTablesLoadingEvent(TablesLoadingEvent(false), emit);
       }
@@ -375,20 +378,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   Future<FutureOr<void>> _onColumnsListEvent(ColumnsListEvent event, Emitter<HomeState> emit) async {
     try {
-
-
       _onColumnsLoadingEvent(ColumnsLoadingEvent(true), emit);
       NewColumnModel newColumnModel = await _homeRepo.getColumn(event.params);
       if (newColumnModel.status == "success") {
-
         _onColumnsLoadingEvent(ColumnsLoadingEvent(false), emit);
-        print('event column===${event.params['inputData']['table_id']}');
-        Map<int, List<Columns>> _columnListMap = Map<int, List<Columns>>.from(state.columnListMap);
-        _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data??[];
-
-        print('event===${_columnListMap}');
-
-
+        Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+        _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
         emit(state.copyWith(columnListMap:_columnListMap ));
       }else{
         _onColumnsLoadingEvent(ColumnsLoadingEvent(false), emit);
@@ -405,10 +400,29 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   FutureOr<void> _onDatabaseToggleExpansionEvent(DatabaseToggleExpansionEvent event, Emitter<HomeState> emit) {
-    print("DatabaseToggleExpansionEvent${event.nodeId}");
-    final updatedExpansionState = Map<int, bool>.from(state.databaseExpandedNodes);
+    final updatedExpansionState = Map<String, bool>.from(state.databaseExpandedNodes);
     updatedExpansionState[event.nodeId] = !(updatedExpansionState[event.nodeId] ?? false);
 
     emit(state.copyWith(databaseExpandedNodes: updatedExpansionState));
+  }
+
+  FutureOr<void> _onSelectNewTable(SelectNewTableEvent event, Emitter<HomeState> emit) {
+    for (var entry in state.columnListMap.entries) {
+      final matchingColumns = entry.value.where((column) => column.id == state.selectedRowId);
+
+      if (matchingColumns.isNotEmpty) {
+        _onSelectBothNewColumnAndTable(
+          SelectBothNewColumnAndTable("-1", event.selectedTable),
+          emit,
+        );
+        break;
+      }
+    }
+
+    emit(state.copyWith(selectedTable: event.selectedTable));
+  }
+
+  FutureOr<void> _onSelectBothNewColumnAndTable(SelectBothNewColumnAndTable event, Emitter<HomeState> emit) {
+    emit(state.copyWith(selectedRowId: event.selectedRowId, selectedTable: event.selectedTable));
   }
 }

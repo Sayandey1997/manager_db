@@ -5,6 +5,7 @@ import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
+import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
 import 'package:quick_diagram/home/model/path_relationShip_model.dart';
 import 'package:quick_diagram/home/model/position_dot_type_model.dart';
@@ -31,48 +32,49 @@ class SelectTableEvent extends HomeEvent {
 }
 
 class DatabaseToggleExpansionEvent extends HomeEvent {
-  final int nodeId;
+  final String nodeId;
   DatabaseToggleExpansionEvent(this.nodeId);
   @override
   List<Object?> get props => [nodeId];
 }
 class ToggleExpansionEvent extends HomeEvent {
-  final int nodeId;
+  final String nodeId;
   ToggleExpansionEvent(this.nodeId);
   @override
   List<Object?> get props => [nodeId];
 }
 class SqlColumnSelectionEvent extends HomeEvent {
-  final int nodeId;
+  final String nodeId;
   final bool nodeValue;
   SqlColumnSelectionEvent(this.nodeId, this.nodeValue);
   @override
   List<Object?> get props => [nodeId, nodeValue];
 }
 class HoverNodeEvent extends HomeEvent {
-  final int nodeId;
+  final String nodeId;
   final bool isEntering;
   HoverNodeEvent(this.nodeId, this.isEntering);
   @override
   List<Object?> get props => [nodeId, isEntering];
 }
 class HoverTableEvent extends HomeEvent {
-  final int tableId;
+  final String dbId;
+  final String tableId;
   final bool isEntering;
-  HoverTableEvent(this.tableId, this.isEntering);
+  HoverTableEvent(this.dbId, this.tableId, this.isEntering);
   @override
-  List<Object?> get props => [tableId, isEntering];
+  List<Object?> get props => [dbId, tableId, isEntering];
 }
 
 class SelectColumnEvent extends HomeEvent{
-  final int? selectedRowId;
+  final String? selectedRowId;
   SelectColumnEvent(this.selectedRowId);
   @override
   List<Object?> get props => [selectedRowId];
 }
 
 class SelectBothColumnAndTable extends HomeEvent{
-  final int? selectedRowId;
+  final String? selectedRowId;
   final TableModelClass? selectedSchemaTableModel;
   SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel);
   @override
@@ -272,6 +274,20 @@ class ColumnsLoadingEvent extends HomeEvent{
   ColumnsLoadingEvent(this.isColumnsLoading);
   @override
   List<Object?> get props => [isColumnsLoading];
+}
+class SelectNewTableEvent extends HomeEvent {
+  final Tables? selectedTable;
+  SelectNewTableEvent({this.selectedTable});
+
+  @override
+  List<Object?> get props => [selectedTable];
+}
+class SelectBothNewColumnAndTable extends HomeEvent{
+  final String? selectedRowId;
+  final  Tables? selectedTable;
+  SelectBothNewColumnAndTable(this.selectedRowId, this.selectedTable);
+  @override
+  List<Object?> get props => [selectedRowId,selectedTable];
 }
 
 

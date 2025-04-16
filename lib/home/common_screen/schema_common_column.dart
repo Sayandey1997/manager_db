@@ -65,7 +65,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
               for(int i=0; i<widget.allTable!.length; i++){
                 if(widget.allTable![i].columnModelClass!=null){
                   for(int j=0; j<widget.allTable![i].columnModelClass.length; j++){
-                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(-1, widget.allTable![i]));
+                    BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable("-1", widget.allTable![i]));
                   }
                 }
               }
@@ -348,7 +348,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId)) ?
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columnModelClass[index].columnId) ?
                                         GestureDetector(
                                           onPanStart: (details) {
                                             endSchemaIndex = -1;
@@ -433,7 +433,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                         Expanded(
                                           child:  GestureDetector(
                                             onTap: (){
-                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId), widget.selectionSchemaTable));
+                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.columnModelClass[index].columnId, widget.selectionSchemaTable));
                                               final key = rowKeys[index];
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;
@@ -443,7 +443,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId))?Theme.of(context).colorScheme.surface:ColorConstants.transparent,
+                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columnModelClass[index].columnId)?Theme.of(context).colorScheme.surface:ColorConstants.transparent,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
@@ -478,7 +478,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
 
 
                                         //SizedBox(width: 5,),
-                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == int.tryParse(widget.selectionSchemaTable!.columnModelClass[index].columnId))?
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columnModelClass[index].columnId)?
                                         GestureDetector(
                                           behavior: HitTestBehavior.opaque,
                                           dragStartBehavior: DragStartBehavior.down,
