@@ -263,18 +263,14 @@ class TablesLoadingEvent extends HomeEvent{
   List<Object?> get props => [isTablesLoading];
 }
 
+
 class ColumnsListEvent extends HomeEvent{
   final Map<String, dynamic> params;
   ColumnsListEvent({required this.params});
   @override
   List<Object?> get props => [params];
 }
-class ColumnsLoadingEvent extends HomeEvent{
-  final bool? isColumnsLoading;
-  ColumnsLoadingEvent(this.isColumnsLoading);
-  @override
-  List<Object?> get props => [isColumnsLoading];
-}
+
 class SelectNewTableEvent extends HomeEvent {
   final Tables? selectedTable;
   SelectNewTableEvent({this.selectedTable});
@@ -288,6 +284,12 @@ class SelectBothNewColumnAndTable extends HomeEvent{
   SelectBothNewColumnAndTable(this.selectedRowId, this.selectedTable);
   @override
   List<Object?> get props => [selectedRowId,selectedTable];
+}
+class BrowseListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  BrowseListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
 }
 
 

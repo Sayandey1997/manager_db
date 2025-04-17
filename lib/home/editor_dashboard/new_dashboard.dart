@@ -8,6 +8,7 @@ import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
+import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/create_table_common_view.dart';
@@ -380,6 +381,23 @@ class _NewDashboardState extends State<NewDashboard>
                                         child: NewDashboardLeftPanel(
                                           onLeftPanelWidthChanged:(changesWidth){
                                             leftPanelWidth.value = changesWidth;
+                                          },
+                                          onCreateDatabase: (isCreatedDatabase,databaseType) {
+                                            showDialog(
+                                              barrierDismissible: false,
+                                              context: context,
+                                              builder: (BuildContext context) {
+                                                return CreateDatabasePopup(
+                                                  databaseType: databaseType,
+                                                  onTap: (value) {
+                                                    if(value=="created"){
+                                                      activeIndex.value = TabIndexData(0,"");
+                                                      tabController!.animateTo(activeIndex.value.index);
+                                                    }
+                                                  },
+                                                );
+                                              },
+                                            );
                                           },
                                           onCreateTable: (isCreatedTable,node,tableType) {
                                             showDialog(

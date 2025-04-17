@@ -207,12 +207,12 @@ class Columns extends Equatable {
 // Index Class
 class Index extends Equatable {
   final String? table;
-  final int? nonUnique;
+  final String? nonUnique;
   final String? keyName;
-  final int? seqInIndex;
+  final String? seqInIndex;
   final String? columnName;
   final String? collation;
-  final int? cardinality;
+  final String? cardinality;
   final dynamic subPart;
   final dynamic packed;
   final String? indexNull;
@@ -282,12 +282,12 @@ class Index extends Equatable {
 
   Index copyWith({
     String? table,
-    int? nonUnique,
+    String? nonUnique,
     String? keyName,
-    int? seqInIndex,
+    String? seqInIndex,
     String? columnName,
     String? collation,
-    int? cardinality,
+    String? cardinality,
     dynamic subPart,
     dynamic packed,
     String? indexNull,

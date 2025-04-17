@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:quick_diagram/home/model/browse_data_model.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
@@ -36,19 +37,18 @@ class HomeState extends Equatable {
     this.nodeTapNotifier= const [],
     this.databaseList = const [],
     this.isDBLoading = false,
-    this.tablesList= const [],
     this.tableListMap= const {},
-    this.isTableLoading = false,
-    this.columnList= const [],
+    this.isTableLoadingMap= const {},
     this.columnListMap= const {},
-    this.isColumnLoading = false,
+    this.isColumnLoadingMap= const {},
     this.databaseExpandedNodes= const {},
-    this.selectedTable
+    this.selectedTable,
+    this.browseDataListMap= const {},
+    this.isBrowseLoadingMap= const {},
 
   });
 
   final TableModelClass? selectedSchemaTableModel;
-  final Map<String, bool> expandedNodes;
   final Map<String, bool> sqlColumnSelectionNode;
   final HoverArrowModel? hoverArrowTapModel;
   final HoverArrowModel? hoverArrowPullModel;
@@ -68,15 +68,14 @@ class HomeState extends Equatable {
   //for database list
   final List<Database> databaseList;
   final bool? isDBLoading;
-  //for  table list
-  final List<Tables> tablesList;
-  final Map<String, List<Tables>> tableListMap;
-  final bool? isTableLoading;
-  //for column list
-  final List<Columns> columnList;
-  final Map<String,List<Columns>> columnListMap;
-  final bool? isColumnLoading;
   final Map<String, bool> databaseExpandedNodes;
+  //for  table list
+  final Map<String, List<Tables>> tableListMap;
+  final Map<String, bool> isTableLoadingMap;
+  final Map<String, bool> expandedNodes;
+  //for column list
+  final Map<String,List<Columns>> columnListMap;
+  final Map<String, bool> isColumnLoadingMap;
   // for table selection
   final Tables? selectedTable;
   final String? selectedRowId;
@@ -84,6 +83,10 @@ class HomeState extends Equatable {
   final Map<String, bool> tableHoverNodes;
   //for column hover
   final Map<String, bool> hoverNodes;
+  // for browse list
+  final Map<String,List<BrowseData>> browseDataListMap;
+  final Map<String, bool> isBrowseLoadingMap;
+
 
 
 
@@ -111,14 +114,14 @@ class HomeState extends Equatable {
           List<NodeTapModel>? nodeTapNotifier,
           List<Database>? databaseList,
           bool? isDBLoading,
-          List<Tables>? tablesList,
           Map<String, List<Tables>>? tableListMap,
-          bool? isTableLoading,
-          List<Columns>? columnList,
+          Map<String, bool>? isTableLoadingMap,
           Map<String, List<Columns>>? columnListMap,
-          bool? isColumnLoading,
+          Map<String, bool>? isColumnLoadingMap,
           Map<String, bool>? databaseExpandedNodes,
-          Tables? selectedTable
+          Tables? selectedTable,
+          Map<String,List<BrowseData>>? browseDataListMap,
+          Map<String, bool>? isBrowseLoadingMap,
 
           }
       ) =>
@@ -152,14 +155,14 @@ class HomeState extends Equatable {
           nodeTapNotifier: nodeTapNotifier?? this.nodeTapNotifier,
           databaseList: databaseList?? this.databaseList,
           isDBLoading: isDBLoading?? this.isDBLoading,
-          tablesList: tablesList?? this.tablesList,
           tableListMap: tableListMap?? this.tableListMap,
-          isTableLoading: isTableLoading?? this.isTableLoading,
-          columnList: columnList?? this.columnList,
+          isTableLoadingMap: isTableLoadingMap?? this.isTableLoadingMap,
           columnListMap: columnListMap?? this.columnListMap,
-          isColumnLoading: isColumnLoading?? this.isColumnLoading,
+          isColumnLoadingMap: isColumnLoadingMap?? this.isColumnLoadingMap,
           databaseExpandedNodes: databaseExpandedNodes?? this.databaseExpandedNodes,
-          selectedTable: selectedTable?? this.selectedTable
+          selectedTable: selectedTable?? this.selectedTable,
+          browseDataListMap: browseDataListMap?? this.browseDataListMap,
+          isBrowseLoadingMap: isBrowseLoadingMap?? this.isBrowseLoadingMap
 
       );
 
@@ -168,7 +171,8 @@ class HomeState extends Equatable {
         sqlColumnSelectionNode, hoverNodes, tableHoverNodes, selectedRowId, hoverArrowTapModel, hoverArrowPullModel,
         pathRelationShipModel, nodeTapModelWithRelationPath, dotPanStartNotifierState, dotPanEndNotifierState,
         dotPositionsNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable, tableModelClassList,
-        tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tablesList, tableListMap,
-        isTableLoading, columnList,columnListMap, isColumnLoading, databaseExpandedNodes, selectedTable
+        tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
+        isTableLoadingMap, columnListMap,isColumnLoadingMap, databaseExpandedNodes, selectedTable, browseDataListMap,
+        isBrowseLoadingMap
   ];
 }
