@@ -615,7 +615,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               dbId=databaseId??"";
                                               tableName=states.tableListMap[databaseId]![tableIndex].tablesInSqlApp??"";
                                               tableId=states.tableListMap[databaseId]![tableIndex].id??"";
-
+                                              widget.onTileTapped!(true);
                                               homeBloc!.add(ColumnsListEvent(
                                                   params: {
                                                     "inputData": {
@@ -625,9 +625,20 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     }
                                                   }
                                               ));
+                                              homeBloc!.add(BrowseListEvent(
+                                                  params: {
+                                                    "inputData": {
+                                                      "db_name": dbName,
+                                                      "table_name": tableName,
+                                                      "table_id": tableId,
+                                                      "limit": "10",
+                                                      "page": "1",
+                                                      "custom_query": "Select * From ${states.tableListMap[databaseId]![tableIndex].tablesInSqlApp};",
+                                                    }
+                                                  }
+                                              ));
 
                                               QueryConstants.queryController.text="Select * From ${states.tableListMap[databaseId]![tableIndex].tablesInSqlApp};";
-                                              widget.onTileTapped!(true);
                                               BlocProvider.of<HomeBloc>(context).add(SelectNewTableEvent(selectedTable: states.tableListMap[databaseId]![tableIndex]));
 
 

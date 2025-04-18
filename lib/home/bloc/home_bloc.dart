@@ -52,6 +52,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<DatabaseLoadingEvent>(_onDatabaseLoadingEvent);
     on<TablesListEvent>(_onTablesListEvent);
     on<ColumnsListEvent>(_onColumnsListEvent);
+    on<BrowseListEvent>(_onBrowseListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
@@ -72,6 +73,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final updatedSqlColumnSelectionState = Map<String, bool>.from(state.sqlColumnSelectionNode);
     updatedSqlColumnSelectionState[event.nodeId] = event.nodeValue??false;
 
+    print("isSqlColumnSelection:: $updatedSqlColumnSelectionState");
     emit(state.copyWith(sqlColumnSelectionNode: updatedSqlColumnSelectionState));
   }
 
