@@ -14,7 +14,6 @@ import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 
 
-
 class OTPPage extends StatefulWidget {
   final bool isSignup;
    const OTPPage({
@@ -104,9 +103,12 @@ class _OTPPageState extends State<OTPPage> {
                       emailText: email,
                       otpLength:otpLen??4,
                       onVerifyCodeClick: (otp) {
+                        isBack.value=false;
                         _onVerifyCode(context, otp);
                         },
-                      onResendCodeClick: () {_onResendOTP(context);},
+                      onResendCodeClick: () {
+                        isBack.value=true;
+                        _onResendOTP(context);},
                       onBackClick:widget.isSignup?(){
                         isBack.value=true;
                         CustomNavigationHelper.router.go(CustomNavigationHelper.signupPath,extra: false);

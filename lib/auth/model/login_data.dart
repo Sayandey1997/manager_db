@@ -3,12 +3,14 @@ import 'dart:convert';
 class LoginModel {
   String? status;
   String? redirect;
+  int? redirectId;
   String? msg;
   Data? data;
 
   LoginModel({
     this.status,
     this.redirect,
+    this.redirectId,
     this.msg,
     this.data,
   });
@@ -20,6 +22,7 @@ class LoginModel {
   factory LoginModel.fromMap(Map<String, dynamic> json) => LoginModel(
     status: json["status"],
     redirect: json["redirect"],
+    redirectId: json.containsKey('redirect_id') ? json["redirect_id"] : null,
     msg: json["msg"],
     data: json["data"] == null ? null : Data.fromMap(json["data"]),
   );

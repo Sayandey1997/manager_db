@@ -17,7 +17,7 @@ class Constants {
   static Environment environment = Environment.dev;
   static double dividerHeightSmall = 10.0;
   static double buttonHeightMobile = 40;
-  static double editorLeftPanel = 283.0;
+  static double editorLeftPanelWidth = 300.0;
   static double editorRightPanel = 288.0;
   static double searchbarPanelWidth = 263.0;
   static double widgetHeight = 31.0;
@@ -81,6 +81,8 @@ class Constants {
     "email": "",
     "textarea": "",
   };
+
+
 }
 
 const List<Color> mainColors = [

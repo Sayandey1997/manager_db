@@ -13,7 +13,6 @@ import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 
 
-
 class ChangePasswordPage extends StatefulWidget {
  final bool isSignup ;
   const ChangePasswordPage({this.isSignup=true,
@@ -89,7 +88,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           backgroundColor: Theme.of(context).cardColor,
                           borderColor: ColorConstants.dialogBackgroundColor,
                           onSubmitPasswordClick: (password){
-                            onSubmitPassword(context, password);
+                            onSubmitPassword(context, password,widget.isSignup);
                           },
                         )
                     )
@@ -105,11 +104,12 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     );
   }
 
-  void onSubmitPassword(BuildContext context, String password) {
+  void onSubmitPassword(BuildContext context, String password,bool isSignup) {
      if (isNetworkConnected??false) {
       var changePasswordBloc = BlocProvider.of<ChangePasswordBloc>(context);
       changePasswordBloc.add(
         OnChangePasswordEvent(
+          isSignup:isSignup,
           params: {
             "inputData": {
               "userId": userId,

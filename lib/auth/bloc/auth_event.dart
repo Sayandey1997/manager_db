@@ -1,5 +1,5 @@
 /// SignUP event
-abstract class SignupEvent {
+sealed class SignupEvent {
   SignupEvent();
 }
 class OnSignupEvent extends SignupEvent {
@@ -12,7 +12,7 @@ class OnSignupEvent extends SignupEvent {
   });
 }
 /// verify otp
-abstract class VerifyOTPEvent {
+sealed class VerifyOTPEvent {
   VerifyOTPEvent();
 }
 
@@ -27,20 +27,22 @@ class OnVerifyOTPRequestEvent extends VerifyOTPEvent {
 }
 
 /// change password event
-abstract class ChangePasswordEvent {
+sealed class ChangePasswordEvent {
   ChangePasswordEvent();
 }
 
 class OnChangePasswordEvent extends ChangePasswordEvent {
   final Map<String, dynamic> params;
+  final bool isSignup;
 
   OnChangePasswordEvent({
     required this.params,
+    required this.isSignup,
   });
 }
 
 /// login event
-abstract class LoginEvent {
+sealed class LoginEvent {
   LoginEvent();
 }
 class OnLoginEvent extends LoginEvent {
@@ -53,7 +55,7 @@ class OnLoginEvent extends LoginEvent {
   });
 }
 /// forget password event
-abstract class ForgetPasswordEvent {
+sealed class ForgetPasswordEvent {
   ForgetPasswordEvent();
 }
 
@@ -66,7 +68,7 @@ class OnForgetPasswordEvent extends ForgetPasswordEvent {
 }
 
 /// onboarding event
-abstract class OnboardingEvent {
+sealed class OnboardingEvent {
   OnboardingEvent();
 }
 

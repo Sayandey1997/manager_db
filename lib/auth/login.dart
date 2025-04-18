@@ -11,7 +11,6 @@ import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 
 
-
 enum _CurrentState{
   loginSignUp,
  /* createPassword,

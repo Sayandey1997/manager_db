@@ -11,21 +11,24 @@ import 'package:quick_diagram/auth/model/otp_verify_data.dart';
 import 'package:quick_diagram/auth/model/signup_data.dart';
 import 'package:quick_diagram/home/api_constants.dart';
 
+
 class AuthRepo {
 
   Future<SignupModel> doSignup(Map<String, dynamic> params) async {
     try {
       Map<String, String> myMap = {};
-      myMap['content-type'] = 'application/json';
-      ApiHeaders.headers=myMap;
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.signup), headers: ApiHeaders.headers, body: jsonEncode(params));
       SignupModel dataModel = SignupModel.fromJson(response.body);
-      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg!) == "success") {
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
         return dataModel;
       }
     } catch (e) {
+      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return SignupModel.fromJson("");
     }
@@ -62,12 +65,12 @@ class AuthRepo {
   }
 
   Future<LoginModel> doLogin(Map<String, dynamic> params) async {
-    Map<String, String> myMap = {};
-    myMap['content-type'] = 'application/json';
-    ApiHeaders.headers=myMap;
     try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.login), headers: ApiHeaders.headers, body: jsonEncode(params));
-      print("response:: ${response.body}");
       LoginModel dataModel = LoginModel.fromJson(response.body);
       return dataModel;
     } catch (e) {
@@ -79,8 +82,9 @@ class AuthRepo {
   Future<ForgetPasswordModel> forgotPassword(Map<String, dynamic> params) async {
     try {
       Map<String, String> myMap = {};
-      myMap['content-type'] = 'application/json';
-      ApiHeaders.headers=myMap;
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.forgotPassword), headers: ApiHeaders.headers, body: jsonEncode(params));
       ForgetPasswordModel dataModel = ForgetPasswordModel.fromJson(response.body);
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg!) == "success") {
@@ -97,6 +101,7 @@ class AuthRepo {
   Future<OnboardingDataModel> onBoarding(Map<String, dynamic> params) async {
     try {
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.onboarding), headers: ApiHeaders.headers, body: jsonEncode(params));
+
       OnboardingDataModel dataModel = OnboardingDataModel.fromJson(response.body);
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg!) == "success") {
         return dataModel;

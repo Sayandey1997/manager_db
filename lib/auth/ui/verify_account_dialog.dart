@@ -7,7 +7,6 @@ import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 
-
 class VerifyAccountDialog extends StatefulWidget {
   final Color? backgroundColor;
   final Color? borderColor;
