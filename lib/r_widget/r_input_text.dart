@@ -3,8 +3,9 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sql_manager/common_all/commonwidget/common_function.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/constants/constants.dart';
+
 
 
 
@@ -12,7 +13,22 @@ import 'r_container.dart';
 import 'r_svgicon.dart';
 import 'r_text.dart';
 
-enum InputType { Text, Email, Number, Password, PaymentCard, CardExpiry, Amount, Textarea, Tel, BulkNumber, BulkEmail, Pin, Percentage, url }
+enum InputType {
+  Text,
+  Email,
+  Number,
+  Password,
+  PaymentCard,
+  CardExpiry,
+  Amount,
+  Textarea,
+  Tel,
+  BulkNumber,
+  BulkEmail,
+  Pin,
+  Percentage,
+  url
+}
 
 //border Type
 enum BorderType { Default, UnderLine, none }
@@ -21,9 +37,9 @@ enum BorderType { Default, UnderLine, none }
 class CardNumberFormatter extends TextInputFormatter {
   @override
   TextEditingValue formatEditUpdate(
-    TextEditingValue previousValue,
-    TextEditingValue nextValue,
-  ) {
+      TextEditingValue previousValue,
+      TextEditingValue nextValue,
+      ) {
     var inputText = nextValue.text;
 
     if (nextValue.selection.baseOffset == 0) {
@@ -52,7 +68,8 @@ class CardNumberFormatter extends TextInputFormatter {
 //Credit card expiry date formatter
 class CardMonthInputFormatter extends TextInputFormatter {
   @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+  TextEditingValue formatEditUpdate(
+      TextEditingValue oldValue, TextEditingValue newValue) {
     var newText = newValue.text;
 
     if (newValue.selection.baseOffset == 0) {
@@ -104,7 +121,7 @@ class RInputText extends StatefulWidget {
   final Function()? onTab;
   final Function()? onEditingComplete;
   final Function(String)? onChange;
-   Function(String)? onSubmit;
+  final Function(String)? onSubmit;
   final Function()? onColorPicked;
   final bool readOnly;
   final bool isTextCenter;
@@ -116,7 +133,7 @@ class RInputText extends StatefulWidget {
   final EdgeInsetsGeometry? contentPadding;
   final bool enabled;
   final Color? fillColor;
-  String? Function(String?)? validator;
+  final String? Function(String?)? validator;
   final Widget? suffixIcon;
   final String? suffixImageName;
   final double? suffixImageSize;
@@ -129,16 +146,16 @@ class RInputText extends StatefulWidget {
   final TextInputAction? textInputAction;
   final bool? defaultValidator;
   final bool visibleClearIcon;
-  double? labelTextSize;
+  final double? labelTextSize;
   final Color hintTextColor;
-  Color color;
-  Color? bgColor;
+  final Color color;
+  final Color? bgColor;
   final Color disableColor;
   final Color focusColor;
-  Color borderColor;
+  final Color borderColor;
   final Color cursorColor;
   final Color errorColor;
-  double borderWidth;
+  final double borderWidth;
   final double horizontalGap;
   final double? height;
   final double? width;
@@ -163,8 +180,8 @@ class RInputText extends StatefulWidget {
   final bool? isEndContainerShow;
   final bool? isDropDownShow;
   final String? endText;
-  double? endTextSize;
-  bool? visibility;
+  final double? endTextSize;
+  final bool? visibility;
   final Color? inputBoxContainerColor;
   final double? iconContainerWidth;
   final double? iconContainerHeight;
@@ -179,6 +196,7 @@ class RInputText extends StatefulWidget {
 
   // final double? dropIconWidth;
   // final double? dropIconHeight;
+  final bool isSetting;
   final bool? inputTextPrefixShow;
   final String? inputTextPrefixText;
   final bool? inputTextSuffixShow;
@@ -193,9 +211,9 @@ class RInputText extends StatefulWidget {
   final bool? isUpArrowPress;
   final bool? isDownArrowPress;
   final int? value;
-
-  RInputText({
+  const RInputText({
     super.key,
+    this.isSetting = false,
     this.value,
     this.isUpArrowPress = false,
     this.isDownArrowPress = false,
@@ -231,7 +249,8 @@ class RInputText extends StatefulWidget {
     this.iconContainerWidth,
     this.iconContainerHeight,
     this.isValidationRequired = QInputTextConstant.isValidationRequired,
-    this.isOptionalButNeedToValidate = QInputTextConstant.isOptionalButNeedToValidate,
+    this.isOptionalButNeedToValidate =
+        QInputTextConstant.isOptionalButNeedToValidate,
     this.onTab,
     this.onEditingComplete,
     this.onChange,
@@ -261,7 +280,7 @@ class RInputText extends StatefulWidget {
     this.labelTextSize = QInputTextConstant.labelTextSize,
     this.endTextSize = QInputTextConstant.endTextSize,
     this.visibleClearIcon = QInputTextConstant.visibleClearIcon,
-    this.containerBgColor = QInputTextConstant.containerBgColor,
+    this.containerBgColor,
     this.hintTextColor = QInputTextConstant.hintTextColor,
     this.color = QInputTextConstant.defaultTextColor,
     this.disableColor = QInputTextConstant.defaultDisableColor,
@@ -306,7 +325,7 @@ class RInputText extends StatefulWidget {
     this.inputBoxContainerColor,
     this.textCapitalization = TextCapitalization.words,
     this.textFieldDecorationFilled = false,
-    this.suffixIconColor = QInputTextConstant.defaultSuffixIconColor,
+    this.suffixIconColor,
   });
 
   @override
@@ -315,7 +334,7 @@ class RInputText extends StatefulWidget {
 
 class _RInputTextState extends State<RInputText> {
   bool _isValidate = false;
-  bool _isVisibility = false  ;
+  bool _isVisibility = false;
   bool? _visibilityOnOffSwitch;
   String validationMessage = '';
   late TextEditingController textEditController;
@@ -324,14 +343,15 @@ class _RInputTextState extends State<RInputText> {
   void initState() {
     super.initState();
     //getInitialValSet();
-    _isVisibility= widget.visibilityOnOffSwitch??false;
+    _isVisibility = widget.visibilityOnOffSwitch ?? false;
   }
 
   getInitialValSet() {
     // If the controller is not provided, create a new one
     textEditController = widget.controller ?? TextEditingController();
     //_isVisibility =  widget.visibility??getVisibility();
-    _visibilityOnOffSwitch = widget.visibilityOnOffSwitch ?? getVisibilityOnOffSwitch();
+    _visibilityOnOffSwitch =
+        widget.visibilityOnOffSwitch ?? getVisibilityOnOffSwitch();
   }
 
   @override
@@ -339,7 +359,7 @@ class _RInputTextState extends State<RInputText> {
     getInitialValSet();
     return RContainer(
       height: widget.height,
-      width: widget.width!=null?widget.width!+5:widget.width,
+      width: widget.width != null ? widget.width! + 5 : widget.width,
       color: widget.bgColor,
       marginBottom: widget.marginBottom,
       marginTop: widget.marginTop,
@@ -353,355 +373,427 @@ class _RInputTextState extends State<RInputText> {
       bgColor: widget.bgColor,
       child: widget.isEndContainerShow!
           ? Directionality(
-              textDirection: TextDirection.ltr,
-              child: Padding(
-                padding: widget.isEndTextShow!
-                    ? EdgeInsets.only(right: widget.endTextPadding!)
-                    : widget.isColorWidgetShow!
-                        ? EdgeInsets.only(right: widget.endTextPadding!)
-                        : EdgeInsets.zero,
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 1,
-                      child: TextFormField(
-                        textDirection: TextDirection.ltr,
-                        textAlignVertical: TextAlignVertical.center,
-                        controller: textEditController,
-                        obscuringCharacter: widget.obscuringCharacter ?? '*',
-                        cursorColor: widget.cursorColor,
-                        autofocus: widget.autofocus,
-                        onChanged: widget.onChange,
-                        enabled: widget.enabled,
-                        initialValue: widget.initialValue,
-                        textCapitalization: widget.textCapitalization,
-                        validator: getValidator(),
-                        onTap: () {
-                          if (widget.readOnly) {
-                            widget.onTab?.call();
-                          } else {
-                            if (!kIsWeb) {
-                              if ((Platform.isAndroid || Platform.isIOS)) {
-                              } else {
-                                // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
-                                // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
-                                // ref.watch(isKeyboardCheck.state).state = true;
-                              }
-                            } else {
-                              // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
-                              // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
-                              // ref.watch(isKeyboardCheck.state).state = true;
-                            }
-                            widget.onTab?.call();
-                          }
-                        },
-                        onEditingComplete: widget.onEditingComplete,
-                        textAlign: widget.isTextCenter ? TextAlign.center : TextAlign.left,
-                        focusNode: widget.focusNode,
-                        decoration: textFieldDecoration(context),
-                        keyboardType: (!kIsWeb && !Platform.isWindows && !Platform.isLinux) ? getKeyboardType() : TextInputType.multiline,
-                        obscureText: _isVisibility ,
-                        maxLines: getMultiLine()
-                            ? (widget.maxLines != null && widget.maxLines! > 3)
-                                ? widget.maxLines
-                                : null
-                            : widget.maxLines ?? 1,
-                        minLines: getMultiLine() ? 3 : 1,
-                        maxLength: widget.maxLength ?? getMaxLength(),
-                        style: getTextStyle(),
-                        readOnly: widget.readOnly,
-                        inputFormatters: getFormatter(),
-                        textInputAction: widget.textInputAction ?? TextInputAction.next,
-                        scrollPadding: const EdgeInsets.all(0),
-                      ),
-                    ),
-                    if (widget.isDropDownShow!) ...[
-                      RContainer(
-                        width: widget.iconContainerWidth,
-                        height: widget.iconContainerHeight,
-                        bgColor: widget.containerBgColor,
-                        alignment: Alignment.center,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: <Widget>[
-                            Expanded(
-                              child: InkWell(
-                                child: RSVGIcon(
-                                  imageName: widget.dropUpIconName,
-                                  imagePath: widget.dropUpIconPath,
-                                  // width: widget.dropIconWidth,
-                                  // height: widget.dropIconHeight,
-                                ),
-                                onTap: () {
-                                    int currentValue = widget.controller!.text == "" ? 0 : int.parse(
-                                        widget.controller!.text.replaceAll(widget.inputTextSuffixShow! ? widget.inputTextSuffixText! : widget.inputTextPrefixText!, ''));
-                                    setState(() {
-                                          if(widget.isUpArrowPress!) {
-                                            Future.delayed(const Duration(microseconds: 30), () {
-                                              currentValue++;
-                                              widget.controller!.text = '${currentValue > 0 ? currentValue : 1}'
-                                                  '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow!
-                                                  ? widget.inputTextPrefixText : ''}'; // decrementing value
-                                              widget.onValued!(currentValue);
-                                            });
-                                          }else {
-                                            currentValue++;
-                                            widget.controller!.text = '${currentValue > 0 ? currentValue : 0}'
-                                                '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow! ? widget.inputTextPrefixText : ''}'; // decrementing value
-                                            widget.onValued!(currentValue);
-                                          }
-                                    });
-
-                                },
-                              ),
-                            ),
-                            Expanded(
-                              child: InkWell(
-                                child: RSVGIcon(
-                                  imageName: widget.dropDownIconName,
-                                  imagePath: widget.dropDownIconPath,
-                                  // width: widget.dropIconWidth,
-                                  // height: widget.dropIconHeight,
-                                ),
-                                onTap: () {
-                                  if(widget.isUpArrowPress!) {
-                                    Future.delayed(const Duration(microseconds: 30), () {
-                                      int currentValue = widget.controller!.text == "" ? 0 : int.parse(
-                                          widget.controller!.text.replaceAll(widget.inputTextSuffixShow! ? widget.inputTextSuffixText! : widget.inputTextPrefixText!, ''));
-                                      setState(() {
-                                        if (currentValue > 0) {
-                                          currentValue--;
-                                          widget.controller!.text = '${currentValue > 0 ? currentValue : 1}'
-                                              '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow! ? widget.inputTextPrefixText : ''}'; // decrementing value
-                                          widget.onValued!(currentValue);
-                                        }
-                                      });
-                                    });
-
-
-                                  }else {
-                                    int currentValue = widget.controller!.text == "" ? 0 : int.parse(
-                                        widget.controller!.text.replaceAll(widget.inputTextSuffixShow! ? widget.inputTextSuffixText! : widget.inputTextPrefixText!, ''));
-                                    setState(() {
-                                      if (currentValue > 0) {
-                                        currentValue--;
-                                        widget.controller!.text = '${currentValue > 0 ? currentValue : 0}'
-                                            '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow! ? widget.inputTextPrefixText : ''}'; // decrementing value
-                                        widget.onValued!(currentValue);
-                                      }
-                                    });
-                                  }
-
-
-                                  }
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                    if (widget.isColorWidgetShow!) ...[
-                      GestureDetector(
-                        onTap: widget.onColorPicked,
-                        child: RContainer(
-                          decoration: BoxDecoration(
-                            border: Border.all(width: 0.5, color: Colors.grey),
-                            color: widget.inputBoxContainerColor,
-                          ),
-                          width: 17,
-                          height: 17,
-                        ),
-                      ),
-                      const SizedBox(width: 5)
-                    ],
-                    if (widget.isEndTextShow!) ...[
-                      const SizedBox(width: 3),
-                      RText(
-                        text: widget.endText ?? '',
-                        fontSize: widget.endTextSize ?? 12,
-                        fontWeight: widget.fontWeight,
-                        style: getTextStyle(),
-                      ),
-                    ]
-                  ],
-                ),
-              ),
-            )
-          : widget.isOnlyTextFieldShow!
-              ? Directionality(
+        textDirection: TextDirection.ltr,
+        child: Padding(
+          padding: widget.isEndTextShow!
+              ? EdgeInsets.only(right: widget.endTextPadding!)
+              : widget.isColorWidgetShow!
+              ? EdgeInsets.only(right: widget.endTextPadding!)
+              : EdgeInsets.zero,
+          child: Row(
+            children: [
+              Expanded(
+                flex: 1,
+                child: TextFormField(
                   textDirection: TextDirection.ltr,
-                  child: TextFormField(
-                    textDirection: TextDirection.ltr,
-                    textAlignVertical: TextAlignVertical.center,
-                    controller: textEditController,
-                    obscuringCharacter: widget.obscuringCharacter ?? '*',
-                    cursorColor: widget.cursorColor,
-                    autofocus: widget.autofocus,
-                    onChanged: widget.onChange,
-                    enabled: widget.enabled,
-                    initialValue: widget.initialValue,
-                    onSaved:  (String? value) {widget.onSubmit?.call(value??"");},
-                    validator: getValidator(),
-                    onTap: () {
-                      if (widget.readOnly) {
-                        widget.onTab?.call();
-                      } else {
-                        if (!kIsWeb) {
-                          if ((Platform.isAndroid || Platform.isIOS)) {
-                          } else {
-                            // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
-                            // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
-                            // ref.watch(isKeyboardCheck.state).state = true;
-                          }
+                  textAlignVertical: TextAlignVertical.center,
+                  controller: textEditController,
+                  obscuringCharacter: widget.obscuringCharacter ?? '*',
+                  cursorColor: widget.cursorColor,
+                  autofocus: widget.autofocus,
+                  onChanged: widget.onChange,
+                  enabled: widget.enabled,
+                  initialValue: widget.initialValue,
+                  textCapitalization: widget.textCapitalization,
+                  validator: getValidator(),
+                  onTap: () {
+                    if (widget.readOnly) {
+                      widget.onTab?.call();
+                    } else {
+                      if (!kIsWeb) {
+                        if ((Platform.isAndroid || Platform.isIOS)) {
                         } else {
                           // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
                           // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
                           // ref.watch(isKeyboardCheck.state).state = true;
                         }
-                        widget.onTab?.call();
+                      } else {
+                        // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
+                        // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
+                        // ref.watch(isKeyboardCheck.state).state = true;
                       }
-                    },
-                    onEditingComplete: widget.onEditingComplete,
-                    textAlign: widget.isTextCenter ? TextAlign.center : TextAlign.left,
-                    focusNode: widget.focusNode,
-                    decoration: textFieldDecoration(context),
-                    keyboardType: (!kIsWeb && !Platform.isWindows && !Platform.isLinux) ? getKeyboardType() : TextInputType.multiline,
-                    obscureText: _isVisibility ?? false,
-                    maxLines: getMultiLine()
-                        ? (widget.maxLines != null && widget.maxLines! > 3)
-                            ? widget.maxLines
-                            : null
-                        : widget.maxLines ?? 1,
-                    minLines: getMultiLine() ? 3 : 1,
-                    maxLength: widget.maxLength ?? getMaxLength(),
-                    style: getTextStyle(),
-                    readOnly: widget.readOnly,
-                    inputFormatters: getFormatter(),
-                    textInputAction: widget.textInputAction ?? TextInputAction.next,
-                    scrollPadding: const EdgeInsets.all(0),
-                  ),
-                )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    if ((!checkEmpty(widget.labelText) && widget.labelText != "select")) ...[
-                      RText(
-                        text: widget.labelText ?? '',
-                        fontSize: widget.labelTextSize ?? 14,
-                        fontWeight: widget.fontWeight,
-                        style: getTextStyle(),
-                      ),
-                      const SizedBox(height: 6),
-                    ],
-                    Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: widget.customize == 1
-                          ? Expanded(
-                              flex: 1,
-                              child: TextFormField(
-                                textDirection: TextDirection.ltr,
-                                textAlignVertical: TextAlignVertical.center,
-                                controller: textEditController,
-                                obscuringCharacter: widget.obscuringCharacter ?? '*',
-                                cursorColor: widget.cursorColor,
-                                autofocus: widget.autofocus,
-                                onChanged: widget.onChange,
-                                enabled: widget.enabled,
-                                initialValue: widget.initialValue,
-                                validator: getValidator(),
-                                onTap: () {
-                                  if (widget.readOnly) {
-                                    widget.onTab?.call();
-                                  } else {
-                                    if (!kIsWeb) {
-                                      if ((Platform.isAndroid || Platform.isIOS)) {
-                                      } else {
-                                        // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
-                                        // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
-                                        // ref.watch(isKeyboardCheck.state).state = true;
-                                      }
-                                    } else {
-                                      // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
-                                      // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
-                                      // ref.watch(isKeyboardCheck.state).state = true;
-                                    }
-                                    widget.onTab?.call();
-                                  }
-                                },
-                                onEditingComplete: widget.onEditingComplete,
-                                textAlign: widget.isTextCenter ? TextAlign.center : TextAlign.left,
-                                focusNode: widget.focusNode,
-                                decoration: textFieldDecoration(context),
-                                keyboardType: (!kIsWeb && !Platform.isWindows && !Platform.isLinux) ? getKeyboardType() : TextInputType.multiline,
-                                obscureText: _isVisibility ?? false,
-                                maxLines: getMultiLine()
-                                    ? (widget.maxLines != null && widget.maxLines! > 3)
-                                        ? widget.maxLines
-                                        : null
-                                    : widget.maxLines ?? 1,
-                                minLines: getMultiLine() ? 3 : 1,
-                                maxLength: widget.maxLength ?? getMaxLength(),
-                                style: getTextStyle(),
-                                readOnly: widget.readOnly,
-                                inputFormatters: getFormatter(),
-                                textInputAction: widget.textInputAction ?? TextInputAction.next,
-                                scrollPadding: const EdgeInsets.all(0),
-                              ),
-                            )
-                          : TextFormField(
-                              textDirection: TextDirection.ltr,
-                              textAlignVertical: TextAlignVertical.center,
-                              controller: textEditController,
-                              obscuringCharacter: widget.obscuringCharacter ?? '*',
-                              cursorColor: widget.cursorColor,
-                              autofocus: widget.autofocus,
-                              onChanged: widget.onChange,
-                              enabled: widget.enabled,
-                              initialValue: widget.initialValue,
-                              validator: getValidator(),
-                              onTap: () {
-                                if (widget.readOnly) {
-                                  widget.onTab?.call();
-                                } else {
-                                  if (!kIsWeb) {
-                                    if ((Platform.isAndroid || Platform.isIOS)) {
-                                    } else {
-                                      // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
-                                      // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
-                                      // ref.watch(isKeyboardCheck.state).state = true;
-                                    }
-                                  } else {
-                                    // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
-                                    // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
-                                    // ref.watch(isKeyboardCheck.state).state = true;
-                                  }
-                                  widget.onTab?.call();
-                                }
-                              },
-                              onEditingComplete: widget.onEditingComplete,
-                              textAlign: widget.isTextCenter ? TextAlign.center : TextAlign.left,
-                              focusNode: widget.focusNode,
-                              decoration: textFieldDecoration(context),
-                              keyboardType: (!kIsWeb && !Platform.isWindows && !Platform.isLinux) ? getKeyboardType() : TextInputType.multiline,
-                              obscureText: _isVisibility ?? false,
-                              maxLines: getMultiLine()
-                                  ? (widget.maxLines != null && widget.maxLines! > 3)
-                                      ? widget.maxLines
-                                      : null
-                                  : widget.maxLines ?? 1,
-                              minLines: getMultiLine() ? 3 : 1,
-                              maxLength: widget.maxLength ?? getMaxLength(),
-                              style: getTextStyle(),
-                              readOnly: widget.readOnly,
-                              inputFormatters: getFormatter(),
-                              textInputAction: widget.textInputAction ?? TextInputAction.next,
-                              scrollPadding: const EdgeInsets.all(0),
-                            ),
-                    ),
-                  ],
+                      widget.onTab?.call();
+                    }
+                  },
+                  onEditingComplete: widget.onEditingComplete,
+                  textAlign: widget.isTextCenter
+                      ? TextAlign.center
+                      : TextAlign.left,
+                  focusNode: widget.focusNode,
+                  decoration: textFieldDecoration(context),
+                  keyboardType: (!kIsWeb &&
+                      !Platform.isWindows &&
+                      !Platform.isLinux)
+                      ? getKeyboardType()
+                      : TextInputType.multiline,
+                  obscureText: _isVisibility,
+                  maxLines: getMultiLine()
+                      ? (widget.maxLines != null && widget.maxLines! > 3)
+                      ? widget.maxLines
+                      : null
+                      : widget.maxLines ?? 1,
+                  minLines: getMultiLine() ? 3 : 1,
+                  maxLength: widget.maxLength ?? getMaxLength(),
+                  style: getTextStyle(),
+                  readOnly: widget.readOnly,
+                  inputFormatters: getFormatter(),
+                  textInputAction:
+                  widget.textInputAction ?? TextInputAction.next,
+                  scrollPadding: const EdgeInsets.all(0),
                 ),
+              ),
+              if (widget.isDropDownShow!) ...[
+                Container(
+                  width: widget.iconContainerWidth,
+                  height: widget.iconContainerHeight,
+                  decoration: BoxDecoration(
+                      color: widget.containerBgColor ??
+                          Theme.of(context).dividerColor,
+                      borderRadius: BorderRadius.only(
+                          topRight:
+                          Radius.circular(widget.cornerRadius ?? 0),
+                          bottomRight:
+                          Radius.circular(widget.cornerRadius ?? 0))),
+                  alignment: Alignment.center,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: <Widget>[
+                      Expanded(
+                        child: InkWell(
+                          child: RSVGIcon(
+                            imageName: widget.dropUpIconName,
+                            imagePath: widget.dropUpIconPath,
+                            color:
+                            Theme.of(context).colorScheme.onPrimary,
+                            // width: widget.dropIconWidth,
+                            // height: widget.dropIconHeight,
+                          ),
+                          onTap: () {
+                            int currentValue = widget.controller!.text ==
+                                ""
+                                ? 0
+                                : int.parse(widget.controller!.text
+                                .replaceAll(
+                                widget.inputTextSuffixShow!
+                                    ? widget.inputTextSuffixText!
+                                    : widget.inputTextPrefixText!,
+                                ''));
+                            setState(() {
+                              if (widget.isUpArrowPress!) {
+                                Future.delayed(
+                                    const Duration(microseconds: 30), () {
+                                  currentValue++;
+                                  widget.controller!.text =
+                                  '${currentValue > 0 ? currentValue : 1}'
+                                      '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow! ? widget.inputTextPrefixText : ''}'; // decrementing value
+                                  widget.onValued!(currentValue);
+                                });
+                              } else {
+                                currentValue++;
+                                widget.controller!.text =
+                                '${currentValue > 0 ? currentValue : 0}'
+                                    '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow! ? widget.inputTextPrefixText : ''}'; // decrementing value
+                                widget.onValued!(currentValue);
+                              }
+                            });
+                          },
+                        ),
+                      ),
+                      Expanded(
+                        child: InkWell(
+                            child: RSVGIcon(
+                              imageName: widget.dropDownIconName,
+                              imagePath: widget.dropDownIconPath,
+                              color:
+                              Theme.of(context).colorScheme.onPrimary,
+                              // width: widget.dropIconWidth,
+                              // height: widget.dropIconHeight,
+                            ),
+                            onTap: () {
+                              if (widget.isUpArrowPress!) {
+                                Future.delayed(
+                                    const Duration(microseconds: 30), () {
+                                  int currentValue = widget
+                                      .controller!.text ==
+                                      ""
+                                      ? 0
+                                      : int.parse(widget.controller!.text
+                                      .replaceAll(
+                                      widget.inputTextSuffixShow!
+                                          ? widget
+                                          .inputTextSuffixText!
+                                          : widget
+                                          .inputTextPrefixText!,
+                                      ''));
+                                  setState(() {
+                                    if (currentValue > 0) {
+                                      currentValue--;
+                                      widget.controller!.text =
+                                      '${currentValue > 0 ? currentValue : 1}'
+                                          '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow! ? widget.inputTextPrefixText : ''}'; // decrementing value
+                                      widget.onValued!(currentValue);
+                                    }
+                                  });
+                                });
+                              } else {
+                                int currentValue = widget
+                                    .controller!.text ==
+                                    ""
+                                    ? 0
+                                    : int.parse(widget.controller!.text
+                                    .replaceAll(
+                                    widget.inputTextSuffixShow!
+                                        ? widget
+                                        .inputTextSuffixText!
+                                        : widget
+                                        .inputTextPrefixText!,
+                                    ''));
+                                setState(() {
+                                  if (currentValue > 0) {
+                                    currentValue--;
+                                    widget.controller!.text =
+                                    '${currentValue > 0 ? currentValue : 0}'
+                                        '${widget.inputTextSuffixShow! ? widget.inputTextSuffixText : widget.inputTextPrefixShow! ? widget.inputTextPrefixText : ''}'; // decrementing value
+                                    widget.onValued!(currentValue);
+                                  }
+                                });
+                              }
+                            }),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              if (widget.isColorWidgetShow!) ...[
+                GestureDetector(
+                  onTap: widget.onColorPicked,
+                  child: RContainer(
+                    decoration: BoxDecoration(
+                      border: Border.all(width: 0.5, color: Colors.grey),
+                      color: widget.inputBoxContainerColor??Theme.of(context).dividerColor,
+                    ),
+                    width: 17,
+                    height: 17,
+                  ),
+                ),
+                const SizedBox(width: 5)
+              ],
+              if (widget.isEndTextShow!) ...[
+                const SizedBox(width: 3),
+                RText(
+                  text: widget.endText ?? '',
+                  fontSize: widget.endTextSize ?? 12,
+                  fontWeight: widget.fontWeight,
+                  style: getTextStyle(),
+                ),
+              ]
+            ],
+          ),
+        ),
+      )
+          : widget.isOnlyTextFieldShow!
+          ? Directionality(
+        textDirection: TextDirection.ltr,
+        child: TextFormField(
+          textDirection: TextDirection.ltr,
+          textAlignVertical: TextAlignVertical.center,
+          controller: textEditController,
+          obscuringCharacter: widget.obscuringCharacter ?? '*',
+          cursorColor: widget.cursorColor,
+          autofocus: widget.autofocus,
+          onChanged: widget.onChange,
+          enabled: widget.enabled,
+          initialValue: widget.initialValue,
+          onSaved: (String? value) {
+            widget.onSubmit?.call(value ?? "");
+          },
+          validator: getValidator(),
+          onTap: () {
+            if (widget.readOnly) {
+              widget.onTab?.call();
+            } else {
+              if (!kIsWeb) {
+                if ((Platform.isAndroid || Platform.isIOS)) {
+                } else {
+                  // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
+                  // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
+                  // ref.watch(isKeyboardCheck.state).state = true;
+                }
+              } else {
+                // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
+                // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
+                // ref.watch(isKeyboardCheck.state).state = true;
+              }
+              widget.onTab?.call();
+            }
+          },
+          onEditingComplete: widget.onEditingComplete,
+          textAlign:
+          widget.isTextCenter ? TextAlign.center : TextAlign.left,
+          focusNode: widget.focusNode,
+          decoration: textFieldDecoration(context),
+          keyboardType:
+          (!kIsWeb && !Platform.isWindows && !Platform.isLinux)
+              ? getKeyboardType()
+              : TextInputType.multiline,
+          obscureText: _isVisibility ?? false,
+          maxLines: getMultiLine()
+              ? (widget.maxLines != null && widget.maxLines! > 3)
+              ? widget.maxLines
+              : null
+              : widget.maxLines ?? 1,
+          minLines: getMultiLine() ? 3 : 1,
+          maxLength: widget.maxLength ?? getMaxLength(),
+          style: getTextStyle(),
+          readOnly: widget.readOnly,
+          inputFormatters: getFormatter(),
+          textInputAction:
+          widget.textInputAction ?? TextInputAction.next,
+          scrollPadding: const EdgeInsets.all(0),
+        ),
+      )
+          : Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.start,
+        children: [
+          if ((!checkEmpty(widget.labelText) &&
+              widget.labelText != "select")) ...[
+            RText(
+              text: widget.labelText ?? '',
+              fontSize: widget.labelTextSize ?? 14,
+              fontWeight: widget.fontWeight,
+              style: getTextStyle(),
+            ),
+            const SizedBox(height: 6),
+          ],
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: widget.customize == 1
+                ? Expanded(
+              flex: 1,
+              child: TextFormField(
+                textDirection: TextDirection.ltr,
+                textAlignVertical: TextAlignVertical.center,
+                controller: textEditController,
+                obscuringCharacter:
+                widget.obscuringCharacter ?? '*',
+                cursorColor: widget.cursorColor,
+                autofocus: widget.autofocus,
+                onChanged: widget.onChange,
+                enabled: widget.enabled,
+                initialValue: widget.initialValue,
+                validator: getValidator(),
+                onTap: () {
+                  if (widget.readOnly) {
+                    widget.onTab?.call();
+                  } else {
+                    if (!kIsWeb) {
+                      if ((Platform.isAndroid ||
+                          Platform.isIOS)) {
+                      } else {
+                        // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
+                        // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
+                        // ref.watch(isKeyboardCheck.state).state = true;
+                      }
+                    } else {
+                      // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
+                      // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
+                      // ref.watch(isKeyboardCheck.state).state = true;
+                    }
+                    widget.onTab?.call();
+                  }
+                },
+                onEditingComplete: widget.onEditingComplete,
+                textAlign: widget.isTextCenter
+                    ? TextAlign.center
+                    : TextAlign.left,
+                focusNode: widget.focusNode,
+                decoration: textFieldDecoration(context),
+                keyboardType: (!kIsWeb &&
+                    !Platform.isWindows &&
+                    !Platform.isLinux)
+                    ? getKeyboardType()
+                    : TextInputType.multiline,
+                obscureText: _isVisibility ?? false,
+                maxLines: getMultiLine()
+                    ? (widget.maxLines != null &&
+                    widget.maxLines! > 3)
+                    ? widget.maxLines
+                    : null
+                    : widget.maxLines ?? 1,
+                minLines: getMultiLine() ? 3 : 1,
+                maxLength: widget.maxLength ?? getMaxLength(),
+                style: getTextStyle(),
+                readOnly: widget.readOnly,
+                inputFormatters: getFormatter(),
+                textInputAction: widget.textInputAction ??
+                    TextInputAction.next,
+                scrollPadding: const EdgeInsets.all(0),
+              ),
+            )
+                : TextFormField(
+              textDirection: TextDirection.ltr,
+              textAlignVertical: TextAlignVertical.center,
+              controller: textEditController,
+              obscuringCharacter:
+              widget.obscuringCharacter ?? '*',
+              cursorColor: widget.cursorColor,
+              autofocus: widget.autofocus,
+              onChanged: widget.onChange,
+              enabled: widget.enabled,
+              initialValue: widget.initialValue,
+              validator: getValidator(),
+              onTap: () {
+                if (widget.readOnly) {
+                  widget.onTab?.call();
+                } else {
+                  if (!kIsWeb) {
+                    if ((Platform.isAndroid ||
+                        Platform.isIOS)) {
+                    } else {
+                      // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
+                      // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
+                      // ref.watch(isKeyboardCheck.state).state = true;
+                    }
+                  } else {
+                    // ref.read(keyboardFormatType.state).state = widget.inputType == InputType.Default || widget.inputType == InputType.Email || widget.inputType == InputType.MultilineText ? "" : "digit";
+                    // ref.read(keyboardTextEditingStateProvider.state).state = widget.textEditController;
+                    // ref.watch(isKeyboardCheck.state).state = true;
+                  }
+                  widget.onTab?.call();
+                }
+              },
+              onEditingComplete: widget.onEditingComplete,
+              textAlign: widget.isTextCenter
+                  ? TextAlign.center
+                  : TextAlign.left,
+              focusNode: widget.focusNode,
+              decoration: textFieldDecoration(context),
+              keyboardType: (!kIsWeb &&
+                  !Platform.isWindows &&
+                  !Platform.isLinux)
+                  ? getKeyboardType()
+                  : TextInputType.multiline,
+              obscureText: _isVisibility ?? false,
+              maxLines: getMultiLine()
+                  ? (widget.maxLines != null &&
+                  widget.maxLines! > 3)
+                  ? widget.maxLines
+                  : null
+                  : widget.maxLines ?? 1,
+              minLines: getMultiLine() ? 3 : 1,
+              maxLength: widget.maxLength ?? getMaxLength(),
+              style: getTextStyle(),
+              readOnly: widget.readOnly,
+              inputFormatters: getFormatter(),
+              textInputAction: widget.textInputAction ??
+                  TextInputAction.next,
+              scrollPadding: const EdgeInsets.all(0),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -721,7 +813,8 @@ class _RInputTextState extends State<RInputText> {
     bool visibilityOnOffSwitch = false;
     if (widget.inputType == InputType.Textarea) {
       visibilityOnOffSwitch = false;
-    } else if (widget.inputType == InputType.Password && _visibilityOnOffSwitch == null) {
+    } else if (widget.inputType == InputType.Password &&
+        _visibilityOnOffSwitch == null) {
       visibilityOnOffSwitch = true;
     }
     return visibilityOnOffSwitch;
@@ -745,22 +838,25 @@ class _RInputTextState extends State<RInputText> {
       counterText: widget.showCounterText == true
           ? null
           : widget.inputType == InputType.Textarea && widget.maxLength != 0
-              ? null
-              : "",
+          ? null
+          : "",
       enabledBorder: getBorder(),
       disabledBorder: disabledBorder(),
       focusedBorder: getFocusBorder(),
       errorBorder: getErrorBorder(),
       focusedErrorBorder: getErrorBorder(),
       filled: widget.textFieldDecorationFilled! ? true : !widget.enabled,
-      fillColor: widget.enabled ? widget.fillColor ?? Colors.transparent : QInputTextConstant.disableFillColor,
+      fillColor: widget.enabled
+          ? widget.fillColor ?? Colors.transparent
+          : QInputTextConstant.disableFillColor,
       //Colors.transparent,
       suffix: widget.suffix,
       prefix: widget.prefix,
       prefixIcon: widget.prefixIcon,
       prefixIconConstraints: widget.prefixBoxContraints,
       suffixIconConstraints: widget.suffixBoxContraints,
-      suffixIcon: _visibilityOnOffSwitch ?? false ? getSuffixIcon() : widget.suffixIcon,
+      suffixIcon:
+      _visibilityOnOffSwitch ?? false ? getSuffixIcon() : widget.suffixIcon,
       hintText: widget.hintTextString,
       hintStyle: widget.hintStyle ?? getHintTextStyle(),
       helperText: widget.helperTextString,
@@ -774,13 +870,16 @@ class _RInputTextState extends State<RInputText> {
   getBorder() {
     if (widget.borderType == BorderType.Default) {
       return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius),
-        borderSide: BorderSide(width: widget.borderWidth, color: widget.enabled ? widget.borderColor : widget.disableColor),
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide: BorderSide(width: widget.borderWidth, color: widget.isSetting ? widget.borderColor : Theme.of(context).dividerColor),
       );
     } else if (widget.borderType == BorderType.UnderLine) {
       return UnderlineInputBorder(
-        borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius),
-        borderSide: BorderSide(width: widget.borderWidth, color: widget.borderColor),
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide: BorderSide(
+            width: widget.borderWidth, color: Theme.of(context).dividerColor),
       );
     } else {
       return InputBorder.none;
@@ -789,9 +888,22 @@ class _RInputTextState extends State<RInputText> {
 
   disabledBorder() {
     if (widget.borderType == BorderType.Default) {
-      return OutlineInputBorder(borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius), borderSide: BorderSide(width: widget.borderWidth, color: widget.disableColor));
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide: BorderSide(
+            width: widget.borderWidth,
+            color: widget.isSetting
+                ? widget.borderColor
+                : Theme.of(context).dividerColor),
+      );
     } else if (widget.borderType == BorderType.UnderLine) {
-      return UnderlineInputBorder(borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius), borderSide: BorderSide(width: widget.borderWidth, color: widget.disableColor));
+      return UnderlineInputBorder(
+          borderRadius: BorderRadius.circular(
+              widget.cornerRadius ?? widget.outlineBorderRadius),
+          borderSide: BorderSide(
+              width: widget.borderWidth,
+              color: Theme.of(context).dividerColor));
     } else {
       return InputBorder.none;
     }
@@ -800,9 +912,22 @@ class _RInputTextState extends State<RInputText> {
   // get Focus of textinput filed
   getFocusBorder() {
     if (widget.borderType == BorderType.Default) {
-      return OutlineInputBorder(borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius), borderSide: BorderSide(width: widget.borderWidth, color: widget.focusColor));
+      return OutlineInputBorder(
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide: BorderSide(
+            width: widget.borderWidth,
+            color: widget.isSetting
+                ? widget.borderColor
+                : Theme.of(context).dividerColor),
+      );
     } else if (widget.borderType == BorderType.UnderLine) {
-      return UnderlineInputBorder(borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius), borderSide: BorderSide(width: widget.borderWidth, color: widget.focusColor));
+      return UnderlineInputBorder(
+          borderRadius: BorderRadius.circular(
+              widget.cornerRadius ?? widget.outlineBorderRadius),
+          borderSide: BorderSide(
+              width: widget.borderWidth,
+              color: Theme.of(context).dividerColor));
     } else {
       return InputBorder.none;
     }
@@ -812,13 +937,17 @@ class _RInputTextState extends State<RInputText> {
   getErrorBorder() {
     if (widget.borderType == BorderType.Default) {
       return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius),
-        borderSide: BorderSide(width: widget.borderWidth, color: widget.errorColor),
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide:
+        BorderSide(width: widget.borderWidth, color: widget.errorColor),
       );
     } else if (widget.borderType == BorderType.UnderLine) {
       return UnderlineInputBorder(
-        borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius),
-        borderSide: BorderSide(width: widget.borderWidth, color: widget.errorColor),
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide:
+        BorderSide(width: widget.borderWidth, color: widget.errorColor),
       );
     } else {
       return InputBorder.none;
@@ -829,13 +958,17 @@ class _RInputTextState extends State<RInputText> {
   getFocusErrorBorder() {
     if (widget.borderType == BorderType.Default) {
       return OutlineInputBorder(
-        borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius),
-        borderSide: BorderSide(width: widget.borderWidth, color: widget.errorColor),
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide: BorderSide(
+            width: widget.borderWidth, color: Theme.of(context).dividerColor),
       );
     } else if (widget.borderType == BorderType.UnderLine) {
       return UnderlineInputBorder(
-        borderRadius: BorderRadius.circular(widget.cornerRadius ?? widget.outlineBorderRadius),
-        borderSide: BorderSide(width: widget.borderWidth, color: widget.errorColor),
+        borderRadius: BorderRadius.circular(
+            widget.cornerRadius ?? widget.outlineBorderRadius),
+        borderSide: BorderSide(
+            width: widget.borderWidth, color: Theme.of(context).dividerColor),
       );
     } else {
       return InputBorder.none;
@@ -851,30 +984,40 @@ class _RInputTextState extends State<RInputText> {
       ];
       return paymentFormatter;
     } else if (widget.inputType == InputType.CardExpiry) {
-      List<TextInputFormatter> expiryFormatter = [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(4), CardMonthInputFormatter()];
+      List<TextInputFormatter> expiryFormatter = [
+        FilteringTextInputFormatter.digitsOnly,
+        LengthLimitingTextInputFormatter(4),
+        CardMonthInputFormatter()
+      ];
       return expiryFormatter;
     } else if (widget.inputType == InputType.Number) {
       return [FilteringTextInputFormatter.digitsOnly];
     } else if (widget.inputType == InputType.Amount) {
       return [FilteringTextInputFormatter.allow(RegExp(r'^\d+\.?\d{0,2}'))];
     } else if (widget.inputType == InputType.Percentage) {
-      return [FilteringTextInputFormatter.allow(RegExp(r'^((?!0)\d{1,10}|0|\.\d{1,2})($|\.$|\.\d{1,2}$)'))];
+      return [
+        FilteringTextInputFormatter.allow(
+            RegExp(r'^((?!0)\d{1,10}|0|\.\d{1,2})($|\.$|\.\d{1,2}$)'))
+      ];
     } else if (widget.inputType == InputType.Tel) {
       return [FilteringTextInputFormatter.digitsOnly];
     } else if (widget.inputType == InputType.Text) {
-      return [/*FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9@%,]+|\s"))*/];
+      //return [FilteringTextInputFormatter.allow(RegExp(r"[a-zA-Z0-9@%,]+|\s"))];
+      return [
+        TextInputFormatter.withFunction((oldValue, newValue) => newValue)
+      ];
       // else if (widget.inputType == InputType.MultilineText){
       //    return [LengthLimitingTextInputFormatter(5)];
       // }width: borderWidth
-    }else if (widget.inputType == InputType.url) {
+    } else if (widget.inputType == InputType.url) {
       return [
-        FilteringTextInputFormatter.allow(
-            RegExp(r"^((https?|ftp):\/\/)?([a-zA-Z0-9\-._~:/?#[\]@!$&'()*+,;=%]+(\.[a-zA-Z]{2,6})?)(:[0-9]{1,5})?(\/[a-zA-Z0-9\-._~:/?#[\]@!$&'()*+,;=%]*)?$")
-        )
+        FilteringTextInputFormatter.allow(RegExp(
+            r"^((https?|ftp):\/\/)?([a-zA-Z0-9\-._~:/?#[\]@!$&'()*+,;=%]+(\.[a-zA-Z]{2,6})?)(:[0-9]{1,5})?(\/[a-zA-Z0-9\-._~:/?#[\]@!$&'()*+,;=%]*)?$"))
       ];
-    }
-    else {
-      return [TextInputFormatter.withFunction((oldValue, newValue) => newValue)];
+    } else {
+      return [
+        TextInputFormatter.withFunction((oldValue, newValue) => newValue)
+      ];
     }
   }
 
@@ -924,9 +1067,11 @@ class _RInputTextState extends State<RInputText> {
       case InputType.CardExpiry:
         return TextInputType.number;
       case InputType.Amount:
-        return const TextInputType.numberWithOptions(signed: true, decimal: true);
+        return const TextInputType.numberWithOptions(
+            signed: true, decimal: true);
       case InputType.Percentage:
-        return const TextInputType.numberWithOptions(signed: true, decimal: true);
+        return const TextInputType.numberWithOptions(
+            signed: true, decimal: true);
       case InputType.Textarea:
         return TextInputType.multiline;
       case InputType.Tel:
@@ -964,21 +1109,31 @@ class _RInputTextState extends State<RInputText> {
 
   getSuffixIcon() {
     return IconButton(
-      onPressed: () {
-        _isVisibility = !_isVisibility;
-        setState(() {});
-      },
-      icon: _isVisibility
-          ? Icon(
-              Icons.visibility_off,
-              size: widget.suffixIconSize,
-              color: widget.suffixIconColor,
-            )
-          : Icon(
-              Icons.visibility,
-              size: widget.suffixIconSize,
-              color: widget.suffixIconColor,
-            ),
+        onPressed: () {
+          _isVisibility = !_isVisibility;
+          setState(() {});
+        },
+        icon: _isVisibility
+            ? RSVGIcon(
+          imageName: 'visibility_off',
+          imagePath: 'svg',
+          color: ColorConstants.black35,
+        )
+            : RSVGIcon(
+          imageName: 'visibility',
+          imagePath: 'svg',
+          color: ColorConstants.black35,
+        )
+      // ? Icon(
+      //     Icons.visibility_off,
+      //     size: widget.suffixIconSize,
+      //     color: widget.suffixIconColor,
+      //   )
+      // : Icon(
+      //     Icons.visibility,
+      //     size: widget.suffixIconSize,
+      //     color: widget.suffixIconColor,
+      //   ),
     );
   }
 
@@ -989,7 +1144,8 @@ class _RInputTextState extends State<RInputText> {
       case InputType.Email:
         return TextInputType.emailAddress;
       case InputType.Number:
-        return const TextInputType.numberWithOptions(decimal: false, signed: true);
+        return const TextInputType.numberWithOptions(
+            decimal: false, signed: true);
       case InputType.Tel:
         return TextInputType.phone;
       case InputType.Amount:
@@ -1007,7 +1163,12 @@ class _RInputTextState extends State<RInputText> {
     }
   }
 
-  String checkValidationStatus({String val = '', bool validationIsRequired = false, InputType? type, TextEditingController? textController, String? errorMessage}) {
+  String checkValidationStatus(
+      {String val = '',
+        bool validationIsRequired = false,
+        InputType? type,
+        TextEditingController? textController,
+        String? errorMessage}) {
     if (validationIsRequired == true) {
       if (type == InputType.Text) {
         _isValidate = val.isEmpty;
@@ -1040,11 +1201,12 @@ class _RInputTextState extends State<RInputText> {
         }
       } else if (type == InputType.Email) {
         _isValidate = isValidEmail(val);
- 
         if (val.isEmpty) {
-          validationMessage = ''; //'Please Enter a Valid Email Address'; /*widget.errorMessage ?? 'Please fill in this field';*/
+          validationMessage =
+          'Please fill in this field'; //'Please Enter a Valid Email Address'; /*widget.errorMessage ?? 'Please fill in this field';*/
         } else if (_isValidate == true) {
-          validationMessage = widget.errorMessage ?? 'Please Enter a Valid Email Address';
+          validationMessage =
+              widget.errorMessage ?? 'Please Enter a Valid Email Address';
         } else {
           validationMessage = '';
         }
@@ -1055,9 +1217,11 @@ class _RInputTextState extends State<RInputText> {
           _isValidate = !(val.length == widget.maxLength);
         }
         if (val.isEmpty) {
-          validationMessage = widget.errorMessage ?? 'Please fill in this field';
+          validationMessage =
+              widget.errorMessage ?? 'Please fill in this field';
         } else if (_isValidate == true) {
-          validationMessage = widget.errorMessage ?? 'Contact Number is not valid';
+          validationMessage =
+              widget.errorMessage ?? 'Contact Number is not valid';
         } else {
           validationMessage = '';
         }
@@ -1073,10 +1237,12 @@ class _RInputTextState extends State<RInputText> {
           }
           _isValidate = !(number.length == 10);
           if (number.isEmpty) {
-            validationMessage = 'Please Provide Your Telephone Number'; // Locales.string(context, 'please_provide_your_telephone_number');
+            validationMessage =
+            'Please Provide Your Telephone Number'; // Locales.string(context, 'please_provide_your_telephone_number');
             break;
           } else if (_isValidate == true) {
-            validationMessage = widget.customErrorMessage ?? 'Please Provide Your Telephone Number'; // Locales.string(context, 'please_provide_your_telephone_number');
+            validationMessage = widget.customErrorMessage ??
+                'Please Provide Your Telephone Number'; // Locales.string(context, 'please_provide_your_telephone_number');
             break;
           } else {
             validationMessage = '';
@@ -1101,9 +1267,11 @@ class _RInputTextState extends State<RInputText> {
 
         _isValidate = _getIsValidate(val);
         if (val.isEmpty) {
-          validationMessage = widget.errorMessage ?? 'Please fill in this field';
+          validationMessage =
+              widget.errorMessage ?? 'Please fill in this field';
         } else if (_isValidate == true) {
-          validationMessage = widget.customErrorMessage ?? 'Please Provide Your Telephone Number'; // Locales.string(context, 'please_provide_your_telephone_number');
+          validationMessage = widget.customErrorMessage ??
+              'Please Provide Your Telephone Number'; // Locales.string(context, 'please_provide_your_telephone_number');
         } else {
           validationMessage = '';
         }
@@ -1114,9 +1282,11 @@ class _RInputTextState extends State<RInputText> {
           _isValidate = !(val.length == widget.maxLength);
         }
         if (val.isEmpty) {
-          validationMessage = widget.errorMessage ?? 'Please fill in this field';
+          validationMessage =
+              widget.errorMessage ?? 'Please fill in this field';
         } else if (_isValidate == true) {
-          validationMessage = widget.errorMessage ?? 'Please fill in this field';
+          validationMessage =
+              widget.errorMessage ?? 'Please fill in this field';
         } else {
           validationMessage = '';
         }
@@ -1127,13 +1297,16 @@ class _RInputTextState extends State<RInputText> {
           _isValidate = !(val.length == widget.maxLength);
         }
         if (val.isEmpty) {
-          validationMessage = widget.errorMessage ?? 'Please fill in this field';
+          validationMessage =
+              widget.errorMessage ?? 'Please fill in this field';
         } else if (_isValidate == true) {
-          validationMessage = widget.errorMessage ?? 'Please fill in this field';
+          validationMessage =
+              widget.errorMessage ?? 'Please fill in this field';
         } else {
           validationMessage = '';
         }
-      } else if (widget.inputType == InputType.Password || widget.inputType == InputType.Pin) {
+      } else if (widget.inputType == InputType.Password ||
+          widget.inputType == InputType.Pin) {
         //password validation
         if (widget.recheck == false) {
           if (widget.passwordValidationType == 'min') {
@@ -1144,9 +1317,11 @@ class _RInputTextState extends State<RInputText> {
 
           if (_isValidate == true) {
             if (val.isEmpty == true) {
-              validationMessage = widget.errorMessage ?? 'Password is not valid';
+              validationMessage =
+                  widget.errorMessage ?? 'Password is not valid';
             } else {
-              validationMessage = widget.customErrorMessage ?? 'Password should be minimum 6 digit long';
+              validationMessage = widget.customErrorMessage ??
+                  'Password should be minimum 6 digit long';
             }
             //validationMessage = widget.errorMessage ?? 'Password is not valid';
           } else {
@@ -1157,16 +1332,19 @@ class _RInputTextState extends State<RInputText> {
         //payment card validation
         _isValidate = !(val.length == 19);
         if (val.isEmpty) {
-          validationMessage = widget.errorMessage ?? "Please fill in this field";
+          validationMessage =
+              widget.errorMessage ?? "Please fill in this field";
         } else if (_isValidate == true) {
-          validationMessage = widget.errorMessage ?? 'Card number must be 16 digits';
+          validationMessage =
+              widget.errorMessage ?? 'Card number must be 16 digits';
         } else {
           validationMessage = '';
         }
       } else if (widget.inputType == InputType.CardExpiry) {
         _isValidate = !(val.length == 5);
         if (val.isEmpty) {
-          validationMessage = widget.errorMessage ?? "Please fill in this field";
+          validationMessage =
+              widget.errorMessage ?? "Please fill in this field";
         } else if (_isValidate == true) {
           validationMessage = widget.errorMessage ?? 'Enter valid expiry date';
         } else if (val.length == 5) {
@@ -1190,7 +1368,8 @@ class _RInputTextState extends State<RInputText> {
               validationMessage = '';
             }
           } catch (e) {
-            validationMessage = widget.errorMessage ?? 'Enter valid expiry date';
+            validationMessage =
+                widget.errorMessage ?? 'Enter valid expiry date';
           }
         } else {
           validationMessage = '';
@@ -1206,7 +1385,12 @@ class _RInputTextState extends State<RInputText> {
     } else {
       if (widget.isValidationRequired) {
         return (v) {
-          var text = checkValidationStatus(validationIsRequired: widget.isValidationRequired, type: widget.inputType, val: v!, textController: textEditController, errorMessage: widget.errorMessage);
+          var text = checkValidationStatus(
+              validationIsRequired: widget.isValidationRequired,
+              type: widget.inputType,
+              val: v!,
+              textController: textEditController,
+              errorMessage: widget.errorMessage);
           if (text.isNotEmpty) {
             setState(() {
               validationMessage = text;
@@ -1223,7 +1407,12 @@ class _RInputTextState extends State<RInputText> {
         if (widget.isOptionalButNeedToValidate) {
           return (v) {
             if (v!.isNotEmpty) {
-              var text = checkValidationStatus(validationIsRequired: widget.isOptionalButNeedToValidate, type: widget.inputType, val: v, textController: textEditController, errorMessage: widget.errorMessage);
+              var text = checkValidationStatus(
+                  validationIsRequired: widget.isOptionalButNeedToValidate,
+                  type: widget.inputType,
+                  val: v,
+                  textController: textEditController,
+                  errorMessage: widget.errorMessage);
               if (text.isNotEmpty) {
                 setState(() {
                   validationMessage = text;
@@ -1251,4 +1440,7 @@ class _RInputTextState extends State<RInputText> {
   }
 }
 
-bool isValidEmail(String val) => val.isNotEmpty && !RegExp(r'^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$').hasMatch(val);
+bool isValidEmail(String val) =>
+    val.isNotEmpty &&
+        !RegExp(r'^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$')
+            .hasMatch(val);

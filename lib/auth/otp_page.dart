@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:sql_manager/Common/helper/navigation_helper.dart';
-import 'package:sql_manager/auth/bloc/auth_bloc.dart';
-import 'package:sql_manager/auth/bloc/auth_event.dart';
-import 'package:sql_manager/auth/bloc/auth_state.dart';
-import 'package:sql_manager/auth/login.dart';
-import 'package:sql_manager/auth/ui/auth_common.dart';
-import 'package:sql_manager/auth/ui/otp_dialog.dart';
-import 'package:sql_manager/common_all/commonwidget/common_function.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
-import 'package:sql_manager/modules/network_connectivity/connectivity_state.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
+import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:quick_diagram/auth/bloc/auth_event.dart';
+import 'package:quick_diagram/auth/bloc/auth_state.dart';
+import 'package:quick_diagram/auth/login.dart';
+import 'package:quick_diagram/auth/ui/auth_common.dart';
+import 'package:quick_diagram/auth/ui/otp_dialog.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
+import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 
 
 class OTPPage extends StatefulWidget {
@@ -103,9 +103,12 @@ class _OTPPageState extends State<OTPPage> {
                       emailText: email,
                       otpLength:otpLen??4,
                       onVerifyCodeClick: (otp) {
+                        isBack.value=false;
                         _onVerifyCode(context, otp);
                         },
-                      onResendCodeClick: () {_onResendOTP(context);},
+                      onResendCodeClick: () {
+                        isBack.value=true;
+                        _onResendOTP(context);},
                       onBackClick:widget.isSignup?(){
                         isBack.value=true;
                         CustomNavigationHelper.router.go(CustomNavigationHelper.signupPath,extra: false);

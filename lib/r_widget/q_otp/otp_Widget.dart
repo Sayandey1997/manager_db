@@ -4,8 +4,9 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/theme/data.dart';
+
 
 
 import '../r_text.dart';

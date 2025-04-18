@@ -2,6 +2,7 @@ import 'dart:convert';
 class SignupModel {
   String? status;
   String? redirect;
+  int? redirectId;
   int? otpLen;
   Data? data;
   String? msg;
@@ -9,6 +10,7 @@ class SignupModel {
   SignupModel({
     this.status,
     this.redirect,
+    this.redirectId,
     this.otpLen,
     this.data,
     this.msg,
@@ -21,6 +23,7 @@ class SignupModel {
   factory SignupModel.fromMap(Map<String, dynamic> json) => SignupModel(
     status: json["status"],
     redirect: json["redirect"],
+    redirectId:json.containsKey('redirect_id') ? json["redirect_id"] :null,
     otpLen: json["otpLen"],
     data: json["data"] == null ? null : Data.fromMap(json["data"]),
     msg: json["msg"],
@@ -29,6 +32,7 @@ class SignupModel {
   Map<String, dynamic> toMap() => {
     "status": status,
     "redirect": redirect,
+    "redirect_id": redirectId,
     "otpLen": otpLen,
     "data": data?.toMap(),
     "msg": msg,

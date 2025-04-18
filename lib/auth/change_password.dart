@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:sql_manager/Common/helper/navigation_helper.dart';
-import 'package:sql_manager/auth/bloc/auth_bloc.dart';
-import 'package:sql_manager/auth/bloc/auth_event.dart';
-import 'package:sql_manager/auth/bloc/auth_state.dart';
-import 'package:sql_manager/auth/ui/auth_common.dart';
-import 'package:sql_manager/auth/ui/change_password_dialog.dart';
-import 'package:sql_manager/common_all/commonwidget/common_function.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/network_connectivity/connectivity_bloc.dart';
-import 'package:sql_manager/modules/network_connectivity/connectivity_state.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
+import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:quick_diagram/auth/bloc/auth_event.dart';
+import 'package:quick_diagram/auth/bloc/auth_state.dart';
+import 'package:quick_diagram/auth/ui/auth_common.dart';
+import 'package:quick_diagram/auth/ui/change_password_dialog.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
+import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 
 
 class ChangePasswordPage extends StatefulWidget {
@@ -88,7 +88,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                           backgroundColor: Theme.of(context).cardColor,
                           borderColor: ColorConstants.dialogBackgroundColor,
                           onSubmitPasswordClick: (password){
-                            onSubmitPassword(context, password);
+                            onSubmitPassword(context, password,widget.isSignup);
                           },
                         )
                     )
@@ -104,11 +104,12 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
     );
   }
 
-  void onSubmitPassword(BuildContext context, String password) {
+  void onSubmitPassword(BuildContext context, String password,bool isSignup) {
      if (isNetworkConnected??false) {
       var changePasswordBloc = BlocProvider.of<ChangePasswordBloc>(context);
       changePasswordBloc.add(
         OnChangePasswordEvent(
+          isSignup:isSignup,
           params: {
             "inputData": {
               "userId": userId,

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:sql_manager/r_widget/r_widget_util.dart';
+import 'package:quick_diagram/r_widget/r_widget_util.dart';
+
 
 class RColumn extends StatefulWidget {
   final List<Widget> children;

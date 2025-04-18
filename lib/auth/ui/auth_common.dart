@@ -1,17 +1,17 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sql_manager/Common/helper/navigation_helper.dart';
-import 'package:sql_manager/auth/bloc/auth_bloc.dart';
-import 'package:sql_manager/auth/bloc/auth_event.dart';
-import 'package:sql_manager/common_all/commonwidget/common_function.dart';
-import 'package:sql_manager/main.dart';
-import 'package:sql_manager/modules/home/api_constants.dart';
-import 'package:sql_manager/modules/home/hive_db_provider.dart';
-import 'package:sql_manager/modules/home/theme/bloc/bloc.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
-import 'package:sql_manager/r_widget/r_image.dart';
-import 'package:sql_manager/util/utility.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
+import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:quick_diagram/auth/bloc/auth_event.dart';
+import 'package:quick_diagram/home/api_constants.dart';
+import 'package:quick_diagram/home/hive_db_provider.dart';
+import 'package:quick_diagram/home/theme/bloc/bloc.dart';
+import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/main.dart';
+import 'package:quick_diagram/r_widget/r_image.dart';
+import 'package:quick_diagram/util/utility.dart';
 
 
 
@@ -23,9 +23,10 @@ void getOnBoarding(String? userId, BuildContext context) {
       "user_id":userId
     }
   };
+  print("OnBoarding::");
   context.read<OnBoardingBloc>().add(GetOnboardingEvent(params: params));
 }
-Future<void> setHeaderData({String? token,String? newToken,String? userId, String? userName}) async{
+Future<void> setHeaderData({String? token,String? newToken,String? userId, String? username}) async{
   Map<String, String> myMap = {};
   myMap['content-type'] = 'application/json';
   myMap['uuid'] = '';
@@ -50,7 +51,7 @@ Future<void> setHeaderData({String? token,String? newToken,String? userId, Strin
   await HiveDBService().hiveSetString("prj", "");
   await HiveDBService().hiveSetString("email", "");
   await HiveDBService().hiveSetString("password",  "");
-  await HiveDBService().hiveSetString("userName", userName??"Profile name");
+  await HiveDBService().hiveSetString("userName", username??"Profile name");
   await HiveDBService().hiveSetString("profileImage", "");
   await HiveDBService().hiveSetString("config","");
 }

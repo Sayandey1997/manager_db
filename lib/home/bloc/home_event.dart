@@ -1,0 +1,300 @@
+import 'dart:ui';
+
+import 'package:equatable/equatable.dart';
+import 'package:quick_diagram/home/model/column_model_class.dart';
+import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
+import 'package:quick_diagram/home/model/hover_arrow_model.dart';
+import 'package:quick_diagram/home/model/new_database_model.dart';
+import 'package:quick_diagram/home/model/new_table_model_class.dart';
+import 'package:quick_diagram/home/model/node_tap_model.dart';
+import 'package:quick_diagram/home/model/path_relationShip_model.dart';
+import 'package:quick_diagram/home/model/position_dot_type_model.dart';
+import 'package:quick_diagram/home/model/selection_arrow_model.dart';
+import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/model/table_position_model.dart';
+
+
+
+class HomeEvent extends Equatable {
+
+  @override
+  List<Object?> get props => [];
+}
+
+
+class SelectTableEvent extends HomeEvent {
+  final TableModelClass? selectedSchemaTableModel;
+  SelectTableEvent({this.selectedSchemaTableModel});
+
+  @override
+  List<Object?> get props => [selectedSchemaTableModel];
+}
+
+class DatabaseToggleExpansionEvent extends HomeEvent {
+  final String nodeId;
+  DatabaseToggleExpansionEvent(this.nodeId);
+  @override
+  List<Object?> get props => [nodeId];
+}
+class ToggleExpansionEvent extends HomeEvent {
+  final String nodeId;
+  ToggleExpansionEvent(this.nodeId);
+  @override
+  List<Object?> get props => [nodeId];
+}
+class SqlColumnSelectionEvent extends HomeEvent {
+  final String nodeId;
+  final bool nodeValue;
+  SqlColumnSelectionEvent(this.nodeId, this.nodeValue);
+  @override
+  List<Object?> get props => [nodeId, nodeValue];
+}
+class HoverNodeEvent extends HomeEvent {
+  final String nodeId;
+  final bool isEntering;
+  HoverNodeEvent(this.nodeId, this.isEntering);
+  @override
+  List<Object?> get props => [nodeId, isEntering];
+}
+class HoverTableEvent extends HomeEvent {
+  final String dbId;
+  final String tableId;
+  final bool isEntering;
+  HoverTableEvent(this.dbId, this.tableId, this.isEntering);
+  @override
+  List<Object?> get props => [dbId, tableId, isEntering];
+}
+
+class SelectColumnEvent extends HomeEvent{
+  final String? selectedRowId;
+  SelectColumnEvent(this.selectedRowId);
+  @override
+  List<Object?> get props => [selectedRowId];
+}
+
+class SelectBothColumnAndTable extends HomeEvent{
+  final String? selectedRowId;
+  final TableModelClass? selectedSchemaTableModel;
+  SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel);
+  @override
+  List<Object?> get props => [selectedRowId,selectedSchemaTableModel];
+}
+
+class HoverArrow extends HomeEvent{
+  final HoverArrowModel? hoverArrowTapModel;
+  HoverArrow(this.hoverArrowTapModel);
+  @override
+  List<Object?> get props => [hoverArrowTapModel];
+}
+
+class HoverPullingArrow extends HomeEvent{
+  final HoverArrowModel? hoverArrowPullModel;
+  HoverPullingArrow(this.hoverArrowPullModel);
+  @override
+  List<Object?> get props => [hoverArrowPullModel];
+}
+
+class PathRelation extends HomeEvent{
+  final PathRelationShipModel? pathRelationShipModel;
+  PathRelation(this.pathRelationShipModel);
+  @override
+  List<Object?> get props => [pathRelationShipModel];
+}
+class NodeTapModelWithRelationPathEvent extends HomeEvent{
+  final  List<List<NodeTapModel?>>? nodeTapModelWithRelationPath;
+  NodeTapModelWithRelationPathEvent(this.nodeTapModelWithRelationPath);
+  @override
+  List<Object?> get props => [nodeTapModelWithRelationPath];
+}
+
+class UpdateRelationEvent extends HomeEvent{
+  final  int relationIndex;
+  final String relation;
+  final String type;
+  UpdateRelationEvent({
+    required this.relationIndex,
+    required this.relation,
+    required this.type,
+  });
+  @override
+  List<Object?> get props => [relationIndex,relation,type];
+}
+class TablePositionsEvent extends HomeEvent{
+  final  List<TablePositionModel>? tablePositions;
+  TablePositionsEvent(this.tablePositions);
+  @override
+  List<Object?> get props => [tablePositions];
+}
+class RemoveTablePosition extends HomeEvent{
+  final TablePositionModel tablePositionModel;
+  RemoveTablePosition(this.tablePositionModel);
+  @override
+  List<Object?> get props => [tablePositionModel];
+}
+
+
+class TableColumnHeightWidthEvent extends HomeEvent{
+  final  List<TableColumnHeightWidthModel>? tableColumnHeightWidth;
+  TableColumnHeightWidthEvent(this.tableColumnHeightWidth);
+  @override
+  List<Object?> get props => [tableColumnHeightWidth];
+}
+class RemoveTableColumnHeightWidth extends HomeEvent{
+  final TableColumnHeightWidthModel tableColumnHeightWidthModel;
+  RemoveTableColumnHeightWidth(this.tableColumnHeightWidthModel);
+  @override
+  List<Object?> get props => [tableColumnHeightWidthModel];
+}
+
+class RemoveTableNodeTapModelWithRelationPath extends HomeEvent{
+  final List<NodeTapModel> nodeTapModelWithRelationPath;
+  RemoveTableNodeTapModelWithRelationPath(this.nodeTapModelWithRelationPath);
+  @override
+  List<Object?> get props => [nodeTapModelWithRelationPath];
+}
+class RemoveColumnNodeTapModelWithRelationPath extends HomeEvent{
+  final List<NodeTapModel> nodeTapModelWithRelationPath;
+  RemoveColumnNodeTapModelWithRelationPath(this.nodeTapModelWithRelationPath);
+  @override
+  List<Object?> get props => [nodeTapModelWithRelationPath];
+}
+
+
+class DotPanStartNotifierEvent extends HomeEvent{
+  final  List<DotPanEndModel?>? dotPanStartNotifierList;
+  DotPanStartNotifierEvent(this.dotPanStartNotifierList);
+  @override
+  List<Object?> get props => [dotPanStartNotifierList];
+}
+class DotPanEndNotifierEvent extends HomeEvent{
+  final  List<DotPanEndModel?>? dotPanEndNotifierList;
+  DotPanEndNotifierEvent(this.dotPanEndNotifierList);
+  @override
+  List<Object?> get props => [dotPanEndNotifierList];
+}
+class DotPositionsNotifierEvent extends HomeEvent{
+  final  List<List<PositionDotTypeModel>> dotPositionsNotifierList;
+  DotPositionsNotifierEvent(this.dotPositionsNotifierList);
+  @override
+  List<Object?> get props => [dotPositionsNotifierList];
+}
+
+class SelectionTapArrow extends HomeEvent{
+  final SelectionArrowModel? selectionArrowTapModel;
+  SelectionTapArrow(this.selectionArrowTapModel);
+  @override
+  List<Object?> get props => [selectionArrowTapModel];
+}
+
+class SelectionPullingArrow extends HomeEvent{
+  final SelectionArrowModel? selectionArrowPullModel;
+  SelectionPullingArrow(this.selectionArrowPullModel);
+  @override
+  List<Object?> get props => [selectionArrowPullModel];
+}
+
+class UpdateScalableEvent extends HomeEvent{
+  final bool? isScalable;
+  UpdateScalableEvent({this.isScalable});
+  @override
+  List<Object?> get props => [isScalable];
+}
+
+class CreateNewTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  CreateNewTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+
+class UpdateTableColumn extends HomeEvent{
+  final ColumnModelClass columnModelClass;
+  UpdateTableColumn(this.columnModelClass);
+  @override
+  List<Object?> get props => [columnModelClass];
+}
+
+class UpdateTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  UpdateTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+class RemoveTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  RemoveTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
+class RemoveTableColumn extends HomeEvent {
+  final String columnId;
+  RemoveTableColumn(this.columnId);
+
+  @override
+  List<Object?> get props => [columnId];
+}
+
+class DatabaseListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  DatabaseListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class DatabaseLoadingEvent extends HomeEvent{
+  final bool? isDBLoading;
+  DatabaseLoadingEvent(this.isDBLoading);
+  @override
+  List<Object?> get props => [isDBLoading];
+}
+class TablesListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  TablesListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class TablesLoadingEvent extends HomeEvent{
+  final bool? isTablesLoading;
+  TablesLoadingEvent(this.isTablesLoading);
+  @override
+  List<Object?> get props => [isTablesLoading];
+}
+
+
+class ColumnsListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ColumnsListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class SelectNewTableEvent extends HomeEvent {
+  final Tables? selectedTable;
+  SelectNewTableEvent({this.selectedTable});
+
+  @override
+  List<Object?> get props => [selectedTable];
+}
+class SelectBothNewColumnAndTable extends HomeEvent{
+  final String? selectedRowId;
+  final  Tables? selectedTable;
+  SelectBothNewColumnAndTable(this.selectedRowId, this.selectedTable);
+  @override
+  List<Object?> get props => [selectedRowId,selectedTable];
+}
+class BrowseListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  BrowseListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+
+
+
+
+
+

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
+import 'package:quick_diagram/constants/constants.dart';
+
 
 
 BoxDecoration getDecoration({Color? bgColor,double? borderWidth,Color? borderColor,double? borderRadius, String? bgUrl,

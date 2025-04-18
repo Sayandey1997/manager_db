@@ -3,7 +3,7 @@
   "packages": [
     {
       "name": "args",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/args-2.6.0",
+      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/args-2.7.0",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     },
@@ -30,12 +30,6 @@
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/boolean_selector-2.1.1",
       "packageUri": "lib/",
       "languageVersion": "2.17"
-    },
-    {
-      "name": "buffer",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/buffer-1.2.3",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
     },
     {
       "name": "cached_network_image",
@@ -176,22 +170,10 @@
       "languageVersion": "2.12"
     },
     {
-      "name": "flutter_hooks",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_hooks-0.18.6",
-      "packageUri": "lib/",
-      "languageVersion": "2.17"
-    },
-    {
       "name": "flutter_lints",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_lints-2.0.3",
+      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_lints-3.0.2",
       "packageUri": "lib/",
-      "languageVersion": "2.19"
-    },
-    {
-      "name": "flutter_riverpod",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_riverpod-2.6.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.17"
+      "languageVersion": "3.1"
     },
     {
       "name": "flutter_spinkit",
@@ -218,12 +200,6 @@
       "languageVersion": "3.2"
     },
     {
-      "name": "fluttertoast",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/fluttertoast-8.2.8",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
       "name": "go_router",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/go_router-14.6.2",
       "packageUri": "lib/",
@@ -234,12 +210,6 @@
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/hive-2.2.3",
       "packageUri": "lib/",
       "languageVersion": "2.12"
-    },
-    {
-      "name": "hooks_riverpod",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/hooks_riverpod-2.6.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.17"
     },
     {
       "name": "http",
@@ -256,12 +226,6 @@
     {
       "name": "intl",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/intl-0.18.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
-      "name": "io",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/io-1.0.4",
       "packageUri": "lib/",
       "languageVersion": "2.12"
     },
@@ -291,7 +255,7 @@
     },
     {
       "name": "lints",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/lints-2.1.1",
+      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/lints-3.0.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
     },
@@ -320,12 +284,6 @@
       "languageVersion": "2.12"
     },
     {
-      "name": "mysql_client",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/mysql_client-0.0.27",
-      "packageUri": "lib/",
-      "languageVersion": "2.16"
-    },
-    {
       "name": "nested",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/nested-1.0.0",
       "packageUri": "lib/",
@@ -342,18 +300,6 @@
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/octo_image-2.1.0",
       "packageUri": "lib/",
       "languageVersion": "3.0"
-    },
-    {
-      "name": "package_info_plus",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/package_info_plus-4.2.0",
-      "packageUri": "lib/",
-      "languageVersion": "2.18"
-    },
-    {
-      "name": "package_info_plus_platform_interface",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/package_info_plus_platform_interface-2.0.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
     },
     {
       "name": "path",
@@ -429,63 +375,15 @@
     },
     {
       "name": "provider",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/provider-6.1.2",
+      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/provider-6.1.4",
       "packageUri": "lib/",
       "languageVersion": "2.12"
-    },
-    {
-      "name": "riverpod",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/riverpod-2.6.1",
-      "packageUri": "lib/",
-      "languageVersion": "2.17"
     },
     {
       "name": "rxdart",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/rxdart-0.28.0",
       "packageUri": "lib/",
       "languageVersion": "2.12"
-    },
-    {
-      "name": "shared_preferences",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences-2.2.3",
-      "packageUri": "lib/",
-      "languageVersion": "3.1"
-    },
-    {
-      "name": "shared_preferences_android",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences_android-2.2.2",
-      "packageUri": "lib/",
-      "languageVersion": "3.2"
-    },
-    {
-      "name": "shared_preferences_foundation",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences_foundation-2.5.3",
-      "packageUri": "lib/",
-      "languageVersion": "3.3"
-    },
-    {
-      "name": "shared_preferences_linux",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences_linux-2.4.1",
-      "packageUri": "lib/",
-      "languageVersion": "3.3"
-    },
-    {
-      "name": "shared_preferences_platform_interface",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences_platform_interface-2.4.1",
-      "packageUri": "lib/",
-      "languageVersion": "3.2"
-    },
-    {
-      "name": "shared_preferences_web",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences_web-2.4.1",
-      "packageUri": "lib/",
-      "languageVersion": "3.3"
-    },
-    {
-      "name": "shared_preferences_windows",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/shared_preferences_windows-2.4.1",
-      "packageUri": "lib/",
-      "languageVersion": "3.3"
     },
     {
       "name": "sky_engine",
@@ -530,12 +428,6 @@
       "languageVersion": "2.18"
     },
     {
-      "name": "state_notifier",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/state_notifier-1.0.0",
-      "packageUri": "lib/",
-      "languageVersion": "2.12"
-    },
-    {
       "name": "stream_channel",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/stream_channel-2.1.2",
       "packageUri": "lib/",
@@ -570,12 +462,6 @@
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/timezone-0.9.4",
       "packageUri": "lib/",
       "languageVersion": "2.19"
-    },
-    {
-      "name": "tuple",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/tuple-2.0.2",
-      "packageUri": "lib/",
-      "languageVersion": "2.17"
     },
     {
       "name": "typed_data",
@@ -674,12 +560,6 @@
       "languageVersion": "3.3"
     },
     {
-      "name": "win32",
-      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/win32-5.5.0",
-      "packageUri": "lib/",
-      "languageVersion": "3.3"
-    },
-    {
       "name": "xdg_directories",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/xdg_directories-1.1.0",
       "packageUri": "lib/",
@@ -692,13 +572,13 @@
       "languageVersion": "3.2"
     },
     {
-      "name": "sql_manager",
+      "name": "quick_diagram",
       "rootUri": "../",
       "packageUri": "lib/",
-      "languageVersion": "2.19"
+      "languageVersion": "3.3"
     }
   ],
-  "generated": "2025-04-11T10:11:35.262611Z",
+  "generated": "2025-04-14T11:33:00.566200Z",
   "generator": "pub",
   "generatorVersion": "3.3.0"
 }

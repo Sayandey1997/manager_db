@@ -1,12 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/hive_db_provider.dart';
-import 'package:sql_manager/workspace/bloc/work_space_event.dart';
-import 'package:sql_manager/workspace/bloc/work_space_state.dart';
-import 'package:sql_manager/workspace/model/work_space_model.dart';
-import 'package:sql_manager/workspace/repositories/work_space_repo.dart';
+import 'package:quick_diagram/workspace/bloc/work_space_event.dart';
+import 'package:quick_diagram/workspace/bloc/work_space_state.dart';
+import 'package:quick_diagram/workspace/model/work_space_model.dart';
+import 'package:quick_diagram/workspace/repositories/work_space_repo.dart';
+
 
 class WorkSpaceBloc extends Bloc<WorkSpaceEvent, WorkSpaceState> {
   final WorkSpaceRepo _workSpaceRepo = WorkSpaceRepo();

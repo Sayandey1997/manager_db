@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:sql_manager/Common/helper/navigation_helper.dart';
-import 'package:sql_manager/auth/ui/auth_common.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/theme/data.dart';
-import 'package:sql_manager/r_widget/r_column.dart';
-import 'package:sql_manager/r_widget/r_common_dialog.dart';
-import 'package:sql_manager/r_widget/r_input_text.dart';
-import 'package:sql_manager/r_widget/r_text.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
+import 'package:quick_diagram/auth/ui/auth_common.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/r_widget/r_column.dart';
+import 'package:quick_diagram/r_widget/r_common_dialog.dart';
+import 'package:quick_diagram/r_widget/r_input_text.dart';
+import 'package:quick_diagram/r_widget/r_text.dart';
 
 
 class ForgetPasswordDialogWidget extends StatefulWidget {
@@ -123,52 +123,32 @@ class _ForgetPasswordDialogWidgetState extends State<ForgetPasswordDialogWidget>
                         onValued: (val) {},
                       ),
                       const SizedBox(height: 12,),
-                      MouseRegion(
-                        cursor: SystemMouseCursors.click,
-                        child: InkWell(
-                          onTap: () {
-                            if(_formKey.currentState!.validate()){
-                              widget.onSendCodeClick!(_emailTextController.text);
-                            }
-                          },
-                          child: Row(
-                            children: [
-                              CommonButton(
-                                height: 44,
-                                width: 175,
-                                color: Theme.of(context).colorScheme.onSecondaryContainer,
-                                textColor: AppThemes.getIconColor(),
-                                text: 'Back',
-                                onTap: () {
-                                  CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
-                                },
-                              ),
-                              const SizedBox( width: 10,),
-                              CommonButton(
-                                height: 44,
-                                width: 175,
-                                text: 'Send Code',
-                                color: ColorConstants.information0,
-                                textColor: ColorConstants.white,
-                              )
-                            ],
+                      Row(
+                        children: [
+                          CommonButton(
+                            height: 44,
+                            width: 175,
+                            color: Theme.of(context).colorScheme.onSecondaryContainer,
+                            textColor: AppThemes.getIconColor(),
+                            text: 'Back',
+                            onTap: () {
+                              CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);
+                            },
                           ),
-                          // child: RContainer(
-                          //   height: 44,
-                          //   width: double.infinity,
-                          //   alignment: Alignment.center,
-                          //   decoration: BoxDecoration(
-                          //     color: ColorConstants.information0,
-                          //     borderRadius: BorderRadius.circular(4),
-                          //   ),
-                          //   child: RText(
-                          //     text: 'Send Code',
-                          //     textAlign: TextAlign.center,
-                          //     color: ColorConstants.white,
-                          //     style: AppThemes.frontStyle14(),
-                          //   ),
-                          // ),
-                        ),
+                          const SizedBox( width: 10,),
+                          CommonButton(
+                            height: 44,
+                            width: 175,
+                            text: 'Send Code',
+                            color: ColorConstants.information0,
+                            textColor: ColorConstants.white,
+                            onTap:() {
+                              if(_formKey.currentState!.validate()){
+                                widget.onSendCodeClick!(_emailTextController.text);
+                              }
+                            } ,
+                          )
+                        ],
                       ),
                     ],
                   ),

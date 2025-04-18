@@ -1,74 +1,21 @@
-// ignore_for_file: empty_catches, non_constant_identifier_names
-
-// import 'dart:html';
-
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'dart:math';
 import 'dart:math' as math;
-// import 'package:intl/intl.dart' show toBeginningOfSentenceCase;
 import 'package:encrypt/encrypt.dart' as encrypt;
-
-
-
+import 'package:intl/intl.dart';
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
-// import '../../modules/common_all/functions/common_functions.dart';
-// import 'SqlDataConveterUtility.dart';
+
+
 class Utility {
   static String jumpservice = 'https://staging.jumpservice.dinetestapi.com/';
   static String host="";
   static String userId="";
   static String password="";
-  /*static bool checkEmpty(mixedVar) {
-    if(mixedVar.runtimeType.toString() == 'MySQLConnection') {
-      return false;
-    }
-    if (mixedVar is List || mixedVar is Map) {
-      if (mixedVar.isEmpty) {
-        return true;
-      }
-    } else {
-      var undef;
-      var undefined;
-      var i;
-      var emptyValues = [
-        undef,
-        null,
-        'null',
-        'Null',
-        'NULL',
-        false,
-        0,
-        '',
-        '0',
-        '0.00',
-        '0.0',
-        'empty',
-        undefined,
-        'undefined'
-      ];
-      var len = emptyValues.length;
-      if (mixedVar is String) {
-        mixedVar = mixedVar.trim();
-      }
-
-      for (i = 0; i < len; i++) {
-        if (mixedVar == emptyValues[i]) {
-          return true;
-        }
-      }
-      // print('checkempty line 51 ${mixedVar.runtimeType.toString()}');
-      if (mixedVar.runtimeType.toString()!="int" && mixedVar.runtimeType.toString()!= "double" && mixedVar.runtimeType.toString()!= "_BigIntImpl" && mixedVar.isEmpty) {
-        return true;
-      }
-    }
-    return false;
-  }*/
   static bool checkEmpty(mixedVar) {
     //print('checkEmpty in 1');
     if (mixedVar is List || mixedVar is Map) {
@@ -239,38 +186,7 @@ class Utility {
     }
     return str;
   }
-  // static String increase_brightness (hex, percent) {
-  //   // strip the leading # if it's there
-  //   hex = hex.replace(' ', '');
 
-  //   // convert 3 char codes --> 6, e.g. `E0F` --> `EE00FF`
-  //   if (hex.length == 3) {
-  //       hex = hex.replace('.', '\$1\$1');
-  //   }
-
-  //   var r = int.tryParse(hex.substr(0, 2), radix:16),
-  //       g = int.tryParse(hex.substr(2, 2), radix:16),
-  //       b = int.tryParse(hex.substr(4, 2), radix:16);
-
-  //   int hexOfRGBA(int r,int g,int b,{double opacity=1})
-  //   {
-  //         r = (r<0)?-r:r;
-  //         g = (g<0)?-g:g;
-  //         b = (b<0)?-b:b;
-  //         opacity = (opacity<0)?-opacity:opacity;
-  //         opacity = (opacity>1)?255:opacity*255;
-  //         r = (r>255)?255:r;
-  //         g = (g>255)?255:g;
-  //         b = (b>255)?255:b;
-  //         int a = opacity.toInt();
-  //         return int.parse('0x${a.toRadixString(16)}${r.toRadixString(16)}${g.toRadixString(16)}${b.toRadixString(16)}');
-  //   }
-
-//     return '#' +
-//         ((0 | (1 << 8) + r + (256 - r) * percent / 100).toString(16)).substr(1) +
-//         ((0 | (1 << 8) + g + (256 - g) * percent / 100).toString(16)).substr(1) +
-//         ((0 | (1 << 8) + b + (256 - b) * percent / 100).toString(16)).substr(1);
-// };
   static String ltrim(str){
     str = str.trim();
     str = parseInt(str).toString();

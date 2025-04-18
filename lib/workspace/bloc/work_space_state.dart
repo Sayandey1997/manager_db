@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:sql_manager/workspace/model/work_space_model.dart';
+import 'package:quick_diagram/workspace/model/work_space_model.dart';
+
 
 
 

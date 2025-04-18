@@ -1,6 +1,6 @@
 {
-    "name": "sql_manager",
-    "short_name": "sql_manager",
+    "name": "quick_diagram",
+    "short_name": "quick_diagram",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

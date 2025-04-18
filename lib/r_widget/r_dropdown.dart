@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/material.dart';
-import 'package:sql_manager/common_all/constants/constants.dart';
-import 'package:sql_manager/modules/home/common_screen/dropdownButton/DropdownButtonFormField.dart' as dropdown;
-import 'r_row.dart';
-import 'r_svgicon.dart';
-import 'r_text.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/common_screen/dropdownButton/DropdownButtonFormField.dart' as dropdown;
+import 'package:quick_diagram/r_widget/r_row.dart';
+import 'package:quick_diagram/r_widget/r_svgicon.dart';
+import 'package:quick_diagram/r_widget/r_text.dart';
+
 
 enum DropDownBroder { Default, UnderLine, Outline }
 
