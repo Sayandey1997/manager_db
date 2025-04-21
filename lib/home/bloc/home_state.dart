@@ -45,6 +45,7 @@ class HomeState extends Equatable {
     this.selectedTable,
     this.browseDataListMap= const {},
     this.isBrowseLoadingMap= const {},
+    this.isStructureLoadingMap= const {}
 
   });
 
@@ -86,6 +87,7 @@ class HomeState extends Equatable {
   // for browse list
   final Map<String,List<BrowseData>> browseDataListMap;
   final Map<String, bool> isBrowseLoadingMap;
+  final Map<String, bool> isStructureLoadingMap;
 
 
 
@@ -122,6 +124,7 @@ class HomeState extends Equatable {
           Tables? selectedTable,
           Map<String,List<BrowseData>>? browseDataListMap,
           Map<String, bool>? isBrowseLoadingMap,
+          Map<String, bool>? isStructureLoadingMap
 
           }
       ) =>
@@ -162,7 +165,8 @@ class HomeState extends Equatable {
           databaseExpandedNodes: databaseExpandedNodes?? this.databaseExpandedNodes,
           selectedTable: selectedTable?? this.selectedTable,
           browseDataListMap: browseDataListMap?? this.browseDataListMap,
-          isBrowseLoadingMap: isBrowseLoadingMap?? this.isBrowseLoadingMap
+          isBrowseLoadingMap: isBrowseLoadingMap?? this.isBrowseLoadingMap,
+          isStructureLoadingMap: isStructureLoadingMap?? this.isStructureLoadingMap
 
       );
 
@@ -173,6 +177,6 @@ class HomeState extends Equatable {
         dotPositionsNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable, tableModelClassList,
         tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
         isTableLoadingMap, columnListMap,isColumnLoadingMap, databaseExpandedNodes, selectedTable, browseDataListMap,
-        isBrowseLoadingMap
+        isBrowseLoadingMap,isStructureLoadingMap
   ];
 }

@@ -44,7 +44,6 @@ class _NewDashboardState extends State<NewDashboard>
   final GlobalKey leftPanelRowsKey = GlobalKey();
   ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
   ValueNotifier<bool> _isBottomPanel = ValueNotifier<bool>(false);
-  ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
   double rightPanelWidth = 300;
   double appbarSize = 74;
   ValueNotifier<String> selectionLeftTileType = ValueNotifier<String>("");
@@ -66,6 +65,16 @@ class _NewDashboardState extends State<NewDashboard>
     homeBloc.add(DatabaseListEvent(params: const {}));
     tabController =
         TabController(vsync: this, length: getTemplateTabsTitle().length);
+    tabController?.addListener(
+          () {
+        if (tabController!.indexIsChanging) return;
+        _handleTabSelection(tabController);
+      },
+    );
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final screenHeight = MediaQuery.of(context).size.height;
+      bottomPanelHeight.value = screenHeight - 200;
+    });
   }
 
   List<Tab> getTemplateTabsTitle() {
@@ -331,16 +340,37 @@ class _NewDashboardState extends State<NewDashboard>
       activeIndex.value = TabIndexData(tabController.index,"");
     }
 
+    if(tabController.index==0){
+      homeBloc.add(
+        BrowseListEvent(params: {
+          "inputData": {
+            "db_name": dbName,
+            "table_name": tableName,
+            "table_id": tableId,
+            "limit": "10",
+            "page": "1",
+            "custom_query":
+            "Select * From $tableName;",
+          }
+        }),
+      );
+    }
+    else if(tabController.index==2){
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": dbName,
+            "table_name": tableName,
+            "table_id": tableId,
+          }
+        }),
+      );
+    }
   }
 
 
   @override
   Widget build(BuildContext context) {
-    tabController?.addListener(
-          () {
-        _handleTabSelection(tabController);
-      },
-    );
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
@@ -584,12 +614,8 @@ class _NewDashboardState extends State<NewDashboard>
                                   GestureDetector(
                                     onVerticalDragUpdate: (details) {
                                       // Update height while dragging
-                                      double newHeight = bottomPanelHeight.value -
-                                          details.primaryDelta!;
-                                      newHeight = newHeight.clamp(
-                                          200,
-                                          MediaQuery.sizeOf(context).height -
-                                              200); // Min 100px, Max 500px
+                                      double newHeight = bottomPanelHeight.value - details.primaryDelta!;
+                                      newHeight = newHeight.clamp(200, MediaQuery.sizeOf(context).height - 200); // Min 100px, Max 500px
                                       bottomPanelHeight.value = newHeight;
                                     },
                                     child: Align(

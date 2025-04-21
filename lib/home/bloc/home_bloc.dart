@@ -53,6 +53,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<TablesListEvent>(_onTablesListEvent);
     on<ColumnsListEvent>(_onColumnsListEvent);
     on<BrowseListEvent>(_onBrowseListEvent);
+    on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
@@ -361,13 +362,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       NewTableModelClass newTableModelClass = await _homeRepo.getTable(event.params);
       if (newTableModelClass.status == "success") {
-        Map<String, bool> _isTableLoadingMap = Map<String, bool>.from(state.isTableLoadingMap);
-        _isTableLoadingMap[event.params['inputData']['db_id']] = false;
-        emit(state.copyWith(isTableLoadingMap: _isTableLoadingMap));
-
         Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
         _tableListMap[event.params['inputData']['db_id']] = newTableModelClass.data??[];
         emit(state.copyWith(tableListMap: _tableListMap ));
+
+        Map<String, bool> _isTableLoadingMap = Map<String, bool>.from(state.isTableLoadingMap);
+        _isTableLoadingMap[event.params['inputData']['db_id']] = false;
+        emit(state.copyWith(isTableLoadingMap: _isTableLoadingMap));
 
       }else{
         Map<String, bool> _isTableLoadingMap = Map<String, bool>.from(state.isTableLoadingMap);
@@ -392,13 +393,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       NewColumnModel newColumnModel = await _homeRepo.getColumn(event.params);
       if (newColumnModel.status == "success") {
-        Map<String, bool> _isColumnLoadingMap = Map<String, bool>.from(state.isColumnLoadingMap);
-        _isColumnLoadingMap[event.params['inputData']['table_id']] = false;
-        emit(state.copyWith(isColumnLoadingMap: _isColumnLoadingMap));
-
         Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
         _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
         emit(state.copyWith(columnListMap:_columnListMap ));
+
+        Map<String, bool> _isColumnLoadingMap = Map<String, bool>.from(state.isColumnLoadingMap);
+        _isColumnLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isColumnLoadingMap: _isColumnLoadingMap));
       }else{
         Map<String, bool> _isColumnLoadingMap = Map<String, bool>.from(state.isColumnLoadingMap);
         _isColumnLoadingMap[event.params['inputData']['table_id']] = false;
@@ -410,7 +411,32 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(isColumnLoadingMap: _isColumnLoadingMap));
     }
   }
+  Future<FutureOr<void>> _onStructureListEvent(StructureListEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
 
+      NewColumnModel newColumnModel = await _homeRepo.getColumn(event.params);
+      if (newColumnModel.status == "success") {
+        Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+        _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
+        emit(state.copyWith(columnListMap:_columnListMap ));
+
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+      }else{
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+    }
+  }
 
   FutureOr<void> _onDatabaseToggleExpansionEvent(DatabaseToggleExpansionEvent event, Emitter<HomeState> emit) {
     final updatedExpansionState = Map<String, bool>.from(state.databaseExpandedNodes);
@@ -448,7 +474,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
       if (browseDataModel.status == "success") {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
         emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
 
         Map<String, List<BrowseData>> _browseListMap = Map<String, List<BrowseData>>.from(state.browseDataListMap);
@@ -456,12 +482,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         emit(state.copyWith(browseDataListMap:_browseListMap ));
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
         emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
       }
     } catch (e) {
       Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-      _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
       emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
     }
   }

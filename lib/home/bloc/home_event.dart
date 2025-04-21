@@ -270,6 +270,12 @@ class ColumnsListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class StructureListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 class SelectNewTableEvent extends HomeEvent {
   final Tables? selectedTable;
