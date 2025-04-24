@@ -106,7 +106,7 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
                         valueListenable: leftItemName,
                         builder: (context, leftItemsName, child) {
                           return  RContainer(
-                            bgColor: Theme.of(context).backgroundColor,
+                            bgColor: Theme.of(context).scaffoldBackgroundColor,
                             width: 260,
                             decoration: BoxDecoration(
                               border: Border(

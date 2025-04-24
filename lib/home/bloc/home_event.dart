@@ -297,6 +297,12 @@ class BrowseListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class BrowseDataEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  BrowseDataEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 

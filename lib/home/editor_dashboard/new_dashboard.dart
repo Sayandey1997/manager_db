@@ -20,6 +20,7 @@ import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_query_s
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_table.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_structure_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_structure_view1.dart';
 import 'package:quick_diagram/home/model/tab_index_data.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
@@ -339,18 +340,17 @@ class _NewDashboardState extends State<NewDashboard>
     else{
       activeIndex.value = TabIndexData(tabController.index,"");
     }
-
+    editQueryStatus.value=false;
     if(tabController.index==0){
       homeBloc.add(
-        BrowseListEvent(params: {
+        BrowseDataEvent(params: {
           "inputData": {
             "db_name": dbName,
             "table_name": tableName,
             "table_id": tableId,
-            "limit": "10",
+            "limit": "50",
             "page": "1",
-            "custom_query":
-            "Select * From $tableName;",
+            "custom_query": QueryConstants.queryController.text,
           }
         }),
       );
@@ -587,7 +587,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         width: double.infinity,
                                         height: height,
                                         decoration: BoxDecoration(
-                                          color: Theme.of(context).backgroundColor,
+                                          color: Theme.of(context).scaffoldBackgroundColor,
                                         ),
                                         child: Column(
                                           key: columnKey,
@@ -602,7 +602,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                   activeIndex.index == 3?Expanded(child: NewdashboardCommonQuerySection()):
                                                   RContainer(
                                                     decoration: BoxDecoration(
-                                                      color: Theme.of(context).backgroundColor,
+                                                      color: Theme.of(context).scaffoldBackgroundColor,
                                                     ),
                                                   );
 

@@ -135,7 +135,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                             cursorColor: Theme.of(context).colorScheme.onPrimary,
                             bgColor: ColorConstants.transparent,
                             textFieldDecorationFilled:true,
-                            fillColor: Theme.of(context).backgroundColor,
+                            fillColor: Theme.of(context).scaffoldBackgroundColor,
                             hintTextColor: Theme.of(context).hintColor,
                             borderColor: Theme.of(context).dividerColor,
                             focusColor: Theme.of(context).colorScheme.onPrimary,

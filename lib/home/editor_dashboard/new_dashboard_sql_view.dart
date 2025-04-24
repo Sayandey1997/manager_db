@@ -49,7 +49,7 @@ class _NewDashboardSqlViewState extends State<NewDashboardSqlView> {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).backgroundColor,
+          color: Theme.of(context).scaffoldBackgroundColor,
         ),
         height: double.infinity,
         width: double.infinity,
@@ -66,12 +66,12 @@ class _NewDashboardSqlViewState extends State<NewDashboardSqlView> {
                     children: [
                       Container(
                         decoration: BoxDecoration(
-                          color: Theme.of(context).backgroundColor,
+                          color: Theme.of(context).scaffoldBackgroundColor,
                         ),
                         child: DataTable(
                           dataRowMinHeight: 0,
                           dataRowMaxHeight: 0,
-                          headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).backgroundColor),
+                          headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).scaffoldBackgroundColor),
                           dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
                             if (states.contains(MaterialState.hovered)) {
                               return Theme.of(context).colorScheme.onSurface; // Change on hover
@@ -81,7 +81,7 @@ class _NewDashboardSqlViewState extends State<NewDashboardSqlView> {
                           //dividerThickness: 4,
                           border: TableBorder(
                             horizontalInside: BorderSide(
-                              color: Theme.of(context).backgroundColor, // Change divider color
+                              color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                               width: 4, // Adjust thickness
                             ),
                           ),
@@ -180,11 +180,11 @@ class _NewDashboardSqlViewState extends State<NewDashboardSqlView> {
         scrollDirection: Axis.vertical,
         child: Container(
           decoration: BoxDecoration(
-            color: Theme.of(context).backgroundColor,
+            color: Theme.of(context).scaffoldBackgroundColor,
           ),
           child: DataTable(
             headingRowHeight: 0,
-            headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).backgroundColor),
+            headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).scaffoldBackgroundColor),
             dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
               if (states.contains(MaterialState.hovered)) {
                 return Theme.of(context).colorScheme.onSurface; // Change on hover
@@ -194,7 +194,7 @@ class _NewDashboardSqlViewState extends State<NewDashboardSqlView> {
             //dividerThickness: 4,
             border: TableBorder(
               horizontalInside: BorderSide(
-                color: Theme.of(context).backgroundColor, // Change divider color
+                color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                 width: 4, // Adjust thickness
               ),
             ),

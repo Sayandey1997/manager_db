@@ -11,6 +11,7 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
@@ -127,7 +128,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                       Expanded(
                         child: RContainer(
                           height: MediaQuery.of(context).size.height,
-                          bgColor: Theme.of(context).backgroundColor,
+                          bgColor: Theme.of(context).scaffoldBackgroundColor,
                           child: Column(
                             children: [
                               const SizedBox(
@@ -509,7 +510,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           child: RContainer(
                             width:3,
                             height: MediaQuery.of(context).size.height,
-                            bgColor: Theme.of(context).backgroundColor,
+                            bgColor: Theme.of(context).scaffoldBackgroundColor,
                             decoration: BoxDecoration(
                               border: Border(
                                 right: BorderSide(
@@ -568,29 +569,26 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               final isHoveredNotifier = _hoveredMap[table_id]!;
               final isExpanded = states.expandedNodes[table_id] ?? false;
 
-              return MouseRegion(
-                onEnter: (_) => isHoveredNotifier.value = true,
-                onExit: (_) => isHoveredNotifier.value = false,
-                child: ValueListenableBuilder<bool>(
-                  valueListenable: isHoveredNotifier,
-                  builder: (context, isHovered, _) {
-                    return BlocBuilder<HomeBloc, HomeState>(
-                      buildWhen: (previous, current) =>
-                      previous.selectedTable != current.selectedTable,
-                      builder: (context, selectedState) {
-                        final selectedTableId =
-                            selectedState.selectedTable?.id ?? "-1";
+              return ValueListenableBuilder<bool>(
+                valueListenable: isHoveredNotifier,
+                builder: (context, isHovered, _) {
+                  return BlocBuilder<HomeBloc, HomeState>(
+                    buildWhen: (previous, current) =>
+                    previous.selectedTable != current.selectedTable,
+                    builder: (context, selectedState) {
+                      final selectedTableId =
+                          selectedState.selectedTable?.id ?? "-1";
 
-                        return Column(
-                          children: [
-                            InkWell(
-                              onTap: () {
+                      return Column(
+                        children: [
+                          InkWell(
+                            onTap: () {
+                              context.read<HomeBloc>().add(ToggleExpansionEvent(table.id!));
+                              if(!isExpanded){
                                 dbName = databaseName ?? "";
                                 dbId = databaseId ?? "";
                                 tableName = table.tablesInSqlApp ?? "";
                                 tableId = table.id ?? "";
-                                widget.onTileTapped!(true);
-
                                 homeBloc!.add(ColumnsListEvent(params: {
                                   "inputData": {
                                     "db_name": dbName,
@@ -599,25 +597,33 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                   }
                                 }));
 
-                                homeBloc!.add(BrowseListEvent(params: {
-                                  "inputData": {
-                                    "db_name": dbName,
-                                    "table_name": table.tablesInSqlApp,
-                                    "table_id": table.id,
-                                    "limit": "10",
-                                    "page": "1",
-                                    "custom_query": "Select * From $tableName;",
-                                  }
-                                }));
-
+                                homeBloc!.add(
+                                  BrowseDataEvent(params: {
+                                    "inputData": {
+                                      "db_name": dbName,
+                                      "table_name":
+                                      table.tablesInSqlApp,
+                                      "table_id": table.id,
+                                      "limit": "50",
+                                      "page": "1",
+                                      "custom_query":
+                                      "Select * From ${table.tablesInSqlApp};",
+                                    }
+                                  }),
+                                );
                                 QueryConstants.queryController.text =
                                 "Select * From $tableName;";
                                 context.read<HomeBloc>().add(
                                   SelectNewTableEvent(selectedTable: table),
                                 );
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 22.0),
+                              }
+
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 22.0),
+                              child: MouseRegion(
+                                onEnter: (_) => isHoveredNotifier.value = true,
+                                onExit: (_) => isHoveredNotifier.value = false,
                                 child: Container(
                                   decoration: BoxDecoration(
                                     color: isHovered || selectedTableId == table.id
@@ -642,17 +648,55 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         child: Row(
                                           children: [
                                             Flexible(
-                                              child: RText(
-                                                text: table.tablesInSqlApp ?? "",
-                                                style: TextStyleTypography
-                                                    .typoNormalStyle14
-                                                    .copyWith(
-                                                  color: AppThemes
-                                                      .commonExpansionTileTextColor,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontSize: 14,
+                                              child: InkWell(
+                                                onTap: () {
+                                                  dbName = databaseName ?? "";
+                                                  dbId = databaseId ?? "";
+                                                  tableName = table.tablesInSqlApp ?? "";
+                                                  tableId = table.id ?? "";
+                                                  widget.onTileTapped!(true);
+                                                  editQueryStatus.value=false;
+                                                  homeBloc!.add(ColumnsListEvent(params: {
+                                                    "inputData": {
+                                                      "db_name": dbName,
+                                                      "table_name": table.tablesInSqlApp,
+                                                      "table_id": table.id,
+                                                    }
+                                                  }));
+
+                                                  homeBloc!.add(
+                                                    BrowseDataEvent(params: {
+                                                      "inputData": {
+                                                        "db_name": dbName,
+                                                        "table_name":
+                                                        table.tablesInSqlApp,
+                                                        "table_id": table.id,
+                                                        "limit": "50",
+                                                        "page": "1",
+                                                        "custom_query":
+                                                        "Select * From ${table.tablesInSqlApp};",
+                                                      }
+                                                    }),
+                                                  );
+
+                                                  QueryConstants.queryController.text =
+                                                  "Select * From $tableName;";
+                                                  context.read<HomeBloc>().add(
+                                                    SelectNewTableEvent(selectedTable: table),
+                                                  );
+                                                },
+                                                child: RText(
+                                                  text: table.tablesInSqlApp ?? "",
+                                                  style: TextStyleTypography
+                                                      .typoNormalStyle14
+                                                      .copyWith(
+                                                    color: AppThemes
+                                                        .commonExpansionTileTextColor,
+                                                    fontWeight: FontWeight.w500,
+                                                    fontSize: 14,
+                                                  ),
+                                                  overflow: TextOverflow.ellipsis,
                                                 ),
-                                                overflow: TextOverflow.ellipsis,
                                               ),
                                             ),
                                             const SizedBox(width: 6),
@@ -689,13 +733,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     }),
                                                   );
                                                   homeBloc!.add(
-                                                    BrowseListEvent(params: {
+                                                    BrowseDataEvent(params: {
                                                       "inputData": {
                                                         "db_name": dbName,
                                                         "table_name":
                                                         table.tablesInSqlApp,
                                                         "table_id": table.id,
-                                                        "limit": "10",
+                                                        "limit": "50",
                                                         "page": "1",
                                                         "custom_query":
                                                         "Select * From ${table.tablesInSqlApp};",
@@ -771,30 +815,30 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 ),
                               ),
                             ),
-                            AnimatedCrossFade(
-                              firstChild: Container(),
-                              secondChild: Padding(
-                                padding: const EdgeInsets.only(left: 20.0),
-                                child: _buildTableExpansionTile(
-                                  table.id,
-                                  table.tablesInSqlApp,
-                                  table,
-                                  databaseName,
-                                  databaseId,
-                                  isExpanded,
-                                ),
+                          ),
+                          AnimatedCrossFade(
+                            firstChild: Container(),
+                            secondChild: Padding(
+                              padding: const EdgeInsets.only(left: 20.0),
+                              child: _buildTableExpansionTile(
+                                table.id,
+                                table.tablesInSqlApp,
+                                table,
+                                databaseName,
+                                databaseId,
+                                isExpanded,
                               ),
-                              crossFadeState: isExpanded
-                                  ? CrossFadeState.showSecond
-                                  : CrossFadeState.showFirst,
-                              duration: const Duration(milliseconds: 300),
                             ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                ),
+                            crossFadeState: isExpanded
+                                ? CrossFadeState.showSecond
+                                : CrossFadeState.showFirst,
+                            duration: const Duration(milliseconds: 300),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
               );
             },
           );

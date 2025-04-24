@@ -127,7 +127,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
           flex: 90,
           child: RContainer(
             height: MediaQuery.sizeOf(context).height,
-            bgColor: Theme.of(context).backgroundColor,
+            bgColor: Theme.of(context).scaffoldBackgroundColor,
             child: ScrollConfiguration(
               behavior: MyCustomScrollBehavior(),
               child: SingleChildScrollView(
@@ -243,7 +243,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
           height: 76,
           child: RContainer(
             decoration: BoxDecoration(
-              color: Theme.of(context).backgroundColor,
+              color: Theme.of(context).scaffoldBackgroundColor,
               border: Border(top: BorderSide(color: Theme.of(context).dividerColor,  width: 1,)),
             ),
 

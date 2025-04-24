@@ -98,7 +98,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).backgroundColor,
+          color: Theme.of(context).scaffoldBackgroundColor,
         ),
         height: double.infinity,
         width: double.infinity,
@@ -715,13 +715,13 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                                           children: [
                                             Container(
                                               decoration: BoxDecoration(
-                                                color: Theme.of(context).backgroundColor,
+                                                color: Theme.of(context).scaffoldBackgroundColor,
                                               ),
                                               child: state.browseDataListMap[tableId] !=null && state.browseDataListMap[tableId]!.isNotEmpty?
                                               DataTable(
                                                 dataRowMinHeight: 0,
                                                 dataRowMaxHeight: 0,
-                                                headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).backgroundColor),
+                                                headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).scaffoldBackgroundColor),
                                                 dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
                                                   if (states.contains(MaterialState.hovered)) {
                                                     return Theme.of(context).colorScheme.onSurface; // Change on hover
@@ -735,19 +735,19 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                                                     width: .5, // Adjust thickness
                                                   ),
                                                   horizontalInside: BorderSide(
-                                                    color: Theme.of(context).backgroundColor, // Change divider color
+                                                    color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                                                     width: 2, // Adjust thickness
                                                   ),
                                                   left: BorderSide(
-                                                    color: Theme.of(context).backgroundColor, // Change divider color
+                                                    color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                                                     width: .5, // Adjust thickness
                                                   ),
                                                   right: BorderSide(
-                                                    color:Theme.of(context).backgroundColor, // Change divider color
+                                                    color:Theme.of(context).scaffoldBackgroundColor, // Change divider color
                                                     width: .5, // Adjust thickness
                                                   ),
                                                   bottom:BorderSide(
-                                                    color: Theme.of(context).backgroundColor, // Change divider color
+                                                    color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                                                     width: .5, // Adjust thickness
                                                   ),
                                                   top:BorderSide(
@@ -852,7 +852,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                         bottom: 0.0,
                         child: Container(
                             decoration: BoxDecoration(
-                              color: Theme.of(context).backgroundColor,
+                              color: Theme.of(context).scaffoldBackgroundColor,
                             ),
                             child: Column(
                                 mainAxisAlignment: MainAxisAlignment.start,
@@ -926,7 +926,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                                                     cursorColor: Theme.of(context).colorScheme.onPrimary,
                                                     bgColor: ColorConstants.transparent,
                                                     textFieldDecorationFilled: true,
-                                                    fillColor: Theme.of(context).backgroundColor,
+                                                    fillColor: Theme.of(context).scaffoldBackgroundColor,
                                                     hintTextColor: Theme.of(context).hintColor,
                                                     borderColor: Theme.of(context).dividerColor,
                                                     focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -1042,7 +1042,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                                                     cursorColor: Theme.of(context).colorScheme.onPrimary,
                                                     bgColor: ColorConstants.transparent,
                                                     textFieldDecorationFilled: true,
-                                                    fillColor: Theme.of(context).backgroundColor,
+                                                    fillColor: Theme.of(context).scaffoldBackgroundColor,
                                                     hintTextColor: Theme.of(context).hintColor,
                                                     borderColor: Theme.of(context).dividerColor,
                                                     focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -1110,7 +1110,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                                                 cursorColor: Theme.of(context).colorScheme.onPrimary,
                                                 bgColor: ColorConstants.transparent,
                                                 textFieldDecorationFilled:true,
-                                                fillColor: Theme.of(context).backgroundColor,
+                                                fillColor: Theme.of(context).scaffoldBackgroundColor,
                                                 hintTextColor: Theme.of(context).hintColor,
                                                 borderColor: Theme.of(context).dividerColor,
                                                 focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -1197,7 +1197,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                                                     cursorColor: Theme.of(context).colorScheme.onPrimary,
                                                     bgColor: ColorConstants.transparent,
                                                     textFieldDecorationFilled: true,
-                                                    fillColor: Theme.of(context).backgroundColor,
+                                                    fillColor: Theme.of(context).scaffoldBackgroundColor,
                                                     hintTextColor: Theme.of(context).hintColor,
                                                     borderColor: Theme.of(context).dividerColor,
                                                     focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -1314,11 +1314,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
           children: [
             Container(
               decoration: BoxDecoration(
-                color: Theme.of(context).backgroundColor,
+                color: Theme.of(context).scaffoldBackgroundColor,
               ),
               child: DataTable(
                 headingRowHeight: 0,
-                headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).backgroundColor),
+                headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).scaffoldBackgroundColor),
                 dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
                   if (states.contains(MaterialState.hovered)) {
                     return Theme.of(context).colorScheme.onSurface; // Change on hover
@@ -1328,19 +1328,19 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse1> {
                 //dividerThickness: 4,
                 border: TableBorder(
                   horizontalInside: BorderSide(
-                    color: Theme.of(context).backgroundColor, // Change divider color
+                    color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                     width: 4, // Adjust thickness
                   ),
                   left: BorderSide(
-                    color: Theme.of(context).backgroundColor, // Change divider color
+                    color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                     width: .5, // Adjust thickness
                   ),
                   right: BorderSide(
-                    color: Theme.of(context).backgroundColor, // Change divider color
+                    color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                     width: .5, // Adjust thickness
                   ),
                   bottom:BorderSide(
-                    color: Theme.of(context).backgroundColor, // Change divider color
+                    color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
                     width: .5, // Adjust thickness
                   ),
                 ),

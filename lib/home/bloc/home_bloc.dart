@@ -53,6 +53,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<TablesListEvent>(_onTablesListEvent);
     on<ColumnsListEvent>(_onColumnsListEvent);
     on<BrowseListEvent>(_onBrowseListEvent);
+    on<BrowseDataEvent>(_onBrowseDataEvent);
     on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
@@ -479,7 +480,35 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
         Map<String, List<BrowseData>> _browseListMap = Map<String, List<BrowseData>>.from(state.browseDataListMap);
         _browseListMap[event.params['inputData']['table_id']] = browseDataModel.data!??[];
+
         emit(state.copyWith(browseDataListMap:_browseListMap ));
+      }else{
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+    }
+  }
+
+  Future<FutureOr<void>> _onBrowseDataEvent(BrowseDataEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+
+      BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
+      if (browseDataModel.status == "success") {
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+
+        Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
+        _browseDataMap[event.params['inputData']['table_id']] = browseDataModel;
+        emit(state.copyWith(browseDataMap: _browseDataMap ));
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;

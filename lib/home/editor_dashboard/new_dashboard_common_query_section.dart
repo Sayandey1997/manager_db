@@ -69,7 +69,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).backgroundColor,
+        color: Theme.of(context).scaffoldBackgroundColor,
       ),
       height: double.infinity,
       width: double.infinity,
