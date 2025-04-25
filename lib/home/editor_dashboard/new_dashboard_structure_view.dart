@@ -11,6 +11,7 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/dynamic_structure_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_structure_view_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
@@ -91,17 +92,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           previous.expandedNodes != current.expandedNodes,
                       builder: (context, state) {
                         if (state.isStructureLoadingMap[tableId] == true || state.isColumnLoadingMap[tableId] == true) {
-                          return Center(
-                            child: SizedBox(
-                              width: 16, // even smaller width
-                              height: 16, // even smaller height
-                              child: CircularProgressIndicator(
-                                strokeWidth: 1.5, // thinner stroke
-                                valueColor: AlwaysStoppedAnimation<Color>(
-                                    AppThemes.commonExpansionTileTextColor),
-                              ),
-                            ),
-                          );
+                          return NewDashboardStructureViewShimmer();
                         }
                         else if (state.columnListMap!=null && state.columnListMap.isNotEmpty) {
                           data = state.columnListMap[tableId]!??[];
@@ -270,7 +261,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       child: state.columnListMap[tableId] != null && state.columnListMap[tableId]!.isNotEmpty
                                                           ? ConstrainedBox(
                                                               constraints: BoxConstraints(
-                                                                maxHeight: totalHeight, // Set this to a height that makes sense for your app
+                                                                maxHeight: MediaQuery.of(context).size.height*0.62,
                                                               ),
                                                             child: Column(
                                                               mainAxisAlignment: MainAxisAlignment.start,
@@ -278,7 +269,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                               children: [
                                                                 Expanded( // <--- Here is the new Expanded widget
                                                                   child: Container(
-                                                                    width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
+                                                                    width: MediaQuery.sizeOf(context).width,
                                                                     decoration: BoxDecoration(
                                                                       color: Theme.of(context).scaffoldBackgroundColor,
                                                                     ),
@@ -289,7 +280,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                       gridLinesVisibility: GridLinesVisibility.none,
                                                                       headerGridLinesVisibility: GridLinesVisibility.none,
                                                                       rowHeight: 35,
-                                                                      headerRowHeight: 30,
+                                                                      headerRowHeight: 35,
                                                                     ),
                                                                   ),
                                                                 ),

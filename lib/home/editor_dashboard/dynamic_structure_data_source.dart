@@ -38,7 +38,7 @@ class DynamicStructureDataSource extends DataGridSource {
       Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
             bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
 
@@ -65,7 +65,7 @@ class DynamicStructureDataSource extends DataGridSource {
       Container(
         alignment: Alignment.centerRight,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
             bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
 
@@ -85,7 +85,7 @@ class DynamicStructureDataSource extends DataGridSource {
       ...row.getCells().sublist(2, row.getCells().length - 1).map((cell) => Container(
         alignment: Alignment.centerRight,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
             bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
 
@@ -105,7 +105,7 @@ class DynamicStructureDataSource extends DataGridSource {
       Container(
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
             bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
 

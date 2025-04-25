@@ -32,12 +32,12 @@ class DynamicDataSource extends DataGridSource {
 
   @override
   DataGridRowAdapter buildRow(DataGridRow row) {
-
+    final rowIndex = _rows.indexOf(row) + 1;
     return DataGridRowAdapter(cells: [
       Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
             bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
 
@@ -88,7 +88,7 @@ class DynamicDataSource extends DataGridSource {
       ...row.getCells().skip(1).map((cell) => Container(
         alignment: Alignment.centerRight,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
             bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
 

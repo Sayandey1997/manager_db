@@ -18,7 +18,6 @@ class HomeRepo {
       ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showDatabases), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewDatabaseModel dataModel = NewDatabaseModel.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
@@ -38,7 +37,6 @@ class HomeRepo {
       ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewTableModelClass dataModel = NewTableModelClass.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
@@ -56,10 +54,8 @@ class HomeRepo {
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      print("params::${params}");
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showRelations), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewColumnModel dataModel = NewColumnModel.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
@@ -78,10 +74,8 @@ class HomeRepo {
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      print("params::${params}");
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
       BrowseDataModel dataModel = BrowseDataModel.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {

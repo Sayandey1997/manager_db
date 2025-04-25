@@ -11,6 +11,7 @@ import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.dart'
     show DynamicDataSource;
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
@@ -122,17 +123,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                         previous.browseDataMap != current.browseDataMap,
                     builder: (context, state) {
                       if (state.isBrowseLoadingMap[tableId] == true) {
-                        return Center(
-                          child: SizedBox(
-                            width: 16, // even smaller width
-                            height: 16, // even smaller height
-                            child: CircularProgressIndicator(
-                              strokeWidth: 1.5, // thinner stroke
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                  AppThemes.commonExpansionTileTextColor),
-                            ),
-                          ),
-                        );
+                        return NewDashboardCommonBrowseShimmer();
                       }
                       else if (state.browseDataMap!=null && state.browseDataMap.isNotEmpty) {
                         int totalRows = int.parse(state.browseDataMap[tableId]!.totalRows??"0");
@@ -689,8 +680,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                         buildWhen: (previous, current) =>
                                                                                         previous.columnListMap != current.columnListMap || previous.sqlColumnSelectionNode != current.sqlColumnSelectionNode,
                                                                                         builder: (context, sqlColumnSelectionState) {
-                                                                                          print("state.columnListMap:::${state.columnListMap}");
-                                                                                          print("state.sqlColumnSelectionNode:::${state.sqlColumnSelectionNode}");
                                                                                           return sqlColumnSelectionState.columnListMap[tableId]==null?
                                                                                           Container():
                                                                                           Column(
@@ -797,24 +786,23 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         mainAxisAlignment: MainAxisAlignment.start,
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
-                                                          Expanded(
-                                                            child: Container(
-                                                                width: MediaQuery.of(context).size.width-leftPanelWidth.value,
-                                                                decoration: BoxDecoration(
-                                                                  color: Theme.of(context).scaffoldBackgroundColor,
-                                                                ),
-                                                                child:SfDataGrid(
-                                                                  source: dataSource,
-                                                                  columns: columns,
-                                                                  columnWidthMode: ColumnWidthMode.auto,
-                                                                  gridLinesVisibility: GridLinesVisibility.none,
-                                                                  headerGridLinesVisibility: GridLinesVisibility.none,
-                                                                  rowHeight: 35,
-                                                                  headerRowHeight: 30,
+                                                          Container(
+                                                              height: MediaQuery.of(context).size.height*0.5,
+                                                              width: MediaQuery.of(context).size.width,
+                                                              decoration: BoxDecoration(
+                                                                color: Theme.of(context).scaffoldBackgroundColor,
+                                                              ),
+                                                              child:SfDataGrid(
+                                                                source: dataSource,
+                                                                columns: columns,
+                                                                columnWidthMode: ColumnWidthMode.auto,
+                                                                gridLinesVisibility: GridLinesVisibility.none,
+                                                                headerGridLinesVisibility: GridLinesVisibility.none,
+                                                                rowHeight: 35,
+                                                                headerRowHeight: 35,
 
-                                                                )
+                                                              )
 
-                                                            ),
                                                           ),
                                                           Padding(
                                                             padding: const EdgeInsets.only(top:20.0,left: 25),
@@ -1049,7 +1037,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                       onTap: List.generate(pages.length, (selectedIndex) {
                                                         return () {
                                                           // Handle your selected index here
-                                                          print("Selected Type: ${pages[selectedIndex]}");
                                                           _pageController.text = pages[selectedIndex].toString();
                                                           Future.delayed(Duration(milliseconds: 300), () async {
                                                             homeBloc.add(
@@ -1226,7 +1213,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               onTap: List.generate(limitList.length, (selectedIndex) {
                                                 return () {
                                                   // Handle your selected index here
-                                                  print("Selected Type: ${limitList[selectedIndex]}");
 
                                                   var pageNo = 1;
                                                   pageNo = (totalRows ~/ limitList[selectedIndex])+1;
@@ -1393,7 +1379,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               onTap: List.generate(typeMenuArray.length, (selectedIndex) {
                                                 return () {
                                                   // Handle your selected index here
-                                                  print("Selected Type: ${typeMenuArray[selectedIndex]}");
                                                 };
                                               }),
                                               children: List.generate(typeMenuArray.length, (index) {
@@ -1508,7 +1493,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
   Widget buildTableColumns(int i, HomeState state) {
     bool isSqlColumnSelection = state.sqlColumnSelectionNode[state.columnListMap[tableId]![i].id] ?? false;
-    print("isSqlColumnSelection:::: $isSqlColumnSelection");
+
 
 
     return Padding(

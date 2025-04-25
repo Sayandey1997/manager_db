@@ -30,6 +30,7 @@ import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import '../common_screen/hex_color.dart';
 
 
@@ -246,7 +247,81 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               BlocBuilder<HomeBloc, HomeState>(
                                                   buildWhen: (previous, current) => previous.databaseList != current.databaseList || previous.isDBLoading != current.isDBLoading,
                                                   builder: (context,state) {
-                                                    if (state.databaseList!=null && state.databaseList.isNotEmpty) {
+                                                    if (state.isDBLoading!=null && state.isDBLoading == true) {
+                                                      return Padding(
+                                                          padding: const EdgeInsets.all(8.0),
+                                                          child: ListView.builder(
+                                                            itemCount: 4,
+                                                            shrinkWrap: true,
+                                                            itemBuilder: (context, index) {
+                                                              return Padding(
+                                                                padding: const EdgeInsets.only(left: 22.0, bottom: 8.0),
+                                                                child: Shimmer(
+                                                                  duration: Duration(seconds: 2),
+                                                                  color: Theme.of(context).shadowColor,
+                                                                  colorOpacity: 0.3,
+                                                                  enabled: true,
+                                                                  child: Row(
+                                                                    children: [
+                                                                      // Icon placeholder
+                                                                      Container(
+                                                                        width: 14.0,
+                                                                        height: 14.0,
+                                                                        decoration: BoxDecoration(
+                                                                          color: Theme.of(context).colorScheme.surface,
+                                                                          borderRadius: BorderRadius.circular(4),
+                                                                        ),
+                                                                        child:Center(
+                                                                          child: Container(
+                                                                            width: 9.0,
+                                                                            height: 8.0,
+                                                                            decoration: BoxDecoration(
+                                                                              color: Theme.of(context).dividerColor,
+                                                                              borderRadius: BorderRadius.circular(4),
+                                                                            ),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+                                                                      const SizedBox(width: 10),
+                                                                      Container(
+                                                                        width: 9,
+                                                                        height: 10,
+                                                                        decoration: BoxDecoration(
+                                                                          color: Theme.of(context).dividerColor,
+                                                                          borderRadius: BorderRadius.circular(4),
+                                                                        ),
+                                                                      ),
+                                                                      const SizedBox(width: 10),
+
+                                                                      // Text line placeholder
+                                                                      Expanded(
+                                                                        child: Container(
+                                                                          height: 10.0,
+                                                                          decoration: BoxDecoration(
+                                                                            color: Theme.of(context).dividerColor,
+                                                                            borderRadius: BorderRadius.circular(4),
+                                                                          ),
+                                                                        ),
+                                                                      ),
+
+                                                                      const SizedBox(width: 10),
+                                                                      Container(
+                                                                        width: 9,
+                                                                        height: 10,
+                                                                        decoration: BoxDecoration(
+                                                                          color: Theme.of(context).dividerColor,
+                                                                          borderRadius: BorderRadius.circular(4),
+                                                                        ),
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                          )
+                                                      );
+                                                    }
+                                                    else if (state.databaseList!=null && state.databaseList.isNotEmpty) {
                                                       var data = state.databaseList;
                                                       databases = List.from(data);  // Directly assign without fromJson
                                                       filteredDatabasesNotifier.value = List.from(databases);
@@ -466,19 +541,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         ),
                                                       );
                                                     }
-                                                    else if (state.isDBLoading!=null && state.isDBLoading == true) {
-                                                      return Padding(
-                                                        padding: const EdgeInsets.all(8.0),
-                                                        child: SizedBox(
-                                                          width: 20, // Width of the loader
-                                                          height: 20, // Height of the loader
-                                                          child: CircularProgressIndicator(
-                                                            strokeWidth: 2, // Thickness of the circle
-                                                            color: AppThemes.commonExpansionTileTextColor,
-                                                          ),
-                                                        ),
-                                                      );
-                                                    }
                                                     else {
                                                       return Container();
                                                     }
@@ -547,14 +609,70 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
         if (states.isTableLoadingMap[databaseId] == true) {
           return Padding(
             padding: const EdgeInsets.all(8.0),
-            child: SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: AppThemes.commonExpansionTileTextColor,
-              ),
-            ),
+            child: ListView.builder(
+              itemCount: 4,
+              shrinkWrap: true,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsets.only(left: 22.0, bottom: 8.0),
+                  child: Shimmer(
+                    duration: Duration(seconds: 2),
+                    color: Theme.of(context).shadowColor,
+                    colorOpacity: 0.3,
+                    enabled: true,
+                    child: Row(
+                      children: [
+                        // Icon placeholder
+                        Container(
+                          width: 9,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).dividerColor,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+
+                        // Text line placeholder
+                        Expanded(
+                          child: Container(
+                            height: 10.0,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).dividerColor,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                        ),
+
+                        // Optional action icons placeholders (if hovered/selected)
+                        Row(
+                          children: [
+                            const SizedBox(width: 10),
+                            Container(
+                              width: 9,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              width: 9,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            )
           );
         } else if (states.tableListMap[databaseId] != null &&
             states.tableListMap[databaseId]!.isNotEmpty) {
@@ -866,14 +984,88 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
       builder: (context, states) {
         if (states.isColumnLoadingMap[tableId] == true) {
           return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(
-                strokeWidth: 2,
-                color: AppThemes.commonExpansionTileTextColor,
-              ),
+            padding: const EdgeInsets.only(top:8.0),
+            child: ListView.builder(
+              itemCount: 4,
+              shrinkWrap: true,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: const EdgeInsets.only(left: 22.0, bottom: 8.0),
+                  child: Shimmer(
+                    duration: Duration(seconds: 2),
+                    color: Theme.of(context).shadowColor,
+                    colorOpacity: 0.3,
+                    enabled: true,
+                    child: Row(
+                      children: [
+                        // Icon placeholder
+                        Container(
+                          width: 9,
+                          height: 10,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).dividerColor,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                        ),
+                        const SizedBox(width: 10),
+
+                        // Text line placeholder
+                        Expanded(
+                          child: Container(
+                            height: 10.0,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).dividerColor,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                        ),
+
+                        // Optional action icons placeholders (if hovered/selected)
+                        Row(
+                          children: [
+                            const SizedBox(width: 10),
+                            Container(
+                              width: 9,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Container(
+                              width: 9,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            Container(
+                              width: 9,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Container(
+                              width: 9,
+                              height: 10,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
             ),
           );
         } else if (states.columnListMap != null && states.columnListMap.isNotEmpty) {
