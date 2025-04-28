@@ -63,7 +63,6 @@ class NewDashboardLeftPanel extends StatefulWidget {
 class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   HomeBloc? homeBloc;
   ValueNotifier<List<Database>> filteredDatabasesNotifier = ValueNotifier<List<Database>>([]);
-  //TextEditingController searchController = TextEditingController();
   List<Database> databases = [];
   OverlayEntry? overlayColorTag;
   Offset mouseOffset = Offset.zero;
@@ -235,7 +234,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         ),
                                                         onPressed: () {
                                                           widget.onCreateDatabase!(true,"create");
-                                                          },
+                                                        },
                                                       ),
                                                     ),
                                                   ],
@@ -292,7 +291,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         ),
                                                                       ),
                                                                       const SizedBox(width: 10),
-
                                                                       // Text line placeholder
                                                                       Expanded(
                                                                         child: Container(
@@ -303,7 +301,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                           ),
                                                                         ),
                                                                       ),
-
                                                                       const SizedBox(width: 10),
                                                                       Container(
                                                                         width: 9,
@@ -494,7 +491,12 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                     ),
                                                                                     child: Column(
                                                                                       children: [
-                                                                                        AnimatedCrossFade(
+                                                                                        databaseExpanded ?Padding(
+                                                                                          padding: const EdgeInsets.only(left:12.0),
+                                                                                          child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].database,filteredDatabases[dbIndex].id),
+                                                                                        ):
+                                                                                        Container()
+                                                                                        /*AnimatedCrossFade(
                                                                                           firstChild: Container(), // Empty when collapsed
                                                                                           secondChild:  Padding(
                                                                                             padding: const EdgeInsets.only(left:12.0),
@@ -502,7 +504,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                           ),
                                                                                           crossFadeState: databaseExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
                                                                                           duration: const Duration(milliseconds: 300), // Custom animation duration
-                                                                                        ),
+                                                                                        ),*/
                                                                                       ],
                                                                                     )
                                                                                 ),
@@ -632,7 +634,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           ),
                         ),
                         const SizedBox(width: 10),
-
                         // Text line placeholder
                         Expanded(
                           child: Container(
@@ -643,7 +644,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             ),
                           ),
                         ),
-
                         // Optional action icons placeholders (if hovered/selected)
                         Row(
                           children: [
@@ -686,7 +686,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               _hoveredMap.putIfAbsent(table_id, () => ValueNotifier(false));
               final isHoveredNotifier = _hoveredMap[table_id]!;
               final isExpanded = states.expandedNodes[table_id] ?? false;
-
               return ValueListenableBuilder<bool>(
                 valueListenable: isHoveredNotifier,
                 builder: (context, isHovered, _) {
@@ -694,9 +693,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                     buildWhen: (previous, current) =>
                     previous.selectedTable != current.selectedTable,
                     builder: (context, selectedState) {
-                      final selectedTableId =
-                          selectedState.selectedTable?.id ?? "-1";
-
+                      final selectedTableId = selectedState.selectedTable?.id ?? "-1";
                       return Column(
                         children: [
                           InkWell(
@@ -714,7 +711,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                     "table_id": table.id,
                                   }
                                 }));
-
                                 homeBloc!.add(
                                   BrowseDataEvent(params: {
                                     "inputData": {
@@ -729,13 +725,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                     }
                                   }),
                                 );
-                                QueryConstants.queryController.text =
-                                "Select * From $tableName;";
-                                context.read<HomeBloc>().add(
-                                  SelectNewTableEvent(selectedTable: table),
-                                );
+                                QueryConstants.queryController.text = "Select * From $tableName;";
+                                context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
                               }
-
                             },
                             child: Padding(
                               padding: const EdgeInsets.only(left: 22.0),
@@ -749,8 +741,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         : ColorConstants.transparent,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
-                                  padding: const EdgeInsets.symmetric(
-                                      vertical: 2.0, horizontal: 8.0),
+                                  padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 8.0),
                                   child: Row(
                                     children: [
                                       RSVGIcon(
@@ -796,20 +787,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       }
                                                     }),
                                                   );
-
-                                                  QueryConstants.queryController.text =
-                                                  "Select * From $tableName;";
-                                                  context.read<HomeBloc>().add(
-                                                    SelectNewTableEvent(selectedTable: table),
-                                                  );
+                                                  QueryConstants.queryController.text = "Select * From $tableName;";
+                                                  context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
                                                 },
                                                 child: RText(
                                                   text: table.tablesInSqlApp ?? "",
-                                                  style: TextStyleTypography
-                                                      .typoNormalStyle14
-                                                      .copyWith(
-                                                    color: AppThemes
-                                                        .commonExpansionTileTextColor,
+                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                    color: AppThemes.commonExpansionTileTextColor,
                                                     fontWeight: FontWeight.w500,
                                                     fontSize: 14,
                                                   ),
@@ -819,8 +803,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             ),
                                             const SizedBox(width: 6),
                                             Padding(
-                                              padding: const EdgeInsets.only(
-                                                  top: 4.0),
+                                              padding: const EdgeInsets.only(top: 4.0),
                                               child: RSVGIcon(
                                                 imageName: "dot",
                                                 imagePath: "svg",
@@ -839,7 +822,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             InkWell(
                                               onTap: () {
                                                 context.read<HomeBloc>().add(ToggleExpansionEvent(table.id!));
-
                                                 if (!isExpanded) {
                                                   homeBloc!.add(
                                                     ColumnsListEvent(params: {
@@ -868,9 +850,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 }
                                               },
                                               child: Icon(
-                                                isExpanded
-                                                    ? Icons.keyboard_arrow_up
-                                                    : Icons.keyboard_arrow_down,
+                                                isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
                                                 color: AppThemes.commonExpansionTileTextColor,
                                                 size: 24.0,
                                               ),
@@ -888,9 +868,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   tableMenuArray.length,
                                                       (index) {
                                                     return Container(
-                                                      padding: EdgeInsets.symmetric(
-                                                          vertical: 0,
-                                                          horizontal: 8),
+                                                      padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                       child: ScrollConfiguration(
                                                         behavior: MyCustomScrollBehavior(),
                                                         child: SingleChildScrollView(
@@ -901,9 +879,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               const SizedBox(width: 8.0),
                                                               Text(
                                                                 tableMenuArray[index],
-                                                                style: TextStyle(fontSize: 12,
-                                                                  color: Theme.of(context).colorScheme.onPrimary,
-                                                                ),
+                                                                style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onPrimary,),
                                                               ),
                                                             ],
                                                           ),
@@ -934,7 +910,18 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               ),
                             ),
                           ),
-                          AnimatedCrossFade(
+                          isExpanded ? Padding(
+                            padding: const EdgeInsets.only(left: 20.0),
+                            child: _buildTableExpansionTile(
+                              table.id,
+                              table.tablesInSqlApp,
+                              table,
+                              databaseName,
+                              databaseId,
+                              isExpanded,
+                            ),
+                          ) : Container(),
+                          /*AnimatedCrossFade(
                             firstChild: Container(),
                             secondChild: Padding(
                               padding: const EdgeInsets.only(left: 20.0),
@@ -947,11 +934,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 isExpanded,
                               ),
                             ),
-                            crossFadeState: isExpanded
-                                ? CrossFadeState.showSecond
-                                : CrossFadeState.showFirst,
+                            crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
                             duration: const Duration(milliseconds: 300),
-                          ),
+                          ),*/
                         ],
                       );
                     },
@@ -1008,7 +993,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           ),
                         ),
                         const SizedBox(width: 10),
-
                         // Text line placeholder
                         Expanded(
                           child: Container(
@@ -1019,7 +1003,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             ),
                           ),
                         ),
-
                         // Optional action icons placeholders (if hovered/selected)
                         Row(
                           children: [
@@ -1098,9 +1081,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             columnName = column.field ?? "";
                             columnItem = column.toString();
                             QueryConstants.queryController.text = "Select * From $tableName;";
-                            BlocProvider.of<HomeBloc>(context).add(
-                              SelectBothNewColumnAndTable(columnId, tablesItem),
-                            );
+                            BlocProvider.of<HomeBloc>(context).add(SelectBothNewColumnAndTable(columnId, tablesItem),);
                           },
                           child: Padding(
                             padding: const EdgeInsets.only(left: 22.0),
@@ -1185,8 +1166,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             children: List.generate(columnMenuArray.length,
                                                     (menuIndex) {
                                                   return Container(
-                                                    padding: const EdgeInsets.symmetric(
-                                                        vertical: 0, horizontal: 8),
+                                                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                     child: ScrollConfiguration(
                                                       behavior: MyCustomScrollBehavior(),
                                                       child: SingleChildScrollView(
@@ -1202,9 +1182,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               columnMenuArray[menuIndex],
                                                               style: TextStyle(
                                                                 fontSize: 12,
-                                                                color: Theme.of(context)
-                                                                    .colorScheme
-                                                                    .onPrimary,
+                                                                color: Theme.of(context).colorScheme.onPrimary,
                                                               ),
                                                             ),
                                                           ],
@@ -1216,15 +1194,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             child: IgnorePointer(
                                               ignoring: true,
                                               child: Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 4.0, top: 4.0, bottom: 4.0),
+                                                padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
                                                 child: RSVGIcon(
                                                   imageName: "vertical_dot",
                                                   imagePath: "svg",
                                                   height: 14.0,
                                                   width: 8.0,
-                                                  color: AppThemes
-                                                      .commonExpansionTileTextColor,
+                                                  color: AppThemes.commonExpansionTileTextColor,
                                                 ),
                                               ),
                                             ),

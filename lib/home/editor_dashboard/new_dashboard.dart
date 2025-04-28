@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -8,6 +10,7 @@ import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
+import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
@@ -56,7 +59,7 @@ class _NewDashboardState extends State<NewDashboard>
   late HomeBloc homeBloc;
   ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
   final TextEditingController _searchController = TextEditingController();
-
+  Timer? _debounceTimer;
 
 
   @override
@@ -72,10 +75,18 @@ class _NewDashboardState extends State<NewDashboard>
         _handleTabSelection(tabController);
       },
     );
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    /*WidgetsBinding.instance.addPostFrameCallback((_) {
       final screenHeight = MediaQuery.of(context).size.height;
       bottomPanelHeight.value = screenHeight - 200;
-    });
+    });*/
+
+  }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final size = MediaQuery.of(context).size;
+    bottomPanelHeight.value = size.height - 200;
+
   }
 
   List<Tab> getTemplateTabsTitle() {
@@ -464,7 +475,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             _isBottomPanel.value = isBottomPanel;
                                           },
                                           searchController: _searchController,
-                
+
                                         ),
                                       ),
                                       SizedBox(
@@ -484,7 +495,7 @@ class _NewDashboardState extends State<NewDashboard>
                                   );
                                 },
                               );
-                            }
+                            },
                           )
                         ],
                       ),
@@ -513,7 +524,7 @@ class _NewDashboardState extends State<NewDashboard>
                     Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
                         fit: BoxFit.cover),
                     AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 500),
+                      duration: const Duration(milliseconds: 10),
                       switchInCurve: Curves.easeInOut,
                       switchOutCurve: Curves.easeInOut,
                       child: Builder(
@@ -543,105 +554,89 @@ class _NewDashboardState extends State<NewDashboard>
               builder: (context, bottomPanelVisible, child) {
               return Visibility(
                 visible: bottomPanelVisible,
-                child: ValueListenableBuilder<double>(
-                  valueListenable: bottomPanelHeight,
-                  builder: (context, height, child) {
-                    WidgetsBinding.instance
-                        .addPostFrameCallback((_) => updatePanelHeight());
-                    return Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: Column(
+                child: Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Column(
+                    children: [
+                      Stack(
                         children: [
-                          Stack(
-                            children: [
-                              Stack(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 3.0),
-                                    child: Container(
-                                      width: double.infinity,
-                                      height: height,
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context).dividerColor,
-                                      ),
-                                      child: SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(left:0.0, right:15.0),
-                                              child: _customTabView(context),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 35.0),
-                                    child: Container(
-                                        width: double.infinity,
-                                        height: height,
-                                        decoration: BoxDecoration(
-                                          color: Theme.of(context).scaffoldBackgroundColor,
-                                        ),
-                                        child: Column(
-                                          key: columnKey,
-                                          children: [
-                                            ValueListenableBuilder<TabIndexData>(
-                                              valueListenable: activeIndex,
-                                              builder: (context, activeIndex, child) {
-                                                return activeIndex.index == 0?Expanded(child: NewDashboardCommonBrowse()):
-                                                  activeIndex.index == 1?Expanded(child: CreateTableCommonView()):
-                                                  activeIndex.index == 2 && activeIndex.label=="Edit"?Expanded(child: NewDashboardCommonTableView()):
-                                                  activeIndex.index == 2?Expanded(child: NewDashboardStructureView()):
-                                                  activeIndex.index == 3?Expanded(child: NewdashboardCommonQuerySection()):
-                                                  RContainer(
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).scaffoldBackgroundColor,
-                                                    ),
-                                                  );
-
-                                              },
-                                            ),
-                                          ],
-                                        )),
-                                  ),
-                                  GestureDetector(
-                                    onVerticalDragUpdate: (details) {
-                                      // Update height while dragging
-                                      double newHeight = bottomPanelHeight.value - details.primaryDelta!;
-                                      newHeight = newHeight.clamp(200, MediaQuery.sizeOf(context).height - 200); // Min 100px, Max 500px
-                                      bottomPanelHeight.value = newHeight;
-                                    },
-                                    child: Align(
-                                      alignment: Alignment.topRight,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(right: 35.0),
-                                        child: Container(
-                                          width: 44,
-                                          height: 6,
-                                          decoration: BoxDecoration(
-                                            color: Theme.of(context).indicatorColor,
-                                            borderRadius: BorderRadius.circular(3),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-
-                                ],
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3.0),
+                            child: Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
                               ),
-                            ],
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(left:0.0, right:15.0),
+                                      child: _customTabView(context),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 35.0),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: ValueListenableBuilder<double>(
+                                valueListenable: bottomPanelHeight,
+                                builder: (context, height, child) {
+                                  return RepaintBoundary(
+                                    child: Container(
+                                      height: height,
+                                      child: child, // Notice: Use the 'child' here
+                                    ),
+                                  );
+                                },
+                                child: ValueListenableBuilder<TabIndexData>(
+                                  valueListenable: activeIndex,
+                                  builder: (context, activeIndex, _) {
+                                    return _buildBottomContent(activeIndex);
+                                  },
+                                ),
+                              ),
+                            ),
+                          ),
+                          GestureDetector(
+                            behavior: HitTestBehavior.translucent,
+                            onVerticalDragUpdate: (details) {
+                              // Update height while dragging
+                              double newHeight = bottomPanelHeight.value - details.primaryDelta!;
+                              newHeight = newHeight.clamp(200, MediaQuery.sizeOf(context).height - 200); // Min 100px, Max 500px
+                              bottomPanelHeight.value = newHeight;
+                            },
+                            child: Align(
+                              alignment: Alignment.topRight,
+                              child: Padding(
+                                padding: const EdgeInsets.only(right: 35.0),
+                                child: MouseRegion(
+                                  cursor: SystemMouseCursors.resizeRow,
+                                  child: Container(
+                                    width: 44,
+                                    height: 6,
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).indicatorColor,
+                                      borderRadius: BorderRadius.circular(3),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
-                    );
-                  },
+                    ],
+                  ),
                 ),
               );
             }
@@ -651,19 +646,6 @@ class _NewDashboardState extends State<NewDashboard>
     );
   }
 
-  void updatePanelHeight() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final RenderBox? renderBox =
-      columnKey.currentContext?.findRenderObject() as RenderBox?;
-      if (renderBox != null) {
-        double newHeight = renderBox.size.height;
-        if (bottomPanelHeight.value != newHeight) {
-          bottomPanelHeight.value =
-              newHeight.clamp(200, MediaQuery.of(context).size.height - 200);
-        }
-      }
-    });
-  }
 
 
   @override
@@ -689,5 +671,17 @@ class _NewDashboardState extends State<NewDashboard>
       ),
     );
   }
-
+  Widget _buildBottomContent(TabIndexData activeIndex) {
+    // You can cache widgets using IndexedStack and switch views efficiently.
+    return IndexedStack(
+      index: activeIndex.index,
+      children: [
+        NewDashboardCommonBrowse(),  // index 0
+        CreateTableCommonView(),  // index 1
+        if (activeIndex.label == "Edit") NewDashboardCommonTableView(),  // index 2 with condition
+        NewDashboardStructureView(),  // index 2 without condition
+        NewdashboardCommonQuerySection(),  // index 3
+      ],
+    );
+  }
 }

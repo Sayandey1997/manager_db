@@ -440,55 +440,70 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                           children: [
                                                             Padding(
                                                               padding: const EdgeInsets.only(top:4.0),
-                                                              child: RSVGIcon(
-                                                                  imageName: "print",
-                                                                  imagePath: "svg",
-                                                                  width: 14,
-                                                                  height: 14,
-                                                                  color: Theme.of(context).colorScheme.onPrimary
+                                                              child: InkWell(
+                                                                onTap: (){},
+                                                                child: RSVGIcon(
+                                                                    imageName: "print",
+                                                                    imagePath: "svg",
+                                                                    width: 14,
+                                                                    height: 14,
+                                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                                ),
                                                               ),
                                                             ),
                                                             SizedBox(width:10),
                                                             Padding(
                                                               padding: const EdgeInsets.only(top:2.0),
-                                                              child: RText(text: "Print",
-                                                                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                    fontWeight: FontWeight.w500,
-                                                                    fontSize: 13,
-                                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                              child: InkWell(
+                                                                onTap: (){},
+                                                                child: RText(text: "Print",
+                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                      fontWeight: FontWeight.w500,
+                                                                      fontSize: 13,
+                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),
                                                             SizedBox(width:14),
                                                             Padding(
                                                               padding: const EdgeInsets.only(top:5.0),
-                                                              child: RSVGIcon(
-                                                                  imageName: "move_column",
-                                                                  imagePath: "svg",
-                                                                  width: 12,
-                                                                  height: 12,
-                                                                  color: Theme.of(context).colorScheme.onPrimary
+                                                              child: InkWell(
+                                                                onTap: (){},
+                                                                child: RSVGIcon(
+                                                                    imageName: "move_column",
+                                                                    imagePath: "svg",
+                                                                    width: 12,
+                                                                    height: 12,
+                                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                                ),
                                                               ),
                                                             ),
                                                             SizedBox(width:10),
                                                             Padding(
                                                               padding: const EdgeInsets.only(top:2.0),
-                                                              child: RText(text: "Move Column",
-                                                                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                    fontWeight: FontWeight.w500,
-                                                                    fontSize: 13,
-                                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                              child: InkWell(
+                                                                onTap: (){},
+                                                                child: RText(text: "Move Column",
+                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                      fontWeight: FontWeight.w500,
+                                                                      fontSize: 13,
+                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),
                                                             SizedBox(width:14),
                                                             Padding(
                                                               padding: const EdgeInsets.only(top:2.0),
-                                                              child: RText(text: "Add",
-                                                                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                    fontWeight: FontWeight.w500,
-                                                                    fontSize: 13,
-                                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                              child: InkWell(
+                                                                onTap: (){},
+                                                                child: RText(text: "Add",
+                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                      fontWeight: FontWeight.w500,
+                                                                      fontSize: 13,
+                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),
@@ -921,50 +936,68 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         color: Theme.of(context).secondaryHeaderColor
                     ),),
                   SizedBox(width: 14.0,),
-                  RSVGIcon(
-                      imageName: "browser",
-                      imagePath: "svg",
-                      width: 14,
-                      height: 14,
-                      color: Theme.of(context).colorScheme.onPrimary
+                  InkWell(
+                    onTap: (){},
+                    child: RSVGIcon(
+                        imageName: "browser",
+                        imagePath: "svg",
+                        width: 14,
+                        height: 14,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
                   ),SizedBox(width:5),
-                  RText(text: "Browse",
-                    style: TextStyleTypography.typoNormalStyle14.copyWith(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 13,
-                        color: Theme.of(context).colorScheme.onPrimary
+                  InkWell(
+                    onTap: (){},
+                    child: RText(text: "Browse",
+                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary
+                      ),
                     ),
                   ),
                   SizedBox(width:14),
-                  RSVGIcon(
-                      imageName: "edit_icon",
-                      imagePath: "svg",
-                      width: 14,
-                      height: 14,
-                      color: Theme.of(context).colorScheme.onPrimary
-                  ),
-                  SizedBox(width:5),
-                  RText(text: "Change",
-                    style: TextStyleTypography.typoNormalStyle14.copyWith(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 13,
+                  InkWell(
+                    onTap: (){},
+                    child: RSVGIcon(
+                        imageName: "edit_icon",
+                        imagePath: "svg",
+                        width: 14,
+                        height: 14,
                         color: Theme.of(context).colorScheme.onPrimary
                     ),
                   ),
+                  SizedBox(width:5),
+                  InkWell(
+                    onTap: (){},
+                    child: RText(text: "Change",
+                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary
+                      ),
+                    ),
+                  ),
                   SizedBox(width:14),
-                  RSVGIcon(
-                      imageName: "deletes",
-                      imagePath: "svg",
-                      width: 12,
-                      height: 14,
-                      color: Theme.of(context).colorScheme.onPrimary
+                  InkWell(
+                    onTap: (){},
+                    child: RSVGIcon(
+                        imageName: "deletes",
+                        imagePath: "svg",
+                        width: 12,
+                        height: 14,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
                   ),
                   SizedBox(width:5),
-                  RText(text: "Drop",
-                    style: TextStyleTypography.typoNormalStyle14.copyWith(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 13,
-                        color: Theme.of(context).colorScheme.onPrimary
+                  InkWell(
+                    onTap: (){},
+                    child: RText(text: "Drop",
+                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary
+                      ),
                     ),
                   ),
                   SizedBox(width:14),

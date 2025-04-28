@@ -58,6 +58,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
+    on<BottomPanelHeight>(_onBottomPanelHeight);
   }
 
 
@@ -519,5 +520,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
       emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
     }
+  }
+
+  FutureOr<void> _onBottomPanelHeight(BottomPanelHeight event, Emitter<HomeState> emit) {
+    emit(state.copyWith(bottomPanelHeight: event.height));
   }
 }

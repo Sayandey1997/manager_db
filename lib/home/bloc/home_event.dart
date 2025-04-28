@@ -304,6 +304,12 @@ class BrowseDataEvent extends HomeEvent{
   List<Object?> get props => [params];
 }
 
+class BottomPanelHeight extends HomeEvent {
+  final double height;
+  BottomPanelHeight({required this.height});
+  @override
+  List<Object?> get props => [height];
+}
 
 
 

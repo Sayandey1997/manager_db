@@ -59,7 +59,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: (){
         if (overlayColumnMenu != null) {
           if (overlayColumnMenu!.mounted) {

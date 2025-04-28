@@ -638,6 +638,18 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                         ),
                                                                                         onPressed: () {
                                                                                           _validateQuery(QueryConstants.queryController.text);
+                                                                                          homeBloc.add(
+                                                                                            BrowseDataEvent(params: {
+                                                                                              "inputData": {
+                                                                                                "db_name": dbName,
+                                                                                                "table_name": tableName,
+                                                                                                "table_id": tableId,
+                                                                                                "limit": _limitController.text,
+                                                                                                "page": _pageController.text,
+                                                                                                "custom_query": QueryConstants.queryController.text,
+                                                                                              }
+                                                                                            }),
+                                                                                          );
                                                                                           //editQueryStatus.value=false;
                                                                                         },
                                                                                       ),
@@ -800,7 +812,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                 headerGridLinesVisibility: GridLinesVisibility.none,
                                                                 rowHeight: 35,
                                                                 headerRowHeight: 35,
-
                                                               )
 
                                                           ),
@@ -841,57 +852,75 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                 SizedBox(width: 14.0,),
                                                                 Padding(
                                                                   padding: const EdgeInsets.only(top:3.0),
-                                                                  child: RSVGIcon(
-                                                                      imageName: "browser",
-                                                                      imagePath: "svg",
-                                                                      width: 12,
-                                                                      height: 12,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                  child: InkWell(
+                                                                    onTap: (){},
+                                                                    child: RSVGIcon(
+                                                                        imageName: "browser",
+                                                                        imagePath: "svg",
+                                                                        width: 12,
+                                                                        height: 12,
+                                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                                    ),
                                                                   ),
                                                                 ),SizedBox(width:5),
-                                                                RText(text: "Browse",
-                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                      fontWeight: FontWeight.w500,
-                                                                      fontSize: 13,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                InkWell(
+                                                                  onTap: (){},
+                                                                  child: RText(text: "Browse",
+                                                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                                    ),
                                                                   ),
                                                                 ),
                                                                 SizedBox(width:14),
                                                                 Padding(
                                                                   padding: const EdgeInsets.only(top:3.0),
-                                                                  child: RSVGIcon(
-                                                                      imageName: "edit_icon",
-                                                                      imagePath: "svg",
-                                                                      width: 12,
-                                                                      height: 12,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                  child: InkWell(
+                                                                    onTap: (){},
+                                                                    child: RSVGIcon(
+                                                                        imageName: "edit_icon",
+                                                                        imagePath: "svg",
+                                                                        width: 12,
+                                                                        height: 12,
+                                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                                    ),
                                                                   ),
                                                                 ),
                                                                 SizedBox(width:5),
-                                                                RText(text: "Change",
-                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                      fontWeight: FontWeight.w500,
-                                                                      fontSize: 13,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                InkWell(
+                                                                  onTap: (){},
+                                                                  child: RText(text: "Change",
+                                                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                                    ),
                                                                   ),
                                                                 ),
                                                                 SizedBox(width:14),
                                                                 Padding(
                                                                   padding: const EdgeInsets.only(top:3.0),
-                                                                  child: RSVGIcon(
-                                                                      imageName: "deletes",
-                                                                      imagePath: "svg",
-                                                                      width: 12,
-                                                                      height: 12,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                  child: InkWell(
+                                                                    onTap: (){},
+                                                                    child: RSVGIcon(
+                                                                        imageName: "deletes",
+                                                                        imagePath: "svg",
+                                                                        width: 12,
+                                                                        height: 12,
+                                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                                    ),
                                                                   ),
                                                                 ),
                                                                 SizedBox(width:5),
-                                                                RText(text: "Drop",
-                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                      fontWeight: FontWeight.w500,
-                                                                      fontSize: 13,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                InkWell(
+                                                                  onTap: (){},
+                                                                  child: RText(text: "Drop",
+                                                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                                    ),
                                                                   ),
                                                                 ),
                                                                 SizedBox(width:14),
@@ -1513,14 +1542,18 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
           decoration: BoxDecoration(
             color: isSqlColumnSelection? Theme.of(context).hoverColor:ColorConstants.transparent,
           ),
-          child: Center(
+          child: Align(
+            alignment: Alignment.centerLeft,
             child: Padding(
               padding: const EdgeInsets.only(top:4.0,bottom: 4.0,left: 4.0, right: 4.0),
-              child: RText(
-                text: state.columnListMap[tableId]![i].field!,
-                style: TextStyleTypography.typoNormalStyle12.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: Theme.of(context).colorScheme.onPrimary
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: RText(
+                  text: state.columnListMap[tableId]![i].field!,
+                  style: TextStyleTypography.typoNormalStyle12.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: Theme.of(context).colorScheme.onPrimary
+                  ),
                 ),
               ),
             ),

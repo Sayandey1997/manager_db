@@ -95,7 +95,7 @@ class RContainerButton extends StatefulWidget {
 class _RContainerButtonState extends State<RContainerButton> {
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: widget.onPressed,
       onLongPress: widget.onLongPress,
       child: Container(

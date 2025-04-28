@@ -163,7 +163,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                 const SizedBox(
                   height: 30,
                 ),
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     if (_formCreateDatabasePopupKey.currentState!.validate()) {
                       isErrorShow.value = false;

@@ -117,20 +117,26 @@ class DynamicStructureDataSource extends DataGridSource {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                RSVGIcon(
-                  imageName: "edit_icon",
-                  imagePath: "svg",
-                  width: 15,
-                  height: 15,
-                  color: Theme.of(_context).colorScheme.onPrimary,
+                InkWell(
+                  onTap: (){},
+                  child: RSVGIcon(
+                    imageName: "edit_icon",
+                    imagePath: "svg",
+                    width: 15,
+                    height: 15,
+                    color: Theme.of(_context).colorScheme.onPrimary,
+                  ),
                 ),
                 const SizedBox(width: 14),
-                RSVGIcon(
-                  imageName: "deletes",
-                  imagePath: "svg",
-                  width: 15,
-                  height: 15,
-                  color: Theme.of(_context).colorScheme.onPrimary,
+                InkWell(
+                  onTap: (){},
+                  child: RSVGIcon(
+                    imageName: "deletes",
+                    imagePath: "svg",
+                    width: 15,
+                    height: 15,
+                    color: Theme.of(_context).colorScheme.onPrimary,
+                  ),
                 ),
               ],
             )
