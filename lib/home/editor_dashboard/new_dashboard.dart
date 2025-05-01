@@ -406,94 +406,106 @@ class _NewDashboardState extends State<NewDashboard>
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ValueListenableBuilder<double>(
-                            valueListenable: leftPanelWidth,
-                            builder: (context,leftPanelWidths,child) {
-                              return ValueListenableBuilder<bool>(
-                                valueListenable: _selectionMax,
-                                builder: (context, selectionMax, child) {
-                                  return Row(
-                                    key: leftPanelRowsKey,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        color: Theme.of(context).colorScheme.background,
-                                        width: selectionMax ? 0 : leftPanelWidths,
-                                        child: NewDashboardLeftPanel(
-                                          onLeftPanelWidthChanged:(changesWidth){
-                                            leftPanelWidth.value = changesWidth;
-                                          },
-                                          onCreateDatabase: (isCreatedDatabase,databaseType) {
-                                            showDialog(
-                                              barrierDismissible: false,
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return CreateDatabasePopup(
-                                                  databaseType: databaseType,
-                                                  onTap: (value) {
-                                                    if(value=="created"){
-                                                      activeIndex.value = TabIndexData(0,"");
-                                                      tabController!.animateTo(activeIndex.value.index);
-                                                    }
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          },
-                                          onCreateTable: (isCreatedTable,node,tableType) {
-                                            showDialog(
-                                              barrierDismissible: false,
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return CreateTablePopup(
-                                                  node: node,
-                                                  tableType: tableType,
-                                                  onTap: (value) {
-                                                    if(value=="created"){
-                                                      activeIndex.value = TabIndexData(0,"");
-                                                      tabController!.animateTo(activeIndex.value.index);
-                                                    }
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          },
-                                          onTableMenuItemTapped: (value) {
-                                            if(value!=null && value.isNotEmpty && value=="Edit"){
-                                              activeIndex.value = TabIndexData(2,"Edit");
-                                              tabController!.animateTo(2);
-                                            }
-                                          },
-                                          onTableColumnMenuItemTapped:(value){
-                                            if(value!=null && value.isNotEmpty && value=="Edit"){
-                                              activeIndex.value = TabIndexData(2,"Edit");
-                                              tabController!.animateTo(2);
-                                            }
-                                          },
-                                          onTileTapped: (isBottomPanel) {
-                                            _isBottomPanel.value = isBottomPanel;
-                                          },
-                                          searchController: _searchController,
-
+                          ValueListenableBuilder<bool>(
+                            valueListenable: _selectionMax,
+                            builder: (context, selectionMax, child) {
+                              return Row(
+                                key: leftPanelRowsKey,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  ValueListenableBuilder<double>(
+                                    valueListenable: leftPanelWidth,
+                                    builder: (context,leftPanelWidthValue,child) {
+                                      return RepaintBoundary(
+                                        child: Container(
+                                          color: Theme.of(context).colorScheme.background,
+                                          width: selectionMax ? 0 : leftPanelWidthValue,
+                                          child: child, // Notice: Use the 'child' here
                                         ),
-                                      ),
-                                      SizedBox(
-                                        // Use SizedBox instead of Expanded
-                                          width: selectionMax
-                                              ? MediaQuery.sizeOf(context).width
-                                              : (MediaQuery.sizeOf(context).width -
-                                              leftPanelWidths)
-                                              .clamp(0, double.infinity),
-                                          child: ValueListenableBuilder<String>(
-                                            valueListenable: selectionLeftTileName,
-                                            builder: (context, _selectionLeftTileName, child) {
-                                              return _bodyWidget(selectionMax,leftPanelWidths);
-                                            },
-                                          )),
-                                    ],
-                                  );
-                                },
+                                      );
+                                    },
+                                    child: NewDashboardLeftPanel(
+                                      onLeftPanelWidthChanged:(changesWidth){
+                                        leftPanelWidth.value = changesWidth;
+                                      },
+                                      onCreateDatabase: (isCreatedDatabase,databaseType) {
+                                        showDialog(
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return CreateDatabasePopup(
+                                              databaseType: databaseType,
+                                              onTap: (value) {
+                                                if(value=="created"){
+                                                  activeIndex.value = TabIndexData(0,"");
+                                                  tabController!.animateTo(activeIndex.value.index);
+                                                }
+                                              },
+                                            );
+                                          },
+                                        );
+                                      },
+                                      onCreateTable: (isCreatedTable,node,tableType) {
+                                        showDialog(
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return CreateTablePopup(
+                                              node: node,
+                                              tableType: tableType,
+                                              onTap: (value) {
+                                                if(value=="created"){
+                                                  activeIndex.value = TabIndexData(0,"");
+                                                  tabController!.animateTo(activeIndex.value.index);
+                                                }
+                                              },
+                                            );
+                                          },
+                                        );
+                                      },
+                                      onTableMenuItemTapped: (value) {
+                                        if(value!=null && value.isNotEmpty && value=="Edit"){
+                                          activeIndex.value = TabIndexData(2,"Edit");
+                                          tabController!.animateTo(2);
+                                        }
+                                      },
+                                      onTableColumnMenuItemTapped:(value){
+                                        if(value!=null && value.isNotEmpty && value=="Edit"){
+                                          activeIndex.value = TabIndexData(2,"Edit");
+                                          tabController!.animateTo(2);
+                                        }
+                                      },
+                                      onTileTapped: (isBottomPanel) {
+                                        _isBottomPanel.value = isBottomPanel;
+                                      },
+                                      searchController: _searchController,
+
+                                    )
+                                  ),
+                                  ValueListenableBuilder<double>(
+                                      valueListenable: leftPanelWidth,
+                                      builder: (context,leftPanelWidthValue,child) {
+                                      return RepaintBoundary(
+                                        child: SizedBox(
+                                          // Use SizedBox instead of Expanded
+                                            width: selectionMax
+                                                ? MediaQuery.sizeOf(context).width
+                                                : (MediaQuery.sizeOf(context).width -
+                                                leftPanelWidthValue)
+                                                .clamp(0, double.infinity),
+                                            child: child
+                                        ),
+                                      );
+                                    },
+                                    child: ValueListenableBuilder<String>(
+                                      valueListenable: selectionLeftTileName,
+                                      builder: (context, _selectionLeftTileName, child) {
+                                        return _bodyWidget(selectionMax);
+                                      },
+                                    ),
+                                  ),
+                                ],
                               );
                             },
                           )
@@ -509,40 +521,45 @@ class _NewDashboardState extends State<NewDashboard>
     );
   }
 
-  Widget _bodyWidget(bool selectionMax, double leftPanelWidths) {
+  Widget _bodyWidget(bool selectionMax) {
     return Stack(
       children: [
         Column(
           children: [
             Expanded(
-              child: Container(
-                width: double.infinity,
-                height: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
-                        fit: BoxFit.cover),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 10),
-                      switchInCurve: Curves.easeInOut,
-                      switchOutCurve: Curves.easeInOut,
-                      child: Builder(
-                        builder: (context) {
-                          return SchemaScreen(
-                            onCreateTable: (isCreatedTable) {
-                              //isCreateTable.value = isCreatedTable;
+              child:  ValueListenableBuilder<double>(
+                  valueListenable: leftPanelWidth,
+                  builder: (context,leftPanelWidthValue,child) {
+                  return Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
+                            fit: BoxFit.cover),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 10),
+                          switchInCurve: Curves.easeInOut,
+                          switchOutCurve: Curves.easeInOut,
+                          child: Builder(
+                            builder: (context) {
+                              return SchemaScreen(
+                                onCreateTable: (isCreatedTable) {
+                                  //isCreateTable.value = isCreatedTable;
+                                },
+                                onMaxTapped: (onMax) {
+                                  _selectionMax.value = onMax!;
+                                },
+                                leftPanelWidth: leftPanelWidthValue
+                              );
                             },
-                            onMaxTapped: (onMax) {
-                              _selectionMax.value = onMax!;
-                            },
-                            leftPanelWidth: leftPanelWidths
-                          );
-                        },
-                      ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  );
+                }
               ),
             ),
           ],
