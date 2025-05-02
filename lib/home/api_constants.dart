@@ -18,6 +18,7 @@ class ApiKeys {
   static const String showTables = 'api/quickdiagram/db/show-tables';
   static const String showRelations = 'api/quickdiagram/db/table-relation';
   static const String showBrowse = 'api/quickdiagram/db/browse';
+  static const String showShortByKeyList= "api/quickdiagram/db/table-indexes";
 
 }
 class ApiHeaders {

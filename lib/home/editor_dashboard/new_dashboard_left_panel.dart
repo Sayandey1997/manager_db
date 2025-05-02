@@ -787,6 +787,19 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       }
                                                     }),
                                                   );
+                                                  homeBloc!.add(
+                                                    ShortByBrowserKeyListEvent(params: {
+                                                      "inputData": {
+                                                        "db_name": dbName,
+                                                        "db_id": dbId,
+                                                        "table_name": tableName,
+                                                        "table_id": tableId,
+                                                        "limit": "50",
+                                                        "page": "1",
+                                                        "custom_query": QueryConstants.queryController.text,
+                                                      }
+                                                    }),
+                                                  );
                                                   QueryConstants.queryController.text = "Select * From $tableName;";
                                                   context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
                                                 },

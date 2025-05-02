@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
@@ -52,8 +53,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<DatabaseLoadingEvent>(_onDatabaseLoadingEvent);
     on<TablesListEvent>(_onTablesListEvent);
     on<ColumnsListEvent>(_onColumnsListEvent);
-    on<BrowseListEvent>(_onBrowseListEvent);
     on<BrowseDataEvent>(_onBrowseDataEvent);
+    on<ShortByBrowserKeyListEvent>(_onShortByBrowserKeyListEvent);
+
     on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
@@ -467,33 +469,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(selectedRowId: event.selectedRowId, selectedTable: event.selectedTable));
   }
 
-  Future<FutureOr<void>> _onBrowseListEvent(BrowseListEvent event, Emitter<HomeState> emit) async {
-    try {
-      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-      _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
-      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
-
-      BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
-      if (browseDataModel.status == "success") {
-        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
-        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
-
-        Map<String, List<BrowseData>> _browseListMap = Map<String, List<BrowseData>>.from(state.browseDataListMap);
-        _browseListMap[event.params['inputData']['table_id']] = browseDataModel.data!??[];
-
-        emit(state.copyWith(browseDataListMap:_browseListMap ));
-      }else{
-        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
-        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
-      }
-    } catch (e) {
-      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-      _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
-      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
-    }
-  }
 
   Future<FutureOr<void>> _onBrowseDataEvent(BrowseDataEvent event, Emitter<HomeState> emit) async {
     try {
@@ -524,5 +499,33 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   FutureOr<void> _onBottomPanelHeight(BottomPanelHeight event, Emitter<HomeState> emit) {
     emit(state.copyWith(bottomPanelHeight: event.height));
+  }
+
+  Future<void> _onShortByBrowserKeyListEvent(ShortByBrowserKeyListEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
+      _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
+
+      BrowserSortKeyList newTableModelClass = await _homeRepo.getBrowserKeyData(event.params);
+      if (newTableModelClass.status == "success") {
+        Map<String, List<SortKey>> _shortByBrowserKeyListMap = Map<String, List<SortKey>>.from(state.shortByBrowserKeyListMap);
+        _shortByBrowserKeyListMap[event.params['inputData']['table_id']] = newTableModelClass.data??[];
+        emit(state.copyWith(shortByBrowserKeyListMap: _shortByBrowserKeyListMap ));
+
+        Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
+        _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
+
+      }else{
+        Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
+        _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
+      _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
+    }
   }
 }

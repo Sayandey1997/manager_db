@@ -18,7 +18,6 @@ import 'package:quick_diagram/home/editor_dashboard/create_table_common_view.dar
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_bottombar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_data_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_query_section.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_table.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
@@ -365,6 +364,19 @@ class _NewDashboardState extends State<NewDashboard>
           }
         }),
       );
+      homeBloc.add(
+        ShortByBrowserKeyListEvent(params: {
+          "inputData": {
+            "db_name": dbName,
+            "db_id": dbId,
+            "table_name": tableName,
+            "table_id": tableId,
+            "limit": "50",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        }),
+      );
     }
     else if(tabController.index==2){
       homeBloc.add(
@@ -608,6 +620,9 @@ class _NewDashboardState extends State<NewDashboard>
                               child: ValueListenableBuilder<double>(
                                 valueListenable: bottomPanelHeight,
                                 builder: (context, height, child) {
+                                  if(height<0){
+                                    height=0;
+                                  }
                                   return RepaintBoundary(
                                     child: Container(
                                       height: height,

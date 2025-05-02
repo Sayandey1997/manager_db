@@ -184,46 +184,49 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                           child: Padding(
                                             padding: const EdgeInsets.only(
                                                 left: 25, right: 25.0, top: 10.0, bottom: 10.0),
-                                            child: Row(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                              children: [
-                                                Container(
-                                                  width: 50,
-                                                  height: 10,
-                                                  decoration: BoxDecoration(
-                                                    color: Theme.of(context).dividerColor,
-                                                    borderRadius: BorderRadius.circular(4),
+                                            child:  SingleChildScrollView(
+                                              scrollDirection: Axis.horizontal,
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.start,
+                                                crossAxisAlignment: CrossAxisAlignment.center,
+                                                children: [
+                                                  Container(
+                                                    width: 50,
+                                                    height: 10,
+                                                    decoration: BoxDecoration(
+                                                      color: Theme.of(context).dividerColor,
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
                                                   ),
-                                                ),
-                                                SizedBox(width: 5.0),
-                                                Container(
-                                                  width: 9,
-                                                  height: 10,
-                                                  decoration: BoxDecoration(
-                                                    color: Theme.of(context).dividerColor,
-                                                    borderRadius: BorderRadius.circular(4),
+                                                  SizedBox(width: 5.0),
+                                                  Container(
+                                                    width: 9,
+                                                    height: 10,
+                                                    decoration: BoxDecoration(
+                                                      color: Theme.of(context).dividerColor,
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
                                                   ),
-                                                ),
-                                                SizedBox(width: 5.0),
-                                                Container(
-                                                  width: 38,
-                                                  height: 10,
-                                                  decoration: BoxDecoration(
-                                                    color: Theme.of(context).dividerColor,
-                                                    borderRadius: BorderRadius.circular(4),
+                                                  SizedBox(width: 5.0),
+                                                  Container(
+                                                    width: 38,
+                                                    height: 10,
+                                                    decoration: BoxDecoration(
+                                                      color: Theme.of(context).dividerColor,
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
                                                   ),
-                                                ),
-                                                SizedBox(width: 5.0),
-                                                Container(
-                                                  width: 68,
-                                                  height: 10,
-                                                  decoration: BoxDecoration(
-                                                    color: Theme.of(context).dividerColor,
-                                                    borderRadius: BorderRadius.circular(4),
-                                                  ),
-                                                )
-                                              ],
+                                                  SizedBox(width: 5.0),
+                                                  Container(
+                                                    width: 68,
+                                                    height: 10,
+                                                    decoration: BoxDecoration(
+                                                      color: Theme.of(context).dividerColor,
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
                                             ),
                                           )
                                         ),
@@ -616,7 +619,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                   ),
                                   SizedBox(width: 10),
                                   Container(
-                                    width: 56.0,
+                                    width: 130.0,
                                     height: 25.0,
                                     decoration: BoxDecoration(
                                       color: Theme.of(context).colorScheme.surface,

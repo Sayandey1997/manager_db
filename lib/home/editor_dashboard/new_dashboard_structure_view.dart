@@ -94,8 +94,8 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         if (state.isStructureLoadingMap[tableId] == true || state.isColumnLoadingMap[tableId] == true) {
                           return NewDashboardStructureViewShimmer();
                         }
-                        else if (state.columnListMap!=null && state.columnListMap.isNotEmpty) {
-                          data = state.columnListMap[tableId]!??[];
+                        else if (state.columnListMap!=null && state.columnListMap.isNotEmpty && state.columnListMap[tableId]!=null) {
+                          data = state.columnListMap[tableId]??[];
                           dataSource = DynamicStructureDataSource(data,context);
                           final columnNames = state.columnListMap[tableId]!.first.toJson().keys;
                           print("columnNames::${columnNames}");
@@ -211,209 +211,211 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               Expanded(
                                 child: Stack(
                                   children: [
-                                    ScrollConfiguration(
-                                      behavior: MyCustomScrollBehavior(),
-                                      child: SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Container(
-                                          width: MediaQuery.sizeOf(context).width,
-                                          child: Column(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              SingleChildScrollView(
-                                                scrollDirection: Axis.horizontal,
-                                                child: Padding(
-                                                  padding: const EdgeInsets.only(left: 25.0,top: 15,bottom: 15),
-                                                  child: Row(
-                                                    mainAxisAlignment: MainAxisAlignment.start,
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      RText(
-                                                        text: "Table structure",
-                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                            fontWeight: FontWeight.w500,
-                                                            fontSize: 13,
-                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                        ),
-                                                      ),
-                                                      SizedBox(width: 40,),
-                                                      RText(
-                                                        text: "Relation view",
-                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                            fontWeight: FontWeight.w500,
-                                                            fontSize: 13,
-                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                        ),
-                                                      ),
-                                                    ],
+                                    Container(
+                                      width: MediaQuery.sizeOf(context).width,
+                                      child: Column(
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(left: 25.0,top: 15,bottom: 15),
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.start,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                children: [
+                                                  RText(
+                                                    text: "Table structure",
+                                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                        fontWeight: FontWeight.w500,
+                                                        fontSize: 13,
+                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                    ),
                                                   ),
-                                                ),
+                                                  SizedBox(width: 40,),
+                                                  RText(
+                                                    text: "Relation view",
+                                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                        fontWeight: FontWeight.w500,
+                                                        fontSize: 13,
+                                                        color: Theme.of(context).colorScheme.onPrimary
+                                                    ),
+                                                  ),
+                                                ],
                                               ),
-                                              Expanded(
-                                                child: Container(
-                                                  width: MediaQuery.sizeOf(context).width,
-                                                  padding: const EdgeInsets.only(bottom: 50.0),
-                                                  child: SingleChildScrollView(
-                                                    scrollDirection: Axis.horizontal,
-                                                    child: SingleChildScrollView(
-                                                      scrollDirection: Axis.vertical,
-                                                      child: state.columnListMap[tableId] != null && state.columnListMap[tableId]!.isNotEmpty
-                                                          ? ConstrainedBox(
-                                                              constraints: BoxConstraints(
-                                                                maxHeight: MediaQuery.of(context).size.height*0.62,
+                                            ),
+                                          ),
+                                          Expanded(
+                                            child: Container(
+                                              width: MediaQuery.sizeOf(context).width,
+                                              padding: const EdgeInsets.only(bottom: 50.0),
+                                              child: SingleChildScrollView(
+                                                scrollDirection: Axis.vertical,
+                                                child: state.columnListMap[tableId] != null && state.columnListMap[tableId]!.isNotEmpty
+                                                    ? ConstrainedBox(
+                                                        constraints: BoxConstraints(
+                                                          maxHeight: MediaQuery.of(context).size.height*0.62,
+                                                        ),
+                                                      child: Column(
+                                                        mainAxisAlignment: MainAxisAlignment.start,
+                                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                                        children: [
+                                                          Expanded( // <--- Here is the new Expanded widget
+                                                            child: Container(
+                                                              width: MediaQuery.sizeOf(context).width,
+                                                              decoration: BoxDecoration(
+                                                                color: Theme.of(context).scaffoldBackgroundColor,
                                                               ),
-                                                            child: Column(
-                                                              mainAxisAlignment: MainAxisAlignment.start,
-                                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                                              children: [
-                                                                Expanded( // <--- Here is the new Expanded widget
-                                                                  child: Container(
-                                                                    width: MediaQuery.sizeOf(context).width,
-                                                                    decoration: BoxDecoration(
-                                                                      color: Theme.of(context).scaffoldBackgroundColor,
-                                                                    ),
-                                                                    child: SfDataGrid(
-                                                                      source: dataSource,
-                                                                      columns: columns,
-                                                                      columnWidthMode: ColumnWidthMode.auto,
-                                                                      gridLinesVisibility: GridLinesVisibility.none,
-                                                                      headerGridLinesVisibility: GridLinesVisibility.none,
-                                                                      rowHeight: 35,
-                                                                      headerRowHeight: 35,
-                                                                    ),
-                                                                  ),
+                                                              child: Padding(
+                                                                padding: const EdgeInsets.only(right:6.0),
+                                                                child: SfDataGrid(
+                                                                  showVerticalScrollbar: true,
+                                                                  showHorizontalScrollbar: true,
+                                                                  source: dataSource,
+                                                                  columns: columns,
+                                                                  columnWidthMode: ColumnWidthMode.auto,
+                                                                  gridLinesVisibility: GridLinesVisibility.none,
+                                                                  headerGridLinesVisibility: GridLinesVisibility.none,
+                                                                  rowHeight: 35,
+                                                                  headerRowHeight: 35,
                                                                 ),
-                                                                Padding(
-                                                                  padding: const EdgeInsets.only(top: 20.0, left: 25),
-                                                                  child: Row(
-                                                                    mainAxisAlignment: MainAxisAlignment.start,
-                                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                                    children: [
-                                                                      RCheckBox(
-                                                                        value: false,
-                                                                        onChanged: (value) {},
-                                                                        width: 16,
-                                                                        height: 16,
-                                                                        border: true,
-                                                                        selectionColor: Theme.of(context).secondaryHeaderColor,
-                                                                        unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                                                                        selectionTickColor: Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
-                                                                      SizedBox(width: 10),
-                                                                      RText(
-                                                                        text: "Check all",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                          fontWeight: FontWeight.w500,
-                                                                          fontSize: 13,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
-                                                                        ),
-                                                                      ),
-                                                                      SizedBox(width: 28),
-                                                                      RText(
-                                                                        text: "with selected",
-                                                                        style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                          fontWeight: FontWeight.w400,
-                                                                          color: Theme.of(context).secondaryHeaderColor,
-                                                                        ),
-                                                                      ),
-                                                                      SizedBox(width: 14.0),
-                                                                      RSVGIcon(
-                                                                        imageName: "browser",
-                                                                        imagePath: "svg",
-                                                                        width: 14,
-                                                                        height: 14,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
-                                                                      SizedBox(width: 5),
-                                                                      RText(
-                                                                        text: "Browse",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                          fontWeight: FontWeight.w500,
-                                                                          fontSize: 13,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
-                                                                        ),
-                                                                      ),
-                                                                      SizedBox(width: 14),
-                                                                      RSVGIcon(
-                                                                        imageName: "edit_icon",
-                                                                        imagePath: "svg",
-                                                                        width: 14,
-                                                                        height: 14,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
-                                                                      SizedBox(width: 5),
-                                                                      RText(
-                                                                        text: "Change",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                          fontWeight: FontWeight.w500,
-                                                                          fontSize: 13,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
-                                                                        ),
-                                                                      ),
-                                                                      SizedBox(width: 14),
-                                                                      RSVGIcon(
-                                                                        imageName: "deletes",
-                                                                        imagePath: "svg",
-                                                                        width: 12,
-                                                                        height: 14,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
-                                                                      SizedBox(width: 5),
-                                                                      RText(
-                                                                        text: "Drop",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                          fontWeight: FontWeight.w500,
-                                                                          fontSize: 13,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
-                                                                        ),
-                                                                      ),
-                                                                      SizedBox(width: 14),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          )
-                                                          : SizedBox(
-                                                        width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
-                                                        child: Padding(
-                                                          padding: const EdgeInsets.only(top: 100.0),
-                                                          child: Align(
-                                                            alignment: Alignment.center,
-                                                            child: Column(
-                                                              mainAxisSize: MainAxisSize.min,
-                                                              crossAxisAlignment: CrossAxisAlignment.center,
-                                                              children: [
-                                                                RSVGIcon(
-                                                                  imageName: "no_data_found",
-                                                                  imagePath: "svg",
-                                                                  width: 245,
-                                                                  height: 150,
-                                                                  color: Theme.of(context).colorScheme.onPrimary,
-                                                                ),
-                                                                const SizedBox(height: 20),
-                                                                RText(
-                                                                  text: "No Data Found",
-                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                    fontWeight: FontWeight.w400,
-                                                                    fontSize: 14,
-                                                                    color: AppThemes.commonExpansionTileTextColor,
-                                                                  ),
-                                                                ),
-                                                              ],
+                                                              ),
                                                             ),
                                                           ),
-                                                        ),
+                                                          ScrollConfiguration(
+                                                            behavior: MyCustomScrollBehavior(),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Padding(
+                                                                padding: const EdgeInsets.only(top: 20.0, left: 25),
+                                                                child: Row(
+                                                                  mainAxisAlignment: MainAxisAlignment.start,
+                                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                                  children: [
+                                                                    RCheckBox(
+                                                                      value: false,
+                                                                      onChanged: (value) {},
+                                                                      width: 16,
+                                                                      height: 16,
+                                                                      border: true,
+                                                                      selectionColor: Theme.of(context).secondaryHeaderColor,
+                                                                      unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                                                                      selectionTickColor: Theme.of(context).colorScheme.onPrimary,
+                                                                    ),
+                                                                    SizedBox(width: 10),
+                                                                    RText(
+                                                                      text: "Check all",
+                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary,
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width: 28),
+                                                                    RText(
+                                                                      text: "with selected",
+                                                                      style: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                                        fontWeight: FontWeight.w400,
+                                                                        color: Theme.of(context).secondaryHeaderColor,
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width: 14.0),
+                                                                    RSVGIcon(
+                                                                      imageName: "browser",
+                                                                      imagePath: "svg",
+                                                                      width: 14,
+                                                                      height: 14,
+                                                                      color: Theme.of(context).colorScheme.onPrimary,
+                                                                    ),
+                                                                    SizedBox(width: 5),
+                                                                    RText(
+                                                                      text: "Browse",
+                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary,
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width: 14),
+                                                                    RSVGIcon(
+                                                                      imageName: "edit_icon",
+                                                                      imagePath: "svg",
+                                                                      width: 14,
+                                                                      height: 14,
+                                                                      color: Theme.of(context).colorScheme.onPrimary,
+                                                                    ),
+                                                                    SizedBox(width: 5),
+                                                                    RText(
+                                                                      text: "Change",
+                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary,
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width: 14),
+                                                                    RSVGIcon(
+                                                                      imageName: "deletes",
+                                                                      imagePath: "svg",
+                                                                      width: 12,
+                                                                      height: 14,
+                                                                      color: Theme.of(context).colorScheme.onPrimary,
+                                                                    ),
+                                                                    SizedBox(width: 5),
+                                                                    RText(
+                                                                      text: "Drop",
+                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary,
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width: 14),
+                                                                  ],
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    )
+                                                    : SizedBox(
+                                                  width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
+                                                  child: Padding(
+                                                    padding: const EdgeInsets.only(top: 100.0),
+                                                    child: Align(
+                                                      alignment: Alignment.center,
+                                                      child: Column(
+                                                        mainAxisSize: MainAxisSize.min,
+                                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                                        children: [
+                                                          RSVGIcon(
+                                                            imageName: "no_data_found",
+                                                            imagePath: "svg",
+                                                            width: 245,
+                                                            height: 150,
+                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                          ),
+                                                          const SizedBox(height: 20),
+                                                          RText(
+                                                            text: "No Data Found",
+                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                              fontWeight: FontWeight.w400,
+                                                              fontSize: 14,
+                                                              color: AppThemes.commonExpansionTileTextColor,
+                                                            ),
+                                                          ),
+                                                        ],
                                                       ),
                                                     ),
                                                   ),
                                                 ),
-                                              )
+                                              ),
+                                            ),
+                                          )
 
-                                            ],
-                                          ),
-                                        ),
+                                        ],
                                       ),
                                     ),
                                     Positioned(

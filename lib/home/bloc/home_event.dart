@@ -291,12 +291,7 @@ class SelectBothNewColumnAndTable extends HomeEvent{
   @override
   List<Object?> get props => [selectedRowId,selectedTable];
 }
-class BrowseListEvent extends HomeEvent{
-  final Map<String, dynamic> params;
-  BrowseListEvent({required this.params});
-  @override
-  List<Object?> get props => [params];
-}
+
 class BrowseDataEvent extends HomeEvent{
   final Map<String, dynamic> params;
   BrowseDataEvent({required this.params});
@@ -309,6 +304,13 @@ class BottomPanelHeight extends HomeEvent {
   BottomPanelHeight({required this.height});
   @override
   List<Object?> get props => [height];
+}
+
+class ShortByBrowserKeyListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ShortByBrowserKeyListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
 }
 
 
