@@ -19,6 +19,7 @@ import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/model/browse_data_model.dart';
 import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
+import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
@@ -64,7 +65,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   List<BrowseData> lastBrowserSearchData=[];
   List<BrowseData> browserData = [];
   ValueNotifier<List<BrowseData>> filteredBrowseDataNotifier = ValueNotifier<List<BrowseData>>([]);
+  ValueNotifier<bool> checkAll = ValueNotifier<bool>(false);
+  ValueNotifier<bool> isUncheckedRow = ValueNotifier<bool>(false);
   bool _searchListenerAttached = false;
+  List<Index> lastIndexListMap=[];
+  List<int> limitList = [25, 50, 100, 250, 500];
 
   // Calculate the number of lines in the code
   int _calculateLines() {
@@ -100,6 +105,13 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
     searchController.addListener(_filterSearchResults);
 
+    checkAll.addListener(() {
+      dataSource.toggleAll(checkAll.value);
+      // If all are checked again, mark as not having any unchecked rows
+      if (checkAll.value) {
+        isUncheckedRow.value = false;
+      }
+    });
   }
 
   @override
@@ -153,21 +165,16 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                       if (state.isBrowseLoadingMap[tableId] == true) {
                         return NewDashboardCommonBrowseShimmer();
                       }
-                      else if (state.browseDataMap!=null && state.browseDataMap.isNotEmpty) {
+                      else if (state.browseDataMap!=null && state.browseDataMap.isNotEmpty && state.browseDataMap[tableId]!=null) {
                         // Set pagination values
                         int totalRows = int.parse(state.browseDataMap[tableId]!.totalRows ?? "0");
-                        int selectedLimit = int.parse(state.browseDataMap[tableId]!.limit ?? "50");
-
-                        List<int> limitList = List.generate(
-                          ((totalRows + 49) ~/ 50),
-                              (index) => (index + 1) * 50,
-                        );
+                        int selectedLimit = int.parse(state.browseDataMap[tableId]!.limit ?? "25");
 
                         int totalPages = (totalRows / selectedLimit).ceil();
                         pageMenuArray.value = List.generate(totalPages, (index) => index + 1);
 
                         _pageController.text = state.browseDataMap[tableId]!.page ?? "1";
-                        _limitController.text = state.browseDataMap[tableId]!.limit ?? "50";
+                        _limitController.text = state.browseDataMap[tableId]!.limit ?? "25";
 
                         // Assign new data
                         var newData = state.browseDataMap[tableId]?.data ?? [];
@@ -178,6 +185,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                           browserData = List<BrowseData>.from(newData);
                           filteredBrowseDataNotifier.value = List.from(browserData);
                           searchController.text = "";
+                          _sortKeyController.text ="None";
                         }
                         // Ensure listener is added only once
                         if (!_searchListenerAttached) {
@@ -320,7 +328,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                       // Code Editor (TextField)
                                                                                       Expanded(
                                                                                         child: Padding(
-                                                                                            padding: const EdgeInsets.only(right: 18.0, top: 1, bottom: 0),
+                                                                                            padding: const EdgeInsets.only(right: 18.0, top: 3, bottom: 0),
                                                                                             child: Column(
                                                                                               mainAxisAlignment: MainAxisAlignment.start,
                                                                                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -567,7 +575,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                       GestureDetector(
                                                                                         onTap:(){
                                                                                           QueryConstants.queryController.text="";
-                                                                                          _validateQuery(QueryConstants.queryController.text);
+                                                                                         // _validateQuery(QueryConstants.queryController.text);
                                                                                         },
                                                                                         child: Container(
                                                                                           height:30,
@@ -627,7 +635,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                             color: ColorConstants.white
                                                                                         ),
                                                                                         onPressed: () {
-                                                                                          _validateQuery(QueryConstants.queryController.text);
+                                                                                          //_validateQuery(QueryConstants.queryController.text);
                                                                                           homeBloc.add(
                                                                                             BrowseDataEvent(params: {
                                                                                               "inputData": {
@@ -784,7 +792,12 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                     builder: (context, filteredBrowseData, _) {
                                                       data = filteredBrowseData??[];
                                                       if (data.isNotEmpty) {
-                                                        dataSource = DynamicDataSource(data,context);
+                                                        dataSource = DynamicDataSource(data,context,checkAll,
+                                                          unCheckedRow: (anyUnchecked) {
+                                                          print("anyUnchecked::$anyUnchecked");
+                                                            isUncheckedRow.value = anyUnchecked;
+                                                          },
+                                                        );
                                                         final columnNames = filteredBrowseData.first.toJson().keys;
                                                         columns =[
                                                           GridColumn(
@@ -820,7 +833,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
                                                                 ),
                                                               ),
-                                                              alignment: Alignment.center,
+                                                              alignment: Alignment.centerLeft,
                                                               child: Padding(
                                                                 padding: const EdgeInsets.only(left:8.0, right:8.0),
                                                                 child: RText(
@@ -872,29 +885,78 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                 padding: const EdgeInsets.only(top:20.0,left: 25),
                                                                 child: Row(
                                                                   mainAxisAlignment: MainAxisAlignment.start,
-                                                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                                                  crossAxisAlignment: CrossAxisAlignment.center,
                                                                   children: [
-                                                                    Padding(
-                                                                      padding: const EdgeInsets.only(top:3.0),
-                                                                      child: RCheckBox(
-                                                                        value: false,
-                                                                        onChanged: (value) {},
-                                                                        width: 14,
-                                                                        height: 14,
-                                                                        border: true,
-                                                                        selectionColor: Theme.of(context).secondaryHeaderColor,
-                                                                        unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                                                                        selectionTickColor:Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
+                                                                    ValueListenableBuilder<bool>(
+                                                                      valueListenable: checkAll,
+                                                                      builder: (context, checkAlls, _) {
+                                                                        return ValueListenableBuilder<bool>(
+                                                                            valueListenable: isUncheckedRow,
+                                                                            builder: (context, isUncheckedRows, _) {
+                                                                              final checkboxValue = checkAlls && !isUncheckedRows;
+                                                                              return RCheckBox(
+                                                                                value: checkboxValue,
+                                                                                onChanged: (value) {
+                                                                                  checkAll.value = value ?? false;
+                                                                                },
+                                                                                width: 14,
+                                                                                height: 14,
+                                                                                border: true,
+                                                                                selectionColor: Theme.of(context).secondaryHeaderColor,
+                                                                                unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                                                                                selectionTickColor: Theme.of(context).colorScheme.onPrimary,
+                                                                              );
+                                                                            }
+                                                                        );
+                                                                      },
                                                                     ),
-                                                                    SizedBox(width:10),
-                                                                    RText(text: "Check all",
+                                                                    const SizedBox(width: 10),
+                                                                    RText(
+                                                                      text: "Check all",
                                                                       style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                          fontWeight: FontWeight.w500,
-                                                                          fontSize: 13,
-                                                                          color: Theme.of(context).colorScheme.onPrimary
+                                                                        fontWeight: FontWeight.w500,
+                                                                        fontSize: 13,
+                                                                        color: Theme.of(context).colorScheme.onPrimary,
                                                                       ),
                                                                     ),
+                                                                    /*InkWell(
+                                                                      onTap: () {
+                                                                        checkAll.value = !checkAll.value;
+                                                                      },
+                                                                      child: Row(
+                                                                        mainAxisAlignment: MainAxisAlignment.start,
+                                                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                                                        children: [
+                                                                          ValueListenableBuilder<bool>(
+                                                                            valueListenable: checkAll,
+                                                                            builder: (context, isChecked, _) {
+                                                                              return RCheckBox(
+                                                                                value: isChecked,
+                                                                                onChanged: (value) {
+                                                                                  checkAll.value = value ?? false;
+                                                                                },
+                                                                                width: 14,
+                                                                                height: 14,
+                                                                                border: true,
+                                                                                selectionColor: Theme.of(context).secondaryHeaderColor,
+                                                                                unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                                                                                selectionTickColor: Theme.of(context).colorScheme.onPrimary,
+                                                                              );
+                                                                            },
+                                                                          ),
+                                                                          const SizedBox(width: 10),
+                                                                          RText(
+                                                                            text: "Check all",
+                                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                              fontWeight: FontWeight.w500,
+                                                                              fontSize: 13,
+                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                            ),
+                                                                          ),
+                                                                        ],
+                                                                      ),
+                                                                    ),*/
+
                                                                     SizedBox(width:28),
                                                                     RText(
                                                                       text: "with selected",
@@ -903,30 +965,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                           color: Theme.of(context).secondaryHeaderColor
                                                                       ),),
                                                                     SizedBox(width: 14.0,),
-                                                                    Padding(
-                                                                      padding: const EdgeInsets.only(top:3.0),
-                                                                      child: InkWell(
-                                                                        onTap: (){},
-                                                                        child: RSVGIcon(
-                                                                            imageName: "browser",
-                                                                            imagePath: "svg",
-                                                                            width: 12,
-                                                                            height: 12,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                                        ),
-                                                                      ),
-                                                                    ),SizedBox(width:5),
-                                                                    InkWell(
-                                                                      onTap: (){},
-                                                                      child: RText(text: "Browse",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                            fontWeight: FontWeight.w500,
-                                                                            fontSize: 13,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                    SizedBox(width:14),
                                                                     Padding(
                                                                       padding: const EdgeInsets.only(top:3.0),
                                                                       child: InkWell(
@@ -943,7 +981,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     SizedBox(width:5),
                                                                     InkWell(
                                                                       onTap: (){},
-                                                                      child: RText(text: "Change",
+                                                                      child: RText(text: "Edit",
                                                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                             fontWeight: FontWeight.w500,
                                                                             fontSize: 13,
@@ -952,6 +990,33 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       ),
                                                                     ),
                                                                     SizedBox(width:14),
+
+                                                                    Padding(
+                                                                      padding: const EdgeInsets.only(top:3.0),
+                                                                      child: InkWell(
+                                                                        onTap: (){},
+                                                                        child: RSVGIcon(
+                                                                            imageName: "copy_icon",
+                                                                            imagePath: "svg",
+                                                                            width: 12,
+                                                                            height: 12,
+                                                                            color: Theme.of(context).colorScheme.onPrimary
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width:5),
+                                                                    InkWell(
+                                                                      onTap: (){},
+                                                                      child: RText(text: "copy",
+                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                            fontWeight: FontWeight.w500,
+                                                                            fontSize: 13,
+                                                                            color: Theme.of(context).colorScheme.onPrimary
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width:14),
+
                                                                     Padding(
                                                                       padding: const EdgeInsets.only(top:3.0),
                                                                       child: InkWell(
@@ -968,7 +1033,33 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     SizedBox(width:5),
                                                                     InkWell(
                                                                       onTap: (){},
-                                                                      child: RText(text: "Drop",
+                                                                      child: RText(text: "Delete",
+                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                            fontWeight: FontWeight.w500,
+                                                                            fontSize: 13,
+                                                                            color: Theme.of(context).colorScheme.onPrimary
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width:14),
+
+                                                                    Padding(
+                                                                      padding: const EdgeInsets.only(top:3.0),
+                                                                      child: InkWell(
+                                                                        onTap: (){},
+                                                                        child: RSVGIcon(
+                                                                            imageName: "export",
+                                                                            imagePath: "svg",
+                                                                            width: 12,
+                                                                            height: 12,
+                                                                            color: Theme.of(context).colorScheme.onPrimary
+                                                                        ),
+                                                                      ),
+                                                                    ),
+                                                                    SizedBox(width:5),
+                                                                    InkWell(
+                                                                      onTap: (){},
+                                                                      child: RText(text: "Export",
                                                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                             fontWeight: FontWeight.w500,
                                                                             fontSize: 13,
@@ -1058,6 +1149,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         onTap: (){
                                                           var pageNo=1;
                                                           _pageController.text =pageNo.toString();
+                                                          _sortKeyController.text="None";
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
@@ -1088,6 +1180,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         onTap: (){
                                                           var pageNo=int.parse(_pageController.text)>1?int.parse(_pageController.text)-1:1;
                                                           _pageController.text =pageNo.toString();
+                                                          _sortKeyController.text="None";
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
@@ -1122,6 +1215,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         return () {
                                                           // Handle your selected index here
                                                           _pageController.text = pages[selectedIndex].toString();
+                                                          _sortKeyController.text="None";
                                                           Future.delayed(Duration(milliseconds: 300), () async {
                                                             homeBloc.add(
                                                               BrowseDataEvent(params: {
@@ -1228,6 +1322,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           var pageNo=int.parse(_pageController.text)>=pages.length ?
                                                           pages.length : int.parse(_pageController.text)+1;
                                                           _pageController.text =pageNo.toString();
+                                                          _sortKeyController.text="None";
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
@@ -1258,6 +1353,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         onTap: (){
                                                           var pageNo=pages.length;
                                                           _pageController.text =pageNo.toString();
+                                                          _sortKeyController.text="None";
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
@@ -1312,6 +1408,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                   pageNo = (totalRows ~/ limitList[selectedIndex])+1;
                                                   _limitController.text=limitList[selectedIndex].toString();
                                                   _pageController.text =pageNo.toString();
+                                                  _sortKeyController.text="None";
                                                   Future.delayed(Duration(milliseconds: 300), () async {
                                                     homeBloc.add(
                                                       BrowseDataEvent(params: {
@@ -1471,11 +1568,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                             ),
                                             SizedBox(width:10),
                                             BlocBuilder<HomeBloc, HomeState>(
-                                                buildWhen: (previous, current) =>
-                                                previous.isShortByBrowserKeyLoadingMap != current.isShortByBrowserKeyLoadingMap ||
-                                                    previous.shortByBrowserKeyListMap != current.shortByBrowserKeyListMap,
                                                 builder: (context, state) {
-                                                if (state.isShortByBrowserKeyLoadingMap[tableId] == true) {
+                                                if (state.isStructureLoadingMap[tableId] == true || state.isColumnLoadingMap[tableId] == true) {
                                                   return RPopupMenuButton(
                                                     tooltip: "",
                                                     constraints: BoxConstraints.tightFor(width: 134),
@@ -1560,14 +1654,33 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                     ),
                                                   );
                                                 }
-                                                else if (state.shortByBrowserKeyListMap!=null && state.shortByBrowserKeyListMap.isNotEmpty
-                                                  && state.shortByBrowserKeyListMap[tableId]!=null) {
-                                                  final sortKeyList = [
-                                                    ...state.shortByBrowserKeyListMap[tableId] ?? [],
-                                                    const SortKey(keyName: "None", query: ""),
-                                                  ];
+                                                else if (state.indexesListMap!=null && state.indexesListMap.isNotEmpty
+                                                  && state.indexesListMap[tableId]!=null ) {
 
-                                                  return state.shortByBrowserKeyListMap[tableId]!=null && state.shortByBrowserKeyListMap[tableId]!.isNotEmpty?
+                                                  var newIndexListMap = state.indexesListMap[tableId] ?? [];
+                                                  List<SortKey> shortIndexLists = <SortKey>[];
+                                                  if (lastIndexListMap != newIndexListMap) {
+                                                    lastIndexListMap = newIndexListMap;
+                                                    _sortKeyController.text="None";
+                                                  }
+
+                                                  for (final index in lastIndexListMap) {
+                                                    shortIndexLists.addAll([
+                                                      SortKey(
+                                                        keyName: "${index.keyName} (ASC)",
+                                                        query: "SELECT * FROM `${index.table}` ORDER BY `${index.columnName}` ASC;",
+                                                      ),
+                                                      SortKey(
+                                                        keyName: "${index.keyName} (DESC)",
+                                                        query: "SELECT * FROM `${index.table}` ORDER BY `${index.columnName}` DESC;",
+                                                      ),
+                                                    ]);
+                                                  }
+                                                  shortIndexLists.add(SortKey(keyName: "None", query: ""));
+
+
+
+                                                  return state.indexesListMap[tableId]!=null && state.indexesListMap[tableId]!.isNotEmpty?
                                                     RPopupMenuButton(
                                                     tooltip: "",
                                                     constraints: BoxConstraints.tightFor(width: 134),
@@ -1577,11 +1690,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                     shape: RoundedRectangleBorder(
                                                       borderRadius: BorderRadius.circular(4.0),
                                                     ),
-                                                    onTap: List.generate(sortKeyList.length, (selectedIndex) {
+                                                    onTap: List.generate(shortIndexLists.length, (selectedIndex) {
                                                       return () {
-                                                        _sortKeyController.text=sortKeyList[selectedIndex].keyName.toString();
+                                                        _sortKeyController.text=shortIndexLists[selectedIndex].keyName.toString();
                                                         // Handle your selected index here
-                                                        if(sortKeyList[selectedIndex].keyName=="None"){
+                                                        if(shortIndexLists[selectedIndex].keyName=="None"){
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
@@ -1604,7 +1717,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                 "table_id": tableId,
                                                                 "limit": _limitController.text,
                                                                 "page": _pageController.text,
-                                                                "custom_query": sortKeyList[selectedIndex].query,
+                                                                "custom_query": shortIndexLists[selectedIndex].query,
                                                               }
                                                             }),
                                                           );
@@ -1612,7 +1725,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
                                                       };
                                                     }),
-                                                    children: List.generate(sortKeyList.length, (index) {
+                                                    children: List.generate(shortIndexLists.length, (index) {
                                                       return Container(
                                                         width: double.infinity,
                                                         alignment: Alignment.centerLeft,
@@ -1624,7 +1737,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             child: Row(
                                                               children: [
                                                                 Text(
-                                                                  sortKeyList[index].keyName.toString(),
+                                                                  shortIndexLists[index].keyName.toString(),
                                                                   style: TextStyle(
                                                                     fontSize: 12,
                                                                     color: Theme.of(context).colorScheme.onPrimary,
@@ -1918,14 +2031,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
   Widget buildTableColumns(int i, HomeState state) {
     bool isSqlColumnSelection = state.sqlColumnSelectionNode[state.columnListMap[tableId]![i].id] ?? false;
-
-
-
     return Padding(
-      padding: EdgeInsets.only(left:3.0, right:3.0,top: 3.0, bottom: i ==state.columnListMap[tableId]!.length-1? 3.0 : 2.0),
+      padding: EdgeInsets.only(left:3.0, right:3.0,top: 1.0, bottom: i ==state.columnListMap[tableId]!.length-1? 0.0 : 1.0),
       child: GestureDetector(
         onTap: (){
-          _insertText("${state.columnListMap[tableId]![i].field}");
+          _insertText("${state.columnListMap[tableId]![i].name}");
           for(int i=0; i<state.columnListMap[tableId]!.length; i++){
             context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[tableId]![i].id!, false));
           }
@@ -1945,7 +2055,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: RText(
-                  text: state.columnListMap[tableId]![i].field!,
+                  text: state.columnListMap[tableId]![i].name!,
                   style: TextStyleTypography.typoNormalStyle12.copyWith(
                       fontWeight: FontWeight.w400,
                       color: Theme.of(context).colorScheme.onPrimary
@@ -2071,6 +2181,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
         return sql.BasicType.text; // fallback
     }
   }
+
 
 
 }

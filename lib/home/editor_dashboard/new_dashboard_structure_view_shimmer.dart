@@ -110,7 +110,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
 
               ),
             ),
-            alignment: Alignment.center,
+            alignment: Alignment.centerLeft,
             child: Padding(
               padding: const EdgeInsets.only(left:8.0, right:8),
               child: Container(
@@ -134,7 +134,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
 
               ),
             ),
-            alignment: Alignment.center,
+            alignment: Alignment.centerLeft,
             child: Padding(
               padding: const EdgeInsets.only(left:8.0, right:8.0),
               child: Container(
@@ -160,7 +160,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
 
               ),
             ),
-            alignment: Alignment.center,
+            alignment: Alignment.centerLeft,
             child: Padding(
               padding: const EdgeInsets.only(left:8.0, right:8),
               child: Container(

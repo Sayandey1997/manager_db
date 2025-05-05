@@ -97,14 +97,14 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         else if (state.columnListMap!=null && state.columnListMap.isNotEmpty && state.columnListMap[tableId]!=null) {
                           data = state.columnListMap[tableId]??[];
                           dataSource = DynamicStructureDataSource(data,context);
-                          final columnNames = state.columnListMap[tableId]!.first.toJson().keys;
+
+
+                          final columnNames = data.isNotEmpty
+                              ? data.first.toJson().keys.where((key) => key != 'id' && key != 'privileges')
+                              : <String>[];
+
+                          //final columnNames = state.columnListMap[tableId]!.first.toJson().keys;
                           print("columnNames::${columnNames}");
-
-                          int rowCount = dataSource.rows.length; // Number of data rows
-                          double rowHeight = 35; // Your row height
-                          double headerHeight = 30; // Your header row height
-
-                          double totalHeight = headerHeight + (rowCount * rowHeight)+40;
 
                           if (data.isNotEmpty) {
                             columns =[
@@ -122,7 +122,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                   alignment: Alignment.centerLeft,
                                   child: Padding(
                                     padding: const EdgeInsets.only(left:25.0, right:8),
-                                    child: SizedBox(width: 60),
+                                    child: SizedBox(width: 14),
                                   ),
                                 ),
                               ),
@@ -138,7 +138,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
 
                                     ),
                                   ),
-                                  alignment: Alignment.center,
+                                  alignment: Alignment.centerLeft,
                                   child: Padding(
                                     padding: const EdgeInsets.only(left:8.0, right:8),
                                     child: RText(
@@ -152,30 +152,35 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                   ),
                                 ),
                               ),
-                              ...columnNames.map((name) =>  GridColumn(
+                              ...columnNames
+                                  .where((name) => name != 'id' && name != 'privileges')
+                                  .map((name) => GridColumn(
                                 columnName: name,
                                 label: Container(
                                   decoration: BoxDecoration(
                                     color: Theme.of(context).scaffoldBackgroundColor,
                                     border: Border(
-                                      right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
-
+                                      right: BorderSide(
+                                        color: Theme.of(context).secondaryHeaderColor,
+                                        width: .2,
+                                      ),
                                     ),
                                   ),
-                                  alignment: Alignment.center,
+                                  alignment: Alignment.centerLeft,
                                   child: Padding(
-                                    padding: const EdgeInsets.only(left:8.0, right:8.0),
+                                    padding: const EdgeInsets.only(left: 8.0, right: 8.0),
                                     child: RText(
-                                        text: name,
-                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          color: Theme.of(context).secondaryHeaderColor,
-                                        ),
-                                        overflow: TextOverflow.ellipsis
+                                      text: name.capitalizeFirstCharOnly(),
+                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                        color: Theme.of(context).secondaryHeaderColor,
+                                      ),
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
                                 ),
                               )),
+
                               GridColumn(
                                 columnWidthMode: ColumnWidthMode.fitByColumnName,
                                 columnName: 'Action',
@@ -188,11 +193,11 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
 
                                     ),
                                   ),
-                                  alignment: Alignment.center,
+                                  alignment: Alignment.centerLeft,
                                   child: Padding(
                                     padding: const EdgeInsets.only(left:8.0, right:8),
                                     child: RText(
-                                      text: "Action",
+                                      text: "Action".capitalizeFirstCharOnly(),
                                       style: TextStyleTypography.typoNormalStyle14.copyWith(
                                         fontWeight: FontWeight.w500,
                                         fontSize: 13,

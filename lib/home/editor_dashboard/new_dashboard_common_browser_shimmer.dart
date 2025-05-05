@@ -94,7 +94,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                     right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
                   ),
                 ),
-                alignment: Alignment.center,
+                alignment: Alignment.centerLeft,
                 child: Padding(
                   padding: const EdgeInsets.only(left: 8.0, right: 8.0),
                   child:  Container(
@@ -314,6 +314,24 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                                         SizedBox(width: 28),
                                                         Container(
                                                           width: 78,
+                                                          height: 10,
+                                                          decoration: BoxDecoration(
+                                                            color: Theme.of(context).dividerColor,
+                                                            borderRadius: BorderRadius.circular(4),
+                                                          ),
+                                                        ),
+                                                        SizedBox(width: 14.0,),
+                                                        Container(
+                                                          width: 9,
+                                                          height: 10,
+                                                          decoration: BoxDecoration(
+                                                            color: Theme.of(context).dividerColor,
+                                                            borderRadius: BorderRadius.circular(4),
+                                                          ),
+                                                        ),
+                                                        SizedBox(width: 5),
+                                                        Container(
+                                                          width: 26,
                                                           height: 10,
                                                           decoration: BoxDecoration(
                                                             color: Theme.of(context).dividerColor,

@@ -718,7 +718,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       "table_name":
                                       table.tablesInSqlApp,
                                       "table_id": table.id,
-                                      "limit": "50",
+                                      "limit": "25",
                                       "page": "1",
                                       "custom_query":
                                       "Select * From ${table.tablesInSqlApp};",
@@ -780,7 +780,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         "table_name":
                                                         table.tablesInSqlApp,
                                                         "table_id": table.id,
-                                                        "limit": "50",
+                                                        "limit": "25",
                                                         "page": "1",
                                                         "custom_query":
                                                         "Select * From ${table.tablesInSqlApp};",
@@ -794,7 +794,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         "db_id": dbId,
                                                         "table_name": tableName,
                                                         "table_id": tableId,
-                                                        "limit": "50",
+                                                        "limit": "25",
                                                         "page": "1",
                                                         "custom_query": QueryConstants.queryController.text,
                                                       }
@@ -852,7 +852,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         "table_name":
                                                         table.tablesInSqlApp,
                                                         "table_id": table.id,
-                                                        "limit": "50",
+                                                        "limit": "25",
                                                         "page": "1",
                                                         "custom_query":
                                                         "Select * From ${table.tablesInSqlApp};",
@@ -1091,7 +1091,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             tableName = tableName ?? "";
                             tableId = tableId ?? "";
                             tableItem = tablesItem.toString();
-                            columnName = column.field ?? "";
+                            columnName = column.name ?? "";
                             columnItem = column.toString();
                             QueryConstants.queryController.text = "Select * From $tableName;";
                             BlocProvider.of<HomeBloc>(context).add(SelectBothNewColumnAndTable(columnId, tablesItem),);
@@ -1124,7 +1124,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                     Expanded(
                                       child: RText(
                                         text:
-                                        "${column.field} (${column.type ?? "type"})",
+                                        "${column.name} (${column.type ?? "type"})",
                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
                                           color: AppThemes.commonExpansionTileTextColor,
                                           fontWeight: FontWeight.w500,

@@ -12,17 +12,24 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 
 class DynamicDataSource extends DataGridSource {
   final BuildContext _context;
+  final void Function(bool)? unCheckedRow;
   List<DataGridRow> _rows = [];
+  Map<DataGridRow, bool> _rowChecked = {};
   Color? rowHoverColor;
+  //final bool checkAlls;
+  final ValueNotifier<bool> checkAll;
 
-  DynamicDataSource(List<BrowseData> data, BuildContext context)
+  DynamicDataSource( List<BrowseData> data, BuildContext context, this.checkAll, {this.unCheckedRow,})
       : _context = context {
     _rows = data.map((map) {
       final cells = [
-        DataGridCell(columnName: 'action', value: map), // full row for icon actions
+        DataGridCell(columnName: 'action', value: map),
         ...map.toJson().entries.map((e) => DataGridCell(columnName: e.key, value: e.value)),
       ];
-      return DataGridRow(cells: cells);
+      final row = DataGridRow(cells: cells);
+      print("checkAlls::$checkAll");
+      _rowChecked[row] = checkAll.value; // Initialize row checkboxes with checkAlls
+      return row;
     }).toList();
   }
 
@@ -34,6 +41,8 @@ class DynamicDataSource extends DataGridSource {
   @override
   DataGridRowAdapter buildRow(DataGridRow row) {
     final rowIndex = _rows.indexOf(row) + 1;
+    final isChecked = _rowChecked[row] ?? false;
+
     return DataGridRowAdapter(cells: [
       MouseRegion(
         onEnter: (event) {
@@ -56,8 +65,35 @@ class DynamicDataSource extends DataGridSource {
             child: Row(
               children: [
                 RCheckBox(
-                  value: false,
-                  onChanged: (value) {},
+                  value: isChecked,
+                  onChanged: (value) {
+                    /*final newValue = value ?? false;
+                    _rowChecked[row] = newValue;
+
+                    // Handle partial check
+                    if (unCheckedRow != null) {
+                      final anyUnchecked = _rowChecked.values.any((v) => !v);
+                      unCheckedRow!(anyUnchecked);
+                    }
+
+                    notifyListeners();*/
+
+                    final newValue = value ?? false;
+                    _rowChecked[row] = newValue;
+
+                    // 🔔 Return true or false to parent
+                    if (unCheckedRow != null) {
+                      unCheckedRow!(newValue); // ✅ Just return the value
+                    }
+
+                    // Update "anyUnchecked" logic
+                    if (unCheckedRow != null) {
+                      final anyUnchecked = _rowChecked.values.any((v) => !v);
+                      unCheckedRow!(anyUnchecked);
+                    }
+
+                    notifyListeners();
+                  },
                   width: 14,
                   height: 14,
                   border: true,
@@ -104,7 +140,7 @@ class DynamicDataSource extends DataGridSource {
         ),
       ),
       ...row.getCells().skip(1).map((cell) => Container(
-        alignment: Alignment.centerRight,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
@@ -121,10 +157,16 @@ class DynamicDataSource extends DataGridSource {
               color: Theme.of(_context).secondaryHeaderColor,
             ),
             textAlign: TextAlign.center,
+
           ),
         ),
       )),
     ]);
+  }
+
+  void toggleAll(bool value) {
+    _rowChecked.updateAll((key, _) => value);
+    notifyListeners();
   }
 }
 

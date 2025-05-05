@@ -18,11 +18,14 @@ import 'package:quick_diagram/home/editor_dashboard/create_table_common_view.dar
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_bottombar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_export_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_import_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_insert_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_query_section.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_search_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_table.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_structure_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_structure_view1.dart';
 import 'package:quick_diagram/home/model/tab_index_data.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
@@ -358,7 +361,7 @@ class _NewDashboardState extends State<NewDashboard>
             "db_name": dbName,
             "table_name": tableName,
             "table_id": tableId,
-            "limit": "50",
+            "limit": "25",
             "page": "1",
             "custom_query": QueryConstants.queryController.text,
           }
@@ -371,7 +374,7 @@ class _NewDashboardState extends State<NewDashboard>
             "db_id": dbId,
             "table_name": tableName,
             "table_id": tableId,
-            "limit": "50",
+            "limit": "25",
             "page": "1",
             "custom_query": QueryConstants.queryController.text,
           }
@@ -703,16 +706,26 @@ class _NewDashboardState extends State<NewDashboard>
       ),
     );
   }
-  Widget _buildBottomContent(TabIndexData activeIndex) {
+  Widget _buildBottomContent(TabIndexData tabIndex) {
     // You can cache widgets using IndexedStack and switch views efficiently.
     return IndexedStack(
-      index: activeIndex.index,
+      index: tabIndex.index,
       children: [
         NewDashboardCommonBrowse(),  // index 0
         CreateTableCommonView(),  // index 1
-        if (activeIndex.label == "Edit") NewDashboardCommonTableView(),  // index 2 with condition
+        if (tabIndex.label == "Edit") NewDashboardCommonTableView(),  // index 2 with condition
         NewDashboardStructureView(),  // index 2 without condition
-        NewdashboardCommonQuerySection(),  // index 3
+        NewdashboardCommonQuerySection(
+          onGoTap:(index){
+            activeIndex.value  = TabIndexData(index,"");
+            tabController!.animateTo(activeIndex.value.index);
+          },
+        ),  // index 3
+        NewDashboardCommonSearchView(),
+        NewDashboardInsertView(),
+        NewDashboardCommonExportView(),
+        NewDashboardCommonImportView()
+
       ],
     );
   }

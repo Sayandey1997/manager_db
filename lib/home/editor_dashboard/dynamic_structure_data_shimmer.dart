@@ -61,7 +61,7 @@ class DynamicStructureDataShimmer extends DataGridSource {
         ),
       ),
       Container(
-        alignment: Alignment.centerRight,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: Theme.of(_context).colorScheme.onSurface,
           border: Border(
@@ -82,7 +82,7 @@ class DynamicStructureDataShimmer extends DataGridSource {
         ),
       ),
       ...row.getCells().sublist(2, row.getCells().length - 1).map((cell) => Container(
-        alignment: Alignment.centerRight,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: Theme.of(_context).colorScheme.onSurface,
           border: Border(
@@ -103,7 +103,7 @@ class DynamicStructureDataShimmer extends DataGridSource {
         ),
       )),
       Container(
-        alignment: Alignment.center,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: Theme.of(_context).colorScheme.onSurface,
           border: Border(
@@ -114,8 +114,8 @@ class DynamicStructureDataShimmer extends DataGridSource {
         child: Padding(
             padding: const EdgeInsets.only(left:8.0, right: 8.0),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Container(
                   width: 11,

@@ -399,7 +399,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (newColumnModel.status == "success") {
         Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
         _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
-        emit(state.copyWith(columnListMap:_columnListMap ));
+
+        Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+        _indexListMap[event.params['inputData']['table_id']] = newColumnModel.data!.indexes??[];
+
+        emit(state.copyWith(columnListMap:_columnListMap, indexesListMap: _indexListMap));
 
         Map<String, bool> _isColumnLoadingMap = Map<String, bool>.from(state.isColumnLoadingMap);
         _isColumnLoadingMap[event.params['inputData']['table_id']] = false;
@@ -425,7 +429,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (newColumnModel.status == "success") {
         Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
         _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
-        emit(state.copyWith(columnListMap:_columnListMap ));
+
+        Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+        _indexListMap[event.params['inputData']['table_id']] = newColumnModel.data!.indexes??[];
+
+        emit(state.copyWith(columnListMap:_columnListMap, indexesListMap: _indexListMap));
 
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[event.params['inputData']['table_id']] = false;

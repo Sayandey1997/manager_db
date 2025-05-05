@@ -9,6 +9,13 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 BuildContext? get ctx => CustomNavigationHelper.router.routerDelegate.navigatorKey.currentContext;
+extension StringCasingExtension on String {
+  String capitalizeFirstCharOnly() {
+    if (isEmpty) return '';
+    return this[0].toUpperCase() + substring(1);
+  }
+}
+
 bool checkEmpty(mixedVar) {
   //print('checkEmpty in 1');
   if (mixedVar is List || mixedVar is Map) {

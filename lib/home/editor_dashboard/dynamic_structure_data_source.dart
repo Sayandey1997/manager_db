@@ -21,11 +21,14 @@ class DynamicStructureDataSource extends DataGridSource {
       final cells = [
         DataGridCell(columnName: 'Checkbox', value: map),
         DataGridCell(columnName: 'Hash', value: map),
-        ...map.toJson().entries.map((e) => DataGridCell(columnName: e.key, value: e.value)),
+        ...map.toJson().entries
+            .where((e) => e.key != 'id' && e.key != 'privileges') // Filter here
+            .map((e) => DataGridCell(columnName: e.key, value: e.value)),
         DataGridCell(columnName: 'Action', value: map),
       ];
       return DataGridRow(cells: cells);
     }).toList();
+
   }
 
   @override
@@ -63,7 +66,7 @@ class DynamicStructureDataSource extends DataGridSource {
         ),
       ),
       Container(
-        alignment: Alignment.centerRight,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
@@ -72,7 +75,7 @@ class DynamicStructureDataSource extends DataGridSource {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.only(left:25.0, right: 8.0),
+          padding: const EdgeInsets.only(left:8.0, right: 8.0),
           child: RText(
             text: rowIndex.toString(),
             style: TextStyleTypography.typoNormalStyle14.copyWith(
@@ -83,7 +86,7 @@ class DynamicStructureDataSource extends DataGridSource {
         ),
       ),
       ...row.getCells().sublist(2, row.getCells().length - 1).map((cell) => Container(
-        alignment: Alignment.centerRight,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
@@ -103,7 +106,7 @@ class DynamicStructureDataSource extends DataGridSource {
         ),
       )),
       Container(
-        alignment: Alignment.center,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
           border: Border(
@@ -114,8 +117,8 @@ class DynamicStructureDataSource extends DataGridSource {
         child: Padding(
             padding: const EdgeInsets.only(left:8.0, right: 8.0),
             child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InkWell(
                   onTap: (){},

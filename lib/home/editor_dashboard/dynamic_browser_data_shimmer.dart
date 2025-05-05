@@ -87,7 +87,7 @@ class DynamicDataShimmer extends DataGridSource {
         ),
       ),
       ...row.getCells().skip(1).map((cell) => Container(
-        alignment: Alignment.centerRight,
+        alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: Theme.of(_context).colorScheme.onSurface,
           border: Border(

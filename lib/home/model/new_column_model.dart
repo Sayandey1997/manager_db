@@ -112,7 +112,7 @@ class Data extends Equatable {
 
 // Columns Class
 class Columns extends Equatable {
-  final String? field;
+  final String? name;
   final String? type;
   final String? collation;
   final String? columnNull;
@@ -124,7 +124,7 @@ class Columns extends Equatable {
   final String? id;
 
   const Columns({
-    this.field,
+    this.name,
     this.type,
     this.collation,
     this.columnNull,
@@ -138,7 +138,7 @@ class Columns extends Equatable {
 
 
   factory Columns.fromJson(Map<String, dynamic> json) => Columns(
-    field: json["field"],
+    name: json["name"],
     type: json["type"],
     collation: json["collation"],
     columnNull: json["null"],
@@ -151,7 +151,7 @@ class Columns extends Equatable {
   );
 
   Map<String, dynamic> toJson() => {
-    "field": field,
+    "name": name,
     "type": type,
     "collation": collation,
     "null": columnNull,
@@ -164,7 +164,7 @@ class Columns extends Equatable {
   };
 
   Columns copyWith({
-    String? field,
+    String? name,
     String? type,
     String? collation,
     String? columnNull,
@@ -176,7 +176,7 @@ class Columns extends Equatable {
     String? id,
   }) {
     return Columns(
-      field: field ?? this.field,
+      name: name ?? this.name,
       type: type ?? this.type,
       collation: collation ?? this.collation,
       columnNull: columnNull ?? this.columnNull,
@@ -191,7 +191,7 @@ class Columns extends Equatable {
 
   @override
   List<Object?> get props => [
-    field,
+    name,
     type,
     collation,
     columnNull,
