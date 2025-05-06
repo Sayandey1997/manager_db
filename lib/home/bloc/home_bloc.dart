@@ -55,6 +55,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<ColumnsListEvent>(_onColumnsListEvent);
     on<BrowseDataEvent>(_onBrowseDataEvent);
     on<ShortByBrowserKeyListEvent>(_onShortByBrowserKeyListEvent);
+    on<NewDashboardInsertListEvent>(_onNewDashboardInsertListEvent);
 
     on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
@@ -535,5 +536,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = false;
       emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
     }
+  }
+
+  Future<void> _onNewDashboardInsertListEvent(NewDashboardInsertListEvent event, Emitter<HomeState> emit) async {
+    await Future.delayed(Duration(milliseconds: 100));
+    final newList = [event.params];
+    emit(state.copyWith(newDashboardInsertModelList: newList));
   }
 }

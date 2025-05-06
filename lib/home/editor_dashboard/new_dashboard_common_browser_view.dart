@@ -20,6 +20,7 @@ import 'package:quick_diagram/home/model/browse_data_model.dart';
 import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
@@ -798,6 +799,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             isUncheckedRow.value = anyUnchecked;
                                                           },
                                                         );
+
+
                                                         final columnNames = filteredBrowseData.first.toJson().keys;
                                                         columns =[
                                                           GridColumn(

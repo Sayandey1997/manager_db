@@ -350,11 +350,14 @@ class _NewDashboardState extends State<NewDashboard>
     if(tabController!.index==2 && activeIndex.value.label=="Edit"){
       activeIndex.value = TabIndexData(2, "Edit");
     }
+    if(tabController.index==0 && activeIndex.value.label=="sql"){
+      activeIndex.value = TabIndexData(0, "sql");
+    }
     else{
       activeIndex.value = TabIndexData(tabController.index,"");
     }
     editQueryStatus.value=false;
-    if(tabController.index==0){
+    if(tabController.index==0 && activeIndex.value.label==""){
       homeBloc.add(
         BrowseDataEvent(params: {
           "inputData": {
@@ -717,7 +720,32 @@ class _NewDashboardState extends State<NewDashboard>
         NewDashboardStructureView(),  // index 2 without condition
         NewdashboardCommonQuerySection(
           onGoTap:(index){
-            activeIndex.value  = TabIndexData(index,"");
+            homeBloc.add(
+              BrowseDataEvent(params: {
+                "inputData": {
+                  "db_name": dbName,
+                  "table_name": tableName,
+                  "table_id": tableId,
+                  "limit": "25",
+                  "page": "1",
+                  "custom_query": QueryConstants.queryController.text,
+                }
+              }),
+            );
+            homeBloc.add(
+              ShortByBrowserKeyListEvent(params: {
+                "inputData": {
+                  "db_name": dbName,
+                  "db_id": dbId,
+                  "table_name": tableName,
+                  "table_id": tableId,
+                  "limit": "25",
+                  "page": "1",
+                  "custom_query": QueryConstants.queryController.text,
+                }
+              }),
+            );
+            activeIndex.value  = TabIndexData(index,"sql");
             tabController!.animateTo(activeIndex.value.index);
           },
         ),  // index 3

@@ -17,6 +17,7 @@ import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_tabl
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
@@ -47,9 +48,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
     "1","2"
   ];
   late HomeBloc homeBloc;
-  List<Columns> data=[];
-  late DynamicStructureDataSource dataSource;
-  List<GridColumn> columns = [];
+
 
   @override
   void initState() {
@@ -95,18 +94,30 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           return NewDashboardStructureViewShimmer();
                         }
                         else if (state.columnListMap!=null && state.columnListMap.isNotEmpty && state.columnListMap[tableId]!=null) {
+                          List<Columns> data=[];
+                          late DynamicStructureDataSource dataSource;
+                          List<GridColumn> columns = [];
                           data = state.columnListMap[tableId]??[];
-                          dataSource = DynamicStructureDataSource(data,context);
 
-
-                          final columnNames = data.isNotEmpty
-                              ? data.first.toJson().keys.where((key) => key != 'id' && key != 'privileges')
-                              : <String>[];
-
-                          //final columnNames = state.columnListMap[tableId]!.first.toJson().keys;
-                          print("columnNames::${columnNames}");
+                          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+                          for(int i=0; i<data.length; i++){
+                            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+                            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:"");
+                            newDashboardInsertList.add(newDashboardInsertDataModel);
+                          }
+                          BlocProvider.of<HomeBloc>(context)
+                              .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
 
                           if (data.isNotEmpty) {
+                            dataSource = DynamicStructureDataSource(data,context);
+
+
+                            final columnNames = data.isNotEmpty
+                                ? data.first.toJson().keys.where((key) => key != 'id' && key != 'privileges')
+                                : <String>[];
+
+                            //final columnNames = state.columnListMap[tableId]!.first.toJson().keys;
+                            print("columnNames::${columnNames}");
                             columns =[
                               GridColumn(
                                 columnWidthMode: ColumnWidthMode.fitByColumnName,

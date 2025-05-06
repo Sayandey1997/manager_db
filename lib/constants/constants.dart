@@ -67,6 +67,7 @@ class Constants {
 
 
   static ValueNotifier<double> querySectionHeight = ValueNotifier<double>(200);
+  static ValueNotifier<double> insertValueHeight = ValueNotifier<double>(35);
   static bool enableQuickLoad = false;
 
   static bool isInMobileResponsive = false;

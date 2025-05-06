@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
@@ -309,6 +310,13 @@ class BottomPanelHeight extends HomeEvent {
 class ShortByBrowserKeyListEvent extends HomeEvent{
   final Map<String, dynamic> params;
   ShortByBrowserKeyListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class NewDashboardInsertListEvent extends HomeEvent{
+  final List<NewDashboardInsertDataModel> params;
+  NewDashboardInsertListEvent({required this.params});
   @override
   List<Object?> get props => [params];
 }

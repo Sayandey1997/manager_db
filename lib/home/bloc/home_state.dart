@@ -4,6 +4,7 @@ import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
@@ -50,7 +51,8 @@ class HomeState extends Equatable {
     this.browseDataMap= const {},
     this.bottomPanelHeight= 200.0,
     this.shortByBrowserKeyListMap= const {},
-    this.isShortByBrowserKeyLoadingMap= const {}
+    this.isShortByBrowserKeyLoadingMap= const {},
+    this.newDashboardInsertModelList= const [],
 
   });
 
@@ -97,7 +99,7 @@ class HomeState extends Equatable {
   final Map<String, bool> isShortByBrowserKeyLoadingMap;
   // for structure list loading
   final Map<String, bool> isStructureLoadingMap;
-
+  final List<List<NewDashboardInsertDataModel>> newDashboardInsertModelList;
 
   final double bottomPanelHeight;
 
@@ -140,6 +142,7 @@ class HomeState extends Equatable {
           double? bottomPanelHeight,
           Map<String, List<SortKey>>? shortByBrowserKeyListMap,
           Map<String, bool>? isShortByBrowserKeyLoadingMap,
+          List<List<NewDashboardInsertDataModel>>? newDashboardInsertModelList
           }
       ) =>
       HomeState(
@@ -184,7 +187,8 @@ class HomeState extends Equatable {
           browseDataMap: browseDataMap?? this.browseDataMap,
           bottomPanelHeight: bottomPanelHeight?? this.bottomPanelHeight,
           shortByBrowserKeyListMap: shortByBrowserKeyListMap?? this.shortByBrowserKeyListMap,
-          isShortByBrowserKeyLoadingMap: isShortByBrowserKeyLoadingMap?? this.isShortByBrowserKeyLoadingMap
+          isShortByBrowserKeyLoadingMap: isShortByBrowserKeyLoadingMap?? this.isShortByBrowserKeyLoadingMap,
+          newDashboardInsertModelList: newDashboardInsertModelList?? this.newDashboardInsertModelList
 
       );
 
@@ -196,6 +200,6 @@ class HomeState extends Equatable {
         tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
         isTableLoadingMap, columnListMap,indexesListMap,isColumnLoadingMap, databaseExpandedNodes, selectedTable,
         isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight, shortByBrowserKeyListMap,
-        isShortByBrowserKeyLoadingMap
+        isShortByBrowserKeyLoadingMap, newDashboardInsertModelList
   ];
 }
