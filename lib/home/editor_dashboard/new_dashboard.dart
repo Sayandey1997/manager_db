@@ -15,6 +15,7 @@ import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/create_table_common_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_bottombar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_view.dart';
@@ -26,6 +27,7 @@ import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_search_
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_table.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_structure_view.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/tab_index_data.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
@@ -346,18 +348,30 @@ class _NewDashboardState extends State<NewDashboard>
   }
 
   void _handleTabSelection(TabController? tabController) {
-    print("activeIndex.value.label::${activeIndex.value.label}");
+    print("activeIndex.value.label::${activeIndex.value.label}${tabController!.index}");
     if(tabController!.index==2 && activeIndex.value.label=="Edit"){
       activeIndex.value = TabIndexData(2, "Edit");
     }
-    if(tabController.index==0 && activeIndex.value.label=="sql"){
+    else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
+    }
+    else if(tabController.index==5 && activeIndex.value.label=="edit"){
+      activeIndex.value = TabIndexData(5, "edit");
+    }
+    else if(tabController.index==5 && activeIndex.value.label=="copy"){
+      activeIndex.value = TabIndexData(5, "copy");
+    }
+    else if(tabController.index==5){
+      browserEdit=false;
+      browserCopy=false;
+      activeIndex.value = TabIndexData(tabController.index,"");
     }
     else{
       activeIndex.value = TabIndexData(tabController.index,"");
     }
     editQueryStatus.value=false;
     if(tabController.index==0 && activeIndex.value.label==""){
+      print("activeIndex.value.label>>::${activeIndex.value.label}");
       homeBloc.add(
         BrowseDataEvent(params: {
           "inputData": {
@@ -394,6 +408,13 @@ class _NewDashboardState extends State<NewDashboard>
           }
         }),
       );
+    }
+    else if(tabController.index==5 && activeIndex.value.label==""){
+      var homeState = homeBloc.state;
+      final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(homeState.newDashboardInsertModelList ?? []);
+      BlocProvider.of<HomeBloc>(context)
+          .add(NewDashboardInsertListUpdateEvent(params: newDashboardInsertModelLists));
+
     }
   }
 
@@ -714,7 +735,16 @@ class _NewDashboardState extends State<NewDashboard>
     return IndexedStack(
       index: tabIndex.index,
       children: [
-        NewDashboardCommonBrowse(),  // index 0
+        NewDashboardCommonBrowse(
+          onEditTap: (value) {
+            activeIndex.value  = TabIndexData(5,"edit");
+            tabController!.animateTo(activeIndex.value.index);
+          },
+          onCopyTap: (value) {
+            activeIndex.value  = TabIndexData(5,"copy");
+            tabController!.animateTo(activeIndex.value.index);
+          },
+        ),  // index 0
         CreateTableCommonView(),  // index 1
         if (tabIndex.label == "Edit") NewDashboardCommonTableView(),  // index 2 with condition
         NewDashboardStructureView(),  // index 2 without condition
@@ -750,7 +780,12 @@ class _NewDashboardState extends State<NewDashboard>
           },
         ),  // index 3
         NewDashboardCommonSearchView(),
-        NewDashboardInsertView(),
+        NewDashboardInsertView(
+            onGoTap:(value){
+              activeIndex.value  = TabIndexData(0,"");
+              tabController!.animateTo(activeIndex.value.index);
+            }
+        ),
         NewDashboardCommonExportView(),
         NewDashboardCommonImportView()
 

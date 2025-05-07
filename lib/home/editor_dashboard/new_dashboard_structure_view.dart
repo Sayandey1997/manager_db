@@ -94,19 +94,23 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           return NewDashboardStructureViewShimmer();
                         }
                         else if (state.columnListMap!=null && state.columnListMap.isNotEmpty && state.columnListMap[tableId]!=null) {
+                          print("newDashboardInsertList");
                           List<Columns> data=[];
                           late DynamicStructureDataSource dataSource;
                           List<GridColumn> columns = [];
                           data = state.columnListMap[tableId]??[];
-
-                          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
-                          for(int i=0; i<data.length; i++){
-                            NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:"");
-                            newDashboardInsertList.add(newDashboardInsertDataModel);
+                          if(browserEdit==false && browserCopy==false){
+                            browserOperationType="insert";
+                            List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+                            for(int i=0; i<data.length; i++){
+                              NewDashboardInsertDataModel  newDashboardInsertDataModel=
+                              NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:"");
+                              newDashboardInsertList.add(newDashboardInsertDataModel);
+                            }
+                            BlocProvider.of<HomeBloc>(context)
+                                .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
                           }
-                          BlocProvider.of<HomeBloc>(context)
-                              .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+
 
                           if (data.isNotEmpty) {
                             dataSource = DynamicStructureDataSource(data,context);
@@ -278,23 +282,25 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
                                                           Expanded( // <--- Here is the new Expanded widget
-                                                            child: Container(
-                                                              width: MediaQuery.sizeOf(context).width,
-                                                              decoration: BoxDecoration(
-                                                                color: Theme.of(context).scaffoldBackgroundColor,
-                                                              ),
-                                                              child: Padding(
-                                                                padding: const EdgeInsets.only(right:6.0),
-                                                                child: SfDataGrid(
-                                                                  showVerticalScrollbar: true,
-                                                                  showHorizontalScrollbar: true,
-                                                                  source: dataSource,
-                                                                  columns: columns,
-                                                                  columnWidthMode: ColumnWidthMode.auto,
-                                                                  gridLinesVisibility: GridLinesVisibility.none,
-                                                                  headerGridLinesVisibility: GridLinesVisibility.none,
-                                                                  rowHeight: 35,
-                                                                  headerRowHeight: 35,
+                                                            child: RepaintBoundary(
+                                                              child: Container(
+                                                                width: MediaQuery.sizeOf(context).width,
+                                                                decoration: BoxDecoration(
+                                                                  color: Theme.of(context).scaffoldBackgroundColor,
+                                                                ),
+                                                                child: Padding(
+                                                                  padding: const EdgeInsets.only(right:6.0),
+                                                                  child: SfDataGrid(
+                                                                    showVerticalScrollbar: true,
+                                                                    showHorizontalScrollbar: true,
+                                                                    source: dataSource,
+                                                                    columns: columns,
+                                                                    columnWidthMode: ColumnWidthMode.auto,
+                                                                    gridLinesVisibility: GridLinesVisibility.none,
+                                                                    headerGridLinesVisibility: GridLinesVisibility.none,
+                                                                    rowHeight: 35,
+                                                                    headerRowHeight: 35,
+                                                                  ),
                                                                 ),
                                                               ),
                                                             ),

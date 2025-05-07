@@ -4,6 +4,7 @@ import 'package:http/http.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/home/api_constants.dart';
 import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/model/browse_data_update_model.dart';
 import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
@@ -86,6 +87,27 @@ class HomeRepo {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowseDataModel.fromJson({});
+    }
+  }
+  Future<BrowserDataUpdateModel> getBrowseDataUpdate(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.editBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
+      print("object==>>> ${jsonDecode(response.body)}");
+      BrowserDataUpdateModel dataModel = BrowserDataUpdateModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return BrowserDataUpdateModel.fromJson({});
     }
   }
   Future<BrowserSortKeyList> getBrowserKeyData(Map<String, dynamic> params) async {

@@ -1,17 +1,26 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/bloc/home_bloc.dart';
+import 'package:quick_diagram/home/bloc/home_event.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 
-
-
+var browserCopy=false;
+var browserEdit=false;
+var browserOperationType="";
 class DynamicDataSource extends DataGridSource {
   final BuildContext _context;
+  final Function(String)? onEditTap;
+  final Function(String)? onCopyTap;
   final void Function(bool)? unCheckedRow;
   List<DataGridRow> _rows = [];
   Map<DataGridRow, bool> _rowChecked = {};
@@ -19,7 +28,7 @@ class DynamicDataSource extends DataGridSource {
   //final bool checkAlls;
   final ValueNotifier<bool> checkAll;
 
-  DynamicDataSource( List<BrowseData> data, BuildContext context, this.checkAll, {this.unCheckedRow,})
+  DynamicDataSource( List<BrowseData> data, BuildContext context, this.checkAll, {this.unCheckedRow,this.onEditTap,this.onCopyTap})
       : _context = context {
     _rows = data.map((map) {
       final cells = [
@@ -103,7 +112,25 @@ class DynamicDataSource extends DataGridSource {
                 ),
                 SizedBox(width: 14),
                 InkWell(
-                  onTap: (){},
+                  onTap: (){
+                    browserOperationType="edit";
+                    browserEdit=true;
+                    onCopyTap!("edit");
+                    print("Ontap::${row.getCells().first.value}");
+                    final browseData = row.getCells().first.value as BrowseData;
+                    HomeBloc homeBloc= BlocProvider.of<HomeBloc>(_context,listen: false);
+                    var homeState = homeBloc.state;
+                    List<Columns> data=[];
+                    data = List<Columns>.from(homeState.columnListMap[tableId]??[]);
+                    List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+                    for(int i=0; i<data.length; i++){
+                      NewDashboardInsertDataModel  newDashboardInsertDataModel=
+                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:browseData.toJson()[data[i].name]?.toString() ?? "");
+                      newDashboardInsertList.add(newDashboardInsertDataModel);
+                    }
+                    BlocProvider.of<HomeBloc>(_context)
+                        .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+                    },
                   child: RSVGIcon(
                     imageName: "edit_icon",
                     imagePath: "svg",
@@ -114,7 +141,25 @@ class DynamicDataSource extends DataGridSource {
                 ),
                 SizedBox(width: 14),
                 InkWell(
-                  onTap: (){},
+                  onTap: (){
+                    browserCopy=true;
+                    browserOperationType="copy";
+                    onEditTap!("copy");
+                    print("Ontap::${row.getCells().first.value}");
+                    final browseData = row.getCells().first.value as BrowseData;
+                    HomeBloc homeBloc= BlocProvider.of<HomeBloc>(_context,listen: false);
+                    var homeState = homeBloc.state;
+                    List<Columns> data=[];
+                    data = List<Columns>.from(homeState.columnListMap[tableId]??[]);
+                    List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+                    for(int i=0; i<data.length; i++){
+                      NewDashboardInsertDataModel  newDashboardInsertDataModel=
+                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:browseData.toJson()[data[i].name]?.toString() ?? "");
+                      newDashboardInsertList.add(newDashboardInsertDataModel);
+                    }
+                    BlocProvider.of<HomeBloc>(_context)
+                        .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+                  },
                   child: RSVGIcon(
                     imageName: "copy",
                     imagePath: "svg",

@@ -36,8 +36,9 @@ import 'package:sqlparser/sqlparser.dart' as sql;
 ValueNotifier<bool> editQueryStatus = ValueNotifier<bool>(false);
 class NewDashboardCommonBrowse extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
-
-  const NewDashboardCommonBrowse({super.key, this.onGoTap});
+  final void Function(String)? onEditTap;
+  final void Function(String)? onCopyTap;
+  const NewDashboardCommonBrowse({super.key, this.onGoTap, this.onEditTap, this.onCopyTap});
 
   @override
   State<NewDashboardCommonBrowse> createState() => _NewDashboardCommonBrowseState();
@@ -798,6 +799,12 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           print("anyUnchecked::$anyUnchecked");
                                                             isUncheckedRow.value = anyUnchecked;
                                                           },
+                                                          onEditTap:(value){
+                                                            widget.onEditTap!(value);
+                                                          },
+                                                          onCopyTap:(value){
+                                                            widget.onCopyTap!(value);
+                                                          }
                                                         );
 
 
@@ -858,27 +865,29 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         mainAxisAlignment: MainAxisAlignment.start,
                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                         children: [
-                                                          Container(
-                                                              height: MediaQuery.of(context).size.height*0.5,
-                                                              width: MediaQuery.of(context).size.width,
-                                                              decoration: BoxDecoration(
-                                                                color: Theme.of(context).scaffoldBackgroundColor,
-                                                              ),
-                                                              child:Padding(
-                                                                padding: const EdgeInsets.only(right:6.0),
-                                                                child: SfDataGrid(
-                                                                  showVerticalScrollbar: true,
-                                                                  showHorizontalScrollbar: true,
-                                                                  source: dataSource,
-                                                                  columns: columns,
-                                                                  columnWidthMode: ColumnWidthMode.auto,
-                                                                  gridLinesVisibility: GridLinesVisibility.none,
-                                                                  headerGridLinesVisibility: GridLinesVisibility.none,
-                                                                  rowHeight: 35,
-                                                                  headerRowHeight: 35,
+                                                          RepaintBoundary(
+                                                            child: Container(
+                                                                height: MediaQuery.of(context).size.height*0.5,
+                                                                width: MediaQuery.of(context).size.width,
+                                                                decoration: BoxDecoration(
+                                                                  color: Theme.of(context).scaffoldBackgroundColor,
                                                                 ),
-                                                              )
+                                                                child:Padding(
+                                                                  padding: const EdgeInsets.only(right:6.0),
+                                                                  child: SfDataGrid(
+                                                                    showVerticalScrollbar: true,
+                                                                    showHorizontalScrollbar: true,
+                                                                    source: dataSource,
+                                                                    columns: columns,
+                                                                    columnWidthMode: ColumnWidthMode.auto,
+                                                                    gridLinesVisibility: GridLinesVisibility.none,
+                                                                    headerGridLinesVisibility: GridLinesVisibility.none,
+                                                                    rowHeight: 35,
+                                                                    headerRowHeight: 35,
+                                                                  ),
+                                                                )
 
+                                                            ),
                                                           ),
                                                           ScrollConfiguration(
                                                             behavior: MyCustomScrollBehavior(),
@@ -922,43 +931,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                         color: Theme.of(context).colorScheme.onPrimary,
                                                                       ),
                                                                     ),
-                                                                    /*InkWell(
-                                                                      onTap: () {
-                                                                        checkAll.value = !checkAll.value;
-                                                                      },
-                                                                      child: Row(
-                                                                        mainAxisAlignment: MainAxisAlignment.start,
-                                                                        crossAxisAlignment: CrossAxisAlignment.center,
-                                                                        children: [
-                                                                          ValueListenableBuilder<bool>(
-                                                                            valueListenable: checkAll,
-                                                                            builder: (context, isChecked, _) {
-                                                                              return RCheckBox(
-                                                                                value: isChecked,
-                                                                                onChanged: (value) {
-                                                                                  checkAll.value = value ?? false;
-                                                                                },
-                                                                                width: 14,
-                                                                                height: 14,
-                                                                                border: true,
-                                                                                selectionColor: Theme.of(context).secondaryHeaderColor,
-                                                                                unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                                                                                selectionTickColor: Theme.of(context).colorScheme.onPrimary,
-                                                                              );
-                                                                            },
-                                                                          ),
-                                                                          const SizedBox(width: 10),
-                                                                          RText(
-                                                                            text: "Check all",
-                                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                              fontWeight: FontWeight.w500,
-                                                                              fontSize: 13,
-                                                                              color: Theme.of(context).colorScheme.onPrimary,
-                                                                            ),
-                                                                          ),
-                                                                        ],
-                                                                      ),
-                                                                    ),*/
 
                                                                     SizedBox(width:28),
                                                                     RText(
@@ -971,7 +943,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     Padding(
                                                                       padding: const EdgeInsets.only(top:3.0),
                                                                       child: InkWell(
-                                                                        onTap: (){},
+                                                                        onTap: (){
+
+                                                                        },
                                                                         child: RSVGIcon(
                                                                             imageName: "edit_icon",
                                                                             imagePath: "svg",

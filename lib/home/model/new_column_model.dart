@@ -52,6 +52,7 @@ class NewColumnModel extends Equatable {
 class Data extends Equatable {
   final List<Columns>? columns;
   final List<Index>? indexes;
+  final List<PrimaryKeys>? primaryKeys;
   final List<dynamic>? foreignKeys;
   final List<dynamic>? triggers;
   final List<Constraint>? constraints;
@@ -59,6 +60,7 @@ class Data extends Equatable {
   const Data({
     this.columns,
     this.indexes,
+    this.primaryKeys,
     this.foreignKeys,
     this.triggers,
     this.constraints,
@@ -71,6 +73,9 @@ class Data extends Equatable {
     indexes: json["indexes"] == null
         ? []
         : List<Index>.from(json["indexes"].map((x) => Index.fromJson(x))),
+    primaryKeys: json["primaryKeys"] == null
+        ? []
+        : List<PrimaryKeys>.from(json["primaryKeys"].map((x) => PrimaryKeys.fromJson(x))),
     foreignKeys: json["foreignKeys"] == null
         ? []
         : List<dynamic>.from(json["foreignKeys"]),
@@ -85,6 +90,7 @@ class Data extends Equatable {
   Map<String, dynamic> toJson() => {
     "columns": columns?.map((x) => x.toJson()).toList(),
     "indexes": indexes?.map((x) => x.toJson()).toList(),
+    "primaryKeys": primaryKeys?.map((x) => x.toJson()).toList(),
     "foreignKeys": foreignKeys,
     "triggers": triggers,
     "constraints": constraints?.map((x) => x.toJson()).toList(),
@@ -93,6 +99,7 @@ class Data extends Equatable {
   Data copyWith({
     List<Columns>? columns,
     List<Index>? indexes,
+    List<PrimaryKeys>? primaryKeys,
     List<dynamic>? foreignKeys,
     List<dynamic>? triggers,
     List<Constraint>? constraints,
@@ -100,6 +107,7 @@ class Data extends Equatable {
     return Data(
       columns: columns ?? this.columns,
       indexes: indexes ?? this.indexes,
+      primaryKeys: primaryKeys ?? this.primaryKeys,
       foreignKeys: foreignKeys ?? this.foreignKeys,
       triggers: triggers ?? this.triggers,
       constraints: constraints ?? this.constraints,
@@ -107,7 +115,7 @@ class Data extends Equatable {
   }
 
   @override
-  List<Object?> get props => [columns, indexes, foreignKeys, triggers, constraints];
+  List<Object?> get props => [columns, indexes,primaryKeys, foreignKeys, triggers, constraints];
 }
 
 // Columns Class
@@ -339,6 +347,38 @@ class Index extends Equatable {
   ];
 }
 
+class PrimaryKeys extends Equatable {
+  final String? columnName;
+  final String? id;
+
+  const PrimaryKeys({
+    this.columnName,
+    this.id,
+  });
+
+  factory PrimaryKeys.fromJson(Map<String, dynamic> json) => PrimaryKeys(
+    columnName: json['column_name'],
+    id: json['id'],
+  );
+
+  Map<String, dynamic> toJson() => {
+    'column_name': columnName,
+    'id': id,
+  };
+
+  PrimaryKeys copyWith({
+    String? columnName,
+    String? id,
+  }) {
+    return PrimaryKeys(
+      columnName: columnName ?? this.columnName,
+      id: id ?? this.id,
+    );
+  }
+
+  @override
+  List<Object?> get props => [columnName, id];
+}
 // Constraint Class
 class Constraint extends Equatable {
   final String? constraintName;

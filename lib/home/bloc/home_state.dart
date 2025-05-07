@@ -53,6 +53,8 @@ class HomeState extends Equatable {
     this.shortByBrowserKeyListMap= const {},
     this.isShortByBrowserKeyLoadingMap= const {},
     this.newDashboardInsertModelList= const [],
+    this.isInsertDataLoading=false,
+    this.primaryKeyListMap= const {},
 
   });
 
@@ -84,6 +86,7 @@ class HomeState extends Equatable {
   //for column list
   final Map<String,List<Columns>> columnListMap;
   final Map<String,List<Index>> indexesListMap;
+  final Map<String,List<PrimaryKeys>> primaryKeyListMap;
   final Map<String, bool> isColumnLoadingMap;
   // for table selection
   final Tables? selectedTable;
@@ -99,7 +102,9 @@ class HomeState extends Equatable {
   final Map<String, bool> isShortByBrowserKeyLoadingMap;
   // for structure list loading
   final Map<String, bool> isStructureLoadingMap;
+  // for insert view
   final List<List<NewDashboardInsertDataModel>> newDashboardInsertModelList;
+  final bool isInsertDataLoading;
 
   final double bottomPanelHeight;
 
@@ -132,6 +137,7 @@ class HomeState extends Equatable {
           Map<String, bool>? isTableLoadingMap,
           Map<String, List<Columns>>? columnListMap,
           Map<String,List<Index>>? indexesListMap,
+          Map<String,List<PrimaryKeys>>? primaryKeyListMap,
           Map<String, bool>? isColumnLoadingMap,
           Map<String, bool>? databaseExpandedNodes,
           Tables? selectedTable,
@@ -142,7 +148,8 @@ class HomeState extends Equatable {
           double? bottomPanelHeight,
           Map<String, List<SortKey>>? shortByBrowserKeyListMap,
           Map<String, bool>? isShortByBrowserKeyLoadingMap,
-          List<List<NewDashboardInsertDataModel>>? newDashboardInsertModelList
+          List<List<NewDashboardInsertDataModel>>? newDashboardInsertModelList,
+          bool? isInsertDataLoading,
           }
       ) =>
       HomeState(
@@ -179,6 +186,7 @@ class HomeState extends Equatable {
           isTableLoadingMap: isTableLoadingMap?? this.isTableLoadingMap,
           columnListMap: columnListMap?? this.columnListMap,
           indexesListMap: indexesListMap?? this.indexesListMap,
+          primaryKeyListMap: primaryKeyListMap?? this.primaryKeyListMap,
           isColumnLoadingMap: isColumnLoadingMap?? this.isColumnLoadingMap,
           databaseExpandedNodes: databaseExpandedNodes?? this.databaseExpandedNodes,
           selectedTable: selectedTable?? this.selectedTable,
@@ -188,8 +196,8 @@ class HomeState extends Equatable {
           bottomPanelHeight: bottomPanelHeight?? this.bottomPanelHeight,
           shortByBrowserKeyListMap: shortByBrowserKeyListMap?? this.shortByBrowserKeyListMap,
           isShortByBrowserKeyLoadingMap: isShortByBrowserKeyLoadingMap?? this.isShortByBrowserKeyLoadingMap,
-          newDashboardInsertModelList: newDashboardInsertModelList?? this.newDashboardInsertModelList
-
+          newDashboardInsertModelList: newDashboardInsertModelList?? this.newDashboardInsertModelList,
+          isInsertDataLoading: isInsertDataLoading?? this.isInsertDataLoading
       );
 
   @override
@@ -198,8 +206,8 @@ class HomeState extends Equatable {
         pathRelationShipModel, nodeTapModelWithRelationPath, dotPanStartNotifierState, dotPanEndNotifierState,
         dotPositionsNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable, tableModelClassList,
         tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
-        isTableLoadingMap, columnListMap,indexesListMap,isColumnLoadingMap, databaseExpandedNodes, selectedTable,
+        isTableLoadingMap, columnListMap,indexesListMap,primaryKeyListMap,isColumnLoadingMap, databaseExpandedNodes, selectedTable,
         isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight, shortByBrowserKeyListMap,
-        isShortByBrowserKeyLoadingMap, newDashboardInsertModelList
+        isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading
   ];
 }
