@@ -90,21 +90,21 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           previous.isStructureLoadingMap != current.isStructureLoadingMap ||
                           previous.expandedNodes != current.expandedNodes,
                       builder: (context, state) {
-                        if (state.isStructureLoadingMap[tableId] == true || state.isColumnLoadingMap[tableId] == true) {
+                        if (state.isStructureLoadingMap[Constants.tableId] == true || state.isColumnLoadingMap[Constants.tableId] == true) {
                           return NewDashboardStructureViewShimmer();
                         }
-                        else if (state.columnListMap!=null && state.columnListMap.isNotEmpty && state.columnListMap[tableId]!=null) {
+                        else if (state.columnListMap!=null && state.columnListMap.isNotEmpty && state.columnListMap[Constants.tableId]!=null) {
                           print("newDashboardInsertList");
                           List<Columns> data=[];
                           late DynamicStructureDataSource dataSource;
                           List<GridColumn> columns = [];
-                          data = state.columnListMap[tableId]??[];
+                          data = state.columnListMap[Constants.tableId]??[];
                           if(browserEdit==false && browserCopy==false){
                             browserOperationType="insert";
                             List<NewDashboardInsertDataModel> newDashboardInsertList=[];
                             for(int i=0; i<data.length; i++){
                               NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                              NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:"");
+                              NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No" ,value:"");
                               newDashboardInsertList.add(newDashboardInsertDataModel);
                             }
                             BlocProvider.of<HomeBloc>(context)
@@ -272,7 +272,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                               padding: const EdgeInsets.only(bottom: 50.0),
                                               child: SingleChildScrollView(
                                                 scrollDirection: Axis.vertical,
-                                                child: state.columnListMap[tableId] != null && state.columnListMap[tableId]!.isNotEmpty
+                                                child: state.columnListMap[Constants.tableId] != null && state.columnListMap[Constants.tableId]!.isNotEmpty
                                                     ? ConstrainedBox(
                                                         constraints: BoxConstraints(
                                                           maxHeight: MediaQuery.of(context).size.height*0.62,
@@ -835,7 +835,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         ),
                       ),
                     ),
-                    ...state.columnListMap[tableId]!.first.toJson().entries
+                    ...state.columnListMap[Constants.tableId]!.first.toJson().entries
                         .where((entry) => entry.key != 'id') // 👈 exclude "id" from columns
                         .map((entry) =>
                         DataColumn(
@@ -860,7 +860,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                       ),
                     ),
                   ],
-                  rows: state.columnListMap[tableId]!.asMap().entries.map((entry) {
+                  rows: state.columnListMap[Constants.tableId]!.asMap().entries.map((entry) {
                     final rowIndex = entry.key;
                     final rowMap = entry.value.toJson()
                       ..remove('id'); // 👈 exclude "id" from row values

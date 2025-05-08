@@ -368,9 +368,9 @@ class _NewDashboardState extends State<NewDashboard>
       homeBloc.add(
         StructureListEvent(params: {
           "inputData": {
-            "db_name": dbName,
-            "table_name": tableName,
-            "table_id": tableId,
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
           }
         }),
       );
@@ -387,9 +387,9 @@ class _NewDashboardState extends State<NewDashboard>
       homeBloc.add(
         BrowseDataEvent(params: {
           "inputData": {
-            "db_name": dbName,
-            "table_name": tableName,
-            "table_id": tableId,
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
             "limit": "25",
             "page": "1",
             "custom_query": QueryConstants.queryController.text,
@@ -399,10 +399,10 @@ class _NewDashboardState extends State<NewDashboard>
       homeBloc.add(
         ShortByBrowserKeyListEvent(params: {
           "inputData": {
-            "db_name": dbName,
-            "db_id": dbId,
-            "table_name": tableName,
-            "table_id": tableId,
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
             "limit": "25",
             "page": "1",
             "custom_query": QueryConstants.queryController.text,
@@ -414,9 +414,9 @@ class _NewDashboardState extends State<NewDashboard>
       homeBloc.add(
         StructureListEvent(params: {
           "inputData": {
-            "db_name": dbName,
-            "table_name": tableName,
-            "table_id": tableId,
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
           }
         }),
       );
@@ -426,21 +426,21 @@ class _NewDashboardState extends State<NewDashboard>
       homeBloc.add(
         StructureListEvent(params: {
           "inputData": {
-            "db_name": dbName,
-            "table_name": tableName,
-            "table_id": tableId,
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
           }
         }),
       );
       var homeState = homeBloc.state;
       List<Columns> data=[];
-      data = List<Columns>.from(homeState.columnListMap[tableId]??[]);
+      data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
       if(browserEdit==false && browserCopy==false){
         browserOperationType="insert";
         List<NewDashboardInsertDataModel> newDashboardInsertList=[];
         for(int i=0; i<data.length; i++){
           NewDashboardInsertDataModel  newDashboardInsertDataModel=
-          NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:"");
+          NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
           newDashboardInsertList.add(newDashboardInsertDataModel);
         }
         BlocProvider.of<HomeBloc>(context)
@@ -855,9 +855,9 @@ class _NewDashboardState extends State<NewDashboard>
                   homeBloc.add(
                     BrowseDataEvent(params: {
                       "inputData": {
-                        "db_name": dbName,
-                        "table_name": tableName,
-                        "table_id": tableId,
+                        "db_name": Constants.dbName,
+                        "table_name": Constants.tableName,
+                        "table_id": Constants.tableId,
                         "limit": "25",
                         "page": "1",
                         "custom_query": QueryConstants.queryController.text,
@@ -867,10 +867,10 @@ class _NewDashboardState extends State<NewDashboard>
                   homeBloc.add(
                     ShortByBrowserKeyListEvent(params: {
                       "inputData": {
-                        "db_name": dbName,
-                        "db_id": dbId,
-                        "table_name": tableName,
-                        "table_id": tableId,
+                        "db_name": Constants.dbName,
+                        "db_id": Constants.dbId,
+                        "table_name": Constants.tableName,
+                        "table_id": Constants.tableId,
                         "limit": "25",
                         "page": "1",
                         "custom_query": QueryConstants.queryController.text,

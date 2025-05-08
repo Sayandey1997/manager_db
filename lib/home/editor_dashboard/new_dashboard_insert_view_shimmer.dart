@@ -210,7 +210,6 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
                                 Expanded(
                                   child: Container(
                                     width: MediaQuery.sizeOf(context).width,
-                                    padding: const EdgeInsets.only(bottom: 50.0),
                                     child: SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: SingleChildScrollView(

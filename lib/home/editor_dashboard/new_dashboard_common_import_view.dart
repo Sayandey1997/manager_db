@@ -353,7 +353,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                                 color: Theme.of(context).colorScheme.onPrimary,
                                               ),
                                               onPressed: () {
-                                                _insertText("$tableName");
+                                                _insertText("${Constants.tableName}");
                                               },
                                             ),
                                             SizedBox(width: 5,),
@@ -481,7 +481,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                               previous.columnListMap != current.columnListMap || previous.sqlColumnSelectionNode != current.sqlColumnSelectionNode
                                                   || previous.isColumnLoadingMap!=current.isColumnLoadingMap || previous.isStructureLoadingMap!= current.isStructureLoadingMap,
                                               builder: (context, sqlColumnSelectionState) {
-                                                if (sqlColumnSelectionState.isColumnLoadingMap[tableId] == true || sqlColumnSelectionState.isStructureLoadingMap[tableId] == true ) {
+                                                if (sqlColumnSelectionState.isColumnLoadingMap[Constants.tableId] == true || sqlColumnSelectionState.isStructureLoadingMap[Constants.tableId] == true ) {
                                                   return Container(
                                                     width: MediaQuery.sizeOf(context).width/8,
                                                     child: Align(
@@ -503,12 +503,12 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                                     ),
                                                   );
                                                 }
-                                                else if(sqlColumnSelectionState.columnListMap!=null && sqlColumnSelectionState.columnListMap.isNotEmpty && sqlColumnSelectionState.columnListMap[tableId]!=null){
+                                                else if(sqlColumnSelectionState.columnListMap!=null && sqlColumnSelectionState.columnListMap.isNotEmpty && sqlColumnSelectionState.columnListMap[Constants.tableId]!=null){
                                                   return  Column(
                                                     mainAxisAlignment: MainAxisAlignment.start,
                                                     crossAxisAlignment: CrossAxisAlignment.start,
                                                     children: [
-                                                      for (int i = 0; i < sqlColumnSelectionState.columnListMap[tableId]!.length; i++) ...[
+                                                      for (int i = 0; i < sqlColumnSelectionState.columnListMap[Constants.tableId]!.length; i++) ...[
                                                         buildTableColumns(i,sqlColumnSelectionState)
                                                       ],
                                                     ],
@@ -540,19 +540,19 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
   }
 
   Widget buildTableColumns(int i, HomeState state) {
-    bool isSqlColumnSelection = state.sqlColumnSelectionNode[state.columnListMap[tableId]![i].id] ?? false;
+    bool isSqlColumnSelection = state.sqlColumnSelectionNode[state.columnListMap[Constants.tableId]![i].id] ?? false;
 
 
 
     return Padding(
-      padding: EdgeInsets.only(left:3.0, right:3.0,top: 1.0, bottom: i ==state.columnListMap[tableId]!.length-1? 0.0 : 1.0),
+      padding: EdgeInsets.only(left:3.0, right:3.0,top: 1.0, bottom: i ==state.columnListMap[Constants.tableId]!.length-1? 0.0 : 1.0),
       child: GestureDetector(
         onTap: (){
-          _insertText("${state.columnListMap[tableId]![i].name}");
-          for(int i=0; i<state.columnListMap[tableId]!.length; i++){
-            context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[tableId]![i].id!, false));
+          _insertText("${state.columnListMap[Constants.tableId]![i].name}");
+          for(int i=0; i<state.columnListMap[Constants.tableId]!.length; i++){
+            context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[Constants.tableId]![i].id!, false));
           }
-          context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[tableId]![i].id!, true));
+          context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[Constants.tableId]![i].id!, true));
 
         },
         child: Container(
@@ -568,7 +568,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: RText(
-                  text: state.columnListMap[tableId]![i].name!,
+                  text: state.columnListMap[Constants.tableId]![i].name!,
                   style: TextStyleTypography.typoNormalStyle12.copyWith(
                       fontWeight: FontWeight.w400,
                       color: Theme.of(context).colorScheme.onPrimary

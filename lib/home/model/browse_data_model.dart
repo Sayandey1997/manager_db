@@ -17,6 +17,7 @@ class BrowseDataModel extends Equatable {
   final String? query;
   final String? db;
   final String? table;
+  final String? table_id;
   final String? totalRows;
   final String? page;
 
@@ -31,6 +32,7 @@ class BrowseDataModel extends Equatable {
     this.query,
     this.db,
     this.table,
+    this.table_id,
     this.totalRows,
     this.page,
     this.data,
@@ -45,6 +47,7 @@ class BrowseDataModel extends Equatable {
     query: json["query"],
     db: json["db"],
     table: json["table"],
+    table_id: json["table_id"],
     totalRows: json["total_rows"],
     page: json["page"],
     data: json["data"] == null
@@ -61,6 +64,7 @@ class BrowseDataModel extends Equatable {
     "query": query,
     "db": db,
     "table": table,
+    "table_id": table_id,
     "total_rows": totalRows,
     "page": page,
     "data": data == null
@@ -77,6 +81,7 @@ class BrowseDataModel extends Equatable {
     String? query,
     String? db,
     String? table,
+    String? table_id,
     String? totalRows,
     String? page,
     List<BrowseData>? data,
@@ -90,6 +95,7 @@ class BrowseDataModel extends Equatable {
       query: query ?? this.query,
       db: db ?? this.db,
       table: table ?? this.table,
+      table_id: table_id ?? this.table_id,
       totalRows: totalRows ?? this.totalRows,
       page: page ?? this.page,
       data: data ?? this.data,
@@ -97,7 +103,7 @@ class BrowseDataModel extends Equatable {
   }
 
   @override
-  List<Object?> get props => [status, msg, limit, offset, pagination, query, db, table, totalRows, page, data];
+  List<Object?> get props => [status, msg, limit, offset, pagination, query, db, table,table_id, totalRows, page, data];
 }
 
 /*class BrowseData extends Equatable {

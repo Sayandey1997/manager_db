@@ -121,11 +121,11 @@ class DynamicDataSource extends DataGridSource {
                     HomeBloc homeBloc= BlocProvider.of<HomeBloc>(_context,listen: false);
                     var homeState = homeBloc.state;
                     List<Columns> data=[];
-                    data = List<Columns>.from(homeState.columnListMap[tableId]??[]);
+                    data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
                     List<NewDashboardInsertDataModel> newDashboardInsertList=[];
                     for(int i=0; i<data.length; i++){
                       NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:browseData.toJson()[data[i].name]?.toString() ?? "");
+                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:browseData.toJson()[data[i].name]?.toString() ?? "");
                       newDashboardInsertList.add(newDashboardInsertDataModel);
                     }
                     BlocProvider.of<HomeBloc>(_context)
@@ -150,11 +150,11 @@ class DynamicDataSource extends DataGridSource {
                     HomeBloc homeBloc= BlocProvider.of<HomeBloc>(_context,listen: false);
                     var homeState = homeBloc.state;
                     List<Columns> data=[];
-                    data = List<Columns>.from(homeState.columnListMap[tableId]??[]);
+                    data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
                     List<NewDashboardInsertDataModel> newDashboardInsertList=[];
                     for(int i=0; i<data.length; i++){
                       NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:browseData.toJson()[data[i].name]?.toString() ?? "");
+                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:browseData.toJson()[data[i].name]?.toString() ?? "");
                       newDashboardInsertList.add(newDashboardInsertDataModel);
                     }
                     BlocProvider.of<HomeBloc>(_context)

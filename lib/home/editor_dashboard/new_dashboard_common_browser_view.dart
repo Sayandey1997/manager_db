@@ -9,7 +9,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.dart' show DynamicDataSource;
+import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit;
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
@@ -164,22 +164,22 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                         previous.isBrowseLoadingMap != current.isBrowseLoadingMap ||
                         previous.browseDataMap != current.browseDataMap,
                     builder: (context, state) {
-                      if (state.isBrowseLoadingMap[tableId] == true) {
+                      if (state.isBrowseLoadingMap[Constants.tableId] == true) {
                         return NewDashboardCommonBrowseShimmer();
                       }
-                      else if (state.browseDataMap!=null && state.browseDataMap.isNotEmpty && state.browseDataMap[tableId]!=null) {
+                      else if (state.browseDataMap!=null && state.browseDataMap.isNotEmpty && state.browseDataMap[Constants.tableId]!=null) {
                         // Set pagination values
-                        int totalRows = int.parse(state.browseDataMap[tableId]!.totalRows ?? "0");
-                        int selectedLimit = int.parse(state.browseDataMap[tableId]!.limit ?? "25");
+                        int totalRows = int.parse(state.browseDataMap[Constants.tableId]!.totalRows ?? "0");
+                        int selectedLimit = int.parse(state.browseDataMap[Constants.tableId]!.limit ?? "25");
 
                         int totalPages = (totalRows / selectedLimit).ceil();
                         pageMenuArray.value = List.generate(totalPages, (index) => index + 1);
 
-                        _pageController.text = state.browseDataMap[tableId]!.page ?? "1";
-                        _limitController.text = state.browseDataMap[tableId]!.limit ?? "25";
+                        _pageController.text = state.browseDataMap[Constants.tableId]!.page ?? "1";
+                        _limitController.text = state.browseDataMap[Constants.tableId]!.limit ?? "25";
 
                         // Assign new data
-                        var newData = state.browseDataMap[tableId]?.data ?? [];
+                        var newData = state.browseDataMap[Constants.tableId]?.data ?? [];
 
                         // Check if new data is different before resetting (optional optimization)
                         if (lastBrowserSearchData != newData) {
@@ -194,7 +194,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                           searchController.addListener(_filterSearchResults);
                           _searchListenerAttached = true;
                         }
-
                         return Stack(
                           children: [
                             ScrollConfiguration(
@@ -235,7 +234,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         ),
                                                         SizedBox(width:5.0),
                                                         RText(
-                                                          text: "${state.browseDataMap[tableId]!.msg}",
+                                                          text: "${state.browseDataMap[Constants.tableId]!.msg}",
                                                           style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                               fontWeight: FontWeight.w500,
                                                               fontSize: 13,
@@ -553,7 +552,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                           color: Theme.of(context).colorScheme.onPrimary,
                                                                                         ),
                                                                                         onPressed: () {
-                                                                                          _insertText("$tableName");
+                                                                                          _insertText("${Constants.tableName}");
                                                                                         },
                                                                                       ),
                                                                                       SizedBox(width: 5,),
@@ -637,16 +636,28 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                             color: ColorConstants.white
                                                                                         ),
                                                                                         onPressed: () {
+                                                                                          Constants.tableName=state.browseDataMap[Constants.tableId]!.table??"";
+                                                                                          Constants.tableId=state.browseDataMap[Constants.tableId]!.table_id??"";
+                                                                                          print("table_id::${Constants.tableId}");
                                                                                           //_validateQuery(QueryConstants.queryController.text);
                                                                                           homeBloc.add(
                                                                                             BrowseDataEvent(params: {
                                                                                               "inputData": {
-                                                                                                "db_name": dbName,
-                                                                                                "table_name": tableName,
-                                                                                                "table_id": tableId,
+                                                                                                "db_name": Constants.dbName,
+                                                                                                "table_name": Constants.tableName,
+                                                                                                "table_id": Constants.tableId,
                                                                                                 "limit": _limitController.text,
                                                                                                 "page": _pageController.text,
                                                                                                 "custom_query": QueryConstants.queryController.text,
+                                                                                              }
+                                                                                            }),
+                                                                                          );
+                                                                                          homeBloc.add(
+                                                                                            ColumnsListEvent(params: {
+                                                                                              "inputData": {
+                                                                                                "db_name": Constants.dbName,
+                                                                                                "table_name": Constants.tableName,
+                                                                                                "table_id": Constants.tableId,
                                                                                               }
                                                                                             }),
                                                                                           );
@@ -692,13 +703,13 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                         buildWhen: (previous, current) =>
                                                                                         previous.columnListMap != current.columnListMap || previous.sqlColumnSelectionNode != current.sqlColumnSelectionNode,
                                                                                         builder: (context, sqlColumnSelectionState) {
-                                                                                          return sqlColumnSelectionState.columnListMap[tableId]==null?
+                                                                                          return sqlColumnSelectionState.columnListMap[Constants.tableId]==null?
                                                                                           Container():
                                                                                           Column(
                                                                                             mainAxisAlignment: MainAxisAlignment.start,
                                                                                             crossAxisAlignment: CrossAxisAlignment.start,
                                                                                             children: [
-                                                                                              for (int i = 0; i < sqlColumnSelectionState.columnListMap[tableId]!.length; i++) ...[
+                                                                                              for (int i = 0; i < sqlColumnSelectionState.columnListMap[Constants.tableId]!.length; i++) ...[
                                                                                                 buildTableColumns(i,sqlColumnSelectionState)
                                                                                               ],
                                                                                             ],
@@ -1130,9 +1141,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
-                                                                "db_name": dbName,
-                                                                "table_name": tableName,
-                                                                "table_id": tableId,
+                                                                "db_name": Constants.dbName,
+                                                                "table_name": Constants.tableName,
+                                                                "table_id": Constants.tableId,
                                                                 "limit": _limitController.text,
                                                                 "page": _pageController.text,
                                                                 "custom_query": QueryConstants.queryController.text,
@@ -1161,9 +1172,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
-                                                                "db_name": dbName,
-                                                                "table_name": tableName,
-                                                                "table_id": tableId,
+                                                                "db_name": Constants.dbName,
+                                                                "table_name": Constants.tableName,
+                                                                "table_id": Constants.tableId,
                                                                 "limit": _limitController.text,
                                                                 "page": _pageController.text,
                                                                 "custom_query": QueryConstants.queryController.text,
@@ -1197,9 +1208,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             homeBloc.add(
                                                               BrowseDataEvent(params: {
                                                                 "inputData": {
-                                                                  "db_name": dbName,
-                                                                  "table_name": tableName,
-                                                                  "table_id": tableId,
+                                                                  "db_name": Constants.dbName,
+                                                                  "table_name": Constants.tableName,
+                                                                  "table_id": Constants.tableId,
                                                                   "limit": _limitController.text,
                                                                   "page": _pageController.text,
                                                                   "custom_query": QueryConstants.queryController.text,
@@ -1303,9 +1314,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
-                                                                "db_name": dbName,
-                                                                "table_name": tableName,
-                                                                "table_id": tableId,
+                                                                "db_name": Constants.dbName,
+                                                                "table_name": Constants.tableName,
+                                                                "table_id": Constants.tableId,
                                                                 "limit": _limitController.text,
                                                                 "page": _pageController.text,
                                                                 "custom_query": QueryConstants.queryController.text,
@@ -1334,9 +1345,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
-                                                                "db_name": dbName,
-                                                                "table_name": tableName,
-                                                                "table_id": tableId,
+                                                                "db_name": Constants.dbName,
+                                                                "table_name": Constants.tableName,
+                                                                "table_id": Constants.tableId,
                                                                 "limit": _limitController.text,
                                                                 "page": _pageController.text,
                                                                 "custom_query": QueryConstants.queryController.text,
@@ -1390,9 +1401,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                     homeBloc.add(
                                                       BrowseDataEvent(params: {
                                                         "inputData": {
-                                                          "db_name": dbName,
-                                                          "table_name": tableName,
-                                                          "table_id": tableId,
+                                                          "db_name": Constants.dbName,
+                                                          "table_name": Constants.tableName,
+                                                          "table_id": Constants.tableId,
                                                           "limit": _limitController.text,
                                                           "page": _pageController.text,
                                                           "custom_query": QueryConstants.queryController.text,
@@ -1546,7 +1557,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                             SizedBox(width:10),
                                             BlocBuilder<HomeBloc, HomeState>(
                                                 builder: (context, state) {
-                                                if (state.isStructureLoadingMap[tableId] == true || state.isColumnLoadingMap[tableId] == true) {
+                                                if (state.isStructureLoadingMap[Constants.tableId] == true || state.isColumnLoadingMap[Constants.tableId] == true) {
                                                   return RPopupMenuButton(
                                                     tooltip: "",
                                                     constraints: BoxConstraints.tightFor(width: 134),
@@ -1632,9 +1643,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                   );
                                                 }
                                                 else if (state.indexesListMap!=null && state.indexesListMap.isNotEmpty
-                                                  && state.indexesListMap[tableId]!=null ) {
+                                                  && state.indexesListMap[Constants.tableId]!=null ) {
 
-                                                  var newIndexListMap = state.indexesListMap[tableId] ?? [];
+                                                  var newIndexListMap = state.indexesListMap[Constants.tableId] ?? [];
                                                   List<SortKey> shortIndexLists = <SortKey>[];
                                                   if (lastIndexListMap != newIndexListMap) {
                                                     lastIndexListMap = newIndexListMap;
@@ -1657,7 +1668,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
 
 
-                                                  return state.indexesListMap[tableId]!=null && state.indexesListMap[tableId]!.isNotEmpty?
+                                                  return state.indexesListMap[Constants.tableId]!=null && state.indexesListMap[Constants.tableId]!.isNotEmpty?
                                                     RPopupMenuButton(
                                                     tooltip: "",
                                                     constraints: BoxConstraints.tightFor(width: 134),
@@ -1675,9 +1686,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
-                                                                "db_name": dbName,
-                                                                "table_name": tableName,
-                                                                "table_id": tableId,
+                                                                "db_name": Constants.dbName,
+                                                                "table_name": Constants.tableName,
+                                                                "table_id": Constants.tableId,
                                                                 "limit": _limitController.text,
                                                                 "page": _pageController.text,
                                                                 "custom_query": QueryConstants.queryController.text,
@@ -1689,9 +1700,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           homeBloc.add(
                                                             BrowseDataEvent(params: {
                                                               "inputData": {
-                                                                "db_name": dbName,
-                                                                "table_name": tableName,
-                                                                "table_id": tableId,
+                                                                "db_name": Constants.dbName,
+                                                                "table_name": Constants.tableName,
+                                                                "table_id": Constants.tableId,
                                                                 "limit": _limitController.text,
                                                                 "page": _pageController.text,
                                                                 "custom_query": shortIndexLists[selectedIndex].query,
@@ -2007,16 +2018,16 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   }
 
   Widget buildTableColumns(int i, HomeState state) {
-    bool isSqlColumnSelection = state.sqlColumnSelectionNode[state.columnListMap[tableId]![i].id] ?? false;
+    bool isSqlColumnSelection = state.sqlColumnSelectionNode[state.columnListMap[Constants.tableId]![i].id] ?? false;
     return Padding(
-      padding: EdgeInsets.only(left:3.0, right:3.0,top: 1.0, bottom: i ==state.columnListMap[tableId]!.length-1? 0.0 : 1.0),
+      padding: EdgeInsets.only(left:3.0, right:3.0,top: 1.0, bottom: i ==state.columnListMap[Constants.tableId]!.length-1? 0.0 : 1.0),
       child: GestureDetector(
         onTap: (){
-          _insertText("${state.columnListMap[tableId]![i].name}");
-          for(int i=0; i<state.columnListMap[tableId]!.length; i++){
-            context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[tableId]![i].id!, false));
+          _insertText("${state.columnListMap[Constants.tableId]![i].name}");
+          for(int i=0; i<state.columnListMap[Constants.tableId]!.length; i++){
+            context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[Constants.tableId]![i].id!, false));
           }
-          context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[tableId]![i].id!, true));
+          context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[Constants.tableId]![i].id!, true));
 
         },
         child: Container(
@@ -2032,7 +2043,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
               child: SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: RText(
-                  text: state.columnListMap[tableId]![i].name!,
+                  text: state.columnListMap[Constants.tableId]![i].name!,
                   style: TextStyleTypography.typoNormalStyle12.copyWith(
                       fontWeight: FontWeight.w400,
                       color: Theme.of(context).colorScheme.onPrimary
