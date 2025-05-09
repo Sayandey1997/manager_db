@@ -135,7 +135,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                             cursorColor: Theme.of(context).colorScheme.onPrimary,
                             bgColor: ColorConstants.transparent,
                             textFieldDecorationFilled:true,
-                            fillColor: Theme.of(context).backgroundColor,
+                            fillColor: Theme.of(context).scaffoldBackgroundColor,
                             hintTextColor: Theme.of(context).hintColor,
                             borderColor: Theme.of(context).dividerColor,
                             focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -163,7 +163,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                 const SizedBox(
                   height: 30,
                 ),
-                GestureDetector(
+                InkWell(
                   onTap: () {
                     if (_formCreateDatabasePopupKey.currentState!.validate()) {
                       isErrorShow.value = false;

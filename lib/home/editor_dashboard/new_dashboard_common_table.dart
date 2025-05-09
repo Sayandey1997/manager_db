@@ -159,7 +159,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).backgroundColor,
+          color: Theme.of(context).scaffoldBackgroundColor,
         ),
         height: double.infinity,
         width: double.infinity,

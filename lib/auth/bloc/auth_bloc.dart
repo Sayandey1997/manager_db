@@ -194,7 +194,7 @@ class OnBoardingBloc extends Bloc<OnboardingEvent, OnBoardingState> {
             case 2:
               CustomNavigationHelper.router.go(CustomNavigationHelper.changePasswordPath,extra: true);
               break;
-            case 6||8:
+            case 3||5||6||8:
               await HiveDBService().hiveSetString("isLogin","true");
               CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
               break;

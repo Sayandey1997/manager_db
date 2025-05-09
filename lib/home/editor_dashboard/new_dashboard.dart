@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -8,18 +10,25 @@ import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
+import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/create_table_common_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_bottombar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_data_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_export_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_import_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_insert_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_query_section.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_search_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_table.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_structure_view.dart';
+import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/tab_index_data.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
@@ -28,6 +37,8 @@ import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_tabbar.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
+
+import 'syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 
 class NewDashboard extends StatefulWidget {
@@ -44,7 +55,6 @@ class _NewDashboardState extends State<NewDashboard>
   final GlobalKey leftPanelRowsKey = GlobalKey();
   ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
   ValueNotifier<bool> _isBottomPanel = ValueNotifier<bool>(false);
-  ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(300);
   double rightPanelWidth = 300;
   double appbarSize = 74;
   ValueNotifier<String> selectionLeftTileType = ValueNotifier<String>("");
@@ -56,7 +66,7 @@ class _NewDashboardState extends State<NewDashboard>
   late HomeBloc homeBloc;
   ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
   final TextEditingController _searchController = TextEditingController();
-
+  Timer? _debounceTimer;
 
 
   @override
@@ -66,6 +76,24 @@ class _NewDashboardState extends State<NewDashboard>
     homeBloc.add(DatabaseListEvent(params: const {}));
     tabController =
         TabController(vsync: this, length: getTemplateTabsTitle().length);
+    tabController?.addListener(
+          () {
+        if (tabController!.indexIsChanging) return;
+        _handleTabSelection(tabController);
+      },
+    );
+    /*WidgetsBinding.instance.addPostFrameCallback((_) {
+      final screenHeight = MediaQuery.of(context).size.height;
+      bottomPanelHeight.value = screenHeight - 200;
+    });*/
+
+  }
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final size = MediaQuery.of(context).size;
+    bottomPanelHeight.value = size.height - 200;
+
   }
 
   List<Tab> getTemplateTabsTitle() {
@@ -323,24 +351,107 @@ class _NewDashboardState extends State<NewDashboard>
   }
 
   void _handleTabSelection(TabController? tabController) {
-    print("activeIndex.value.label::${activeIndex.value.label}");
+    print("activeIndex.value.label::${activeIndex.value.label}${tabController!.index}");
     if(tabController!.index==2 && activeIndex.value.label=="Edit"){
       activeIndex.value = TabIndexData(2, "Edit");
+    }
+    else if(tabController.index==0 && activeIndex.value.label=="sql"){
+      activeIndex.value = TabIndexData(0, "sql");
+    }
+    else if(tabController.index==5 && activeIndex.value.label=="edit"){
+      activeIndex.value = TabIndexData(5, "edit");
+    }
+    else if(tabController.index==5 && activeIndex.value.label=="copy"){
+      activeIndex.value = TabIndexData(5, "copy");
+    }
+    else if(tabController.index==5){
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+      browserEdit=false;
+      browserCopy=false;
+      activeIndex.value = TabIndexData(tabController.index,"");
     }
     else{
       activeIndex.value = TabIndexData(tabController.index,"");
     }
-
+    editQueryStatus.value=false;
+    if(tabController.index==0 && activeIndex.value.label==""){
+      print("activeIndex.value.label>>::${activeIndex.value.label}");
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        }),
+      );
+      homeBloc.add(
+        ShortByBrowserKeyListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        }),
+      );
+    }
+    else if(tabController.index==2){
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+    }
+    else if(tabController.index==5 && activeIndex.value.label==""){
+      print(">>>>>>>>>");
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+      var homeState = homeBloc.state;
+      List<Columns> data=[];
+      data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+      if(browserEdit==false && browserCopy==false){
+        browserOperationType="insert";
+        List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+        for(int i=0; i<data.length; i++){
+          NewDashboardInsertDataModel  newDashboardInsertDataModel=
+          NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+          newDashboardInsertList.add(newDashboardInsertDataModel);
+        }
+        BlocProvider.of<HomeBloc>(context)
+            .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+      }
+    }
   }
 
 
   @override
   Widget build(BuildContext context) {
-    tabController?.addListener(
-          () {
-        _handleTabSelection(tabController);
-      },
-    );
     return WillPopScope(
       onWillPop: () async => false,
       child: Scaffold(
@@ -365,96 +476,110 @@ class _NewDashboardState extends State<NewDashboard>
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          ValueListenableBuilder<double>(
-                            valueListenable: leftPanelWidth,
-                            builder: (context,leftPanelWidths,child) {
-                              return ValueListenableBuilder<bool>(
-                                valueListenable: _selectionMax,
-                                builder: (context, selectionMax, child) {
-                                  return Row(
-                                    key: leftPanelRowsKey,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Container(
-                                        color: Theme.of(context).colorScheme.background,
-                                        width: selectionMax ? 0 : leftPanelWidths,
-                                        child: NewDashboardLeftPanel(
-                                          onLeftPanelWidthChanged:(changesWidth){
-                                            leftPanelWidth.value = changesWidth;
-                                          },
-                                          onCreateDatabase: (isCreatedDatabase,databaseType) {
-                                            showDialog(
-                                              barrierDismissible: false,
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return CreateDatabasePopup(
-                                                  databaseType: databaseType,
-                                                  onTap: (value) {
-                                                    if(value=="created"){
-                                                      activeIndex.value = TabIndexData(0,"");
-                                                      tabController!.animateTo(activeIndex.value.index);
-                                                    }
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          },
-                                          onCreateTable: (isCreatedTable,node,tableType) {
-                                            showDialog(
-                                              barrierDismissible: false,
-                                              context: context,
-                                              builder: (BuildContext context) {
-                                                return CreateTablePopup(
-                                                  node: node,
-                                                  tableType: tableType,
-                                                  onTap: (value) {
-                                                    if(value=="created"){
-                                                      activeIndex.value = TabIndexData(0,"");
-                                                      tabController!.animateTo(activeIndex.value.index);
-                                                    }
-                                                  },
-                                                );
-                                              },
-                                            );
-                                          },
-                                          onTableMenuItemTapped: (value) {
-                                            if(value!=null && value.isNotEmpty && value=="Edit"){
-                                              activeIndex.value = TabIndexData(2,"Edit");
-                                              tabController!.animateTo(2);
-                                            }
-                                          },
-                                          onTableColumnMenuItemTapped:(value){
-                                            if(value!=null && value.isNotEmpty && value=="Edit"){
-                                              activeIndex.value = TabIndexData(2,"Edit");
-                                              tabController!.animateTo(2);
-                                            }
-                                          },
-                                          onTileTapped: (isBottomPanel) {
-                                            _isBottomPanel.value = isBottomPanel;
-                                          },
-                                          searchController: _searchController,
-                
+                          ValueListenableBuilder<bool>(
+                            valueListenable: _selectionMax,
+                            builder: (context, selectionMax, child) {
+                              return Row(
+                                key: leftPanelRowsKey,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  ValueListenableBuilder<double>(
+                                    valueListenable: leftPanelWidth,
+                                    builder: (context,leftPanelWidthValue,child) {
+                                      return RepaintBoundary(
+                                        child: Container(
+                                          color: Theme.of(context).colorScheme.background,
+                                          width: selectionMax ? 0 : leftPanelWidthValue,
+                                          child: child, // Notice: Use the 'child' here
                                         ),
-                                      ),
-                                      SizedBox(
-                                        // Use SizedBox instead of Expanded
-                                          width: selectionMax
-                                              ? MediaQuery.sizeOf(context).width
-                                              : (MediaQuery.sizeOf(context).width -
-                                              leftPanelWidths)
-                                              .clamp(0, double.infinity),
-                                          child: ValueListenableBuilder<String>(
-                                            valueListenable: selectionLeftTileName,
-                                            builder: (context, _selectionLeftTileName, child) {
-                                              return _bodyWidget(selectionMax,leftPanelWidths);
-                                            },
-                                          )),
-                                    ],
-                                  );
-                                },
+                                      );
+                                    },
+                                    child: NewDashboardLeftPanel(
+                                      onLeftPanelWidthChanged:(changesWidth){
+                                        leftPanelWidth.value = changesWidth;
+                                      },
+                                      onCreateDatabase: (isCreatedDatabase,databaseType) {
+                                        showDialog(
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return CreateDatabasePopup(
+                                              databaseType: databaseType,
+                                              onTap: (value) {
+                                                if(value=="created"){
+                                                  activeIndex.value = TabIndexData(0,"");
+                                                  tabController!.animateTo(activeIndex.value.index);
+                                                }
+                                              },
+                                            );
+                                          },
+                                        );
+                                      },
+                                      onCreateTable: (isCreatedTable,node,tableType) {
+                                        showDialog(
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return CreateTablePopup(
+                                              node: node,
+                                              tableType: tableType,
+                                              onTap: (value) {
+                                                if(value=="created"){
+                                                  activeIndex.value = TabIndexData(0,"");
+                                                  tabController!.animateTo(activeIndex.value.index);
+                                                }
+                                              },
+                                            );
+                                          },
+                                        );
+                                      },
+                                      onTableMenuItemTapped: (value) {
+                                        if(value!=null && value.isNotEmpty && value=="Edit"){
+                                          activeIndex.value = TabIndexData(2,"Edit");
+                                          tabController!.animateTo(2);
+                                        }
+                                      },
+                                      onTableColumnMenuItemTapped:(value){
+                                        if(value!=null && value.isNotEmpty && value=="Edit"){
+                                          activeIndex.value = TabIndexData(2,"Edit");
+                                          tabController!.animateTo(2);
+                                        }
+                                      },
+                                      onTileTapped: (isBottomPanel) {
+                                        _isBottomPanel.value = isBottomPanel;
+                                        activeIndex.value = TabIndexData(0,"");
+                                        tabController!.animateTo(activeIndex.value.index);
+                                      },
+                                      searchController: _searchController,
+
+                                    )
+                                  ),
+                                  ValueListenableBuilder<double>(
+                                      valueListenable: leftPanelWidth,
+                                      builder: (context,leftPanelWidthValue,child) {
+                                      return RepaintBoundary(
+                                        child: SizedBox(
+                                          // Use SizedBox instead of Expanded
+                                            width: selectionMax
+                                                ? MediaQuery.sizeOf(context).width
+                                                : (MediaQuery.sizeOf(context).width -
+                                                leftPanelWidthValue)
+                                                .clamp(0, double.infinity),
+                                            child: child
+                                        ),
+                                      );
+                                    },
+                                    child: ValueListenableBuilder<String>(
+                                      valueListenable: selectionLeftTileName,
+                                      builder: (context, _selectionLeftTileName, child) {
+                                        return _bodyWidget(selectionMax);
+                                      },
+                                    ),
+                                  ),
+                                ],
                               );
-                            }
+                            },
                           )
                         ],
                       ),
@@ -468,40 +593,45 @@ class _NewDashboardState extends State<NewDashboard>
     );
   }
 
-  Widget _bodyWidget(bool selectionMax, double leftPanelWidths) {
+  Widget _bodyWidget(bool selectionMax) {
     return Stack(
       children: [
         Column(
           children: [
             Expanded(
-              child: Container(
-                width: double.infinity,
-                height: double.infinity,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
-                        fit: BoxFit.cover),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 500),
-                      switchInCurve: Curves.easeInOut,
-                      switchOutCurve: Curves.easeInOut,
-                      child: Builder(
-                        builder: (context) {
-                          return SchemaScreen(
-                            onCreateTable: (isCreatedTable) {
-                              //isCreateTable.value = isCreatedTable;
+              child:  ValueListenableBuilder<double>(
+                  valueListenable: leftPanelWidth,
+                  builder: (context,leftPanelWidthValue,child) {
+                  return Container(
+                    width: double.infinity,
+                    height: double.infinity,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
+                            fit: BoxFit.cover),
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 10),
+                          switchInCurve: Curves.easeInOut,
+                          switchOutCurve: Curves.easeInOut,
+                          child: Builder(
+                            builder: (context) {
+                              return SchemaScreen(
+                                onCreateTable: (isCreatedTable) {
+                                  //isCreateTable.value = isCreatedTable;
+                                },
+                                onMaxTapped: (onMax) {
+                                  _selectionMax.value = onMax!;
+                                },
+                                leftPanelWidth: leftPanelWidthValue
+                              );
                             },
-                            onMaxTapped: (onMax) {
-                              _selectionMax.value = onMax!;
-                            },
-                            leftPanelWidth: leftPanelWidths
-                          );
-                        },
-                      ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ],
-                ),
+                  );
+                }
               ),
             ),
           ],
@@ -513,109 +643,92 @@ class _NewDashboardState extends State<NewDashboard>
               builder: (context, bottomPanelVisible, child) {
               return Visibility(
                 visible: bottomPanelVisible,
-                child: ValueListenableBuilder<double>(
-                  valueListenable: bottomPanelHeight,
-                  builder: (context, height, child) {
-                    WidgetsBinding.instance
-                        .addPostFrameCallback((_) => updatePanelHeight());
-                    return Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: Column(
+                child: Positioned(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: Column(
+                    children: [
+                      Stack(
                         children: [
-                          Stack(
-                            children: [
-                              Stack(
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 3.0),
-                                    child: Container(
-                                      width: double.infinity,
-                                      height: height,
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context).dividerColor,
-                                      ),
-                                      child: SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(left:0.0, right:15.0),
-                                              child: _customTabView(context),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 35.0),
-                                    child: Container(
-                                        width: double.infinity,
-                                        height: height,
-                                        decoration: BoxDecoration(
-                                          color: Theme.of(context).backgroundColor,
-                                        ),
-                                        child: Column(
-                                          key: columnKey,
-                                          children: [
-                                            ValueListenableBuilder<TabIndexData>(
-                                              valueListenable: activeIndex,
-                                              builder: (context, activeIndex, child) {
-                                                return activeIndex.index == 0?Expanded(child: NewDashboardCommonBrowse()):
-                                                  activeIndex.index == 1?Expanded(child: CreateTableCommonView()):
-                                                  activeIndex.index == 2 && activeIndex.label=="Edit"?Expanded(child: NewDashboardCommonTableView()):
-                                                  activeIndex.index == 2?Expanded(child: NewDashboardStructureView()):
-                                                  activeIndex.index == 3?Expanded(child: NewdashboardCommonQuerySection()):
-                                                  RContainer(
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).backgroundColor,
-                                                    ),
-                                                  );
-
-                                              },
-                                            ),
-                                          ],
-                                        )),
-                                  ),
-                                  GestureDetector(
-                                    onVerticalDragUpdate: (details) {
-                                      // Update height while dragging
-                                      double newHeight = bottomPanelHeight.value -
-                                          details.primaryDelta!;
-                                      newHeight = newHeight.clamp(
-                                          200,
-                                          MediaQuery.sizeOf(context).height -
-                                              200); // Min 100px, Max 500px
-                                      bottomPanelHeight.value = newHeight;
-                                    },
-                                    child: Align(
-                                      alignment: Alignment.topRight,
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(right: 35.0),
-                                        child: Container(
-                                          width: 44,
-                                          height: 6,
-                                          decoration: BoxDecoration(
-                                            color: Theme.of(context).indicatorColor,
-                                            borderRadius: BorderRadius.circular(3),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-
-                                ],
+                          Padding(
+                            padding: const EdgeInsets.only(top: 3.0),
+                            child: Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).dividerColor,
                               ),
-                            ],
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.start,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: const EdgeInsets.only(left:0.0, right:15.0),
+                                      child: _customTabView(context),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 35.0),
+                            child: SizedBox(
+                              width: double.infinity,
+                              child: ValueListenableBuilder<double>(
+                                valueListenable: bottomPanelHeight,
+                                builder: (context, height, child) {
+                                  if(height<0){
+                                    height=0;
+                                  }
+                                  return RepaintBoundary(
+                                    child: Container(
+                                      height: height,
+                                      child: child, // Notice: Use the 'child' here
+                                    ),
+                                  );
+                                },
+                                child: ValueListenableBuilder<TabIndexData>(
+                                  valueListenable: activeIndex,
+                                  builder: (context, activeIndex, _) {
+                                    return _buildBottomContent(activeIndex);
+                                  },
+                                ),
+                              ),
+                            ),
+                          ),
+                          GestureDetector(
+                            behavior: HitTestBehavior.translucent,
+                            onVerticalDragUpdate: (details) {
+                              // Update height while dragging
+                              double newHeight = bottomPanelHeight.value - details.primaryDelta!;
+                              newHeight = newHeight.clamp(200, MediaQuery.sizeOf(context).height - 200); // Min 100px, Max 500px
+                              bottomPanelHeight.value = newHeight;
+                            },
+                            child: Align(
+                              alignment: Alignment.topRight,
+                              child: Padding(
+                                padding: const EdgeInsets.only(right: 35.0),
+                                child: MouseRegion(
+                                  cursor: SystemMouseCursors.resizeRow,
+                                  child: Container(
+                                    width: 44,
+                                    height: 6,
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).indicatorColor,
+                                      borderRadius: BorderRadius.circular(3),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
                           ),
                         ],
                       ),
-                    );
-                  },
+                    ],
+                  ),
                 ),
               );
             }
@@ -625,19 +738,6 @@ class _NewDashboardState extends State<NewDashboard>
     );
   }
 
-  void updatePanelHeight() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final RenderBox? renderBox =
-      columnKey.currentContext?.findRenderObject() as RenderBox?;
-      if (renderBox != null) {
-        double newHeight = renderBox.size.height;
-        if (bottomPanelHeight.value != newHeight) {
-          bottomPanelHeight.value =
-              newHeight.clamp(200, MediaQuery.of(context).size.height - 200);
-        }
-      }
-    });
-  }
 
 
   @override
@@ -661,6 +761,147 @@ class _NewDashboardState extends State<NewDashboard>
           BorderSide(width: 2.0, color: AppThemes.commonTabIndicatorColor,),
         ),
       ),
+    );
+  }
+ /* Widget _buildBottomContent(TabIndexData tabIndex) {
+    // You can cache widgets using IndexedStack and switch views efficiently.
+    return IndexedStack(
+      index: tabIndex.index,
+      children: [
+        NewDashboardCommonBrowse(
+          onEditTap: (value) {
+            activeIndex.value  = TabIndexData(5,"edit");
+            tabController!.animateTo(activeIndex.value.index);
+          },
+          onCopyTap: (value) {
+            activeIndex.value  = TabIndexData(5,"copy");
+            tabController!.animateTo(activeIndex.value.index);
+          },
+        ),  // index 0
+        CreateTableCommonView(),  // index 1
+        if (tabIndex.label == "Edit") NewDashboardCommonTableView(),  // index 2 with condition
+        NewDashboardStructureView(),  // index 2 without condition
+        NewdashboardCommonQuerySection(
+          onGoTap:(index){
+            homeBloc.add(
+              BrowseDataEvent(params: {
+                "inputData": {
+                  "db_name": dbName,
+                  "table_name": tableName,
+                  "table_id": tableId,
+                  "limit": "25",
+                  "page": "1",
+                  "custom_query": QueryConstants.queryController.text,
+                }
+              }),
+            );
+            homeBloc.add(
+              ShortByBrowserKeyListEvent(params: {
+                "inputData": {
+                  "db_name": dbName,
+                  "db_id": dbId,
+                  "table_name": tableName,
+                  "table_id": tableId,
+                  "limit": "25",
+                  "page": "1",
+                  "custom_query": QueryConstants.queryController.text,
+                }
+              }),
+            );
+            activeIndex.value  = TabIndexData(index,"sql");
+            tabController!.animateTo(activeIndex.value.index);
+          },
+        ),  // index 3
+        NewDashboardCommonSearchView(),
+        NewDashboardInsertView(
+            onGoTap:(value){
+              activeIndex.value  = TabIndexData(0,"");
+              tabController!.animateTo(activeIndex.value.index);
+            }
+        ),
+        NewDashboardCommonExportView(),
+        NewDashboardCommonImportView()
+
+      ],
+    );
+  }*/
+
+  Widget _buildBottomContent(TabIndexData tabIndex) {
+    return IndexedStack(
+      index: tabIndex.index,
+      children: List.generate(9, (i) {
+        if (tabIndex.index == i) {
+          switch (i) {
+            case 0:
+              return NewDashboardCommonBrowse(
+                onEditTap: (value) {
+                  activeIndex.value = TabIndexData(5, "edit");
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+                onCopyTap: (value) {
+                  activeIndex.value = TabIndexData(5, "copy");
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              );
+            case 1:
+              return CreateTableCommonView();
+            case 2:
+              return tabIndex.label == "Edit"
+                  ? NewDashboardCommonTableView()
+                  : NewDashboardStructureView();
+            case 3:
+              return NewdashboardCommonQuerySection(
+                onGoTap: (index) {
+                  homeBloc.add(
+                    BrowseDataEvent(params: {
+                      "inputData": {
+                        "db_name": Constants.dbName,
+                        "table_name": Constants.tableName,
+                        "table_id": Constants.tableId,
+                        "limit": "25",
+                        "page": "1",
+                        "custom_query": QueryConstants.queryController.text,
+                      }
+                    }),
+                  );
+                  homeBloc.add(
+                    ShortByBrowserKeyListEvent(params: {
+                      "inputData": {
+                        "db_name": Constants.dbName,
+                        "db_id": Constants.dbId,
+                        "table_name": Constants.tableName,
+                        "table_id": Constants.tableId,
+                        "limit": "25",
+                        "page": "1",
+                        "custom_query": QueryConstants.queryController.text,
+                      }
+                    }),
+                  );
+                  activeIndex.value = TabIndexData(index, "sql");
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              );
+            case 4:
+              return NewDashboardCommonSearchView();
+            case 5:
+              return NewDashboardInsertView(
+                onGoTap: (value) {
+                  activeIndex.value = TabIndexData(0, "");
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              );
+            case 6:
+              return NewDashboardCommonExportView();
+            case 7:
+              return NewDashboardCommonImportView();
+            default:
+              return SizedBox();
+          }
+        } else {
+          // return empty widget for non-active tab
+          return const SizedBox.shrink();
+        }
+      }),
     );
   }
 

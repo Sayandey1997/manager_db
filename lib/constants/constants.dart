@@ -67,6 +67,9 @@ class Constants {
 
 
   static ValueNotifier<double> querySectionHeight = ValueNotifier<double>(200);
+  static ValueNotifier<double> insertValueHeight = ValueNotifier<double>(35);
+
+
   static bool enableQuickLoad = false;
 
   static bool isInMobileResponsive = false;
@@ -82,6 +85,15 @@ class Constants {
     "textarea": "",
   };
 
+
+  static String dbName = 'dbName';
+  static String dbId = 'dbId';
+  static String tableName = 'tableName';
+  static String tableId = 'tableId';
+  static String tableItem = '';
+  static String columnName = 'columnName';
+  static String columnId = 'columnId';
+  static String columnItem = '';
 
 }
 
