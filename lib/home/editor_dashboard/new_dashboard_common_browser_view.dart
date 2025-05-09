@@ -636,9 +636,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                             color: ColorConstants.white
                                                                                         ),
                                                                                         onPressed: () {
-                                                                                          Constants.tableName=state.browseDataMap[Constants.tableId]!.table??"";
-                                                                                          Constants.tableId=state.browseDataMap[Constants.tableId]!.table_id??"";
-                                                                                          print("table_id::${Constants.tableId}");
+
                                                                                           //_validateQuery(QueryConstants.queryController.text);
                                                                                           homeBloc.add(
                                                                                             BrowseDataEvent(params: {

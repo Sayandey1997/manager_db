@@ -12,6 +12,7 @@ import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.
 import 'package:quick_diagram/home/editor_dashboard/dynamic_insert_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_insert_view_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
+import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/callbackargs.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
@@ -25,7 +26,7 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 
 
 import 'syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
-
+RowHeightDetails? rowHeightDetailed;
 class NewDashboardInsertView extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
 
@@ -87,6 +88,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                       itemCount: nonEmptyData.length,
                       padding: const EdgeInsets.only(bottom: 8.0),
                       itemBuilder: (context, index) {
+
                         return _InsertDataGridItem(
                           data: nonEmptyData[index],
                           index: index,
@@ -147,25 +149,39 @@ class _InsertDataGridItem extends StatelessWidget {
     final columnNames = data.first.toJson().keys.toList();
     final dataSource = DynamicInsertDataSource(data, context, index);
     final columns = _buildColumns(columnNames, context);
-
+    print("dataSource.data.length: ${data.length}");
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 12.0),
       child: Column(
         children: [
           RepaintBoundary(
             child: SizedBox(
-              height: 40 + data.length * 49, // consider replacing with Flexible or shrinkWrap
+              height: MediaQuery.sizeOf(context).height-270,
               child: Padding(
                 padding: const EdgeInsets.only(right: 6.0),
-                child: SfDataGrid(
-                  showVerticalScrollbar: true,
-                  showHorizontalScrollbar: true,
-                  source: dataSource,
-                  columns: columns,
-                  gridLinesVisibility: GridLinesVisibility.none,
-                  headerGridLinesVisibility: GridLinesVisibility.none,
-                  columnWidthMode: ColumnWidthMode.fill,
-                  headerRowHeight: 35,
+                child: ValueListenableBuilder<HeightIndexTwoValues>(
+                    valueListenable:  rowHeightNotifier,  // Use the row-specific notifier
+                    builder: (context, querySectionHeight, child) {
+                    return SfDataGrid(
+                      showVerticalScrollbar: true,
+                      showHorizontalScrollbar: true,
+                      source: dataSource,
+                      columns: columns,
+                      gridLinesVisibility: GridLinesVisibility.none,
+                      headerGridLinesVisibility: GridLinesVisibility.none,
+                      columnWidthMode: ColumnWidthMode.fill,
+                      headerRowHeight: 35,
+                      onQueryRowHeight: (RowHeightDetails details) {
+                        print("details.rowIndex: ${details.rowIndex}");
+                        if(details.rowIndex == querySectionHeight.heightIndex+1) {
+                          return querySectionHeight.height+10;
+                        }else{
+                          return details.rowHeight;
+                        }
+
+                      },
+                    );
+                  }
                 ),
               ),
             ),
