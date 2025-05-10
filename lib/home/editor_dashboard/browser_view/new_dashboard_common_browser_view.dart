@@ -911,10 +911,13 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     ValueListenableBuilder<bool>(
                                                                       valueListenable: checkAll,
                                                                       builder: (context, checkAlls, _) {
+                                                                        print('checkAlls: $checkAlls');
                                                                         return ValueListenableBuilder<bool>(
                                                                             valueListenable: isUncheckedRow,
                                                                             builder: (context, isUncheckedRows, _) {
+                                                                              print('isUncheckedRows: $isUncheckedRows checkAlls: $checkAlls');
                                                                               final checkboxValue = checkAlls && !isUncheckedRows;
+                                                                              print("checkboxValue: $checkboxValue");
                                                                               return RCheckBox(
                                                                                 value: checkboxValue,
                                                                                 onChanged: (value) {

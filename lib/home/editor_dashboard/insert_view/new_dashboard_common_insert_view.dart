@@ -214,6 +214,12 @@ class _InsertDataGridItem extends StatelessWidget {
                   color: ColorConstants.white,
                 ),
                 onPressed: () {
+
+                  print("controllers.values: ${controllers.values}");
+                  controllers.forEach((index, controller) {
+                    print('Controller $index value: ${controller.text}');
+                  });
+
                   final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
                   final homeState = homeBloc.state;
                   final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
@@ -231,16 +237,22 @@ class _InsertDataGridItem extends StatelessWidget {
                   Map<String, dynamic> processedTableRecord;
                   if (browserOperationType == "copy" || browserOperationType == "insert") {
                     processedTableRecord = {
-                      for (var col in tableRecords)
-                        col['column']: col['column'] == primaryKeyColumn ? 0 : col['value'],
+                      for (var i = 0; i < tableRecords.length; i++)
+                        tableRecords[i]['column']:
+                        tableRecords[i]['column'] == primaryKeyColumn
+                            ? 0
+                            : controllers[i]?.text ?? '',
                     };
                   } else {
                     processedTableRecord = {
-                      for (var col in tableRecords) col['column']: col['value'],
+                      for (var i = 0; i < tableRecords.length; i++)
+                        tableRecords[i]['column']: controllers[i]?.text ?? '',
                     };
                   }
 
+
                   final processedTableRecords = [processedTableRecord];
+                  print("processedTableRecords: $processedTableRecords");
 
                   homeBloc.add(BrowserEditEvent(params: {
                     "inputData": {

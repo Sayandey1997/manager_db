@@ -22,20 +22,17 @@ class DynamicInsertDataSource extends DataGridSource {
   final Map<int, double> _rowHeights = {};
 
 
-
-  // ✅ Store controllers and debounce timers per row
-  final Map<int, TextEditingController> _controllers = {};
+  final Map<int, TextEditingController> _controllers;
   final Map<int, Timer?> _debounceTimers = {};
 
   DynamicInsertDataSource(
       List<NewDashboardInsertDataModel> data,
       BuildContext context,
-      int tableIndex, Map<int, TextEditingController> controllers,
-      )   : _context = context,
+      int tableIndex,
+      Map<int, TextEditingController> controllers,
+      )  : _controllers = controllers,  // <- store the same reference!
+        _context = context,
         tableIndex = tableIndex {
-    if (controllers != null) {
-      _controllers.addAll(controllers!);
-    }
     _rows = data.map((map) {
       final jsonData = map.toJson();
       final cells = jsonData.entries
@@ -55,7 +52,6 @@ class DynamicInsertDataSource extends DataGridSource {
     final headerSkipRowIndex = rowIndex+1;
     print("rowIndex $rowIndex");
 
-    // ✅ create controller once per row
     _controllers.putIfAbsent(rowIndex, () {
       final initialValue = cells.last.value?.toString() ?? '';
       return TextEditingController(text: initialValue)
@@ -114,7 +110,7 @@ class DynamicInsertDataSource extends DataGridSource {
                         onChanged: (value) {
                           _debounceTimers[rowIndex]?.cancel();
                           _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                            _updateCellValue(rowIndex, value);
+                            notifyListeners();
                           });
                         },
                         cursorColor: Theme.of(_context).colorScheme.onPrimary,
@@ -180,7 +176,7 @@ class DynamicInsertDataSource extends DataGridSource {
                     onChange: (String value) async {
                       _debounceTimers[rowIndex]?.cancel();
                       _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                        _updateCellValue(rowIndex, value);
+                        notifyListeners();
                       });
                     },
                   ),
@@ -233,7 +229,7 @@ class DynamicInsertDataSource extends DataGridSource {
                     onChange: (String value) async {
                       _debounceTimers[rowIndex]?.cancel();
                       _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                        _updateCellValue(rowIndex, value);
+                        notifyListeners();
                       });
                     },
                   ),
@@ -278,7 +274,7 @@ class DynamicInsertDataSource extends DataGridSource {
                   onChange: (String value) async {
                     _debounceTimers[rowIndex]?.cancel();
                     _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                      _updateCellValue(rowIndex, value);
+                      notifyListeners();
                     });
                   },
                 ),
@@ -450,70 +446,18 @@ class DynamicInsertDataSource extends DataGridSource {
         updatedModel = updatedModel.copyWith(value: "");
         _controllers[rowIndex]?.text = ""; // clear controller if checked
       }
-
-      final updatedCells = updatedModel.toJson().entries
-          .map((e) => DataGridCell(columnName: e.key, value: e.value))
-          .toList();
-
-      _rows[rowIndex] = DataGridRow(cells: updatedCells);
-
-      final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-      final homeState = homeBloc.state;
-      final modelLists =
-      List<List<NewDashboardInsertDataModel>>.from(homeState.newDashboardInsertModelList ?? []);
-
-      if (tableIndex! >= 0 && tableIndex! < modelLists.length) {
-        final modelList = List<NewDashboardInsertDataModel>.from(modelLists[tableIndex!]);
-        modelList[rowIndex] = updatedModel;
-        modelLists[tableIndex!] = modelList;
-
-        homeBloc.add(NewDashboardCellUpdateEvent(params: modelLists));
-      }
-
-      //notifyListeners();
     }
   }
 
-  void _updateCellValue(int rowIndex, String newValue) {
-    if (rowIndex >= 0 && rowIndex < _rows.length) {
-      final oldRow = _rows[rowIndex];
-      final oldCells = oldRow.getCells();
-      final jsonData =
-      Map.fromEntries(oldCells.map((cell) => MapEntry(cell.columnName, cell.value)));
 
-      var updatedModel =
-      NewDashboardInsertDataModel.fromJson(jsonData).copyWith(value: newValue);
-
-      if (newValue.trim().isNotEmpty) {
-        updatedModel = updatedModel.copyWith(isNull: "NO");
-      }
-
-      final updatedCells = updatedModel.toJson().entries
-          .map((e) => DataGridCell(columnName: e.key, value: e.value))
-          .toList();
-
-      _rows[rowIndex] = DataGridRow(cells: updatedCells);
-
-      final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-      final homeState = homeBloc.state;
-      final modelLists =
-      List<List<NewDashboardInsertDataModel>>.from(homeState.newDashboardInsertModelList ?? []);
-
-      if (tableIndex! >= 0 && tableIndex! < modelLists.length) {
-        final modelList = List<NewDashboardInsertDataModel>.from(modelLists[tableIndex!]);
-        modelList[rowIndex] = updatedModel;
-        modelLists[tableIndex!] = modelList;
-
-        homeBloc.add(NewDashboardCellUpdateEvent(params: modelLists));
-      }
-
-      notifyListeners();
-    }
-  }
 
   void disposeControllers() {
-    _controllers.values.forEach((c) => c.dispose());
-    _debounceTimers.values.forEach((t) => t?.cancel());
+    for (var c in _controllers.values) {
+      c.dispose();
+    }
+    for (var t in _debounceTimers.values) {
+      t?.cancel();
+    }
   }
 
   Future<void> _pickDateTime(int rowIndex) async {
@@ -622,7 +566,7 @@ class DynamicInsertDataSource extends DataGridSource {
         final isoString = selectedDateTime.toIso8601String();
 
         _controllers[rowIndex]?.text = isoString;
-        _updateCellValue(rowIndex, isoString);
+        notifyListeners();
       }
     }
   }

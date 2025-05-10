@@ -76,18 +76,7 @@ class DynamicDataSource extends DataGridSource {
                 RCheckBox(
                   value: isChecked,
                   onChanged: (value) {
-                    /*final newValue = value ?? false;
-                    _rowChecked[row] = newValue;
-
-                    // Handle partial check
-                    if (unCheckedRow != null) {
-                      final anyUnchecked = _rowChecked.values.any((v) => !v);
-                      unCheckedRow!(anyUnchecked);
-                    }
-
-                    notifyListeners();*/
-
-                    final newValue = value ?? false;
+                   /* final newValue = value ?? false;
                     _rowChecked[row] = newValue;
 
                     // 🔔 Return true or false to parent
@@ -96,6 +85,19 @@ class DynamicDataSource extends DataGridSource {
                     }
 
                     // Update "anyUnchecked" logic
+                    if (unCheckedRow != null) {
+                      final anyUnchecked = _rowChecked.values.any((v) => !v);
+                      unCheckedRow!(anyUnchecked);
+                    }
+
+                    notifyListeners();*/
+
+
+
+
+                    final newValue = value ?? false;
+                    _rowChecked[row] = newValue;
+
                     if (unCheckedRow != null) {
                       final anyUnchecked = _rowChecked.values.any((v) => !v);
                       unCheckedRow!(anyUnchecked);
