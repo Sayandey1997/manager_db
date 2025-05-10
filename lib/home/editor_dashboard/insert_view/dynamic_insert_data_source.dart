@@ -6,22 +6,21 @@ import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_insert_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_input_text.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
-import 'syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
+import '../syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 
-Map<int, ValueNotifier<HeightIndexTwoValues>> rowHeightNotifiers = {};
-ValueNotifier<HeightIndexTwoValues> rowHeightNotifier = ValueNotifier(HeightIndexTwoValues(0, 35));
 class DynamicInsertDataSource extends DataGridSource {
   final BuildContext _context;
   List<DataGridRow> _rows = [];
   int? tableIndex;
-  Map<int, double> rowHeights = {};
+  final Map<int, double> _rowHeights = {};
+
 
 
   // ✅ Store controllers and debounce timers per row
@@ -31,9 +30,12 @@ class DynamicInsertDataSource extends DataGridSource {
   DynamicInsertDataSource(
       List<NewDashboardInsertDataModel> data,
       BuildContext context,
-      int tableIndex,
+      int tableIndex, Map<int, TextEditingController> controllers,
       )   : _context = context,
         tableIndex = tableIndex {
+    if (controllers != null) {
+      _controllers.addAll(controllers!);
+    }
     _rows = data.map((map) {
       final jsonData = map.toJson();
       final cells = jsonData.entries
@@ -50,6 +52,7 @@ class DynamicInsertDataSource extends DataGridSource {
   DataGridRowAdapter buildRow(DataGridRow row) {
     final cells = row.getCells();
     final rowIndex = _rows.indexOf(row);
+    final headerSkipRowIndex = rowIndex+1;
     print("rowIndex $rowIndex");
 
     // ✅ create controller once per row
@@ -72,94 +75,73 @@ class DynamicInsertDataSource extends DataGridSource {
     bool isChecked = checkValue.toUpperCase() == "YES";
 
 
-
-
-    // Create ValueNotifier for row height
-    /*rowHeightNotifiers.putIfAbsent(rowIndex, () {
-      return ValueNotifier(HeightIndexTwoValues(0, 35));
-    });
-
-    rowHeightNotifier = rowHeightNotifiers[rowIndex]!;*/
-
-
     Widget buildInputField({String showType = ""}) {
       Widget inputWidget;
 
       switch (showType) {
         case "varchar":
           inputWidget = Expanded(
-            child: ValueListenableBuilder<HeightIndexTwoValues>(
-              valueListenable: rowHeightNotifier,
-              builder: (context, querySectionHeight, child) {
-                print("rowIndex $rowIndex");
-                return SingleChildScrollView(
-                  scrollDirection: Axis.vertical,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Stack(
-                        children: [
-                          Container(
-                            //height: rowIndex==querySectionHeight.heightIndex? querySectionHeight.height:35,
-                            height: querySectionHeight.height,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).colorScheme.surface,
-                              borderRadius: BorderRadius.circular(4),
-                              border: Border.all(
-                                color: Theme.of(context).dividerColor,
-                              ),
-                            ),
-                            padding: EdgeInsets.only(
-                              left: 8,
-                              right: 8, // Extra right padding to avoid overlapping icon
-                              top: 4,
-                              bottom: 8,
-                            ),
-                            child: TextField(
-                              controller: controller,
-                              maxLines: null,
-                              style: TextStyle(
-                                fontSize: 14,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                                height: 1.5,
-                                fontWeight: FontWeight.w600,
-                              ),
-                              decoration: InputDecoration.collapsed(hintText: ""),
-                              onChanged: (value) {
-                                _debounceTimers[rowIndex]?.cancel();
-                                _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                                  _updateCellValue(rowIndex, value);
-                                });
-                              },
-                              cursorColor: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          ),
-                          Positioned(
-                            right: 0,
-                            bottom: 0,
-                            child: GestureDetector(
-                              onVerticalDragUpdate: (details) {
-                                // Dynamically update height based on drag
-                                double newHeight = details.localPosition.dy; // or use another method to get new height
-                                newHeight = newHeight.clamp(35, MediaQuery.of(context).size.height - 100);
-                                rowHeightNotifier.value = HeightIndexTwoValues(rowIndex, newHeight);
-                              },
-                              child: RSVGIcon(
-                                imageName: "left_angle_triangle",
-                                imagePath: "svg",
-                                height: 14.0,
-                                width: 12.0,
-                                color: Theme.of(context).dividerColor,
-                              ),
-                            ),
-                          ),
-                        ],
+            child:  Stack(
+              children: [
+                SizedBox.expand(
+                  child: Padding(
+                    padding: const EdgeInsets.only(top:3.0, bottom: 3.0),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(_context).colorScheme.surface,
+                        borderRadius: BorderRadius.circular(4),
+                        border: Border.all(
+                          color: Theme.of(_context).dividerColor,
+                        ),
                       ),
-                    ],
+                      padding: EdgeInsets.only(
+                        left: 8,
+                        right: 8, // Extra right padding to avoid overlapping icon
+                        top: 4,
+                        bottom: 8,
+                      ),
+                      child: TextField(
+                        controller: controller,
+                        maxLines: null,
+                        expands: true,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Theme.of(_context).colorScheme.onPrimary,
+                          height: 1.5,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        decoration: InputDecoration.collapsed(hintText: ""),
+                        onChanged: (value) {
+                          _debounceTimers[rowIndex]?.cancel();
+                          _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
+                            _updateCellValue(rowIndex, value);
+                          });
+                        },
+                        cursorColor: Theme.of(_context).colorScheme.onPrimary,
+                      ),
+                    ),
+                  )
+                ),
+                Positioned(
+                  right: 0,
+                  bottom: 3,
+                  child: GestureDetector(
+                    onVerticalDragUpdate: (details) {
+                      double newHeight =
+                      (getRowHeight(headerSkipRowIndex) + details.primaryDelta!)
+                          .clamp(50.0, MediaQuery.of(_context).size.height - 100);
+                      updateRowHeight(headerSkipRowIndex, newHeight);
+                    },
+                    child: RSVGIcon(
+                      imageName: "left_angle_triangle",
+                      imagePath: "svg",
+                      height: 14.0,
+                      width: 12.0,
+                      color: Theme.of(_context).dividerColor,
+                    ),
                   ),
-                );
-              },
+                ),
+              ],
             ),
           );
           break;
@@ -218,6 +200,48 @@ class DynamicInsertDataSource extends DataGridSource {
             ),
           );
           break;
+        case "int":
+          inputWidget = Expanded(
+            child: Row(
+              children: [
+                Expanded(
+                  child: RInputText(
+                    labelText: '',
+                    controller: controller,
+                    maxLines: 1,
+                    isEndContainerShow: true,
+                    height: 35,
+                    textColor: Theme.of(_context).colorScheme.onPrimary,
+                    contentPadding: const EdgeInsets.only(left: 4, top: 4, right: 4, bottom: 4),
+                    enabled: true,
+                    cursorColor: Theme.of(_context).colorScheme.onPrimary,
+                    bgColor: ColorConstants.transparent,
+                    hintTextColor: Theme.of(_context).hintColor,
+                    fontSize: 13,
+                    verticalGap: 14,
+                    cornerRadius: 4,
+                    hintTextString: "",
+                    borderWidth: 0,
+                    borderColor: Theme.of(_context).colorScheme.onPrimary,
+                    focusColor: Theme.of(_context).colorScheme.onPrimary,
+                    fontWeight: FontWeight.w500,
+                    inputType: InputType.Number,
+                    isDropDownShow: false,
+                    inputTextSuffixShow: false,
+                    onEditingComplete: () {},
+                    onValued: (val) {},
+                    onChange: (String value) async {
+                      _debounceTimers[rowIndex]?.cancel();
+                      _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
+                        _updateCellValue(rowIndex, value);
+                      });
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+          break;
 
         default:
           inputWidget = Expanded(
@@ -246,6 +270,7 @@ class DynamicInsertDataSource extends DataGridSource {
                   focusColor: Theme.of(_context).colorScheme.onPrimary,
                   fontWeight: FontWeight.w500,
                   inputType: InputType.Text,
+                  maxLength:500,
                   isDropDownShow: false,
                   inputTextSuffixShow: false,
                   onEditingComplete: () {},
@@ -308,7 +333,17 @@ class DynamicInsertDataSource extends DataGridSource {
               ),
               child: buildInputField(showType: "datetime"),
             );
-          } else {
+          }else if (secondLastValue.toLowerCase().contains('int') ||
+              secondLastValue.toLowerCase().contains('tinyint')) {
+            return Container(
+              alignment: Alignment.centerLeft,
+              decoration: BoxDecoration(
+                color: Theme.of(_context).colorScheme.onSurface,
+              ),
+              child: buildInputField(showType: "int"),
+            );
+          }
+          else {
             return Container(
               alignment: Alignment.centerLeft,
               decoration: BoxDecoration(
@@ -361,7 +396,7 @@ class DynamicInsertDataSource extends DataGridSource {
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
+            padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8.0),
             child: RText(
               text: (cell.value != null && cell.value.toString().trim().isNotEmpty)
                   ? cell.value.toString()
@@ -370,8 +405,9 @@ class DynamicInsertDataSource extends DataGridSource {
                 fontWeight: FontWeight.w400,
                 color: Theme.of(_context).secondaryHeaderColor,
               ),
-              textAlign: TextAlign.left,
-              maxLines: 1,
+              maxLines: 2,    // Allow unlimited lines
+              overflow: TextOverflow.ellipsis,
+                 // Enable wrapping
             ),
           ),
         );
@@ -381,13 +417,14 @@ class DynamicInsertDataSource extends DataGridSource {
 
 
 
-  // Method to update the row height
-  /*void updateRowHeight(int rowIndex, double height) {
-    rowHeights[rowIndex] = height;
-  }
   double getRowHeight(int rowIndex) {
-    return rowHeights[rowIndex] ?? 50; // Default height if not updated
-  }*/
+    return _rowHeights[rowIndex] ?? 49.0;
+  }
+
+  void updateRowHeight(int rowIndex, double height) {
+    _rowHeights[rowIndex] = height;
+    notifyListeners();
+  }
 
   String _getCheckValue(int rowIndex) {
     if (rowIndex >= 0 && rowIndex < _rows.length) {
@@ -433,7 +470,7 @@ class DynamicInsertDataSource extends DataGridSource {
         homeBloc.add(NewDashboardCellUpdateEvent(params: modelLists));
       }
 
-      notifyListeners();
+      //notifyListeners();
     }
   }
 

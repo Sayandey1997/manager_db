@@ -11,7 +11,7 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';

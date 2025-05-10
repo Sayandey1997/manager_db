@@ -8,9 +8,9 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/editor_dashboard/dynamic_browser_data_source.dart';
-import 'package:quick_diagram/home/editor_dashboard/dynamic_insert_data_source.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_insert_view_shimmer.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_insert_view_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/callbackargs.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
@@ -25,7 +25,7 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 
-import 'syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
+import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 RowHeightDetails? rowHeightDetailed;
 class NewDashboardInsertView extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
@@ -41,7 +41,7 @@ class NewDashboardInsertView extends StatefulWidget implements PreferredSizeWidg
 
 class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with AutomaticKeepAliveClientMixin {
   late HomeBloc homeBloc;
-
+  final Map<int, Map<int, TextEditingController>> controllersPerTable = {};
   @override
   bool get wantKeepAlive => true;
 
@@ -50,7 +50,13 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
     super.initState();
     homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
   }
-
+  @override
+  void dispose() {
+    controllersPerTable.forEach((tableIndex, controllers) {
+      controllers.forEach((key, controller) => controller.dispose());
+    });
+    super.dispose();
+  }
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -77,22 +83,31 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                   }
 
                   final allData = state.newDashboardInsertModelList ?? [];
-                  final nonEmptyData = allData.where((list) => list.isNotEmpty).toList();
 
-                  if (nonEmptyData.isEmpty) {
+                  if (allData.isEmpty) {
                     return _NoDataFoundView();
                   }
 
                   return RepaintBoundary(
                     child: ListView.builder(
-                      itemCount: nonEmptyData.length,
+                      itemCount: allData.length,
                       padding: const EdgeInsets.only(bottom: 8.0),
                       itemBuilder: (context, index) {
-
-                        return _InsertDataGridItem(
-                          data: nonEmptyData[index],
-                          index: index,
-                          onGoTap: widget.onGoTap,
+                        controllersPerTable.putIfAbsent(index, () => {});
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 15.0),
+                          child: Card(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4.0), // Adjust the radius as needed
+                            ),
+                            child: _InsertDataGridItem(
+                              data: allData[index],
+                              index: index,
+                              onGoTap: widget.onGoTap,
+                              height: MediaQuery.sizeOf(context).height-270,
+                              controllers: controllersPerTable[index]!,
+                            ),
+                          ),
                         );
                       },
                     ),
@@ -112,12 +127,14 @@ class _InsertDataGridItem extends StatelessWidget {
   final List<NewDashboardInsertDataModel> data;
   final int index;
   final void Function(int)? onGoTap;
+  final double height;
+  final Map<int, TextEditingController> controllers;
 
   const _InsertDataGridItem({
     Key? key,
     required this.data,
     required this.index,
-    this.onGoTap,
+    this.onGoTap, required this.height, required this.controllers,
   }) : super(key: key);
 
   List<GridColumn> _buildColumns(List<String> columnNames, BuildContext context) {
@@ -147,43 +164,27 @@ class _InsertDataGridItem extends StatelessWidget {
     if (data.isEmpty) return const SizedBox();
 
     final columnNames = data.first.toJson().keys.toList();
-    final dataSource = DynamicInsertDataSource(data, context, index);
+    final dataSource = DynamicInsertDataSource(data, context, index, controllers,);
     final columns = _buildColumns(columnNames, context);
     print("dataSource.data.length: ${data.length}");
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 12.0),
+      padding: const EdgeInsets.only(bottom: 12.0),
       child: Column(
         children: [
-          RepaintBoundary(
-            child: SizedBox(
-              height: MediaQuery.sizeOf(context).height-270,
-              child: Padding(
-                padding: const EdgeInsets.only(right: 6.0),
-                child: ValueListenableBuilder<HeightIndexTwoValues>(
-                    valueListenable:  rowHeightNotifier,  // Use the row-specific notifier
-                    builder: (context, querySectionHeight, child) {
-                    return SfDataGrid(
-                      showVerticalScrollbar: true,
-                      showHorizontalScrollbar: true,
-                      source: dataSource,
-                      columns: columns,
-                      gridLinesVisibility: GridLinesVisibility.none,
-                      headerGridLinesVisibility: GridLinesVisibility.none,
-                      columnWidthMode: ColumnWidthMode.fill,
-                      headerRowHeight: 35,
-                      onQueryRowHeight: (RowHeightDetails details) {
-                        print("details.rowIndex: ${details.rowIndex}");
-                        if(details.rowIndex == querySectionHeight.heightIndex+1) {
-                          return querySectionHeight.height+10;
-                        }else{
-                          return details.rowHeight;
-                        }
-
-                      },
-                    );
-                  }
-                ),
-              ),
+          SizedBox(
+            height: height,
+            child: SfDataGrid(
+              showVerticalScrollbar: true,
+              showHorizontalScrollbar: true,
+              source: dataSource,
+              columns: columns,
+              gridLinesVisibility: GridLinesVisibility.none,
+              headerGridLinesVisibility: GridLinesVisibility.none,
+              columnWidthMode: ColumnWidthMode.fill,
+              headerRowHeight: 35,
+              onQueryRowHeight: (details) {
+                return dataSource.getRowHeight(details.rowIndex);
+              },
             ),
           ),
           const SizedBox(height: 5),
