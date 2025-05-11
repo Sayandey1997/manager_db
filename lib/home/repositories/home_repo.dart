@@ -110,6 +110,31 @@ class HomeRepo {
       return BrowserDataUpdateModel.fromJson({});
     }
   }
+  Future<BrowserDataUpdateModel> getBrowseDataDelete(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.deleteBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
+      print("object==>>> ${jsonDecode(response.body)}");
+      BrowserDataUpdateModel dataModel = BrowserDataUpdateModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return BrowserDataUpdateModel.fromJson({});
+    }
+  }
+
+
+
+
   Future<BrowserSortKeyList> getBrowserKeyData(Map<String, dynamic> params) async {
     try {
       Map<String, String> myMap = {};

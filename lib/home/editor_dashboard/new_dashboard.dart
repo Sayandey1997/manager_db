@@ -352,28 +352,25 @@ class _NewDashboardState extends State<NewDashboard>
 
   void _handleTabSelection(TabController? tabController) {
     print("activeIndex.value.label::${activeIndex.value.label}${tabController!.index}");
-    if(tabController!.index==2 && activeIndex.value.label=="Edit"){
-      activeIndex.value = TabIndexData(2, "Edit");
+    if(tabController!.index==2 && activeIndex.value.label=="browserEdit"){
+      activeIndex.value = TabIndexData(2, "browserEdit");
     }
     else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
     }
-    else if(tabController.index==5 && activeIndex.value.label=="edit"){
-      activeIndex.value = TabIndexData(5, "edit");
+    else if(tabController.index==5 && activeIndex.value.label=="browserEdit"){
+      activeIndex.value = TabIndexData(5, "browserEdit");
     }
-    else if(tabController.index==5 && activeIndex.value.label=="copy"){
-      activeIndex.value = TabIndexData(5, "copy");
+    else if(tabController.index==5 && activeIndex.value.label=="browserCopy"){
+      activeIndex.value = TabIndexData(5, "browserCopy");
+    }
+    else if(tabController.index==0 && activeIndex.value.label=="insert"){
+      activeIndex.value = TabIndexData(0, "insert");
+    }
+    else if(tabController.index==0 && activeIndex.value.label=="leftPanel"){
+      activeIndex.value = TabIndexData(0, "leftPanel");
     }
     else if(tabController.index==5){
-      homeBloc.add(
-        StructureListEvent(params: {
-          "inputData": {
-            "db_name": Constants.dbName,
-            "table_name": Constants.tableName,
-            "table_id": Constants.tableId,
-          }
-        }),
-      );
       browserEdit=false;
       browserCopy=false;
       activeIndex.value = TabIndexData(tabController.index,"");
@@ -388,19 +385,6 @@ class _NewDashboardState extends State<NewDashboard>
         BrowseDataEvent(params: {
           "inputData": {
             "db_name": Constants.dbName,
-            "table_name": Constants.tableName,
-            "table_id": Constants.tableId,
-            "limit": "25",
-            "page": "1",
-            "custom_query": QueryConstants.queryController.text,
-          }
-        }),
-      );
-      homeBloc.add(
-        ShortByBrowserKeyListEvent(params: {
-          "inputData": {
-            "db_name": Constants.dbName,
-            "db_id": Constants.dbId,
             "table_name": Constants.tableName,
             "table_id": Constants.tableId,
             "limit": "25",
@@ -437,14 +421,17 @@ class _NewDashboardState extends State<NewDashboard>
       data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
       if(browserEdit==false && browserCopy==false){
         browserOperationType="insert";
+
+        List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
         List<NewDashboardInsertDataModel> newDashboardInsertList=[];
         for(int i=0; i<data.length; i++){
           NewDashboardInsertDataModel  newDashboardInsertDataModel=
           NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
           newDashboardInsertList.add(newDashboardInsertDataModel);
         }
+        newDashboardAllInsertList.add(newDashboardInsertList);
         BlocProvider.of<HomeBloc>(context)
-            .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+            .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
       }
     }
   }
@@ -535,20 +522,20 @@ class _NewDashboardState extends State<NewDashboard>
                                         );
                                       },
                                       onTableMenuItemTapped: (value) {
-                                        if(value!=null && value.isNotEmpty && value=="Edit"){
-                                          activeIndex.value = TabIndexData(2,"Edit");
+                                        if(value!=null && value.isNotEmpty && value=="browserEdit"){
+                                          activeIndex.value = TabIndexData(2,"browserEdit");
                                           tabController!.animateTo(2);
                                         }
                                       },
                                       onTableColumnMenuItemTapped:(value){
-                                        if(value!=null && value.isNotEmpty && value=="Edit"){
-                                          activeIndex.value = TabIndexData(2,"Edit");
+                                        if(value!=null && value.isNotEmpty && value=="browserEdit"){
+                                          activeIndex.value = TabIndexData(2,"browserEdit");
                                           tabController!.animateTo(2);
                                         }
                                       },
                                       onTileTapped: (isBottomPanel) {
                                         _isBottomPanel.value = isBottomPanel;
-                                        activeIndex.value = TabIndexData(0,"");
+                                        activeIndex.value = TabIndexData(0,"leftPanel");
                                         tabController!.animateTo(activeIndex.value.index);
                                       },
                                       searchController: _searchController,
@@ -763,68 +750,7 @@ class _NewDashboardState extends State<NewDashboard>
       ),
     );
   }
- /* Widget _buildBottomContent(TabIndexData tabIndex) {
-    // You can cache widgets using IndexedStack and switch views efficiently.
-    return IndexedStack(
-      index: tabIndex.index,
-      children: [
-        NewDashboardCommonBrowse(
-          onEditTap: (value) {
-            activeIndex.value  = TabIndexData(5,"edit");
-            tabController!.animateTo(activeIndex.value.index);
-          },
-          onCopyTap: (value) {
-            activeIndex.value  = TabIndexData(5,"copy");
-            tabController!.animateTo(activeIndex.value.index);
-          },
-        ),  // index 0
-        CreateTableCommonView(),  // index 1
-        if (tabIndex.label == "Edit") NewDashboardCommonTableView(),  // index 2 with condition
-        NewDashboardStructureView(),  // index 2 without condition
-        NewdashboardCommonQuerySection(
-          onGoTap:(index){
-            homeBloc.add(
-              BrowseDataEvent(params: {
-                "inputData": {
-                  "db_name": dbName,
-                  "table_name": tableName,
-                  "table_id": tableId,
-                  "limit": "25",
-                  "page": "1",
-                  "custom_query": QueryConstants.queryController.text,
-                }
-              }),
-            );
-            homeBloc.add(
-              ShortByBrowserKeyListEvent(params: {
-                "inputData": {
-                  "db_name": dbName,
-                  "db_id": dbId,
-                  "table_name": tableName,
-                  "table_id": tableId,
-                  "limit": "25",
-                  "page": "1",
-                  "custom_query": QueryConstants.queryController.text,
-                }
-              }),
-            );
-            activeIndex.value  = TabIndexData(index,"sql");
-            tabController!.animateTo(activeIndex.value.index);
-          },
-        ),  // index 3
-        NewDashboardCommonSearchView(),
-        NewDashboardInsertView(
-            onGoTap:(value){
-              activeIndex.value  = TabIndexData(0,"");
-              tabController!.animateTo(activeIndex.value.index);
-            }
-        ),
-        NewDashboardCommonExportView(),
-        NewDashboardCommonImportView()
 
-      ],
-    );
-  }*/
 
   Widget _buildBottomContent(TabIndexData tabIndex) {
     return IndexedStack(
@@ -835,18 +761,18 @@ class _NewDashboardState extends State<NewDashboard>
             case 0:
               return NewDashboardCommonBrowse(
                 onEditTap: (value) {
-                  activeIndex.value = TabIndexData(5, "edit");
+                  activeIndex.value = TabIndexData(5, "browserEdit");
                   tabController!.animateTo(activeIndex.value.index);
                 },
                 onCopyTap: (value) {
-                  activeIndex.value = TabIndexData(5, "copy");
+                  activeIndex.value = TabIndexData(5, "browserCopy");
                   tabController!.animateTo(activeIndex.value.index);
                 },
               );
             case 1:
               return CreateTableCommonView();
             case 2:
-              return tabIndex.label == "Edit"
+              return tabIndex.label == "browserEdit"
                   ? NewDashboardCommonTableView()
                   : NewDashboardStructureView();
             case 3:
@@ -864,19 +790,6 @@ class _NewDashboardState extends State<NewDashboard>
                       }
                     }),
                   );
-                  homeBloc.add(
-                    ShortByBrowserKeyListEvent(params: {
-                      "inputData": {
-                        "db_name": Constants.dbName,
-                        "db_id": Constants.dbId,
-                        "table_name": Constants.tableName,
-                        "table_id": Constants.tableId,
-                        "limit": "25",
-                        "page": "1",
-                        "custom_query": QueryConstants.queryController.text,
-                      }
-                    }),
-                  );
                   activeIndex.value = TabIndexData(index, "sql");
                   tabController!.animateTo(activeIndex.value.index);
                 },
@@ -886,7 +799,7 @@ class _NewDashboardState extends State<NewDashboard>
             case 5:
               return NewDashboardInsertView(
                 onGoTap: (value) {
-                  activeIndex.value = TabIndexData(0, "");
+                  activeIndex.value = TabIndexData(0, "insert");
                   tabController!.animateTo(activeIndex.value.index);
                 },
               );

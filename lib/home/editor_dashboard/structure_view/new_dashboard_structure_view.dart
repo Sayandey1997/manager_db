@@ -101,14 +101,17 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           data = state.columnListMap[Constants.tableId]??[];
                           if(browserEdit==false && browserCopy==false){
                             browserOperationType="insert";
+
+                            List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
                             List<NewDashboardInsertDataModel> newDashboardInsertList=[];
                             for(int i=0; i<data.length; i++){
                               NewDashboardInsertDataModel  newDashboardInsertDataModel=
                               NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No" ,value:"");
                               newDashboardInsertList.add(newDashboardInsertDataModel);
                             }
+                            newDashboardAllInsertList.add(newDashboardInsertList);
                             BlocProvider.of<HomeBloc>(context)
-                                .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+                                .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
                           }
 
 

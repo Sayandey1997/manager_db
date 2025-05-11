@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
+import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/model/browse_data_model.dart';
@@ -124,14 +126,17 @@ class DynamicDataSource extends DataGridSource {
                     var homeState = homeBloc.state;
                     List<Columns> data=[];
                     data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+
+                    List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
                     List<NewDashboardInsertDataModel> newDashboardInsertList=[];
                     for(int i=0; i<data.length; i++){
                       NewDashboardInsertDataModel  newDashboardInsertDataModel=
                       NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:browseData.toJson()[data[i].name]?.toString() ?? "");
                       newDashboardInsertList.add(newDashboardInsertDataModel);
                     }
+                    newDashboardAllInsertList.add(newDashboardInsertList);
                     BlocProvider.of<HomeBloc>(_context)
-                        .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+                        .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
                     },
                   child: RSVGIcon(
                     imageName: "edit_icon",
@@ -153,14 +158,17 @@ class DynamicDataSource extends DataGridSource {
                     var homeState = homeBloc.state;
                     List<Columns> data=[];
                     data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+
+                    List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
                     List<NewDashboardInsertDataModel> newDashboardInsertList=[];
                     for(int i=0; i<data.length; i++){
                       NewDashboardInsertDataModel  newDashboardInsertDataModel=
                       NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:browseData.toJson()[data[i].name]?.toString() ?? "");
                       newDashboardInsertList.add(newDashboardInsertDataModel);
                     }
+                    newDashboardAllInsertList.add(newDashboardInsertList);
                     BlocProvider.of<HomeBloc>(_context)
-                        .add(NewDashboardInsertListEvent(params: newDashboardInsertList));
+                        .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
                   },
                   child: RSVGIcon(
                     imageName: "copy",
@@ -172,7 +180,62 @@ class DynamicDataSource extends DataGridSource {
                 ),
                 SizedBox(width: 14),
                 InkWell(
-                  onTap: (){},
+                  onTap: () {
+                    showDialog(
+                      context: _context,
+                      builder: (BuildContext context) {
+                        return BlocListener<HomeBloc, HomeState>(
+                          listenWhen: (previous, current) =>
+                          (previous.isBrowseLoadingMap[Constants.tableId] ?? false) &&
+                              !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
+                          listener: (context, state) {
+                            Navigator.pop(context);
+                          },
+                          child: BrowserDeletePopup(
+                            onCancelTap: () {
+                              Navigator.pop(context);
+                            },
+                            onDeleteTap: () {
+                              final browseData = row.getCells().first.value as BrowseData;
+                              HomeBloc homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                              var homeState = homeBloc.state;
+                              final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                              final columnList = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+
+                              final newDashboardInsertList = columnList.map((col) {
+                                return NewDashboardInsertDataModel(
+                                  column: col.name,
+                                  type: col.type,
+                                  isNull: "No",
+                                  value: browseData.toJson()[col.name]?.toString() ?? "",
+                                );
+                              }).toList();
+
+                              final tableRecords = newDashboardInsertList.map((e) => e.toJson()).toList();
+
+                              final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+                              final processedTableRecord = {
+                                for (var rec in tableRecords)
+                                  if (rec["column"] == primaryKeyColumn)
+                                    rec["column"]: rec["value"]
+                              };
+
+                              homeBloc.add(BrowserDeleteEvent(params: {
+                                "inputData": {
+                                  "db_name": Constants.dbName,
+                                  "table_name": Constants.tableName,
+                                  "table_id": Constants.tableId,
+                                  "primary_key_column": primaryKeyColumn,
+                                  "table_records": [processedTableRecord]
+                                }
+                              }));
+                            },
+                          ),
+                        );
+                      },
+                    );
+                  },
+
                   child: RSVGIcon(
                     imageName: "deletes",
                     imagePath: "svg",

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/model/browse_data_model.dart';
@@ -61,6 +62,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<NewDashboardInsertListUpdateEvent>(_onNewDashboardInsertListUpdateEvent);
     on<BrowserEditEvent>(_onBrowserEditEvent);
     on<NewDashboardCellUpdateEvent>(_onNewDashboardCellUpdateEvent);
+    on<BrowserDeleteEvent>(_onNewDashboardBrowserDeleteEvent);
 
     on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
@@ -555,7 +557,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     ));
 
     // 2️⃣ Simulate fetch (or perform actual fetch here)
-    final newList = [event.params]; // your fetched data
+    final newList = event.params; // your fetched data
 
     await Future.delayed(Duration(seconds: 1)); // for example purposes
 
@@ -586,17 +588,92 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
       BrowserDataUpdateModel browserDataUpdateModel = await _homeRepo.getBrowseDataUpdate(event.params);
       if (browserDataUpdateModel.status == "success") {
-        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
         emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        };
+        BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(params);
+        if (browseDataModel.status == "success") {
+          Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+          _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+
+          Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
+          _browseDataMap[event.params['inputData']['table_id']] = browseDataModel;
+          emit(state.copyWith(browseDataMap: _browseDataMap));
+
+        }else{
+          Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+          _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+        }
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
         emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
       }
     } catch (e) {
-
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
     }
   }
 
+
+  Future<void> _onNewDashboardBrowserDeleteEvent(BrowserDeleteEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+      BrowserDataUpdateModel browserDataUpdateModel = await _homeRepo.getBrowseDataDelete(event.params);
+      if (browserDataUpdateModel.status == "success") {
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        };
+        BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(params);
+        if (browseDataModel.status == "success") {
+          Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+          _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+
+          Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
+          _browseDataMap[event.params['inputData']['table_id']] = browseDataModel;
+          emit(state.copyWith(browseDataMap: _browseDataMap));
+
+        }else{
+          Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+          _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+        }
+
+      }else{
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+    }
+  }
 }

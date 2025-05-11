@@ -23,7 +23,7 @@ class DynamicInsertDataSource extends DataGridSource {
 
 
   final Map<int, TextEditingController> _controllers;
-  final Map<int, Timer?> _debounceTimers = {};
+
 
   DynamicInsertDataSource(
       List<NewDashboardInsertDataModel> data,
@@ -108,10 +108,6 @@ class DynamicInsertDataSource extends DataGridSource {
                         ),
                         decoration: InputDecoration.collapsed(hintText: ""),
                         onChanged: (value) {
-                          _debounceTimers[rowIndex]?.cancel();
-                          _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                            notifyListeners();
-                          });
                         },
                         cursorColor: Theme.of(_context).colorScheme.onPrimary,
                       ),
@@ -174,10 +170,6 @@ class DynamicInsertDataSource extends DataGridSource {
                     onEditingComplete: () {},
                     onValued: (val) {},
                     onChange: (String value) async {
-                      _debounceTimers[rowIndex]?.cancel();
-                      _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                        notifyListeners();
-                      });
                     },
                   ),
                 ),
@@ -227,10 +219,7 @@ class DynamicInsertDataSource extends DataGridSource {
                     onEditingComplete: () {},
                     onValued: (val) {},
                     onChange: (String value) async {
-                      _debounceTimers[rowIndex]?.cancel();
-                      _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                        notifyListeners();
-                      });
+
                     },
                   ),
                 ),
@@ -272,10 +261,7 @@ class DynamicInsertDataSource extends DataGridSource {
                   onEditingComplete: () {},
                   onValued: (val) {},
                   onChange: (String value) async {
-                    _debounceTimers[rowIndex]?.cancel();
-                    _debounceTimers[rowIndex] = Timer(Duration(milliseconds: 500), () {
-                      notifyListeners();
-                    });
+
                   },
                 ),
               ),
@@ -455,9 +441,7 @@ class DynamicInsertDataSource extends DataGridSource {
     for (var c in _controllers.values) {
       c.dispose();
     }
-    for (var t in _debounceTimers.values) {
-      t?.cancel();
-    }
+
   }
 
   Future<void> _pickDateTime(int rowIndex) async {

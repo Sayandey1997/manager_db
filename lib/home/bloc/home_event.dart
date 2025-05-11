@@ -315,7 +315,7 @@ class ShortByBrowserKeyListEvent extends HomeEvent{
 }
 
 class NewDashboardInsertListEvent extends HomeEvent{
-  final List<NewDashboardInsertDataModel> params;
+  final  List<List<NewDashboardInsertDataModel>> params;
   NewDashboardInsertListEvent({required this.params});
   @override
   List<Object?> get props => [params];
@@ -340,7 +340,12 @@ class BrowserEditEvent extends HomeEvent{
   List<Object?> get props => [params];
 }
 
-
+class BrowserDeleteEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  BrowserDeleteEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 
