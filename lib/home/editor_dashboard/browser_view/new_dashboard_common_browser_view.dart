@@ -9,7 +9,8 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit;
+import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit, browserOperationType;
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
@@ -67,8 +68,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   List<BrowseData> lastBrowserSearchData=[];
   List<BrowseData> browserData = [];
   ValueNotifier<List<BrowseData>> filteredBrowseDataNotifier = ValueNotifier<List<BrowseData>>([]);
-  ValueNotifier<bool> checkAll = ValueNotifier<bool>(false);
-  ValueNotifier<bool> isUncheckedRow = ValueNotifier<bool>(false);
+  /*ValueNotifier<bool> checkAll = ValueNotifier<bool>(false);
+  ValueNotifier<bool> isUncheckedRow = ValueNotifier<bool>(false);*/
   bool _searchListenerAttached = false;
   List<Index> lastIndexListMap=[];
   List<int> limitList = [25, 50, 100, 250, 500];
@@ -107,13 +108,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
     searchController.addListener(_filterSearchResults);
 
-    checkAll.addListener(() {
-      dataSource.toggleAll(checkAll.value);
-      // If all are checked again, mark as not having any unchecked rows
-      if (checkAll.value) {
-        isUncheckedRow.value = false;
-      }
-    });
+
   }
 
   @override
@@ -168,6 +163,17 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                         return NewDashboardCommonBrowseShimmer();
                       }
                       else if (state.browseDataMap!=null && state.browseDataMap.isNotEmpty && state.browseDataMap[Constants.tableId]!=null) {
+
+                        ValueNotifier<bool> checkAll = ValueNotifier<bool>(false);
+                        ValueNotifier<bool> isUncheckedRow = ValueNotifier<bool>(false);
+                        checkAll.addListener(() {
+                          dataSource.toggleAll(checkAll.value);
+                          // If all are checked again, mark as not having any unchecked rows
+                          if (checkAll.value) {
+                            isUncheckedRow.value = false;
+                          }
+                        });
+
                         // Set pagination values
                         int totalRows = int.parse(state.browseDataMap[Constants.tableId]!.totalRows ?? "0");
                         int selectedLimit = int.parse(state.browseDataMap[Constants.tableId]!.limit ?? "25");
@@ -805,7 +811,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                       if (data.isNotEmpty) {
                                                         dataSource = DynamicDataSource(data,context,checkAll,
                                                           unCheckedRow: (anyUnchecked) {
-                                                          print("anyUnchecked::$anyUnchecked");
                                                             isUncheckedRow.value = anyUnchecked;
                                                           },
                                                           onEditTap:(value){
@@ -911,13 +916,10 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     ValueListenableBuilder<bool>(
                                                                       valueListenable: checkAll,
                                                                       builder: (context, checkAlls, _) {
-                                                                        print('checkAlls: $checkAlls');
                                                                         return ValueListenableBuilder<bool>(
                                                                             valueListenable: isUncheckedRow,
                                                                             builder: (context, isUncheckedRows, _) {
-                                                                              print('isUncheckedRows: $isUncheckedRows checkAlls: $checkAlls');
                                                                               final checkboxValue = checkAlls && !isUncheckedRows;
-                                                                              print("checkboxValue: $checkboxValue");
                                                                               return RCheckBox(
                                                                                 value: checkboxValue,
                                                                                 onChanged: (value) {
@@ -953,83 +955,279 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       ),),
                                                                     SizedBox(width: 14.0,),
                                                                     Padding(
+                                                                      padding: const EdgeInsets.only(top: 3.0),
+                                                                      child: InkWell(
+                                                                        onTap: () {
+                                                                          final selectedRows = dataSource.rowChecked.entries
+                                                                              .where((entry) => entry.value)
+                                                                              .map((entry) => entry.key)
+                                                                              .toList();
+                                                                          final selectedData = selectedRows.map((row) {
+                                                                            return row.getCells().first.value as BrowseData;
+                                                                          }).toList();
+
+                                                                          if (selectedData.isEmpty) {
+                                                                            showToastMessage(ctx!, false, "Please select atleast one table record!");
+                                                                          }
+                                                                          else{
+                                                                            browserOperationType = "edit";
+                                                                            browserEdit = true;
+                                                                            widget.onEditTap!("edit");
+
+                                                                            final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                            final homeState = homeBloc.state;
+                                                                            final columns = List<Columns>.from(
+                                                                              homeState.columnListMap[Constants.tableId] ?? [],
+                                                                            );
+
+                                                                            // ✅ Correctly group inserts per row
+                                                                            final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
+
+                                                                            for (final browseData in selectedData) {
+                                                                              final List<NewDashboardInsertDataModel> newDashboardInsertList = [];
+
+                                                                              for (final column in columns) {
+                                                                                final insertModel = NewDashboardInsertDataModel(
+                                                                                  column: column.name,
+                                                                                  type: column.type,
+                                                                                  isNull: "No",
+                                                                                  value: browseData.toJson()[column.name]?.toString() ?? "",
+                                                                                );
+                                                                                newDashboardInsertList.add(insertModel);
+                                                                              }
+
+                                                                              newDashboardAllInsertList.add(newDashboardInsertList);
+                                                                            }
+
+                                                                            BlocProvider.of<HomeBloc>(context).add(
+                                                                              NewDashboardInsertListEvent(params: newDashboardAllInsertList),
+                                                                            );
+                                                                          }
+                                                                        },
+                                                                        child: Row(
+                                                                          mainAxisAlignment: MainAxisAlignment.start,
+                                                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                                                          children: [
+                                                                            RSVGIcon(
+                                                                              imageName: "edit_icon",
+                                                                              imagePath: "svg",
+                                                                              width: 12,
+                                                                              height: 12,
+                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                            ),
+                                                                            SizedBox(width:5),
+                                                                            RText(text: "Edit",
+                                                                              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                  fontWeight: FontWeight.w500,
+                                                                                  fontSize: 13,
+                                                                                  color: Theme.of(context).colorScheme.onPrimary
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ),
+
+                                                                    SizedBox(width:14),
+
+                                                                    Padding(
                                                                       padding: const EdgeInsets.only(top:3.0),
                                                                       child: InkWell(
                                                                         onTap: (){
+                                                                          final selectedRows = dataSource.rowChecked.entries
+                                                                              .where((entry) => entry.value)
+                                                                              .map((entry) => entry.key)
+                                                                              .toList();
+                                                                          final selectedData = selectedRows.map((row) {
+                                                                            return row.getCells().first.value as BrowseData;
+                                                                          }).toList();
+
+                                                                          if (selectedData.isEmpty) {
+                                                                            showToastMessage(ctx!, false, "Please select atleast one table record!");
+                                                                          }else{
+                                                                            browserOperationType = "copy";
+                                                                            browserCopy = true;
+                                                                            widget.onCopyTap!("copy");
+
+                                                                            final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                            final homeState = homeBloc.state;
+                                                                            final columns = List<Columns>.from(
+                                                                              homeState.columnListMap[Constants.tableId] ?? [],
+                                                                            );
+
+                                                                            // ✅ Correctly group inserts per row
+                                                                            final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
+
+                                                                            for (final browseData in selectedData) {
+                                                                              final List<NewDashboardInsertDataModel> newDashboardInsertList = [];
+
+                                                                              for (final column in columns) {
+                                                                                final insertModel = NewDashboardInsertDataModel(
+                                                                                  column: column.name,
+                                                                                  type: column.type,
+                                                                                  isNull: "No",
+                                                                                  value: browseData.toJson()[column.name]?.toString() ?? "",
+                                                                                );
+                                                                                newDashboardInsertList.add(insertModel);
+                                                                              }
+
+                                                                              newDashboardAllInsertList.add(newDashboardInsertList);
+                                                                            }
+
+                                                                            BlocProvider.of<HomeBloc>(context).add(
+                                                                              NewDashboardInsertListEvent(params: newDashboardAllInsertList),
+                                                                            );
+                                                                          }
+                                                                        },
+                                                                        child: Row(
+                                                                          mainAxisAlignment: MainAxisAlignment.start,
+                                                                          crossAxisAlignment: CrossAxisAlignment.center,
+                                                                          children: [
+                                                                            RSVGIcon(
+                                                                                imageName: "copy_icon",
+                                                                                imagePath: "svg",
+                                                                                width: 12,
+                                                                                height: 12,
+                                                                                color: Theme.of(context).colorScheme.onPrimary
+                                                                            ),
+                                                                            SizedBox(width:5),
+                                                                            RText(text: "copy",
+                                                                              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                  fontWeight: FontWeight.w500,
+                                                                                  fontSize: 13,
+                                                                                  color: Theme.of(context).colorScheme.onPrimary
+                                                                              ),
+                                                                            ),
+                                                                          ],
+                                                                        ),
+                                                                      ),
+                                                                    ),
+
+                                                                    SizedBox(width:14),
+
+                                                                    Padding(
+                                                                      padding: const EdgeInsets.only(top:3.0),
+                                                                      child: InkWell(
+                                                                        onTap: (){
+                                                                          final selectedRows = dataSource.rowChecked.entries
+                                                                              .where((entry) => entry.value)
+                                                                              .map((entry) => entry.key)
+                                                                              .toList();
+                                                                          final selectedData = selectedRows.map((row) {
+                                                                            return row.getCells().first.value as BrowseData;
+                                                                          }).toList();
+
+                                                                          if (selectedData.isEmpty) {
+                                                                            showToastMessage(ctx!, false, "Please select atleast one table record!");
+                                                                          }else{
+                                                                            showDialog(
+                                                                              context: context,
+                                                                              builder: (BuildContext context) {
+                                                                                return BlocListener<HomeBloc, HomeState>(
+                                                                                  listenWhen: (previous, current) =>
+                                                                                  (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
+                                                                                  listener: (context, state) {Navigator.pop(context);},
+                                                                                  child: BrowserDeletePopup(
+                                                                                      onCancelTap: () {
+                                                                                        Navigator.pop(context);
+                                                                                      },
+                                                                                      onDeleteTap: () {
+                                                                                        final selectedRows = dataSource.rowChecked.entries
+                                                                                            .where((entry) => entry.value)
+                                                                                            .map((entry) => entry.key)
+                                                                                            .toList();
+
+                                                                                        final selectedData = selectedRows.map((row) {
+                                                                                          return row.getCells().first.value as BrowseData;
+                                                                                        }).toList();
+
+                                                                                        if (selectedData.isEmpty) return;
+
+                                                                                        final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                                        final homeState = homeBloc.state;
+
+                                                                                        final columns = List<Columns>.from(
+                                                                                          homeState.columnListMap[Constants.tableId] ?? [],
+                                                                                        );
+                                                                                        final primaryKeyList = List<PrimaryKeys>.from(
+                                                                                          homeState.primaryKeyListMap[Constants.tableId] ?? [],
+                                                                                        );
+
+                                                                                        // Build the list of insert models grouped per row
+                                                                                        final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = selectedData.map((browseData) {
+                                                                                          return columns.map((column) {
+                                                                                            return NewDashboardInsertDataModel(
+                                                                                              column: column.name,
+                                                                                              type: column.type,
+                                                                                              isNull: "No",
+                                                                                              value: browseData.toJson()[column.name]?.toString() ?? "",
+                                                                                            );
+                                                                                          }).toList();
+                                                                                        }).toList();
+
+                                                                                        // Get the primary key column name
+                                                                                        final primaryKeyColumn = primaryKeyList.isNotEmpty
+                                                                                            ? primaryKeyList[0].columnName
+                                                                                            : "";
+
+                                                                                        // Extract primary key value from each row
+                                                                                        final List<Map<String?, String?>> tableRecords = newDashboardAllInsertList.map((rowData) {
+                                                                                          final pkModel = rowData.firstWhere(
+                                                                                                (element) => element.column == primaryKeyColumn,
+                                                                                            orElse: () => NewDashboardInsertDataModel(
+                                                                                              column: primaryKeyColumn,
+                                                                                              type: '',
+                                                                                              isNull: "Yes",
+                                                                                              value: '',
+                                                                                            ),
+                                                                                          );
+                                                                                          return {primaryKeyColumn: pkModel.value};
+                                                                                        }).toList();
+
+                                                                                        print("tableRecords: $tableRecords");
+
+                                                                                        // Trigger the delete event
+                                                                                        homeBloc.add(BrowserDeleteEvent(params: {
+                                                                                          "inputData": {
+                                                                                            "db_name": Constants.dbName,
+                                                                                            "table_name": Constants.tableName,
+                                                                                            "table_id": Constants.tableId,
+                                                                                            "primary_key_column": primaryKeyColumn,
+                                                                                            "table_records": tableRecords,
+                                                                                          }
+                                                                                        }));
+                                                                                      }
+
+
+                                                                                  ),
+                                                                                );
+                                                                              },
+                                                                            );
+                                                                          }
 
                                                                         },
-                                                                        child: RSVGIcon(
-                                                                            imageName: "edit_icon",
-                                                                            imagePath: "svg",
-                                                                            width: 12,
-                                                                            height: 12,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
+                                                                        child: Row(
+                                                                          children: [
+                                                                            RSVGIcon(
+                                                                                imageName: "deletes",
+                                                                                imagePath: "svg",
+                                                                                width: 12,
+                                                                                height: 12,
+                                                                                color: Theme.of(context).colorScheme.onPrimary
+                                                                            ),
+                                                                            SizedBox(width:5),
+                                                                            RText(text: "Delete",
+                                                                              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                  fontWeight: FontWeight.w500,
+                                                                                  fontSize: 13,
+                                                                                  color: Theme.of(context).colorScheme.onPrimary
+                                                                              ),
+                                                                            ),
+                                                                          ],
                                                                         ),
                                                                       ),
                                                                     ),
-                                                                    SizedBox(width:5),
-                                                                    InkWell(
-                                                                      onTap: (){},
-                                                                      child: RText(text: "Edit",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                            fontWeight: FontWeight.w500,
-                                                                            fontSize: 13,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                    SizedBox(width:14),
 
-                                                                    Padding(
-                                                                      padding: const EdgeInsets.only(top:3.0),
-                                                                      child: InkWell(
-                                                                        onTap: (){},
-                                                                        child: RSVGIcon(
-                                                                            imageName: "copy_icon",
-                                                                            imagePath: "svg",
-                                                                            width: 12,
-                                                                            height: 12,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                    SizedBox(width:5),
-                                                                    InkWell(
-                                                                      onTap: (){},
-                                                                      child: RText(text: "copy",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                            fontWeight: FontWeight.w500,
-                                                                            fontSize: 13,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                    SizedBox(width:14),
-
-                                                                    Padding(
-                                                                      padding: const EdgeInsets.only(top:3.0),
-                                                                      child: InkWell(
-                                                                        onTap: (){},
-                                                                        child: RSVGIcon(
-                                                                            imageName: "deletes",
-                                                                            imagePath: "svg",
-                                                                            width: 12,
-                                                                            height: 12,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                                        ),
-                                                                      ),
-                                                                    ),
-                                                                    SizedBox(width:5),
-                                                                    InkWell(
-                                                                      onTap: (){},
-                                                                      child: RText(text: "Delete",
-                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                            fontWeight: FontWeight.w500,
-                                                                            fontSize: 13,
-                                                                            color: Theme.of(context).colorScheme.onPrimary
-                                                                        ),
-                                                                      ),
-                                                                    ),
                                                                     SizedBox(width:14),
 
                                                                     Padding(
@@ -2091,7 +2289,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
       final columns = tableModel.columnModelClass.map((col) {
         final columnType = _mapToBasicType(col.columnType);
         final columnName = col.columnName;
-        print('- ${tableModel.tableName}.${columnName}');
         return sql.TableColumn(
           columnName,
           sql.ResolvedType(type: columnType),

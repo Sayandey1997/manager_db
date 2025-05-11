@@ -740,7 +740,6 @@ class QueryConstants {
   };
 
   static Map<String, Color> generateAllCaseVariations(String word, Color color) {
-    print("Word::${word}");
     return {
       for (var variant in _generateAllCapitalizations(word))
         if (validKeywords.contains(variant.toLowerCase())) variant: color,

@@ -7,6 +7,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/grid_common/row_column_index.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
@@ -115,21 +116,26 @@ class DynamicInsertDataSource extends DataGridSource {
                   )
                 ),
                 Positioned(
-                  right: 0,
-                  bottom: 3,
+                  right: 3,
+                  bottom: 6,
                   child: GestureDetector(
                     onVerticalDragUpdate: (details) {
                       double newHeight =
                       (getRowHeight(headerSkipRowIndex) + details.primaryDelta!)
                           .clamp(50.0, MediaQuery.of(_context).size.height - 100);
-                      updateRowHeight(headerSkipRowIndex, newHeight);
+                      updateRowHeight(_rows.indexOf(row)+1, newHeight);
                     },
-                    child: RSVGIcon(
-                      imageName: "left_angle_triangle",
-                      imagePath: "svg",
-                      height: 14.0,
-                      width: 12.0,
-                      color: Theme.of(_context).dividerColor,
+                    child: Container(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top:8.0, left: 8.0),
+                        child: RSVGIcon(
+                          imageName: "left_angle_triangle",
+                          imagePath: "svg",
+                          height: 16.0,
+                          width: 16.0,
+                          color: Theme.of(_context).dividerColor,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -398,14 +404,17 @@ class DynamicInsertDataSource extends DataGridSource {
   }
 
 
-
+  @override
   double getRowHeight(int rowIndex) {
-    return _rowHeights[rowIndex] ?? 49.0;
+    return _rowHeights[rowIndex] ?? 49.0; // 49 is default row height
   }
+  /*double getRowHeight(int rowIndex) {
+    return _rowHeights[rowIndex] ?? 49.0;
+  }*/
 
   void updateRowHeight(int rowIndex, double height) {
     _rowHeights[rowIndex] = height;
-    notifyListeners();
+    notifyDataSourceListeners();
   }
 
   String _getCheckValue(int rowIndex) {

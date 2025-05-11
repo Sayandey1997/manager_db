@@ -15,31 +15,35 @@ import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
+var browserCopy = false;
+var browserEdit = false;
+var browserOperationType = "";
 
-var browserCopy=false;
-var browserEdit=false;
-var browserOperationType="";
 class DynamicDataSource extends DataGridSource {
   final BuildContext _context;
   final Function(String)? onEditTap;
   final Function(String)? onCopyTap;
   final void Function(bool)? unCheckedRow;
   List<DataGridRow> _rows = [];
+  final ValueNotifier<bool> checkAll;
   Map<DataGridRow, bool> _rowChecked = {};
   Color? rowHoverColor;
-  //final bool checkAlls;
-  final ValueNotifier<bool> checkAll;
 
-  DynamicDataSource( List<BrowseData> data, BuildContext context, this.checkAll, {this.unCheckedRow,this.onEditTap,this.onCopyTap})
-      : _context = context {
+  DynamicDataSource(
+      List<BrowseData> data,
+      BuildContext context,
+      this.checkAll, {
+        this.unCheckedRow,
+        this.onEditTap,
+        this.onCopyTap,
+      }) : _context = context {
     _rows = data.map((map) {
       final cells = [
         DataGridCell(columnName: 'action', value: map),
         ...map.toJson().entries.map((e) => DataGridCell(columnName: e.key, value: e.value)),
       ];
       final row = DataGridRow(cells: cells);
-      print("checkAlls::$checkAll");
-      _rowChecked[row] = checkAll.value; // Initialize row checkboxes with checkAlls
+      _rowChecked[row] = checkAll.value;
       return row;
     }).toList();
   }
@@ -47,7 +51,16 @@ class DynamicDataSource extends DataGridSource {
   @override
   List<DataGridRow> get rows => _rows;
 
+  /// ✅ Getter to access selected rows from outside
+  Map<DataGridRow, bool> get rowChecked => _rowChecked;
 
+  /// ✅ Get all selected BrowseData entries
+  List<BrowseData> getSelectedData() {
+    return _rowChecked.entries
+        .where((entry) => entry.value)
+        .map((entry) => entry.key.getCells().first.value as BrowseData)
+        .toList();
+  }
 
   @override
   DataGridRowAdapter buildRow(DataGridRow row) {
@@ -57,46 +70,29 @@ class DynamicDataSource extends DataGridSource {
     return DataGridRowAdapter(cells: [
       MouseRegion(
         onEnter: (event) {
-          rowHoverColor=Theme.of(_context).hoverColor;
+          rowHoverColor = Theme.of(_context).hoverColor;
         },
         onExit: (event) {
-          rowHoverColor=ColorConstants.transparent;
+          rowHoverColor = ColorConstants.transparent;
         },
         child: Container(
           alignment: Alignment.centerLeft,
           decoration: BoxDecoration(
-            color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
+            color: rowIndex % 2 == 0
+                ? Theme.of(_context).colorScheme.shadow
+                : Theme.of(_context).colorScheme.onSurface,
             border: Border(
-              bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
-
+              bottom: BorderSide(
+                  color: Theme.of(_context).scaffoldBackgroundColor, width: 2),
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.only(left:25.0, right: 8.0),
+            padding: const EdgeInsets.only(left: 25.0, right: 8.0),
             child: Row(
               children: [
                 RCheckBox(
                   value: isChecked,
                   onChanged: (value) {
-                   /* final newValue = value ?? false;
-                    _rowChecked[row] = newValue;
-
-                    // 🔔 Return true or false to parent
-                    if (unCheckedRow != null) {
-                      unCheckedRow!(newValue); // ✅ Just return the value
-                    }
-
-                    // Update "anyUnchecked" logic
-                    if (unCheckedRow != null) {
-                      final anyUnchecked = _rowChecked.values.any((v) => !v);
-                      unCheckedRow!(anyUnchecked);
-                    }
-
-                    notifyListeners();*/
-
-
-
-
                     final newValue = value ?? false;
                     _rowChecked[row] = newValue;
 
@@ -111,33 +107,42 @@ class DynamicDataSource extends DataGridSource {
                   height: 14,
                   border: true,
                   selectionColor: Theme.of(_context).secondaryHeaderColor,
-                  unSelectionBorderColor: Theme.of(_context).secondaryHeaderColor,
-                  selectionTickColor: Theme.of(_context).colorScheme.onPrimary,
+                  unSelectionBorderColor:
+                  Theme.of(_context).secondaryHeaderColor,
+                  selectionTickColor:
+                  Theme.of(_context).colorScheme.onPrimary,
                 ),
                 SizedBox(width: 14),
                 InkWell(
-                  onTap: (){
-                    browserOperationType="edit";
-                    browserEdit=true;
-                    onCopyTap!("edit");
-                    print("Ontap::${row.getCells().first.value}");
-                    final browseData = row.getCells().first.value as BrowseData;
-                    HomeBloc homeBloc= BlocProvider.of<HomeBloc>(_context,listen: false);
-                    var homeState = homeBloc.state;
-                    List<Columns> data=[];
-                    data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+                  onTap: () {
+                    browserOperationType = "edit";
+                    browserEdit = true;
+                    onEditTap!("edit");
+                    final browseData =
+                    row.getCells().first.value as BrowseData;
+                    final homeBloc =
+                    BlocProvider.of<HomeBloc>(_context, listen: false);
+                    final homeState = homeBloc.state;
+                    final data = List<Columns>.from(
+                        homeState.columnListMap[Constants.tableId] ?? []);
 
-                    List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
-                    List<NewDashboardInsertDataModel> newDashboardInsertList=[];
-                    for(int i=0; i<data.length; i++){
-                      NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:browseData.toJson()[data[i].name]?.toString() ?? "");
-                      newDashboardInsertList.add(newDashboardInsertDataModel);
-                    }
-                    newDashboardAllInsertList.add(newDashboardInsertList);
-                    BlocProvider.of<HomeBloc>(_context)
-                        .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
-                    },
+                    final newDashboardInsertList = data
+                        .map((column) => NewDashboardInsertDataModel(
+                      column: column.name,
+                      type: column.type,
+                      isNull: "No",
+                      value: browseData.toJson()[column.name]
+                          ?.toString() ??
+                          "",
+                    ))
+                        .toList();
+
+                    BlocProvider.of<HomeBloc>(_context).add(
+                      NewDashboardInsertListEvent(
+                        params: [newDashboardInsertList],
+                      ),
+                    );
+                  },
                   child: RSVGIcon(
                     imageName: "edit_icon",
                     imagePath: "svg",
@@ -148,27 +153,29 @@ class DynamicDataSource extends DataGridSource {
                 ),
                 SizedBox(width: 14),
                 InkWell(
-                  onTap: (){
-                    browserCopy=true;
-                    browserOperationType="copy";
-                    onEditTap!("copy");
-                    print("Ontap::${row.getCells().first.value}");
-                    final browseData = row.getCells().first.value as BrowseData;
-                    HomeBloc homeBloc= BlocProvider.of<HomeBloc>(_context,listen: false);
-                    var homeState = homeBloc.state;
-                    List<Columns> data=[];
-                    data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+                  onTap: () {
+                    browserCopy = true;
+                    browserOperationType = "copy";
+                    onCopyTap!("copy");
+                    final browseData =
+                    row.getCells().first.value as BrowseData;
+                    final homeBloc =
+                    BlocProvider.of<HomeBloc>(_context, listen: false);
+                    final homeState = homeBloc.state;
+                    final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
 
-                    List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
-                    List<NewDashboardInsertDataModel> newDashboardInsertList=[];
-                    for(int i=0; i<data.length; i++){
-                      NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:browseData.toJson()[data[i].name]?.toString() ?? "");
-                      newDashboardInsertList.add(newDashboardInsertDataModel);
-                    }
-                    newDashboardAllInsertList.add(newDashboardInsertList);
-                    BlocProvider.of<HomeBloc>(_context)
-                        .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
+                    final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
+                      column: column.name,
+                      type: column.type,
+                      isNull: "No",
+                      value: browseData.toJson()[column.name]?.toString() ?? "",
+                    )).toList();
+
+                    BlocProvider.of<HomeBloc>(_context).add(
+                      NewDashboardInsertListEvent(
+                        params: [newDashboardInsertList],
+                      ),
+                    );
                   },
                   child: RSVGIcon(
                     imageName: "copy",
@@ -186,34 +193,32 @@ class DynamicDataSource extends DataGridSource {
                       builder: (BuildContext context) {
                         return BlocListener<HomeBloc, HomeState>(
                           listenWhen: (previous, current) =>
-                          (previous.isBrowseLoadingMap[Constants.tableId] ?? false) &&
-                              !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
-                          listener: (context, state) {
-                            Navigator.pop(context);
-                          },
+                          (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
+                          listener: (context, state) {Navigator.pop(context);},
                           child: BrowserDeletePopup(
                             onCancelTap: () {
                               Navigator.pop(context);
                             },
                             onDeleteTap: () {
-                              final browseData = row.getCells().first.value as BrowseData;
-                              HomeBloc homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-                              var homeState = homeBloc.state;
+                              final browseData =
+                              row.getCells().first.value as BrowseData;
+                              final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                              final homeState = homeBloc.state;
                               final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
                               final columnList = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
 
-                              final newDashboardInsertList = columnList.map((col) {
-                                return NewDashboardInsertDataModel(
-                                  column: col.name,
-                                  type: col.type,
-                                  isNull: "No",
-                                  value: browseData.toJson()[col.name]?.toString() ?? "",
-                                );
-                              }).toList();
+                              final newDashboardInsertList = columnList.map((col) => NewDashboardInsertDataModel(
+                                column: col.name,
+                                type: col.type,
+                                isNull: "No",
+                                value: browseData.toJson()[col.name]?.toString() ?? "",
+                              )).toList();
 
                               final tableRecords = newDashboardInsertList.map((e) => e.toJson()).toList();
 
-                              final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+                              final primaryKeyColumn = primaryKeyList.isNotEmpty
+                                  ? primaryKeyList[0].columnName
+                                  : "";
                               final processedTableRecord = {
                                 for (var rec in tableRecords)
                                   if (rec["column"] == primaryKeyColumn)
@@ -235,7 +240,6 @@ class DynamicDataSource extends DataGridSource {
                       },
                     );
                   },
-
                   child: RSVGIcon(
                     imageName: "deletes",
                     imagePath: "svg",
@@ -249,28 +253,32 @@ class DynamicDataSource extends DataGridSource {
           ),
         ),
       ),
-      ...row.getCells().skip(1).map((cell) => Container(
-        alignment: Alignment.centerLeft,
-        decoration: BoxDecoration(
-          color: rowIndex % 2 == 0 ? Theme.of(_context).colorScheme.shadow : Theme.of(_context).colorScheme.onSurface,
-          border: Border(
-            bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
-
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.only(left:8.0, right:8),
-          child: RText(
-            text: cell.value?.toString() ?? '',
-            style: TextStyleTypography.typoNormalStyle14.copyWith(
-              fontWeight: FontWeight.w400,
-              color: Theme.of(_context).secondaryHeaderColor,
+      ...row.getCells().skip(1).map(
+            (cell) => Container(
+          alignment: Alignment.centerLeft,
+          decoration: BoxDecoration(
+            color: rowIndex % 2 == 0
+                ? Theme.of(_context).colorScheme.shadow
+                : Theme.of(_context).colorScheme.onSurface,
+            border: Border(
+              bottom: BorderSide(
+                  color: Theme.of(_context).scaffoldBackgroundColor,
+                  width: 2),
             ),
-            textAlign: TextAlign.center,
-
+          ),
+          child: Padding(
+            padding: const EdgeInsets.only(left: 8.0, right: 8),
+            child: RText(
+              text: cell.value?.toString() ?? '',
+              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                fontWeight: FontWeight.w400,
+                color: Theme.of(_context).secondaryHeaderColor,
+              ),
+              textAlign: TextAlign.center,
+            ),
           ),
         ),
-      )),
+      ),
     ]);
   }
 
@@ -279,4 +287,3 @@ class DynamicDataSource extends DataGridSource {
     notifyListeners();
   }
 }
-

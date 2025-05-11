@@ -42,6 +42,7 @@ class NewDashboardInsertView extends StatefulWidget implements PreferredSizeWidg
 class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with AutomaticKeepAliveClientMixin {
   late HomeBloc homeBloc;
   final Map<int, Map<int, TextEditingController>> controllersPerTable = {};
+  ScrollController _scrollController=ScrollController();
   @override
   bool get wantKeepAlive => true;
 
@@ -84,33 +85,130 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
 
                   final allData = state.newDashboardInsertModelList ?? [];
 
+                  print("allData.length: ${allData.length}");
+
                   if (allData.isEmpty) {
                     return _NoDataFoundView();
                   }
 
-                  return RepaintBoundary(
-                    child: ListView.builder(
-                      itemCount: allData.length,
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      itemBuilder: (context, index) {
-                        controllersPerTable.putIfAbsent(index, () => {});
+                  return ListView.builder(
+                    controller: _scrollController,
+                    itemCount: allData.length+1,
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.only(bottom: 8.0,right:10),
+                    itemBuilder: (context, index) {
+                      if(index == allData.length) {
+                        if(allData.length == 1) {
+                          return Container();
+                        }
                         return Padding(
-                          padding: const EdgeInsets.only(bottom: 15.0),
-                          child: Card(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(4.0), // Adjust the radius as needed
-                            ),
-                            child: _InsertDataGridItem(
-                              data: allData[index],
-                              index: index,
-                              onGoTap: widget.onGoTap,
-                              height: MediaQuery.sizeOf(context).height-270,
-                              controllers: controllersPerTable[index]!,
+                          padding: const EdgeInsets.only(right: 8.0,top: 5.0),
+                          child: Align(
+                            alignment: Alignment.topRight,
+                            child: RContainerButton(
+                              innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                              text: "Go All",
+                              height: 30,
+                              width: 115,
+                              bgColor: AppThemes.commonTableButtonColor,
+                              borderRadius: 4.0,
+                              isIconSvg: false,
+                              svgIconLeft: const Padding(
+                                padding: EdgeInsets.only(left: 5.0),
+                                child: RSVGIcon(
+                                  imageName: "contact_plus",
+                                  imagePath: "svg",
+                                  height: 15,
+                                  width: 15,
+                                ),
+                              ),
+                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                fontWeight: FontWeight.w400,
+                                color: ColorConstants.white,
+                              ),
+                              onPressed: () {
+                                final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                final homeState = homeBloc.state;
+
+                                final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
+                                  homeState.newDashboardInsertModelList ?? [],
+                                );
+
+                                final tableId = Constants.tableId;
+                                final dbName = Constants.dbName;
+                                final tableName = Constants.tableName;
+
+                                final allProcessedRecords = <Map<String, dynamic>>[];
+
+                                controllersPerTable.forEach((tableIndex, controllerMap) {
+                                  final tableData = newDashboardInsertModelLists.length > tableIndex
+                                      ? newDashboardInsertModelLists[tableIndex]
+                                      : [];
+
+                                  if (tableData.isEmpty) return;
+
+                                  final primaryKeyList = List<PrimaryKeys>.from(
+                                    homeState.primaryKeyListMap[tableId] ?? [],
+                                  );
+
+                                  final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+
+                                  final tableRecords = tableData.map((e) => e.toJson()).toList();
+
+                                  final processedTableRecord = <String, dynamic>{
+                                    for (var i = 0; i < tableRecords.length; i++)
+                                      tableRecords[i]['column']: browserOperationType == "copy" || browserOperationType == "insert"
+                                          ? (tableRecords[i]['column'] == primaryKeyColumn ? 0 : controllerMap[i]?.text ?? '')
+                                          : controllerMap[i]?.text ?? '',
+                                  };
+
+                                  allProcessedRecords.add(processedTableRecord);
+                                });
+
+                                print("ALL processedTableRecords: $allProcessedRecords");
+                                final primaryKeyList = List<PrimaryKeys>.from(
+                                  homeState.primaryKeyListMap[tableId] ?? [],
+                                );
+
+                                final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+                                homeBloc.add(BrowserEditEvent(params: {
+                                  "inputData": {
+                                    "db_name": dbName,
+                                    "table_name": tableName,
+                                    "table_id": tableId,
+                                    "action_type": browserOperationType,
+                                    "primary_key_column": primaryKeyColumn.toString(), // you can pass null or single pk if applicable
+                                    "table_records": allProcessedRecords
+                                  }
+                                }));
+
+                                if (widget.onGoTap != null) widget.onGoTap!(0);
+                                browserOperationType = "";
+                              },
+
                             ),
                           ),
                         );
-                      },
-                    ),
+                      }
+                      controllersPerTable.putIfAbsent(index, () => {});
+                      return Container(
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).colorScheme.onSurface,
+                          borderRadius: BorderRadius.circular(4.0),
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 15.0),
+                          child: _InsertDataGridItem(
+                            data: allData[index],
+                            index: index,
+                            onGoTap: widget.onGoTap,
+                            height: MediaQuery.sizeOf(context).height-300,
+                            controllers: controllersPerTable[index]!,
+                          ),
+                        ),
+                      );
+
+                    },
                   );
                 },
               );
@@ -167,112 +265,109 @@ class _InsertDataGridItem extends StatelessWidget {
     final dataSource = DynamicInsertDataSource(data, context, index, controllers,);
     final columns = _buildColumns(columnNames, context);
     print("dataSource.data.length: ${data.length}");
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0),
-      child: Column(
-        children: [
-          SizedBox(
-            height: height,
-            child: SfDataGrid(
-              showVerticalScrollbar: true,
-              showHorizontalScrollbar: true,
-              source: dataSource,
-              columns: columns,
-              gridLinesVisibility: GridLinesVisibility.none,
-              headerGridLinesVisibility: GridLinesVisibility.none,
-              columnWidthMode: ColumnWidthMode.fill,
-              headerRowHeight: 35,
-              onQueryRowHeight: (details) {
-                return dataSource.getRowHeight(details.rowIndex);
+    return Column(
+      children: [
+        SizedBox(
+          height: height,
+          child: SfDataGrid(
+            showVerticalScrollbar: true,
+            showHorizontalScrollbar: true,
+            source: dataSource,
+            columns: columns,
+            gridLinesVisibility: GridLinesVisibility.none,
+            headerGridLinesVisibility: GridLinesVisibility.none,
+            columnWidthMode: ColumnWidthMode.fill,
+            headerRowHeight: 35,
+            onQueryRowHeight: (details) {
+              return dataSource.getRowHeight(details.rowIndex);
+            },
+          ),
+        ),
+        const SizedBox(height: 5),
+        Padding(
+          padding: const EdgeInsets.only(right: 8.0),
+          child: Align(
+            alignment: Alignment.topRight,
+            child: RContainerButton(
+              innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+              text: "Go",
+              height: 30,
+              width: 57,
+              bgColor: AppThemes.commonTableButtonColor,
+              borderRadius: 4.0,
+              isIconSvg: false,
+              svgIconLeft: const Padding(
+                padding: EdgeInsets.only(left: 5.0),
+                child: RSVGIcon(
+                  imageName: "contact_plus",
+                  imagePath: "svg",
+                  height: 15,
+                  width: 15,
+                ),
+              ),
+              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                fontWeight: FontWeight.w400,
+                color: ColorConstants.white,
+              ),
+              onPressed: () {
+
+                print("controllers.values: ${controllers.values}");
+                controllers.forEach((index, controller) {
+                  print('Controller $index value: ${controller.text}');
+                });
+
+                final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                final homeState = homeBloc.state;
+                final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
+                  homeState.newDashboardInsertModelList ?? [],
+                );
+
+                List<Map<String, dynamic>> tableRecords = [];
+                if (newDashboardInsertModelLists.isNotEmpty && index < newDashboardInsertModelLists.length) {
+                  tableRecords = newDashboardInsertModelLists[index].map((e) => e.toJson()).toList();
+                }
+
+                final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+
+                Map<String, dynamic> processedTableRecord;
+                if (browserOperationType == "copy" || browserOperationType == "insert") {
+                  processedTableRecord = {
+                    for (var i = 0; i < tableRecords.length; i++)
+                      tableRecords[i]['column']:
+                      tableRecords[i]['column'] == primaryKeyColumn
+                          ? 0
+                          : controllers[i]?.text ?? '',
+                  };
+                } else {
+                  processedTableRecord = {
+                    for (var i = 0; i < tableRecords.length; i++)
+                      tableRecords[i]['column']: controllers[i]?.text ?? '',
+                  };
+                }
+
+
+                final processedTableRecords = [processedTableRecord];
+                print("processedTableRecords: $processedTableRecords");
+
+                homeBloc.add(BrowserEditEvent(params: {
+                  "inputData": {
+                    "db_name": Constants.dbName,
+                    "table_name": Constants.tableName,
+                    "table_id": Constants.tableId,
+                    "action_type": browserOperationType,
+                    "primary_key_column": primaryKeyColumn,
+                    "table_records": processedTableRecords
+                  }
+                }));
+
+                if (onGoTap != null) onGoTap!(0);
+                browserOperationType = "";
               },
             ),
           ),
-          const SizedBox(height: 5),
-          Padding(
-            padding: const EdgeInsets.only(right: 8.0),
-            child: Align(
-              alignment: Alignment.topRight,
-              child: RContainerButton(
-                innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-                text: "Go",
-                height: 30,
-                width: 57,
-                bgColor: AppThemes.commonTableButtonColor,
-                borderRadius: 4.0,
-                isIconSvg: false,
-                svgIconLeft: const Padding(
-                  padding: EdgeInsets.only(left: 5.0),
-                  child: RSVGIcon(
-                    imageName: "contact_plus",
-                    imagePath: "svg",
-                    height: 15,
-                    width: 15,
-                  ),
-                ),
-                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                  fontWeight: FontWeight.w400,
-                  color: ColorConstants.white,
-                ),
-                onPressed: () {
-
-                  print("controllers.values: ${controllers.values}");
-                  controllers.forEach((index, controller) {
-                    print('Controller $index value: ${controller.text}');
-                  });
-
-                  final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-                  final homeState = homeBloc.state;
-                  final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
-                  final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
-                    homeState.newDashboardInsertModelList ?? [],
-                  );
-
-                  List<Map<String, dynamic>> tableRecords = [];
-                  if (newDashboardInsertModelLists.isNotEmpty && index < newDashboardInsertModelLists.length) {
-                    tableRecords = newDashboardInsertModelLists[index].map((e) => e.toJson()).toList();
-                  }
-
-                  final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-
-                  Map<String, dynamic> processedTableRecord;
-                  if (browserOperationType == "copy" || browserOperationType == "insert") {
-                    processedTableRecord = {
-                      for (var i = 0; i < tableRecords.length; i++)
-                        tableRecords[i]['column']:
-                        tableRecords[i]['column'] == primaryKeyColumn
-                            ? 0
-                            : controllers[i]?.text ?? '',
-                    };
-                  } else {
-                    processedTableRecord = {
-                      for (var i = 0; i < tableRecords.length; i++)
-                        tableRecords[i]['column']: controllers[i]?.text ?? '',
-                    };
-                  }
-
-
-                  final processedTableRecords = [processedTableRecord];
-                  print("processedTableRecords: $processedTableRecords");
-
-                  homeBloc.add(BrowserEditEvent(params: {
-                    "inputData": {
-                      "db_name": Constants.dbName,
-                      "table_name": Constants.tableName,
-                      "table_id": Constants.tableId,
-                      "action_type": browserOperationType,
-                      "primary_key_column": primaryKeyColumn,
-                      "table_records": processedTableRecords
-                    }
-                  }));
-
-                  if (onGoTap != null) onGoTap!(0);
-                  browserOperationType = "";
-                },
-              ),
-            ),
-          ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }
