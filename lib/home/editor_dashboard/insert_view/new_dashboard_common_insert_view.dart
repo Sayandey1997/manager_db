@@ -15,12 +15,15 @@ import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dar
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/callbackargs.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
+import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
+import 'package:quick_diagram/r_widget/r_input_text.dart';
+import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
@@ -42,7 +45,22 @@ class NewDashboardInsertView extends StatefulWidget implements PreferredSizeWidg
 class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with AutomaticKeepAliveClientMixin {
   late HomeBloc homeBloc;
   final Map<int, Map<int, TextEditingController>> controllersPerTable = {};
-  ScrollController _scrollController=ScrollController();
+
+  List<String> defaultMenuArray = [
+    "Save",
+    "Insert as new row",
+    "Insert as new row and ignore errors",
+    "Show insert query"
+  ];
+  List<String> conditionMenuArray = [
+    "Go back to previous page",
+    "Insert another new row",
+    "Go back to this page",
+    "Edit next row",
+  ];
+  final TextEditingController _defaultMenuArrayController = TextEditingController();
+  final TextEditingController _conditionMenuArrayController = TextEditingController();
+
   @override
   bool get wantKeepAlive => true;
 
@@ -50,6 +68,8 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
   void initState() {
     super.initState();
     homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+   /* _defaultMenuArrayController.text = defaultMenuArray[0];
+    _conditionMenuArrayController.text = conditionMenuArray[0];*/
   }
   @override
   void dispose() {
@@ -85,130 +105,453 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
 
                   final allData = state.newDashboardInsertModelList ?? [];
 
-                  print("allData.length: ${allData.length}");
 
                   if (allData.isEmpty) {
                     return _NoDataFoundView();
                   }
 
-                  return ListView.builder(
-                    controller: _scrollController,
-                    itemCount: allData.length+1,
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.only(bottom: 8.0,right:10),
-                    itemBuilder: (context, index) {
-                      if(index == allData.length) {
-                        if(allData.length == 1) {
-                          return Container();
-                        }
-                        return Padding(
-                          padding: const EdgeInsets.only(right: 8.0,top: 5.0),
-                          child: Align(
-                            alignment: Alignment.topRight,
-                            child: RContainerButton(
-                              innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-                              text: "Go All",
-                              height: 30,
-                              width: 115,
-                              bgColor: AppThemes.commonTableButtonColor,
-                              borderRadius: 4.0,
-                              isIconSvg: false,
-                              svgIconLeft: const Padding(
-                                padding: EdgeInsets.only(left: 5.0),
-                                child: RSVGIcon(
-                                  imageName: "contact_plus",
-                                  imagePath: "svg",
-                                  height: 15,
-                                  width: 15,
-                                ),
+                  return RepaintBoundary(
+                    child: ScrollConfiguration(
+                      behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                      child: ListView.builder(
+                        itemCount: allData.length+1,
+                        padding: const EdgeInsets.only(bottom: 8.0,right:10),
+                        itemBuilder: (context, index) {
+                          if(index == allData.length) {
+                            if(allData.length == 1) {
+                              return Container();
+                            }
+                            return Column(
+                              children: [
+                               /* Container(
+                                  width: MediaQuery.of(context).size.width-leftPanelWidth.value,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).colorScheme.onSurface,
+                                  ),
+                                  child: ScrollConfiguration(
+                                    behavior: MyCustomScrollBehavior(),
+                                    child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(top:7.0,bottom:7,left: 25),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              SizedBox(width:10),
+                                              RPopupMenuButton(
+                                                tooltip: "",
+                                                constraints: BoxConstraints.tightFor(width: 264),
+                                                padding: EdgeInsets.zero,
+                                                backgroundColor: AppThemes.getCardColor(),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(4.0),
+                                                ),
+                                                onTap: List.generate(defaultMenuArray.length, (selectedIndex) {
+                                                  return () {
+                                                    _defaultMenuArrayController.text=defaultMenuArray[selectedIndex].toString();
+                                                  };
+                                                }),
+
+                                                children: List.generate(defaultMenuArray.length, (index) {
+                                                  return Container(
+                                                    width: double.infinity,
+                                                    alignment: Alignment.centerLeft,
+                                                    padding: EdgeInsets.symmetric(horizontal: 8),
+                                                    child: ScrollConfiguration(
+                                                      behavior: MyCustomScrollBehavior(),
+                                                      child: SingleChildScrollView(
+                                                        scrollDirection: Axis.horizontal,
+                                                        child: Row(
+                                                          children: [
+                                                            Text(
+                                                              defaultMenuArray[index].toString(),
+                                                              style: TextStyle(
+                                                                fontSize: 12,
+                                                                color: Theme.of(context).colorScheme.onPrimary,
+                                                              ),
+                                                              textAlign: TextAlign.left,
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  );
+                                                }),
+
+                                                child: IgnorePointer(
+                                                  ignoring: true,
+                                                  child: RInputText(
+                                                    controller: _defaultMenuArrayController,
+                                                    readOnly: true,
+                                                    maxLines: 100,
+                                                    labelText: '',
+                                                    isEndContainerShow: true,
+                                                    height: 25,
+                                                    width: 259,
+                                                    contentPadding: const EdgeInsets.only(
+                                                        left: 4.0, top: 4.0, right: 4, bottom: 4),
+                                                    enabled: true,
+                                                    textColor: Theme.of(context).colorScheme.onPrimary,
+                                                    cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                                    bgColor: ColorConstants.transparent,
+                                                    textFieldDecorationFilled: true,
+                                                    fillColor: Theme.of(context).scaffoldBackgroundColor,
+                                                    hintTextColor: Theme.of(context).hintColor,
+                                                    borderColor: Theme.of(context).dividerColor,
+                                                    focusColor: Theme.of(context).colorScheme.onPrimary,
+                                                    fontSize: 13,
+                                                    verticalGap: 14,
+                                                    cornerRadius: 4,
+                                                    hintTextString: "",
+                                                    borderWidth: 0,
+                                                    fontWeight: FontWeight.w500,
+                                                    inputType: InputType.Text,
+                                                    isDropDownShow: true,
+                                                    inputTextSuffixShow: false,
+                                                    suffixBoxContraints: const BoxConstraints(
+                                                      minWidth: 20,
+                                                      minHeight: 30,
+                                                    ),
+                                                    suffixIcon: Padding(
+                                                      padding: EdgeInsets.only(left: 0.0, right: 0.0),
+                                                      child: InkWell(
+                                                        onTap: () {
+                                                          // This tap won't fire due to IgnorePointer above,
+                                                          // but if you remove IgnorePointer, you can use this
+                                                        },
+                                                        child: RSVGIcon(
+                                                          imageName: "arrow_down",
+                                                          imagePath: "svg",
+                                                          height: 12.0,
+                                                          width: 12.0,
+                                                          color: Theme.of(context).secondaryHeaderColor,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    onChange: (val) {},
+                                                    onTab: () {},
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(width:39),
+                                              Padding(
+                                                padding: const EdgeInsets.only(top:2.0),
+                                                child: RText(text: "and then",
+                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                      fontWeight: FontWeight.w500,
+                                                      fontSize: 13,
+                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(width:10),
+                                              RPopupMenuButton(
+                                                tooltip: "",
+                                                constraints: BoxConstraints.tightFor(width: 273),
+                                                padding: EdgeInsets.zero,
+                                                backgroundColor: AppThemes.getCardColor(),
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius: BorderRadius.circular(4.0),
+                                                ),
+                                                onTap: List.generate(conditionMenuArray.length, (selectedIndex) {
+                                                  return () {
+                                                    _conditionMenuArrayController.text=conditionMenuArray[selectedIndex].toString();
+                                                  };
+                                                }),
+
+                                                children: List.generate(conditionMenuArray.length, (index) {
+                                                  return Container(
+                                                    width: double.infinity,
+                                                    alignment: Alignment.centerLeft,
+                                                    padding: EdgeInsets.symmetric(horizontal: 8),
+                                                    child: ScrollConfiguration(
+                                                      behavior: MyCustomScrollBehavior(),
+                                                      child: SingleChildScrollView(
+                                                        scrollDirection: Axis.horizontal,
+                                                        child: Row(
+                                                          children: [
+                                                            Text(
+                                                              conditionMenuArray[index].toString(),
+                                                              style: TextStyle(
+                                                                fontSize: 12,
+                                                                color: Theme.of(context).colorScheme.onPrimary,
+                                                              ),
+                                                              textAlign: TextAlign.left,
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  );
+                                                }),
+
+                                                child: IgnorePointer(
+                                                  ignoring: true,
+                                                  child: RInputText(
+                                                    controller: _conditionMenuArrayController,
+                                                    readOnly: true,
+                                                    maxLines: 100,
+                                                    labelText: '',
+                                                    isEndContainerShow: true,
+                                                    height: 25,
+                                                    width: 268,
+                                                    contentPadding: const EdgeInsets.only(
+                                                        left: 4.0, top: 4.0, right: 4, bottom: 4),
+                                                    enabled: true,
+                                                    textColor: Theme.of(context).colorScheme.onPrimary,
+                                                    cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                                    bgColor: ColorConstants.transparent,
+                                                    textFieldDecorationFilled: true,
+                                                    fillColor: Theme.of(context).scaffoldBackgroundColor,
+                                                    hintTextColor: Theme.of(context).hintColor,
+                                                    borderColor: Theme.of(context).dividerColor,
+                                                    focusColor: Theme.of(context).colorScheme.onPrimary,
+                                                    fontSize: 13,
+                                                    verticalGap: 14,
+                                                    cornerRadius: 4,
+                                                    hintTextString: "",
+                                                    borderWidth: 0,
+                                                    fontWeight: FontWeight.w500,
+                                                    inputType: InputType.Text,
+                                                    isDropDownShow: true,
+                                                    inputTextSuffixShow: false,
+                                                    suffixBoxContraints: const BoxConstraints(
+                                                      minWidth: 20,
+                                                      minHeight: 30,
+                                                    ),
+                                                    suffixIcon: Padding(
+                                                      padding: EdgeInsets.only(left: 0.0, right: 0.0),
+                                                      child: InkWell(
+                                                        onTap: () {
+                                                          // This tap won't fire due to IgnorePointer above,
+                                                          // but if you remove IgnorePointer, you can use this
+                                                        },
+                                                        child: RSVGIcon(
+                                                          imageName: "arrow_down",
+                                                          imagePath: "svg",
+                                                          height: 12.0,
+                                                          width: 12.0,
+                                                          color: Theme.of(context).secondaryHeaderColor,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                    onChange: (val) {},
+                                                    onTab: () {},
+                                                  ),
+                                                ),
+                                              ),
+                                              SizedBox(width:14),
+
+                                            ],
+                                          ),
+                                        )
+                                    ),
+                                  ),
+                                ),*/
+                                Container(
+                                  width: MediaQuery.of(context).size.width-leftPanelWidth.value,
+                                  alignment: Alignment.centerRight,
+                                  child: ScrollConfiguration(
+                                    behavior: MyCustomScrollBehavior(),
+                                    child: SingleChildScrollView(
+                                        scrollDirection: Axis.horizontal,
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(top:7.0,bottom:7,left: 25),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.end,
+                                            crossAxisAlignment: CrossAxisAlignment.end,
+                                            children: [
+                                              Padding(
+                                                padding: const EdgeInsets.only(right: 8.0,top: 5.0),
+                                                child: Align(
+                                                  alignment: Alignment.topRight,
+                                                  child: RContainerButton(
+                                                    innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                                    text: "Preview SQL",
+                                                    height: 30,
+                                                    width: 186,
+                                                    bgColor: ColorConstants.transparent,
+                                                    borderRadius: 4.0,
+                                                    decoration: BoxDecoration(
+                                                      border: Border.all(
+                                                        color: Theme.of(context).dividerColor, // border color
+                                                        width: 0.5,          // border width
+                                                      ),
+                                                      borderRadius: BorderRadius.circular(4.0), // rounded corners (optional)
+                                                    ),
+                                                    isIconSvg: false,
+                                                    svgIconLeft: const Padding(
+                                                      padding: EdgeInsets.only(left: 5.0),
+                                                      child: RSVGIcon(
+                                                        imageName: "contact_plus",
+                                                        imagePath: "svg",
+                                                        height: 15,
+                                                        width: 15,
+                                                      ),
+                                                    ),
+                                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                      fontWeight: FontWeight.w400,
+                                                      color: ColorConstants.white,
+                                                    ),
+                                                    onPressed: () {},
+
+                                                  ),
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(right: 8.0,top: 5.0),
+                                                child: Align(
+                                                  alignment: Alignment.topRight,
+                                                  child: RContainerButton(
+                                                    innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                                    text: "Back",
+                                                    height: 30,
+                                                    width: 112,
+                                                    bgColor: ColorConstants.transparent,
+                                                    decoration: BoxDecoration(
+                                                      border: Border.all(
+                                                        color: Theme.of(context).dividerColor, // border color
+                                                        width: 0.5,          // border width
+                                                      ),
+                                                      borderRadius: BorderRadius.circular(4.0), // rounded corners (optional)
+                                                    ),
+                                                    borderRadius: 4.0,
+                                                    isIconSvg: false,
+                                                    svgIconLeft: const Padding(
+                                                      padding: EdgeInsets.only(left: 5.0),
+                                                      child: RSVGIcon(
+                                                        imageName: "contact_plus",
+                                                        imagePath: "svg",
+                                                        height: 15,
+                                                        width: 15,
+                                                      ),
+                                                    ),
+                                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                      fontWeight: FontWeight.w400,
+                                                      color: ColorConstants.white,
+                                                    ),
+                                                    onPressed: () {
+                                                      if (widget.onGoTap != null) widget.onGoTap!(0);
+                                                      browserOperationType = "";
+                                                    },
+
+                                                  ),
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(right: 8.0,top: 5.0),
+                                                child: Align(
+                                                  alignment: Alignment.topRight,
+                                                  child: RContainerButton(
+                                                    innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                                    text: "Go",
+                                                    height: 30,
+                                                    width: 57,
+                                                    bgColor: AppThemes.commonTableButtonColor,
+                                                    borderRadius: 4.0,
+                                                    isIconSvg: false,
+                                                    svgIconLeft: const Padding(
+                                                      padding: EdgeInsets.only(left: 5.0),
+                                                      child: RSVGIcon(
+                                                        imageName: "contact_plus",
+                                                        imagePath: "svg",
+                                                        height: 15,
+                                                        width: 15,
+                                                      ),
+                                                    ),
+                                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                      fontWeight: FontWeight.w400,
+                                                      color: ColorConstants.white,
+                                                    ),
+                                                    onPressed: () {
+                                                      final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                      final homeState = homeBloc.state;
+
+                                                      final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
+                                                        homeState.newDashboardInsertModelList ?? [],
+                                                      );
+
+                                                      final tableId = Constants.tableId;
+                                                      final dbName = Constants.dbName;
+                                                      final tableName = Constants.tableName;
+
+                                                      final allProcessedRecords = <Map<String, dynamic>>[];
+
+                                                      controllersPerTable.forEach((tableIndex, controllerMap) {
+                                                        final tableData = newDashboardInsertModelLists.length > tableIndex
+                                                            ? newDashboardInsertModelLists[tableIndex]
+                                                            : [];
+
+                                                        if (tableData.isEmpty) return;
+
+                                                        final primaryKeyList = List<PrimaryKeys>.from(
+                                                          homeState.primaryKeyListMap[tableId] ?? [],
+                                                        );
+
+                                                        final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+
+                                                        final tableRecords = tableData.map((e) => e.toJson()).toList();
+
+                                                        final processedTableRecord = <String, dynamic>{
+                                                          for (var i = 0; i < tableRecords.length; i++)
+                                                            tableRecords[i]['column']: browserOperationType == "copy" || browserOperationType == "insert"
+                                                                ? (tableRecords[i]['column'] == primaryKeyColumn ? 0 : controllerMap[i]?.text ?? '')
+                                                                : controllerMap[i]?.text ?? '',
+                                                        };
+
+                                                        allProcessedRecords.add(processedTableRecord);
+                                                      });
+
+                                                      final primaryKeyList = List<PrimaryKeys>.from(
+                                                        homeState.primaryKeyListMap[tableId] ?? [],
+                                                      );
+
+                                                      final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+                                                      homeBloc.add(BrowserEditEvent(params: {
+                                                        "inputData": {
+                                                          "db_name": dbName,
+                                                          "table_name": tableName,
+                                                          "table_id": tableId,
+                                                          "action_type": browserOperationType,
+                                                          "primary_key_column": primaryKeyColumn.toString(), // you can pass null or single pk if applicable
+                                                          "table_records": allProcessedRecords
+                                                        }
+                                                      }));
+
+                                                      if (widget.onGoTap != null) widget.onGoTap!(0);
+                                                      browserOperationType = "";
+                                                    },
+
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        )
+                                    ),
+                                  ),
+                                )
+
+                              ],
+                            );
+                          }
+                          controllersPerTable.putIfAbsent(index, () => {});
+                          return RepaintBoundary(
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 15.0),
+                              child: _InsertDataGridItem(
+                                data: allData[index],
+                                index: index,
+                                onGoTap: widget.onGoTap,
+                                controllers: controllersPerTable[index]!,
                               ),
-                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: ColorConstants.white,
-                              ),
-                              onPressed: () {
-                                final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-                                final homeState = homeBloc.state;
-
-                                final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
-                                  homeState.newDashboardInsertModelList ?? [],
-                                );
-
-                                final tableId = Constants.tableId;
-                                final dbName = Constants.dbName;
-                                final tableName = Constants.tableName;
-
-                                final allProcessedRecords = <Map<String, dynamic>>[];
-
-                                controllersPerTable.forEach((tableIndex, controllerMap) {
-                                  final tableData = newDashboardInsertModelLists.length > tableIndex
-                                      ? newDashboardInsertModelLists[tableIndex]
-                                      : [];
-
-                                  if (tableData.isEmpty) return;
-
-                                  final primaryKeyList = List<PrimaryKeys>.from(
-                                    homeState.primaryKeyListMap[tableId] ?? [],
-                                  );
-
-                                  final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-
-                                  final tableRecords = tableData.map((e) => e.toJson()).toList();
-
-                                  final processedTableRecord = <String, dynamic>{
-                                    for (var i = 0; i < tableRecords.length; i++)
-                                      tableRecords[i]['column']: browserOperationType == "copy" || browserOperationType == "insert"
-                                          ? (tableRecords[i]['column'] == primaryKeyColumn ? 0 : controllerMap[i]?.text ?? '')
-                                          : controllerMap[i]?.text ?? '',
-                                  };
-
-                                  allProcessedRecords.add(processedTableRecord);
-                                });
-
-                                print("ALL processedTableRecords: $allProcessedRecords");
-                                final primaryKeyList = List<PrimaryKeys>.from(
-                                  homeState.primaryKeyListMap[tableId] ?? [],
-                                );
-
-                                final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-                                homeBloc.add(BrowserEditEvent(params: {
-                                  "inputData": {
-                                    "db_name": dbName,
-                                    "table_name": tableName,
-                                    "table_id": tableId,
-                                    "action_type": browserOperationType,
-                                    "primary_key_column": primaryKeyColumn.toString(), // you can pass null or single pk if applicable
-                                    "table_records": allProcessedRecords
-                                  }
-                                }));
-
-                                if (widget.onGoTap != null) widget.onGoTap!(0);
-                                browserOperationType = "";
-                              },
-
                             ),
-                          ),
-                        );
-                      }
-                      controllersPerTable.putIfAbsent(index, () => {});
-                      return Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          borderRadius: BorderRadius.circular(4.0),
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.only(bottom: 15.0),
-                          child: _InsertDataGridItem(
-                            data: allData[index],
-                            index: index,
-                            onGoTap: widget.onGoTap,
-                            height: MediaQuery.sizeOf(context).height-300,
-                            controllers: controllersPerTable[index]!,
-                          ),
-                        ),
-                      );
+                          );
 
-                    },
+                        },
+                      ),
+                    ),
                   );
                 },
               );
@@ -225,14 +568,13 @@ class _InsertDataGridItem extends StatelessWidget {
   final List<NewDashboardInsertDataModel> data;
   final int index;
   final void Function(int)? onGoTap;
-  final double height;
   final Map<int, TextEditingController> controllers;
 
   const _InsertDataGridItem({
     Key? key,
     required this.data,
     required this.index,
-    this.onGoTap, required this.height, required this.controllers,
+    this.onGoTap, required this.controllers,
   }) : super(key: key);
 
   List<GridColumn> _buildColumns(List<String> columnNames, BuildContext context) {
@@ -264,24 +606,24 @@ class _InsertDataGridItem extends StatelessWidget {
     final columnNames = data.first.toJson().keys.toList();
     final dataSource = DynamicInsertDataSource(data, context, index, controllers,);
     final columns = _buildColumns(columnNames, context);
-    print("dataSource.data.length: ${data.length}");
+
     return Column(
       children: [
-        SizedBox(
-          height: height,
-          child: SfDataGrid(
-            showVerticalScrollbar: true,
-            showHorizontalScrollbar: true,
-            source: dataSource,
-            columns: columns,
-            gridLinesVisibility: GridLinesVisibility.none,
-            headerGridLinesVisibility: GridLinesVisibility.none,
-            columnWidthMode: ColumnWidthMode.fill,
-            headerRowHeight: 35,
-            onQueryRowHeight: (details) {
-              return dataSource.getRowHeight(details.rowIndex);
-            },
-          ),
+        SfDataGrid(
+          shrinkWrapRows: true,
+          showVerticalScrollbar: false,
+          showHorizontalScrollbar: false,
+          verticalScrollPhysics: const NeverScrollableScrollPhysics(),
+          horizontalScrollPhysics: const NeverScrollableScrollPhysics(),
+          source: dataSource,
+          columns: columns,
+          gridLinesVisibility: GridLinesVisibility.none,
+          headerGridLinesVisibility: GridLinesVisibility.none,
+          columnWidthMode: ColumnWidthMode.fill,
+          headerRowHeight: 35,
+          onQueryRowHeight: (details) {
+            return dataSource.getRowHeight(details.rowIndex);
+          },
         ),
         const SizedBox(height: 5),
         Padding(
@@ -310,11 +652,6 @@ class _InsertDataGridItem extends StatelessWidget {
                 color: ColorConstants.white,
               ),
               onPressed: () {
-
-                print("controllers.values: ${controllers.values}");
-                controllers.forEach((index, controller) {
-                  print('Controller $index value: ${controller.text}');
-                });
 
                 final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
                 final homeState = homeBloc.state;
@@ -348,7 +685,7 @@ class _InsertDataGridItem extends StatelessWidget {
 
 
                 final processedTableRecords = [processedTableRecord];
-                print("processedTableRecords: $processedTableRecords");
+
 
                 homeBloc.add(BrowserEditEvent(params: {
                   "inputData": {

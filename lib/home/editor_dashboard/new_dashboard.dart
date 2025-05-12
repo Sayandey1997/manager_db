@@ -358,6 +358,9 @@ class _NewDashboardState extends State<NewDashboard>
     else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
     }
+    else if(tabController.index==3 && activeIndex.value.label=="sql"){
+      activeIndex.value = TabIndexData(3, "sql");
+    }
     else if(tabController.index==5 && activeIndex.value.label=="browserEdit"){
       activeIndex.value = TabIndexData(5, "browserEdit");
     }
@@ -408,11 +411,14 @@ class _NewDashboardState extends State<NewDashboard>
     else if(tabController.index==5 && activeIndex.value.label==""){
       print(">>>>>>>>>");
       homeBloc.add(
-        StructureListEvent(params: {
+        BrowseDataEvent(params: {
           "inputData": {
             "db_name": Constants.dbName,
             "table_name": Constants.tableName,
             "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
           }
         }),
       );

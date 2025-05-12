@@ -437,7 +437,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       NewColumnModel newColumnModel = await _homeRepo.getColumn(event.params);
       if (newColumnModel.status == "success") {
-        Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+        Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.structureListMap);
         _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
 
         Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
@@ -446,7 +446,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
         _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
 
-        emit(state.copyWith(columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+        emit(state.copyWith(structureListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
         emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
@@ -500,11 +500,45 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (browseDataModel.status == "success") {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
-        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+        Constants.tableName = browseDataModel.table??Constants.tableName;
+        Constants.tableId = browseDataModel.table_id??Constants.tableId;
 
         Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
-        _browseDataMap[event.params['inputData']['table_id']] = browseDataModel;
-        emit(state.copyWith(browseDataMap: _browseDataMap));
+        _browseDataMap[Constants.tableId] = browseDataModel;
+
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        };
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[Constants.tableId] = true;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+          _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
+
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[Constants.tableId] = newColumnModel.data!.indexes??[];
+
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+
+          //emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+
+        }else{
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        }
 
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);

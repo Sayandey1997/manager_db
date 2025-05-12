@@ -51,7 +51,7 @@ class DynamicInsertDataSource extends DataGridSource {
     final cells = row.getCells();
     final rowIndex = _rows.indexOf(row);
     final headerSkipRowIndex = rowIndex+1;
-    print("rowIndex $rowIndex");
+
 
     _controllers.putIfAbsent(rowIndex, () {
       final initialValue = cells.last.value?.toString() ?? '';
@@ -403,18 +403,13 @@ class DynamicInsertDataSource extends DataGridSource {
     );
   }
 
-
-  @override
   double getRowHeight(int rowIndex) {
-    return _rowHeights[rowIndex] ?? 49.0; // 49 is default row height
-  }
-  /*double getRowHeight(int rowIndex) {
     return _rowHeights[rowIndex] ?? 49.0;
-  }*/
+  }
 
   void updateRowHeight(int rowIndex, double height) {
     _rowHeights[rowIndex] = height;
-    notifyDataSourceListeners();
+    notifyListeners();
   }
 
   String _getCheckValue(int rowIndex) {

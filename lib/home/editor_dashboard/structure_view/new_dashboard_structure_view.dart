@@ -85,20 +85,19 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                 // isNetworkConnected = state.isConnected;
                 if (state.isConnected == true) {
                   return BlocBuilder<HomeBloc, HomeState>(
-                      buildWhen: (previous, current) => previous.columnListMap != current.columnListMap ||
-                          previous.isColumnLoadingMap != current.isColumnLoadingMap ||
-                          previous.isStructureLoadingMap != current.isStructureLoadingMap ||
-                          previous.expandedNodes != current.expandedNodes,
+                      buildWhen: (previous, current) => previous.structureListMap != current.structureListMap ||
+                          previous.isStructureLoadingMap != current.isStructureLoadingMap,
+
                       builder: (context, state) {
-                        if (state.isStructureLoadingMap[Constants.tableId] == true || state.isColumnLoadingMap[Constants.tableId] == true) {
+                        if (state.isStructureLoadingMap[Constants.tableId] == true) {
                           return NewDashboardStructureViewShimmer();
                         }
-                        else if (state.columnListMap!=null && state.columnListMap.isNotEmpty && state.columnListMap[Constants.tableId]!=null) {
+                        else if (state.structureListMap!=null && state.structureListMap.isNotEmpty && state.structureListMap[Constants.tableId]!=null) {
                           print("newDashboardInsertList");
                           List<Columns> data=[];
                           late DynamicStructureDataSource dataSource;
                           List<GridColumn> columns = [];
-                          data = state.columnListMap[Constants.tableId]??[];
+                          data = state.structureListMap[Constants.tableId]??[];
                           if(browserEdit==false && browserCopy==false){
                             browserOperationType="insert";
 
@@ -123,7 +122,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                 ? data.first.toJson().keys.where((key) => key != 'id' && key != 'privileges')
                                 : <String>[];
 
-                            //final columnNames = state.columnListMap[tableId]!.first.toJson().keys;
+                            //final columnNames = state.structureListMap[tableId]!.first.toJson().keys;
                             print("columnNames::${columnNames}");
                             columns =[
                               GridColumn(
@@ -275,7 +274,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                               padding: const EdgeInsets.only(bottom: 50.0),
                                               child: SingleChildScrollView(
                                                 scrollDirection: Axis.vertical,
-                                                child: state.columnListMap[Constants.tableId] != null && state.columnListMap[Constants.tableId]!.isNotEmpty
+                                                child: state.structureListMap[Constants.tableId] != null && state.structureListMap[Constants.tableId]!.isNotEmpty
                                                     ? ConstrainedBox(
                                                         constraints: BoxConstraints(
                                                           maxHeight: MediaQuery.of(context).size.height*0.62,
@@ -838,7 +837,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         ),
                       ),
                     ),
-                    ...state.columnListMap[Constants.tableId]!.first.toJson().entries
+                    ...state.structureListMap[Constants.tableId]!.first.toJson().entries
                         .where((entry) => entry.key != 'id') // 👈 exclude "id" from columns
                         .map((entry) =>
                         DataColumn(
@@ -863,7 +862,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                       ),
                     ),
                   ],
-                  rows: state.columnListMap[Constants.tableId]!.asMap().entries.map((entry) {
+                  rows: state.structureListMap[Constants.tableId]!.asMap().entries.map((entry) {
                     final rowIndex = entry.key;
                     final rowMap = entry.value.toJson()
                       ..remove('id'); // 👈 exclude "id" from row values

@@ -42,6 +42,7 @@ class HomeState extends Equatable {
     this.tableListMap= const {},
     this.isTableLoadingMap= const {},
     this.columnListMap= const {},
+    this.structureListMap= const {},
     this.indexesListMap= const {},
     this.isColumnLoadingMap= const {},
     this.databaseExpandedNodes= const {},
@@ -102,6 +103,7 @@ class HomeState extends Equatable {
   final Map<String, bool> isShortByBrowserKeyLoadingMap;
   // for structure list loading
   final Map<String, bool> isStructureLoadingMap;
+  final Map<String,List<Columns>> structureListMap;
   // for insert view
   final List<List<NewDashboardInsertDataModel>> newDashboardInsertModelList;
   final bool isInsertDataLoading;
@@ -136,6 +138,7 @@ class HomeState extends Equatable {
           Map<String, List<Tables>>? tableListMap,
           Map<String, bool>? isTableLoadingMap,
           Map<String, List<Columns>>? columnListMap,
+          Map<String, List<Columns>>? structureListMap,
           Map<String,List<Index>>? indexesListMap,
           Map<String,List<PrimaryKeys>>? primaryKeyListMap,
           Map<String, bool>? isColumnLoadingMap,
@@ -185,6 +188,7 @@ class HomeState extends Equatable {
           tableListMap: tableListMap?? this.tableListMap,
           isTableLoadingMap: isTableLoadingMap?? this.isTableLoadingMap,
           columnListMap: columnListMap?? this.columnListMap,
+          structureListMap: structureListMap?? this.structureListMap,
           indexesListMap: indexesListMap?? this.indexesListMap,
           primaryKeyListMap: primaryKeyListMap?? this.primaryKeyListMap,
           isColumnLoadingMap: isColumnLoadingMap?? this.isColumnLoadingMap,
@@ -206,8 +210,8 @@ class HomeState extends Equatable {
         pathRelationShipModel, nodeTapModelWithRelationPath, dotPanStartNotifierState, dotPanEndNotifierState,
         dotPositionsNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable, tableModelClassList,
         tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
-        isTableLoadingMap, columnListMap,indexesListMap,primaryKeyListMap,isColumnLoadingMap, databaseExpandedNodes, selectedTable,
-        isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight, shortByBrowserKeyListMap,
-        isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading
+        isTableLoadingMap, columnListMap,structureListMap,indexesListMap,primaryKeyListMap,isColumnLoadingMap,
+        databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
+        shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading
   ];
 }

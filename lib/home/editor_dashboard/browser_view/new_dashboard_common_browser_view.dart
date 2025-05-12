@@ -920,30 +920,32 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                             valueListenable: isUncheckedRow,
                                                                             builder: (context, isUncheckedRows, _) {
                                                                               final checkboxValue = checkAlls && !isUncheckedRows;
-                                                                              return RCheckBox(
-                                                                                value: checkboxValue,
-                                                                                onChanged: (value) {
-                                                                                  checkAll.value = value ?? false;
-                                                                                },
-                                                                                width: 14,
-                                                                                height: 14,
-                                                                                border: true,
-                                                                                selectionColor: Theme.of(context).secondaryHeaderColor,
-                                                                                unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                                                                                selectionTickColor: Theme.of(context).colorScheme.onPrimary,
+                                                                              return Row(
+                                                                                children: [
+                                                                                  RCheckBox(
+                                                                                    value: checkboxValue,
+                                                                                    onChanged: (value) {
+                                                                                      checkAll.value = value ?? false;
+                                                                                    },
+                                                                                    width: 14,
+                                                                                    height: 14,
+                                                                                    border: true,
+                                                                                    selectionColor: Theme.of(context).secondaryHeaderColor,
+                                                                                    unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                                                                                    selectionTickColor: Theme.of(context).colorScheme.onPrimary,
+                                                                                    label: "Check all",
+                                                                                    labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                      fontWeight: FontWeight.w500,
+                                                                                      fontSize: 13,
+                                                                                      color: Theme.of(context).colorScheme.onPrimary,
+                                                                                    ),
+                                                                                    labelSpacing: 10,
+                                                                                  ),
+                                                                                ],
                                                                               );
                                                                             }
                                                                         );
                                                                       },
-                                                                    ),
-                                                                    const SizedBox(width: 10),
-                                                                    RText(
-                                                                      text: "Check all",
-                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                        fontWeight: FontWeight.w500,
-                                                                        fontSize: 13,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
                                                                     ),
 
                                                                     SizedBox(width:28),
