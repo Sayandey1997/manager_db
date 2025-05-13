@@ -656,16 +656,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               }
                                                                                             }),
                                                                                           );
-                                                                                          homeBloc.add(
-                                                                                            ColumnsListEvent(params: {
-                                                                                              "inputData": {
-                                                                                                "db_name": Constants.dbName,
-                                                                                                "table_name": Constants.tableName,
-                                                                                                "table_id": Constants.tableId,
-                                                                                              }
-                                                                                            }),
-                                                                                          );
-                                                                                          //editQueryStatus.value=false;
+
                                                                                         },
                                                                                       ),
                                                                                     ],
@@ -1857,11 +1848,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                     shortIndexLists.addAll([
                                                       SortKey(
                                                         keyName: "${index.keyName} (ASC)",
-                                                        query: "SELECT * FROM `${index.table}` ORDER BY `${index.columnName}` ASC;",
+                                                        query: "SELECT * FROM ${index.table} ORDER BY ${index.columnName} ASC;",
                                                       ),
                                                       SortKey(
                                                         keyName: "${index.keyName} (DESC)",
-                                                        query: "SELECT * FROM `${index.table}` ORDER BY `${index.columnName}` DESC;",
+                                                        query: "SELECT * FROM ${index.table} ORDER BY ${index.columnName} DESC;",
                                                       ),
                                                     ]);
                                                   }

@@ -513,6 +513,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             "table_id": Constants.tableId,
           }
         };
+
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[Constants.tableId] = true;
         emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
