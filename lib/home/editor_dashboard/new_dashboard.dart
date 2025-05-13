@@ -408,6 +408,17 @@ class _NewDashboardState extends State<NewDashboard>
         }),
       );
     }
+    else if(tabController.index==2){
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+    }
     else if(tabController.index==5 && activeIndex.value.label==""){
       print(">>>>>>>>>");
       homeBloc.add(
@@ -778,7 +789,7 @@ class _NewDashboardState extends State<NewDashboard>
             case 1:
               return CreateTableCommonView();
             case 2:
-              return tabIndex.label == "browserEdit"
+              return tabIndex.label == "structureEdit"
                   ? NewDashboardCommonTableView()
                   : NewDashboardStructureView();
             case 3:

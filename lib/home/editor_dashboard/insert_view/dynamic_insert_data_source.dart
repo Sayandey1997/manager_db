@@ -22,7 +22,7 @@ class DynamicInsertDataSource extends DataGridSource {
   int? tableIndex;
   final Map<int, double> _rowHeights = {};
 
-
+  Timer? _resizeDebounce;
   final Map<int, TextEditingController> _controllers;
 
 
@@ -82,7 +82,7 @@ class DynamicInsertDataSource extends DataGridSource {
               children: [
                 SizedBox.expand(
                   child: Padding(
-                    padding: const EdgeInsets.only(top:3.0, bottom: 3.0),
+                    padding: const EdgeInsets.only(top:4.0, bottom: 4.0),
                     child: Container(
                       decoration: BoxDecoration(
                         color: Theme.of(_context).colorScheme.surface,
@@ -105,7 +105,7 @@ class DynamicInsertDataSource extends DataGridSource {
                           fontSize: 14,
                           color: Theme.of(_context).colorScheme.onPrimary,
                           height: 1.5,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w500,
                         ),
                         decoration: InputDecoration.collapsed(hintText: ""),
                         onChanged: (value) {
@@ -129,11 +129,11 @@ class DynamicInsertDataSource extends DataGridSource {
                       child: Padding(
                         padding: const EdgeInsets.only(top:8.0, left: 8.0),
                         child: RSVGIcon(
-                          imageName: "left_angle_triangle",
+                          imageName: "drag_icon",
                           imagePath: "svg",
                           height: 16.0,
                           width: 16.0,
-                          color: Theme.of(_context).dividerColor,
+                          //color: Theme.of(_context).dividerColor,
                         ),
                       ),
                     ),
@@ -424,16 +424,7 @@ class DynamicInsertDataSource extends DataGridSource {
 
   void _updateCheckValue(int rowIndex, String newCheckValue) {
     if (rowIndex >= 0 && rowIndex < _rows.length) {
-      final oldRow = _rows[rowIndex];
-      final oldCells = oldRow.getCells();
-      final jsonData =
-      Map.fromEntries(oldCells.map((cell) => MapEntry(cell.columnName, cell.value)));
-
-      var updatedModel =
-      NewDashboardInsertDataModel.fromJson(jsonData).copyWith(isNull: newCheckValue);
-
       if (newCheckValue == "YES") {
-        updatedModel = updatedModel.copyWith(value: "");
         _controllers[rowIndex]?.text = ""; // clear controller if checked
       }
     }
