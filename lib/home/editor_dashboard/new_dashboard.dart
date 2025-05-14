@@ -14,11 +14,12 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_bottombar.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
+
 import 'package:quick_diagram/home/editor_dashboard/export_view/new_dashboard_common_export_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
@@ -40,7 +41,7 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 
 import 'syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
-
+ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
 class NewDashboard extends StatefulWidget {
   const NewDashboard({super.key});
 
@@ -53,7 +54,7 @@ class _NewDashboardState extends State<NewDashboard>
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
   final GlobalKey columnKey = GlobalKey();
   final GlobalKey leftPanelRowsKey = GlobalKey();
-  ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
+
   ValueNotifier<bool> _isBottomPanel = ValueNotifier<bool>(false);
   double rightPanelWidth = 300;
   double appbarSize = 74;
