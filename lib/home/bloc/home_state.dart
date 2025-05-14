@@ -56,6 +56,8 @@ class HomeState extends Equatable {
     this.newDashboardInsertModelList= const [],
     this.isInsertDataLoading=false,
     this.primaryKeyListMap= const {},
+    this.addTableModelClassList= const [],
+    this.createTableColumnLoading= false,
 
   });
 
@@ -107,6 +109,9 @@ class HomeState extends Equatable {
   // for insert view
   final List<List<NewDashboardInsertDataModel>> newDashboardInsertModelList;
   final bool isInsertDataLoading;
+  // for table creation
+  final List<TableModelClass> addTableModelClassList;
+  final bool createTableColumnLoading;
 
   final double bottomPanelHeight;
 
@@ -153,6 +158,8 @@ class HomeState extends Equatable {
           Map<String, bool>? isShortByBrowserKeyLoadingMap,
           List<List<NewDashboardInsertDataModel>>? newDashboardInsertModelList,
           bool? isInsertDataLoading,
+          List<TableModelClass>? addTableModelClassList,
+          bool? createTableColumnLoading
           }
       ) =>
       HomeState(
@@ -201,7 +208,9 @@ class HomeState extends Equatable {
           shortByBrowserKeyListMap: shortByBrowserKeyListMap?? this.shortByBrowserKeyListMap,
           isShortByBrowserKeyLoadingMap: isShortByBrowserKeyLoadingMap?? this.isShortByBrowserKeyLoadingMap,
           newDashboardInsertModelList: newDashboardInsertModelList?? this.newDashboardInsertModelList,
-          isInsertDataLoading: isInsertDataLoading?? this.isInsertDataLoading
+          isInsertDataLoading: isInsertDataLoading?? this.isInsertDataLoading,
+          addTableModelClassList: addTableModelClassList?? this.addTableModelClassList,
+          createTableColumnLoading: createTableColumnLoading?? this.createTableColumnLoading
       );
 
   @override
@@ -212,6 +221,7 @@ class HomeState extends Equatable {
         tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
         isTableLoadingMap, columnListMap,structureListMap,indexesListMap,primaryKeyListMap,isColumnLoadingMap,
         databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
-        shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading
+        shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading,
+        addTableModelClassList, createTableColumnLoading
   ];
 }

@@ -28,10 +28,13 @@ import 'package:quick_diagram/home/editor_dashboard/search_view/new_dashboard_co
 import 'package:quick_diagram/home/editor_dashboard/table_view/new_dashboard_common_table.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
+import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/tab_index_data.dart';
+import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/model/table_position_model.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
@@ -548,6 +551,49 @@ class _NewDashboardState extends State<NewDashboard>
                                         _isCreateTable.value = true;
                                         activeIndex.value = TabIndexData(0,"CreateTable");
                                         tableTabController!.animateTo(activeIndex.value.index);
+
+                                        int counter = 0;
+                                        int numberOfColumn = 3;
+                                        List<ColumnModelClass> newList = [];
+                                        for (int i = 0; i < numberOfColumn; i++) {
+                                          newList.add(ColumnModelClass(
+                                              columnName: "Column_" + (i + 1).toString(),
+                                              columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+                                              columnType: "VARCHAR",
+                                              columnLength: "",
+                                              columnDefault: "",
+                                              columnCollation: "",
+                                              columnAttributes: "",
+                                              columnNull: false,
+                                              columnIndex: "",
+                                              columnAI: false,
+                                              columnComment: "",
+                                              columnVirtuality: "",
+                                              columnMoveType: "",
+                                              columnMediaType: "",
+                                              columnDisplayTransformation: "",
+                                              columnDisplayTransformationOption: "",
+                                              columnInputTransformation: "",
+                                              columnInputTransformationOption: ""
+                                          ));
+                                        }
+
+
+                                        TableModelClass tableModelClass = TableModelClass(
+                                            tableName: "",
+                                            numberOfColumn: numberOfColumn.toString(),
+                                            bg_color: "",
+                                            tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+                                            columnModelClass: newList);
+
+                                        BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
+
+
+
+
+
+
+
                                         /*showDialog(
                                           barrierDismissible: false,
                                           context: context,

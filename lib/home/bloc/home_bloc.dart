@@ -63,6 +63,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<BrowserEditEvent>(_onBrowserEditEvent);
     on<NewDashboardCellUpdateEvent>(_onNewDashboardCellUpdateEvent);
     on<BrowserDeleteEvent>(_onNewDashboardBrowserDeleteEvent);
+    on<AddNewTable>(_onAddNewTable);
 
     on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
@@ -710,5 +711,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
       emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
     }
+  }
+
+  Future<void> _onAddNewTable(AddNewTable event, Emitter<HomeState> emit) async {
+    print("event.tableModelClass::${event.tableModelClass}");
+    emit(state.copyWith(
+      //newDashboardInsertModelList: [],
+      createTableColumnLoading: true,
+    ));
+    await Future.delayed(Duration(milliseconds: 500));
+    final newList = [event.tableModelClass];
+    emit(state.copyWith(addTableModelClassList: newList, createTableColumnLoading: false));
   }
 }

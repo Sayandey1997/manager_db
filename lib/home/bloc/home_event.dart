@@ -347,6 +347,13 @@ class BrowserDeleteEvent extends HomeEvent{
   List<Object?> get props => [params];
 }
 
+class AddNewTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  AddNewTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+
 
 
 
