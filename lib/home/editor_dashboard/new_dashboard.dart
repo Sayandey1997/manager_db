@@ -56,6 +56,7 @@ class _NewDashboardState extends State<NewDashboard>
   final GlobalKey leftPanelRowsKey = GlobalKey();
 
   ValueNotifier<bool> _isBottomPanel = ValueNotifier<bool>(false);
+  ValueNotifier<bool> _isCreateTable = ValueNotifier<bool>(false);
   double rightPanelWidth = 300;
   double appbarSize = 74;
   ValueNotifier<String> selectionLeftTileType = ValueNotifier<String>("");
@@ -64,10 +65,11 @@ class _NewDashboardState extends State<NewDashboard>
   ValueNotifier<TableModelClass?>(null);
   ValueNotifier<TabIndexData> activeIndex = ValueNotifier(TabIndexData(0,""));
   TabController? tabController;
+  TabController? tableTabController;
   late HomeBloc homeBloc;
   ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
   final TextEditingController _searchController = TextEditingController();
-  Timer? _debounceTimer;
+
 
 
   @override
@@ -75,18 +77,22 @@ class _NewDashboardState extends State<NewDashboard>
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
     homeBloc.add(DatabaseListEvent(params: const {}));
-    tabController =
-        TabController(vsync: this, length: getTemplateTabsTitle().length);
+    tabController = TabController(vsync: this, length: getTemplateTabsTitle().length);
     tabController?.addListener(
           () {
         if (tabController!.indexIsChanging) return;
         _handleTabSelection(tabController);
       },
     );
-    /*WidgetsBinding.instance.addPostFrameCallback((_) {
-      final screenHeight = MediaQuery.of(context).size.height;
-      bottomPanelHeight.value = screenHeight - 200;
-    });*/
+
+    tableTabController = TabController(vsync: this, length: getTemplateTableTabsTitle().length);
+    tableTabController?.addListener(
+          () {
+        if (tableTabController!.indexIsChanging) return;
+        _handleTableTabSelection(tableTabController);
+      },
+    );
+
 
   }
   @override
@@ -138,42 +144,11 @@ class _NewDashboardState extends State<NewDashboard>
             return Row(
               children: [
                 RSVGIcon(
-                    imageName: "table",
-                    imagePath: "svg",
-                    height: 14.0,
-                    width: 14.0,
-                    color: activeIndex.index ==1
-                        ? Theme.of(context).colorScheme.onPrimary
-                        : Theme.of(context).secondaryHeaderColor
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Table',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==1
-                          ? Theme.of(context).colorScheme.onPrimary
-                          : Theme.of(context).secondaryHeaderColor
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-      Tab(
-        height: 31,
-        child: ValueListenableBuilder<TabIndexData>(
-          valueListenable: activeIndex,
-          builder: (context, activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
                     imageName: "structure",
                     imagePath: "svg",
                     height: 13.0,
                     width: 13.0,
-                    color: activeIndex.index ==2
+                    color: activeIndex.index ==1
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -182,7 +157,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'Structure',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==2
+                      color: activeIndex.index ==1
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -204,7 +179,7 @@ class _NewDashboardState extends State<NewDashboard>
                     imagePath: "svg",
                     height: 13.0,
                     width: 13.0,
-                    color: activeIndex.index ==3
+                    color: activeIndex.index ==2
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -213,7 +188,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'SQL',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==3
+                      color: activeIndex.index ==2
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -235,7 +210,7 @@ class _NewDashboardState extends State<NewDashboard>
                     imagePath: "svg",
                     height: 13.0,
                     width: 13.0,
-                    color: activeIndex.index ==4
+                    color: activeIndex.index ==3
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -244,7 +219,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'Search',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==4
+                      color: activeIndex.index ==3
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -266,7 +241,7 @@ class _NewDashboardState extends State<NewDashboard>
                     imagePath: "svg",
                     height: 13.0,
                     width: 13.0,
-                    color: activeIndex.index ==5
+                    color: activeIndex.index ==4
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -275,7 +250,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'Insert',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==5
+                      color: activeIndex.index ==4
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -297,7 +272,7 @@ class _NewDashboardState extends State<NewDashboard>
                     imagePath: "svg",
                     height: 13.0,
                     width: 13.0,
-                    color: activeIndex.index ==6
+                    color: activeIndex.index ==5
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -306,7 +281,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'Export',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==6
+                      color: activeIndex.index ==5
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -328,7 +303,7 @@ class _NewDashboardState extends State<NewDashboard>
                     imagePath: "svg",
                     height: 14.0,
                     width: 14.0,
-                    color: activeIndex.index ==7
+                    color: activeIndex.index ==6
                         ? Theme.of(context).colorScheme.onPrimary
                         : Theme.of(context).secondaryHeaderColor
                 ),
@@ -337,7 +312,7 @@ class _NewDashboardState extends State<NewDashboard>
                   text: 'Import',
                   style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
                       fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==7
+                      color: activeIndex.index ==6
                           ? Theme.of(context).colorScheme.onPrimary
                           : Theme.of(context).secondaryHeaderColor
                   ),
@@ -353,20 +328,20 @@ class _NewDashboardState extends State<NewDashboard>
 
   void _handleTabSelection(TabController? tabController) {
     print("activeIndex.value.label::${activeIndex.value.label}${tabController!.index}");
-    if(tabController!.index==2 && activeIndex.value.label=="browserEdit"){
-      activeIndex.value = TabIndexData(2, "browserEdit");
+    if(tabController!.index==1 && activeIndex.value.label=="browserEdit"){
+      activeIndex.value = TabIndexData(1, "browserEdit");
     }
     else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
     }
-    else if(tabController.index==3 && activeIndex.value.label=="sql"){
-      activeIndex.value = TabIndexData(3, "sql");
+    else if(tabController.index==2 && activeIndex.value.label=="sql"){
+      activeIndex.value = TabIndexData(2, "sql");
     }
-    else if(tabController.index==5 && activeIndex.value.label=="browserEdit"){
-      activeIndex.value = TabIndexData(5, "browserEdit");
+    else if(tabController.index==4 && activeIndex.value.label=="browserEdit"){
+      activeIndex.value = TabIndexData(4, "browserEdit");
     }
-    else if(tabController.index==5 && activeIndex.value.label=="browserCopy"){
-      activeIndex.value = TabIndexData(5, "browserCopy");
+    else if(tabController.index==4 && activeIndex.value.label=="browserCopy"){
+      activeIndex.value = TabIndexData(4, "browserCopy");
     }
     else if(tabController.index==0 && activeIndex.value.label=="insert"){
       activeIndex.value = TabIndexData(0, "insert");
@@ -374,7 +349,7 @@ class _NewDashboardState extends State<NewDashboard>
     else if(tabController.index==0 && activeIndex.value.label=="leftPanel"){
       activeIndex.value = TabIndexData(0, "leftPanel");
     }
-    else if(tabController.index==5){
+    else if(tabController.index==4){
       browserEdit=false;
       browserCopy=false;
       activeIndex.value = TabIndexData(tabController.index,"");
@@ -398,7 +373,7 @@ class _NewDashboardState extends State<NewDashboard>
         }),
       );
     }
-    else if(tabController.index==2){
+    else if(tabController.index==1){
       homeBloc.add(
         StructureListEvent(params: {
           "inputData": {
@@ -409,18 +384,7 @@ class _NewDashboardState extends State<NewDashboard>
         }),
       );
     }
-    else if(tabController.index==2){
-      homeBloc.add(
-        StructureListEvent(params: {
-          "inputData": {
-            "db_name": Constants.dbName,
-            "table_name": Constants.tableName,
-            "table_id": Constants.tableId,
-          }
-        }),
-      );
-    }
-    else if(tabController.index==5 && activeIndex.value.label==""){
+    else if(tabController.index==4 && activeIndex.value.label==""){
       print(">>>>>>>>>");
       homeBloc.add(
         BrowseDataEvent(params: {
@@ -451,6 +415,64 @@ class _NewDashboardState extends State<NewDashboard>
         BlocProvider.of<HomeBloc>(context)
             .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
       }
+    }
+  }
+
+
+
+
+  List<Tab> getTemplateTableTabsTitle() {
+    return [
+      Tab(
+        height: 31,
+        child: ValueListenableBuilder<TabIndexData>(
+          valueListenable: activeIndex,
+          builder: (context, activeIndex, child) {
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "table",
+                    imagePath: "svg",
+                    height: 14.0,
+                    width: 14.0,
+                    color: activeIndex.index ==0
+                        ? Theme.of(context).colorScheme.onPrimary
+                        : Theme.of(context).secondaryHeaderColor
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Table',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: activeIndex.index ==0
+                          ? Theme.of(context).colorScheme.onPrimary
+                          : Theme.of(context).secondaryHeaderColor
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    ];
+  }
+
+  void _handleTableTabSelection(TabController? tabController) {
+    print("table.activeIndex.value.label::${activeIndex.value.label}${tabController!.index}");
+    if(tabController.index==0 && activeIndex.value.label==""){
+      print("activeIndex.value.label>>::${activeIndex.value.label}");
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        }),
+      );
     }
   }
 
@@ -522,7 +544,11 @@ class _NewDashboardState extends State<NewDashboard>
                                         );
                                       },
                                       onCreateTable: (isCreatedTable,node,tableType) {
-                                        showDialog(
+                                        _isBottomPanel.value = true;
+                                        _isCreateTable.value = true;
+                                        activeIndex.value = TabIndexData(0,"CreateTable");
+                                        tableTabController!.animateTo(activeIndex.value.index);
+                                        /*showDialog(
                                           barrierDismissible: false,
                                           context: context,
                                           builder: (BuildContext context) {
@@ -537,7 +563,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               },
                                             );
                                           },
-                                        );
+                                        );*/
                                       },
                                       onTableMenuItemTapped: (value) {
                                         if(value!=null && value.isNotEmpty && value=="browserEdit"){
@@ -553,6 +579,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       },
                                       onTileTapped: (isBottomPanel) {
                                         _isBottomPanel.value = isBottomPanel;
+                                        _isCreateTable.value = false;
                                         activeIndex.value = TabIndexData(0,"leftPanel");
                                         tabController!.animateTo(activeIndex.value.index);
                                       },
@@ -671,7 +698,12 @@ class _NewDashboardState extends State<NewDashboard>
                                   children: [
                                     Padding(
                                       padding: const EdgeInsets.only(left:0.0, right:15.0),
-                                      child: _customTabView(context),
+                                      child: ValueListenableBuilder<bool>(
+                                        valueListenable: _isCreateTable,
+                                        builder: (context, isCreateTable, child) {
+                                          return isCreateTable? _customTableTabView(context) : _customTabView(context);
+                                        }
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -695,11 +727,16 @@ class _NewDashboardState extends State<NewDashboard>
                                     ),
                                   );
                                 },
-                                child: ValueListenableBuilder<TabIndexData>(
-                                  valueListenable: activeIndex,
-                                  builder: (context, activeIndex, _) {
-                                    return _buildBottomContent(activeIndex);
-                                  },
+                                child: ValueListenableBuilder<bool>(
+                                    valueListenable: _isCreateTable,
+                                    builder: (context, isCreateTable, child) {
+                                    return ValueListenableBuilder<TabIndexData>(
+                                      valueListenable: activeIndex,
+                                      builder: (context, activeIndex, _) {
+                                        return isCreateTable? _buildBottomTableContent(activeIndex) : _buildBottomContent(activeIndex);
+                                      },
+                                    );
+                                  }
                                 ),
                               ),
                             ),
@@ -749,6 +786,7 @@ class _NewDashboardState extends State<NewDashboard>
   void dispose() {
     super.dispose();
     tabController?.dispose();
+    tableTabController?.dispose();
   }
 
   Widget _customTabView(BuildContext context) {
@@ -762,38 +800,33 @@ class _NewDashboardState extends State<NewDashboard>
         tabAlignment: TabAlignment.start,
         indicator: UnderlineTabIndicator(
           // Thin blue underline
-          borderSide:
-          BorderSide(width: 2.0, color: AppThemes.commonTabIndicatorColor,),
+          borderSide: BorderSide(width: 2.0, color: AppThemes.commonTabIndicatorColor,),
         ),
       ),
     );
   }
-
-
   Widget _buildBottomContent(TabIndexData tabIndex) {
     return IndexedStack(
       index: tabIndex.index,
-      children: List.generate(9, (i) {
+      children: List.generate(8, (i) {
         if (tabIndex.index == i) {
           switch (i) {
             case 0:
               return NewDashboardCommonBrowse(
                 onEditTap: (value) {
-                  activeIndex.value = TabIndexData(5, "browserEdit");
+                  activeIndex.value = TabIndexData(4, "browserEdit");
                   tabController!.animateTo(activeIndex.value.index);
                 },
                 onCopyTap: (value) {
-                  activeIndex.value = TabIndexData(5, "browserCopy");
+                  activeIndex.value = TabIndexData(4, "browserCopy");
                   tabController!.animateTo(activeIndex.value.index);
                 },
               );
             case 1:
-              return CreateTableCommonView();
-            case 2:
               return tabIndex.label == "structureEdit"
                   ? NewDashboardCommonTableView()
                   : NewDashboardStructureView();
-            case 3:
+            case 2:
               return NewdashboardCommonQuerySection(
                 onGoTap: (index) {
                   homeBloc.add(
@@ -812,19 +845,56 @@ class _NewDashboardState extends State<NewDashboard>
                   tabController!.animateTo(activeIndex.value.index);
                 },
               );
-            case 4:
+            case 3:
               return NewDashboardCommonSearchView();
-            case 5:
+            case 4:
               return NewDashboardInsertView(
                 onGoTap: (value) {
                   activeIndex.value = TabIndexData(0, "insert");
                   tabController!.animateTo(activeIndex.value.index);
                 },
               );
-            case 6:
+            case 5:
               return NewDashboardCommonExportView();
-            case 7:
+            case 6:
               return NewDashboardCommonImportView();
+            default:
+              return SizedBox();
+          }
+        } else {
+          // return empty widget for non-active tab
+          return const SizedBox.shrink();
+        }
+      }),
+    );
+  }
+
+
+  Widget _customTableTabView(BuildContext context) {
+    return DefaultTabController(
+      length: tabController!.length,
+      child: RTab(
+        labelPadding: const EdgeInsets.only(left: 16.0, right: 0.0),
+        listTabs: getTemplateTableTabsTitle(),
+        tabController: tableTabController,
+        scrollable: true,
+        tabAlignment: TabAlignment.start,
+        indicator: UnderlineTabIndicator(
+          // Thin blue underline
+          borderSide:
+          BorderSide(width: 2.0, color: AppThemes.commonTabIndicatorColor,),
+        ),
+      ),
+    );
+  }
+  Widget _buildBottomTableContent(TabIndexData tabIndex) {
+    return IndexedStack(
+      index: tabIndex.index,
+      children: List.generate(2, (i) {
+        if (tabIndex.index == i) {
+          switch (i) {
+            case 0:
+              return CreateTableCommonView();
             default:
               return SizedBox();
           }
