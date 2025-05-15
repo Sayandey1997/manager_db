@@ -8,7 +8,7 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
@@ -54,13 +54,6 @@ class DynamicDataSource extends DataGridSource {
   /// ✅ Getter to access selected rows from outside
   Map<DataGridRow, bool> get rowChecked => _rowChecked;
 
-  /// ✅ Get all selected BrowseData entries
-  List<BrowseData> getSelectedData() {
-    return _rowChecked.entries
-        .where((entry) => entry.value)
-        .map((entry) => entry.key.getCells().first.value as BrowseData)
-        .toList();
-  }
 
   @override
   DataGridRowAdapter buildRow(DataGridRow row) {
@@ -123,19 +116,13 @@ class DynamicDataSource extends DataGridSource {
                     final homeBloc =
                     BlocProvider.of<HomeBloc>(_context, listen: false);
                     final homeState = homeBloc.state;
-                    final data = List<Columns>.from(
-                        homeState.columnListMap[Constants.tableId] ?? []);
-
-                    final newDashboardInsertList = data
-                        .map((column) => NewDashboardInsertDataModel(
+                    final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+                    final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
                       column: column.name,
                       type: column.type,
                       isNull: "No",
-                      value: browseData.toJson()[column.name]
-                          ?.toString() ??
-                          "",
-                    ))
-                        .toList();
+                      value: browseData.toJson()[column.name]?.toString() ?? "",
+                    )).toList();
 
                     BlocProvider.of<HomeBloc>(_context).add(
                       NewDashboardInsertListEvent(

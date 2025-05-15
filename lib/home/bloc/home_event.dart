@@ -326,12 +326,6 @@ class NewDashboardInsertListUpdateEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
-class NewDashboardCellUpdateEvent extends HomeEvent{
-  final List<List<NewDashboardInsertDataModel>>  params;
-  NewDashboardCellUpdateEvent({required this.params});
-  @override
-  List<Object?> get props => [params];
-}
 
 class BrowserEditEvent extends HomeEvent{
   final Map<String, dynamic> params;
@@ -352,6 +346,13 @@ class AddNewTable extends HomeEvent{
   AddNewTable(this.tableModelClass);
   @override
   List<Object?> get props => [tableModelClass];
+}
+
+class NewDashboardSelectEditListEvent extends HomeEvent{
+  final  List<ColumnModelClass> params;
+  NewDashboardSelectEditListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
 }
 
 

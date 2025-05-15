@@ -18,8 +18,8 @@ import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_tabl
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
-import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
@@ -69,8 +69,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   List<BrowseData> lastBrowserSearchData=[];
   List<BrowseData> browserData = [];
   ValueNotifier<List<BrowseData>> filteredBrowseDataNotifier = ValueNotifier<List<BrowseData>>([]);
-  /*ValueNotifier<bool> checkAll = ValueNotifier<bool>(false);
-  ValueNotifier<bool> isUncheckedRow = ValueNotifier<bool>(false);*/
   bool _searchListenerAttached = false;
   List<Index> lastIndexListMap=[];
   List<int> limitList = [25, 50, 100, 250, 500];
@@ -800,6 +798,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                     child: ValueListenableBuilder<List<BrowseData>>(
                                       valueListenable: filteredBrowseDataNotifier,
                                       builder: (context, filteredBrowseData, _) {
+
+
                                         data = filteredBrowseData??[];
                                         if (data.isNotEmpty) {
                                           dataSource = DynamicDataSource(data,context,checkAll,

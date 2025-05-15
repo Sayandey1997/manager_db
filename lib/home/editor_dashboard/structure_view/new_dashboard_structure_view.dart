@@ -16,6 +16,7 @@ import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_tabl
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
+import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
@@ -32,8 +33,9 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 
 class NewDashboardStructureView extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
+  final void Function(String)? onEditTap;
 
-  const NewDashboardStructureView({super.key, this.onGoTap});
+  const NewDashboardStructureView({super.key, this.onGoTap, this.onEditTap,});
 
   @override
   State<NewDashboardStructureView> createState() => _NewDashboardStructureViewState();
@@ -96,6 +98,17 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           print("newDashboardInsertList");
                           List<Columns> data=[];
                           late DynamicStructureDataSource dataSource;
+
+                          ValueNotifier<bool> checkAll = ValueNotifier<bool>(false);
+                          ValueNotifier<bool> isUncheckedRow = ValueNotifier<bool>(false);
+                          checkAll.addListener(() {
+                            dataSource.toggleAll(checkAll.value);
+                            // If all are checked again, mark as not having any unchecked rows
+                            if (checkAll.value) {
+                              isUncheckedRow.value = false;
+                            }
+                          });
+
                           List<GridColumn> columns = [];
                           data = state.structureListMap[Constants.tableId]??[];
                           if(browserEdit==false && browserCopy==false){
@@ -115,7 +128,14 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
 
 
                           if (data.isNotEmpty) {
-                            dataSource = DynamicStructureDataSource(data,context);
+                            dataSource = DynamicStructureDataSource(data,context,checkAll,
+                                unCheckedRow: (anyUnchecked) {
+                                  isUncheckedRow.value = anyUnchecked;
+                                },
+                                onEditTap:(value){
+                                  widget.onEditTap!(value);
+                                },
+                            );
 
 
                             final columnNames = data.isNotEmpty
@@ -317,24 +337,39 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                   mainAxisAlignment: MainAxisAlignment.start,
                                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                                   children: [
-                                                                    RCheckBox(
-                                                                      value: false,
-                                                                      onChanged: (value) {},
-                                                                      width: 16,
-                                                                      height: 16,
-                                                                      border: true,
-                                                                      selectionColor: Theme.of(context).secondaryHeaderColor,
-                                                                      unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                                                                      selectionTickColor: Theme.of(context).colorScheme.onPrimary,
-                                                                    ),
-                                                                    SizedBox(width: 10),
-                                                                    RText(
-                                                                      text: "Check all",
-                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                        fontWeight: FontWeight.w500,
-                                                                        fontSize: 13,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
-                                                                      ),
+                                                                    ValueListenableBuilder<bool>(
+                                                                      valueListenable: checkAll,
+                                                                      builder: (context, checkAlls, _) {
+                                                                        return ValueListenableBuilder<bool>(
+                                                                            valueListenable: isUncheckedRow,
+                                                                            builder: (context, isUncheckedRows, _) {
+                                                                              final checkboxValue = checkAlls && !isUncheckedRows;
+                                                                              return Row(
+                                                                                children: [
+                                                                                  RCheckBox(
+                                                                                    value: checkboxValue,
+                                                                                    onChanged: (value) {
+                                                                                      checkAll.value = value ?? false;
+                                                                                    },
+                                                                                    width: 14,
+                                                                                    height: 14,
+                                                                                    border: true,
+                                                                                    selectionColor: Theme.of(context).secondaryHeaderColor,
+                                                                                    unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
+                                                                                    selectionTickColor: Theme.of(context).colorScheme.onPrimary,
+                                                                                    label: "Check all",
+                                                                                    labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                      fontWeight: FontWeight.w500,
+                                                                                      fontSize: 13,
+                                                                                      color: Theme.of(context).colorScheme.onPrimary,
+                                                                                    ),
+                                                                                    labelSpacing: 10,
+                                                                                  ),
+                                                                                ],
+                                                                              );
+                                                                            }
+                                                                        );
+                                                                      },
                                                                     ),
                                                                     SizedBox(width: 28),
                                                                     RText(
@@ -362,22 +397,95 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                       ),
                                                                     ),
                                                                     SizedBox(width: 14),
-                                                                    RSVGIcon(
-                                                                      imageName: "edit_icon",
-                                                                      imagePath: "svg",
-                                                                      width: 14,
-                                                                      height: 14,
-                                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                                    ),
-                                                                    SizedBox(width: 5),
-                                                                    RText(
-                                                                      text: "Change",
-                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                        fontWeight: FontWeight.w500,
-                                                                        fontSize: 13,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
+                                                                    InkWell(
+                                                                      onTap: (){
+                                                                        widget.onEditTap!("structureEdit");
+                                                                        List<ColumnModelClass> newList = [];
+                                                                        final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                        final homeState = homeBloc.state;
+                                                                        final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
+
+                                                                        final selectedRows = dataSource.rowChecked.entries
+                                                                            .where((entry) => entry.value)
+                                                                            .map((entry) => entry.key)
+                                                                            .toList();
+                                                                        final selectedData = selectedRows.map((row) {
+                                                                          return row.getCells().first.value as Columns;
+                                                                        }).toList();
+
+                                                                        if (selectedData.isEmpty) {
+                                                                          showToastMessage(ctx!, false, "Please select atleast one column!");
+                                                                        }else{
+                                                                          for (int actualRowIndex=0; actualRowIndex<selectedData.length; actualRowIndex++) {
+                                                                            String? rawDefault = data[actualRowIndex].columnDefault?.toString();
+                                                                            String columnDefaultDisplay;
+                                                                            if (rawDefault == null) {
+                                                                              columnDefaultDisplay = "NULL";
+                                                                            } else if (rawDefault.trim().isEmpty) {
+                                                                              columnDefaultDisplay = "NONE";
+                                                                            } else if (rawDefault.toLowerCase().contains("current_timestamp")) {
+                                                                              columnDefaultDisplay = "current_timestamp";
+                                                                            } else {
+                                                                              columnDefaultDisplay = "as defined:";
+                                                                            }
+                                                                            String rawType = data[actualRowIndex].type.toString().trim();
+                                                                            String extractedValue="";
+                                                                            final regex = RegExp(r'\(([^)]+)\)$'); // Matches content inside the last parentheses if at the end
+                                                                            final match = regex.firstMatch(rawType);
+                                                                            if (match != null) {
+                                                                              extractedValue = match.group(1)??""; // e.g., "100" or "10,2"
+                                                                            }
+
+                                                                            newList.add(ColumnModelClass(
+                                                                                columnName: data[actualRowIndex].name.toString(),
+                                                                                columnId: data[actualRowIndex].id.toString(),
+                                                                                columnType: data[actualRowIndex].type.toString(),
+                                                                                columnLength: extractedValue,
+                                                                                columnDefault: columnDefaultDisplay,
+                                                                                columnCollation: data[actualRowIndex].collation?.toString() ?? "",
+                                                                                columnAttributes: "",
+                                                                                columnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
+                                                                                columnIndex: data[actualRowIndex].key.toString(),
+                                                                                columnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
+                                                                                columnComment: data[actualRowIndex].comment.toString(),
+                                                                                columnVirtuality: "",
+                                                                                columnMoveType: "",
+                                                                                columnMediaType: "",
+                                                                                columnDisplayTransformation: "",
+                                                                                columnDisplayTransformationOption: "",
+                                                                                columnInputTransformation: "",
+                                                                                columnInputTransformationOption: ""
+                                                                            ));
+
+                                                                          }
+                                                                        }
+
+
+
+                                                                        BlocProvider.of<HomeBloc>(context).add(NewDashboardSelectEditListEvent(params: newList));
+                                                                      },
+                                                                      child: Row(
+                                                                        children: [
+                                                                          RSVGIcon(
+                                                                            imageName: "edit_icon",
+                                                                            imagePath: "svg",
+                                                                            width: 14,
+                                                                            height: 14,
+                                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                                          ),
+                                                                          SizedBox(width: 5),
+                                                                          RText(
+                                                                            text: "Change",
+                                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                              fontWeight: FontWeight.w500,
+                                                                              fontSize: 13,
+                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
                                                                     ),
+
                                                                     SizedBox(width: 14),
                                                                     RSVGIcon(
                                                                       imageName: "deletes",
@@ -779,263 +887,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
   }
 
 
-
-
-  Widget tableWidget(HomeState state) {
-    return ScrollConfiguration(
-      behavior: MyCustomScrollBehavior(),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.vertical,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              //width: MediaQuery.sizeOf(context).width,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).scaffoldBackgroundColor,
-                ),
-                child: DataTable(
-                  headingRowHeight: 0,
-                  dataRowMinHeight: 30,
-                  dataRowMaxHeight: 30,
-                  headingRowColor: MaterialStateColor.resolveWith((states) => Theme.of(context).scaffoldBackgroundColor),
-                  dataRowColor: MaterialStateProperty.resolveWith<Color?>((states) {
-                    if (states.contains(MaterialState.hovered)) {
-                      return Theme.of(context).colorScheme.onSurface; // Change on hover
-                    }
-                    return Theme.of(context).colorScheme.onSurface; // Default row color
-                  }),
-                  //dividerThickness: 4,
-                  border: TableBorder(
-                    horizontalInside: BorderSide(
-                      color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
-                      width: 4, // Adjust thickness
-                    ),
-                    left: BorderSide(
-                      color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
-                      width: .5, // Adjust thickness
-                    ),
-                    right: BorderSide(
-                      color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
-                      width: .5, // Adjust thickness
-                    ),
-                    bottom:BorderSide(
-                      color: Theme.of(context).scaffoldBackgroundColor, // Change divider color
-                      width: .5, // Adjust thickness
-                    ),
-                  ),
-                  columns: [
-                    const DataColumn(label: SizedBox(width: 0)),
-                    DataColumn(
-                      label: RText(
-                        text: "#",
-                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                        ),
-                      ),
-                    ),
-                    ...state.structureListMap[Constants.tableId]!.first.toJson().entries
-                        .where((entry) => entry.key != 'id') // 👈 exclude "id" from columns
-                        .map((entry) =>
-                        DataColumn(
-                          label: RText(
-                            text: entry.key,
-                            style: TextStyleTypography.typoNormalStyle14.copyWith(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 13,
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          ),
-                        ),
-                    ),
-                    DataColumn(
-                      label: RText(
-                        text: "Action",
-                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
-                        ),
-                      ),
-                    ),
-                  ],
-                  rows: state.structureListMap[Constants.tableId]!.asMap().entries.map((entry) {
-                    final rowIndex = entry.key;
-                    final rowMap = entry.value.toJson()
-                      ..remove('id'); // 👈 exclude "id" from row values
-
-                    return DataRow(
-                      cells: [
-                        DataCell(Row(
-                          children: [
-                            RCheckBox(
-                              value: false,
-                              onChanged: (value) {},
-                              width: 16,
-                              height: 16,
-                              border: true,
-                              selectionColor: Theme.of(context).secondaryHeaderColor,
-                              unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                              selectionTickColor: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          ],
-                        )),
-                        DataCell(Row(
-                          children: [
-                            RText(
-                              text: (rowIndex+1).toString(),
-                              style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: Theme.of(context).secondaryHeaderColor,
-                              ),
-                            ),
-                          ],
-                        )),
-                        ...rowMap.values.map(
-                              (value) => DataCell(
-                            RText(
-                              text: value?.toString() ?? '',
-                              style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: Theme.of(context).secondaryHeaderColor,
-                              ),
-                            ),
-                          ),
-                        ),
-                        DataCell(Row(
-                          children: [
-                            RSVGIcon(
-                              imageName: "edit_icon",
-                              imagePath: "svg",
-                              width: 17,
-                              height: 17,
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                            const SizedBox(width: 14),
-                            RSVGIcon(
-                              imageName: "deletes",
-                              imagePath: "svg",
-                              width: 17,
-                              height: 17,
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          ],
-                        )),
-                      ],
-                    );
-                  }).toList(),
-
-                )
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top:20.0,left: 25),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  RCheckBox(
-                    value: false,
-                    onChanged: (value) {},
-                    width: 16,
-                    height: 16,
-                    border: true,
-                    selectionColor: Theme.of(context).secondaryHeaderColor,
-                    unSelectionBorderColor: Theme.of(context).secondaryHeaderColor,
-                    selectionTickColor:Theme.of(context).colorScheme.onPrimary,
-                  ),
-                  SizedBox(width:10),
-                  RText(text: "Check all",
-                    style: TextStyleTypography.typoNormalStyle14.copyWith(
-                        fontWeight: FontWeight.w500,
-                        fontSize: 13,
-                        color: Theme.of(context).colorScheme.onPrimary
-                    ),
-                  ),
-                  SizedBox(width:28),
-                  RText(
-                    text: "with selected",
-                    style: TextStyleTypography.typoNormalStyle12.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: Theme.of(context).secondaryHeaderColor
-                    ),),
-                  SizedBox(width: 14.0,),
-                  InkWell(
-                    onTap: (){},
-                    child: RSVGIcon(
-                        imageName: "browser",
-                        imagePath: "svg",
-                        width: 14,
-                        height: 14,
-                        color: Theme.of(context).colorScheme.onPrimary
-                    ),
-                  ),SizedBox(width:5),
-                  InkWell(
-                    onTap: (){},
-                    child: RText(text: "Browse",
-                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary
-                      ),
-                    ),
-                  ),
-                  SizedBox(width:14),
-                  InkWell(
-                    onTap: (){},
-                    child: RSVGIcon(
-                        imageName: "edit_icon",
-                        imagePath: "svg",
-                        width: 14,
-                        height: 14,
-                        color: Theme.of(context).colorScheme.onPrimary
-                    ),
-                  ),
-                  SizedBox(width:5),
-                  InkWell(
-                    onTap: (){},
-                    child: RText(text: "Change",
-                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary
-                      ),
-                    ),
-                  ),
-                  SizedBox(width:14),
-                  InkWell(
-                    onTap: (){},
-                    child: RSVGIcon(
-                        imageName: "deletes",
-                        imagePath: "svg",
-                        width: 12,
-                        height: 14,
-                        color: Theme.of(context).colorScheme.onPrimary
-                    ),
-                  ),
-                  SizedBox(width:5),
-                  InkWell(
-                    onTap: (){},
-                    child: RText(text: "Drop",
-                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary
-                      ),
-                    ),
-                  ),
-                  SizedBox(width:14),
-
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
 
 }

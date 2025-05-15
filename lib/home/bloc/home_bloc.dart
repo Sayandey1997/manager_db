@@ -3,9 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
-import 'package:quick_diagram/home/model/browse_data_update_model.dart';
-import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
@@ -61,9 +61,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<NewDashboardInsertListEvent>(_onNewDashboardInsertListEvent);
     on<NewDashboardInsertListUpdateEvent>(_onNewDashboardInsertListUpdateEvent);
     on<BrowserEditEvent>(_onBrowserEditEvent);
-    on<NewDashboardCellUpdateEvent>(_onNewDashboardCellUpdateEvent);
     on<BrowserDeleteEvent>(_onNewDashboardBrowserDeleteEvent);
     on<AddNewTable>(_onAddNewTable);
+    on<NewDashboardSelectEditListEvent>(_onNewDashboardSelectEditListEvent);
 
     on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
@@ -613,9 +613,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     await Future.delayed(Duration(milliseconds: 500));
     emit(state.copyWith(newDashboardInsertModelList: event.params, isInsertDataLoading: false,));
   }
-  Future<void> _onNewDashboardCellUpdateEvent(NewDashboardCellUpdateEvent event, Emitter<HomeState> emit) async {
-    emit(state.copyWith(newDashboardInsertModelList: event.params));
-  }
+
 
   Future<void> _onBrowserEditEvent(BrowserEditEvent event, Emitter<HomeState> emit) async {
     try {
@@ -722,5 +720,23 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     await Future.delayed(Duration(milliseconds: 500));
     final newList = [event.tableModelClass];
     emit(state.copyWith(addTableModelClassList: newList, createTableColumnLoading: false));
+  }
+
+  Future<void> _onNewDashboardSelectEditListEvent(NewDashboardSelectEditListEvent event, Emitter<HomeState> emit) async {
+    // 1️⃣ Emit loading=true and clear old data
+    emit(state.copyWith(
+      editStructureLoading: true,
+    ));
+
+    // 2️⃣ Simulate fetch (or perform actual fetch here)
+    final newList = event.params; // your fetched data
+
+    await Future.delayed(Duration(seconds: 1)); // for example purposes
+
+    // 3️⃣ Emit loading=false and updated data
+    emit(state.copyWith(
+      editStructureLoading: false,
+      editStructureModelClassList: newList,
+    ));
   }
 }

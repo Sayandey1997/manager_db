@@ -1,9 +1,14 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/bloc/home_bloc.dart';
+import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
+import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/table_model_class.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
@@ -14,8 +19,15 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 class DynamicStructureDataSource extends DataGridSource {
   final BuildContext _context;
   List<DataGridRow> _rows = [];
+  final Function(String)? onEditTap;
+  final void Function(bool)? unCheckedRow;
+  final ValueNotifier<bool> checkAll;
+  Map<DataGridRow, bool> _rowChecked = {};
 
-  DynamicStructureDataSource(List<Columns> data, BuildContext context)
+  DynamicStructureDataSource(List<Columns> data, BuildContext context,this.checkAll, {
+    this.unCheckedRow,
+    this.onEditTap,
+  })
       : _context = context {
     _rows = data.map((map) {
       final cells = [
@@ -26,7 +38,9 @@ class DynamicStructureDataSource extends DataGridSource {
             .map((e) => DataGridCell(columnName: e.key, value: e.value)),
         DataGridCell(columnName: 'Action', value: map),
       ];
-      return DataGridRow(cells: cells);
+      final row = DataGridRow(cells: cells);
+      _rowChecked[row] = checkAll.value;
+      return row;
     }).toList();
 
   }
@@ -34,9 +48,14 @@ class DynamicStructureDataSource extends DataGridSource {
   @override
   List<DataGridRow> get rows => _rows;
 
+  /// ✅ Getter to access selected rows from outside
+  Map<DataGridRow, bool> get rowChecked => _rowChecked;
+
   @override
   DataGridRowAdapter buildRow(DataGridRow row) {
+    final actualRowIndex = _rows.indexOf(row);
     final rowIndex = _rows.indexOf(row) + 1;
+    final isChecked = _rowChecked[row] ?? false;
     return DataGridRowAdapter(cells: [
       Container(
         alignment: Alignment.centerLeft,
@@ -52,8 +71,16 @@ class DynamicStructureDataSource extends DataGridSource {
           child: Row(
             children: [
               RCheckBox(
-                value: false,
-                onChanged: (value) {},
+                value: isChecked,
+                onChanged: (value) {
+                  final newValue = value ?? false;
+                  _rowChecked[row] = newValue;
+                  if (unCheckedRow != null) {
+                    final anyUnchecked = _rowChecked.values.any((v) => !v);
+                    unCheckedRow!(anyUnchecked);
+                  }
+                  notifyListeners();
+                },
                 width: 14,
                 height: 14,
                 border: true,
@@ -121,7 +148,61 @@ class DynamicStructureDataSource extends DataGridSource {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 InkWell(
-                  onTap: (){},
+                  onTap: (){
+                    onEditTap!("structureEdit");
+
+                    final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                    final homeState = homeBloc.state;
+                    final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
+                    print("structureData::${data[actualRowIndex]}");
+
+                    String? rawDefault = data[actualRowIndex].columnDefault?.toString();
+                    String columnDefaultDisplay;
+
+                    if (rawDefault == null) {
+                      columnDefaultDisplay = "NULL";
+                    } else if (rawDefault.trim().isEmpty) {
+                      columnDefaultDisplay = "NONE";
+                    } else if (rawDefault.toLowerCase().contains("current_timestamp")) {
+                      columnDefaultDisplay = "current_timestamp";
+                    } else {
+                      columnDefaultDisplay = "as defined:";
+                    }
+                    String rawType = data[actualRowIndex].type.toString().trim();
+                    String extractedValue="";
+
+                    final regex = RegExp(r'\(([^)]+)\)$'); // Matches content inside the last parentheses if at the end
+
+                    final match = regex.firstMatch(rawType);
+                    if (match != null) {
+                      extractedValue = match.group(1)??""; // e.g., "100" or "10,2"
+                    }
+
+                    List<ColumnModelClass> newList = [];
+                    newList.add(ColumnModelClass(
+                        columnName: data[actualRowIndex].name.toString(),
+                        columnId: data[actualRowIndex].id.toString(),
+                        columnType: data[actualRowIndex].type.toString(),
+                        columnLength: extractedValue,
+                        columnDefault: columnDefaultDisplay,
+                        columnCollation: data[actualRowIndex].collation?.toString() ?? "",
+                        columnAttributes: "",
+                        columnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
+                        columnIndex: data[actualRowIndex].key.toString(),
+                        columnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
+                        columnComment: data[actualRowIndex].comment.toString(),
+                        columnVirtuality: "",
+                        columnMoveType: "",
+                        columnMediaType: "",
+                        columnDisplayTransformation: "",
+                        columnDisplayTransformationOption: "",
+                        columnInputTransformation: "",
+                        columnInputTransformationOption: ""
+                    ));
+
+                    BlocProvider.of<HomeBloc>(_context).add(NewDashboardSelectEditListEvent(params: newList));
+
+                  },
                   child: RSVGIcon(
                     imageName: "edit_icon",
                     imagePath: "svg",
@@ -146,6 +227,10 @@ class DynamicStructureDataSource extends DataGridSource {
         ),
       ),
     ]);
+  }
+  void toggleAll(bool value) {
+    _rowChecked.updateAll((key, _) => value);
+    notifyListeners();
   }
 }
 

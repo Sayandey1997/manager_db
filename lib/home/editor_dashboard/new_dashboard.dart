@@ -25,7 +25,7 @@ import 'package:quick_diagram/home/editor_dashboard/import_view/new_dashboard_co
 import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart';
 import 'package:quick_diagram/home/editor_dashboard/search_view/new_dashboard_common_search_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/table_view/new_dashboard_common_table.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_common_table.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
@@ -334,6 +334,9 @@ class _NewDashboardState extends State<NewDashboard>
     if(tabController!.index==1 && activeIndex.value.label=="browserEdit"){
       activeIndex.value = TabIndexData(1, "browserEdit");
     }
+    else if(tabController.index==1 && activeIndex.value.label=="structureEdit"){
+      activeIndex.value = TabIndexData(1, "structureEdit");
+    }
     else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
     }
@@ -376,7 +379,40 @@ class _NewDashboardState extends State<NewDashboard>
         }),
       );
     }
-    else if(tabController.index==1){
+    else if(tabController.index==1 && activeIndex.value.label==""){
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+    }
+    else if(tabController.index==1 && activeIndex.value.label=="browserEdit"){
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+    }
+    else if(tabController.index==1 && activeIndex.value.label=="browserCopy"){
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+    }
+    else if(tabController.index==1 && activeIndex.value.label=="structureEdit"){
       homeBloc.add(
         StructureListEvent(params: {
           "inputData": {
@@ -870,8 +906,13 @@ class _NewDashboardState extends State<NewDashboard>
               );
             case 1:
               return tabIndex.label == "structureEdit"
-                  ? NewDashboardCommonTableView()
-                  : NewDashboardStructureView();
+                ? NewDashboardCommonTableView()
+                : NewDashboardStructureView(
+                onEditTap: (value){
+                  activeIndex.value = TabIndexData(1, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              );
             case 2:
               return NewdashboardCommonQuerySection(
                 onGoTap: (index) {

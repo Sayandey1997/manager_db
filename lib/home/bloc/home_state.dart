@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
-import 'package:quick_diagram/home/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
@@ -58,6 +59,8 @@ class HomeState extends Equatable {
     this.primaryKeyListMap= const {},
     this.addTableModelClassList= const [],
     this.createTableColumnLoading= false,
+    this.editStructureModelClassList= const [],
+    this.editStructureLoading= false,
 
   });
 
@@ -106,6 +109,11 @@ class HomeState extends Equatable {
   // for structure list loading
   final Map<String, bool> isStructureLoadingMap;
   final Map<String,List<Columns>> structureListMap;
+  // for edit view
+  final List<ColumnModelClass> editStructureModelClassList;
+  final bool editStructureLoading;
+
+
   // for insert view
   final List<List<NewDashboardInsertDataModel>> newDashboardInsertModelList;
   final bool isInsertDataLoading;
@@ -159,7 +167,9 @@ class HomeState extends Equatable {
           List<List<NewDashboardInsertDataModel>>? newDashboardInsertModelList,
           bool? isInsertDataLoading,
           List<TableModelClass>? addTableModelClassList,
-          bool? createTableColumnLoading
+          bool? createTableColumnLoading,
+          List<ColumnModelClass>? editStructureModelClassList,
+          bool? editStructureLoading
           }
       ) =>
       HomeState(
@@ -210,7 +220,9 @@ class HomeState extends Equatable {
           newDashboardInsertModelList: newDashboardInsertModelList?? this.newDashboardInsertModelList,
           isInsertDataLoading: isInsertDataLoading?? this.isInsertDataLoading,
           addTableModelClassList: addTableModelClassList?? this.addTableModelClassList,
-          createTableColumnLoading: createTableColumnLoading?? this.createTableColumnLoading
+          createTableColumnLoading: createTableColumnLoading?? this.createTableColumnLoading,
+          editStructureModelClassList: editStructureModelClassList?? this.editStructureModelClassList,
+          editStructureLoading: editStructureLoading?? this.editStructureLoading
       );
 
   @override
@@ -222,6 +234,6 @@ class HomeState extends Equatable {
         isTableLoadingMap, columnListMap,structureListMap,indexesListMap,primaryKeyListMap,isColumnLoadingMap,
         databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
         shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading,
-        addTableModelClassList, createTableColumnLoading
+        addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading
   ];
 }
