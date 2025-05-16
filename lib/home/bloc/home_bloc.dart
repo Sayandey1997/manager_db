@@ -6,6 +6,7 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
@@ -63,7 +64,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<BrowserEditEvent>(_onBrowserEditEvent);
     on<BrowserDeleteEvent>(_onNewDashboardBrowserDeleteEvent);
     on<AddNewTable>(_onAddNewTable);
+    on<UpdateNewTable>(_onUpdateNewTable);
     on<NewDashboardSelectEditListEvent>(_onNewDashboardSelectEditListEvent);
+    on<NewDashboardUpdateSelectEditListEvent>(_onNewDashboardUpdateSelectEditListEvent);
+    on<CreateTableDropDownListEvent>(_onCreateTableDropDownListEvent);
 
     on<StructureListEvent>(_onStructureListEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
@@ -721,6 +725,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     final newList = [event.tableModelClass];
     emit(state.copyWith(addTableModelClassList: newList, createTableColumnLoading: false));
   }
+  Future<void> _onUpdateNewTable(UpdateNewTable event, Emitter<HomeState> emit) async {
+    print("event.tableModelClass::${event.addTableModelClassList}");
+    final newList = event.addTableModelClassList;
+    emit(state.copyWith(addTableModelClassList: newList));
+  }
 
   Future<void> _onNewDashboardSelectEditListEvent(NewDashboardSelectEditListEvent event, Emitter<HomeState> emit) async {
     // 1️⃣ Emit loading=true and clear old data
@@ -736,6 +745,28 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     // 3️⃣ Emit loading=false and updated data
     emit(state.copyWith(
       editStructureLoading: false,
+      editStructureModelClassList: newList,
+    ));
+  }
+
+  Future<void> _onCreateTableDropDownListEvent(CreateTableDropDownListEvent event, Emitter<HomeState> emit) async {
+    try {
+      emit(state.copyWith(createTableDropdownListLoading: true,));
+      CreateTableDropDownMenu createTableDropDownMenu = await _homeRepo.getCreateTableDropDownList(event.params);
+      if (createTableDropDownMenu.status == "success") {
+        emit(state.copyWith(createTableDropdownListLoading: false,));
+        emit(state.copyWith(createTableDropdownList: createTableDropDownMenu.data));
+      }else{
+        emit(state.copyWith(createTableDropdownListLoading: false,));
+      }
+    } catch (e) {
+      emit(state.copyWith(createTableDropdownListLoading: false,));
+    }
+  }
+
+  FutureOr<void> _onNewDashboardUpdateSelectEditListEvent(NewDashboardUpdateSelectEditListEvent event, Emitter<HomeState> emit) {
+    final newList = event.params;
+    emit(state.copyWith(
       editStructureModelClassList: newList,
     ));
   }

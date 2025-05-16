@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
@@ -61,6 +62,8 @@ class HomeState extends Equatable {
     this.createTableColumnLoading= false,
     this.editStructureModelClassList= const [],
     this.editStructureLoading= false,
+    this.createTableDropdownList,
+    this.createTableDropdownListLoading=false
 
   });
 
@@ -120,6 +123,8 @@ class HomeState extends Equatable {
   // for table creation
   final List<TableModelClass> addTableModelClassList;
   final bool createTableColumnLoading;
+  final List<CreateTableDropdownList>? createTableDropdownList;
+  final bool createTableDropdownListLoading;
 
   final double bottomPanelHeight;
 
@@ -169,7 +174,9 @@ class HomeState extends Equatable {
           List<TableModelClass>? addTableModelClassList,
           bool? createTableColumnLoading,
           List<ColumnModelClass>? editStructureModelClassList,
-          bool? editStructureLoading
+          bool? editStructureLoading,
+          List<CreateTableDropdownList>? createTableDropdownList,
+          bool? createTableDropdownListLoading
           }
       ) =>
       HomeState(
@@ -222,7 +229,9 @@ class HomeState extends Equatable {
           addTableModelClassList: addTableModelClassList?? this.addTableModelClassList,
           createTableColumnLoading: createTableColumnLoading?? this.createTableColumnLoading,
           editStructureModelClassList: editStructureModelClassList?? this.editStructureModelClassList,
-          editStructureLoading: editStructureLoading?? this.editStructureLoading
+          editStructureLoading: editStructureLoading?? this.editStructureLoading,
+          createTableDropdownList: createTableDropdownList?? this.createTableDropdownList,
+          createTableDropdownListLoading: createTableDropdownListLoading?? this.createTableDropdownListLoading
       );
 
   @override
@@ -234,6 +243,7 @@ class HomeState extends Equatable {
         isTableLoadingMap, columnListMap,structureListMap,indexesListMap,primaryKeyListMap,isColumnLoadingMap,
         databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
         shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading,
-        addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading
+        addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading,
+    createTableDropdownList, createTableDropdownListLoading
   ];
 }

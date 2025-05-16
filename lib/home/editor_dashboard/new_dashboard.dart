@@ -80,6 +80,7 @@ class _NewDashboardState extends State<NewDashboard>
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
     homeBloc.add(DatabaseListEvent(params: const {}));
+    homeBloc.add(CreateTableDropDownListEvent(params: const {}));
     tabController = TabController(vsync: this, length: getTemplateTabsTitle().length);
     tabController?.addListener(
           () {

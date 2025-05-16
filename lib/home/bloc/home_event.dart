@@ -347,10 +347,29 @@ class AddNewTable extends HomeEvent{
   @override
   List<Object?> get props => [tableModelClass];
 }
+class UpdateNewTable extends HomeEvent{
+  final List<TableModelClass> addTableModelClassList;
+  UpdateNewTable(this.addTableModelClassList);
+  @override
+  List<Object?> get props => [addTableModelClassList];
+}
 
 class NewDashboardSelectEditListEvent extends HomeEvent{
   final  List<ColumnModelClass> params;
   NewDashboardSelectEditListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class NewDashboardUpdateSelectEditListEvent extends HomeEvent{
+  final  List<ColumnModelClass> params;
+  NewDashboardUpdateSelectEditListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class CreateTableDropDownListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  CreateTableDropDownListEvent({required this.params});
   @override
   List<Object?> get props => [params];
 }

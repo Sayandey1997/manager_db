@@ -140,11 +140,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   ];
 
   // Controller to manage tooltips
-  final Map<int, JustTheController> _tooltipControllers = {};
+  final Map<String, JustTheController> _tooltipControllers = {};
   JustTheController? _activeTooltipController;
 
   // Method to get or create a tooltip controller for a given index
-  JustTheController _getTooltipController(int index) {
+  JustTheController _getTooltipController(String index) {
     return _tooltipControllers.putIfAbsent(index, () => JustTheController());
   }
 
@@ -152,7 +152,18 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   String defaultTooltipText="For default values, please enter just a single value, without backslash escaping or quotes, using this format: a";
   String valueTooltipText = '''Please enter the values for transformation options using this format: 'a', 100, b, 'c'...
   If you ever need to put a backslash ("\\") or a single quote ("'") amongst those values, precede it with a backslash (for example '\\xyz' or 'a\\'b').''';
-
+  Map<String, List<String>> groupedTypeMenu = {};
+  List<Map<String, dynamic>> flattenedTypeMenuArray = [];
+  Map<String, List<String>> defaultMenu = {};
+  List<Map<String, dynamic>> flattenedDefaultMenuArray = [];
+  Map<String, List<String>> groupedCollationMenu = {};
+  List<Map<String, dynamic>> flattenedCollationMenuArray = [];
+  Map<String, List<String>> groupedAttributeMenu = {};
+  List<Map<String, dynamic>> flattenedAttributeMenuArray = [];
+  Map<String, List<String>> groupedIndexMenu = {};
+  List<Map<String, dynamic>> flattenedIndexMenuArray = [];
+  Map<String, List<String>> groupedVirtualityMenu = {};
+  List<Map<String, dynamic>> flattenedVirtualityMenuArray = [];
   @override
   void initState() {
     super.initState();
@@ -187,13 +198,190 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
         child: BlocBuilder<HomeBloc, HomeState>(
             buildWhen: (previous, current) =>
             previous.createTableColumnLoading != current.createTableColumnLoading ||
-                previous.addTableModelClassList != current.addTableModelClassList,
+                previous.addTableModelClassList != current.addTableModelClassList ||
+            previous.createTableDropdownList != current.createTableDropdownList ||
+            previous.createTableDropdownListLoading != current.createTableDropdownListLoading,
             builder: (context, state) {
             int index=0;
             if (state.createTableColumnLoading == true) {
                 return CreateTableCommonViewShimmer();
             }
             else if(state.addTableModelClassList!=null && state.addTableModelClassList.isNotEmpty){
+              if(state.createTableDropdownList!=null){
+                groupedTypeMenu = {};
+                flattenedTypeMenuArray = [];
+                defaultMenu = {};
+                flattenedDefaultMenuArray = [];
+                groupedCollationMenu = {};
+                flattenedCollationMenuArray = [];
+                groupedAttributeMenu = {};
+                flattenedAttributeMenuArray = [];
+                groupedIndexMenu = {};
+                flattenedIndexMenuArray = [];
+                groupedVirtualityMenu = {};
+                flattenedVirtualityMenuArray = [];
+                for(int index=0; index<state.createTableDropdownList!.length; index++){
+                  var type=state.createTableDropdownList![index].option;
+                  var value= state.createTableDropdownList![index].value;
+                  if (type == "Type") {
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      groupedTypeMenu[""] = value.common!;
+                    }
+
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.lable ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          groupedTypeMenu[groupLabel] = types;
+                        }
+                      }
+                    }
+                    // Flatten into array
+                    groupedTypeMenu.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        flattenedTypeMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        flattenedTypeMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
+                  else if(type=="Default"){
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      defaultMenu[""] = value.common!;
+                    }
+
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.lable ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          defaultMenu[groupLabel] = types;
+                        }
+                      }
+                    }
+
+                    // Flatten into array
+                    defaultMenu.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        flattenedDefaultMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        flattenedDefaultMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
+                  else if(type=="Collation"){
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      groupedCollationMenu[""] = value.common!;
+                    }
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.lable ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          groupedCollationMenu[groupLabel] = types;
+                        }
+                      }
+                    }
+                    // Flatten into array
+                    groupedCollationMenu.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        flattenedCollationMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        flattenedCollationMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
+                  else if(type=="Attributes"){
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      groupedAttributeMenu[""] = value.common!;
+                    }
+
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.lable ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          groupedAttributeMenu[groupLabel] = types;
+                        }
+                      }
+                    }
+                    // Flatten into array
+                    groupedAttributeMenu.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        flattenedAttributeMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        flattenedAttributeMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
+                  else if(type=="Index"){
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      groupedIndexMenu[""] = value.common!;
+                    }
+
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.lable ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          groupedIndexMenu[groupLabel] = types;
+                        }
+                      }
+                    }
+                    // Flatten into array
+                    groupedIndexMenu.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        flattenedIndexMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        flattenedIndexMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
+                  else if(type=="Virtuality"){
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      groupedVirtualityMenu[""] = value.common!;
+                    }
+
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.lable ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          groupedVirtualityMenu[groupLabel] = types;
+                        }
+                      }
+                    }
+                    // Flatten into array
+                    groupedVirtualityMenu.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        flattenedVirtualityMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        flattenedVirtualityMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
+                }
+              }
+
               return Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).scaffoldBackgroundColor,
@@ -1187,8 +1375,19 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 onEditingComplete: () {},
                 onValued: (val) {},
                 onChange: (String value) async {
-                  ColumnModelClass newClass = state.addTableModelClassList[index??0].columnModelClass[i].copyWith(columnName: value);
-                  BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
+                  final oldTable = state.addTableModelClassList[index];
+                  final oldColumns = oldTable.columnModelClass;
+                  if (oldColumns[i].columnName != value) {
+                    final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                      ..[i] = oldColumns[i].copyWith(columnName: value);
+
+                    final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                    final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                      ..[index] = updatedTable;
+
+                    homeBloc.add(UpdateNewTable(updatedTableList));
+                  }
                 },
               ),
             ],
@@ -1214,35 +1413,71 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
               const SizedBox(height: 9),
               RPopupMenuButton(
                 tooltip: "",
-                constraints: BoxConstraints.tightFor(width: 125),
+                constraints: BoxConstraints.tightFor(width: 125,height: 500),
                 //offset: Offset(0.0, 45),
                 padding: EdgeInsets.zero,
                 backgroundColor: AppThemes.getCardColor(),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
-                onTap: List.generate(typeMenuArray.length, (selectedIndex) {
-                  return () {
-                    final newClass = state.addTableModelClassList[index ?? 0]
-                        .columnModelClass[i]
-                        .copyWith(columnType: typeMenuArray[selectedIndex]);
+                onTap: List.generate(flattenedTypeMenuArray.length, (selectedIndex) {
+                  final item = flattenedTypeMenuArray[selectedIndex];
+                  if (item['isGroup'] == true || item['isDivider'] == true) {
+                    return () {}; // No-op for group/divider
+                  }
 
-                    homeBloc.add(UpdateTableColumn(newClass));
+                  return () {
+                    final oldTable = state.addTableModelClassList[index];
+                    final oldColumns = oldTable.columnModelClass;
+
+                    if (oldColumns[i].columnType != item['label']) {
+                      final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                        ..[i] = oldColumns[i].copyWith(columnType: item['label']);
+
+                      final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                      final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                        ..[index] = updatedTable;
+
+                      homeBloc.add(UpdateNewTable(updatedTableList));
+                    }
+
+
                   };
                 }),
-                children: List.generate(typeMenuArray.length, (indexes) {
-                  final isSelected = typeMenuArray[indexes] ==
+                children: List.generate(flattenedTypeMenuArray.length, (idx) {
+                  final item = flattenedTypeMenuArray[idx];
+
+                  if (item['isDivider'] == true) {
+                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                  }
+
+                  if (item['isGroup'] == true) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                      child: Text(
+                        item['label'],
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      ),
+                    );
+                  }
+
+                  final isSelected = item['label'] ==
                       state.addTableModelClassList[index ?? 0].columnModelClass[i].columnType;
 
                   return Container(
-                    padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
-                            Container(
+                            SizedBox(
                               height: 12.0,
                               width: 12.0,
                               child: isSelected
@@ -1255,9 +1490,9 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               )
                                   : null,
                             ),
-                            SizedBox(width: 8.0),
+                            const SizedBox(width: 8.0),
                             Text(
-                              typeMenuArray[indexes],
+                              item['label'],
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Theme.of(context).colorScheme.onPrimary,
@@ -1269,6 +1504,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     ),
                   );
                 }),
+
                 child: IgnorePointer(
                   ignoring: true,
                   child: RInputText(
@@ -1347,22 +1583,22 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         onHover: (hovered) {
                           if (hovered) {
                             // Hide the previously active tooltip
-                            if (_activeTooltipController != null && _activeTooltipController != _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}1"))) {
+                            if (_activeTooltipController != null && _activeTooltipController != _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}1")) {
                               _activeTooltipController?.hideTooltip();
                             }
-                            _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}1")).showTooltip();
-                            _activeTooltipController = _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}1")); // Set the active tooltip controller
+                            _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}1").showTooltip();
+                            _activeTooltipController = _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}1"); // Set the active tooltip controller
                           } else {
                             // Hide the tooltip if the mouse is not hovering
-                            _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}1")).hideTooltip();
-                            if (_activeTooltipController == _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}1"))) {
+                            _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}1").hideTooltip();
+                            if (_activeTooltipController == _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}1")) {
                               _activeTooltipController = null; // Clear the active tooltip controller
                             }
                           }
                         },
                         child: CommonToolTip(
                           key: ValueKey('tooltip_length${state.addTableModelClassList[index].columnModelClass[i].columnId}1'),
-                          controller: _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}1")),
+                          controller: _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}1"),
                           text: valueTooltipText,
                           maxWidth: 200.0,
                           child: RSVGIcon(
@@ -1406,6 +1642,20 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 onEditingComplete: () {},
                 onValued: (val) {},
                 onChange: (String value) async {
+                  final oldTable = state.addTableModelClassList[index];
+                  final oldColumns = oldTable.columnModelClass;
+
+                  if (oldColumns[i].columnLength != value) {
+                    final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                      ..[i] = oldColumns[i].copyWith(columnLength: value);
+
+                    final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                    final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                      ..[index] = updatedTable;
+
+                    homeBloc.add(UpdateNewTable(updatedTableList));
+                  }
                   ColumnModelClass newClass = state.addTableModelClassList[index??0].columnModelClass[i].copyWith(columnLength: value);
                   BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                 },
@@ -1435,22 +1685,22 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       onHover: (hovered) {
                         if (hovered) {
                           // Hide the previously active tooltip
-                          if (_activeTooltipController != null && _activeTooltipController != _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}2"))) {
+                          if (_activeTooltipController != null && _activeTooltipController != _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}2")) {
                             _activeTooltipController?.hideTooltip();
                           }
-                          _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}2")).showTooltip();
-                          _activeTooltipController = _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}2")); // Set the active tooltip controller
+                          _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}2").showTooltip();
+                          _activeTooltipController = _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}2"); // Set the active tooltip controller
                         } else {
                           // Hide the tooltip if the mouse is not hovering
-                          _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}2")).hideTooltip();
-                          if (_activeTooltipController == _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}2"))) {
+                          _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}2").hideTooltip();
+                          if (_activeTooltipController == _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}2")) {
                             _activeTooltipController = null; // Clear the active tooltip controller
                           }
                         }
                       },
                       child: CommonToolTip(
                         key: ValueKey('tooltip_default${state.addTableModelClassList[index].columnModelClass[i].columnId}2'),
-                        controller: _getTooltipController(int.parse("${state.addTableModelClassList[index].columnModelClass[i].columnId}2")),
+                        controller: _getTooltipController("${state.addTableModelClassList[index].columnModelClass[i].columnId}2"),
                         text: defaultTooltipText,
                         maxWidth: 200.0,
                         child: RSVGIcon(
@@ -1474,24 +1724,63 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
-                onSelected: (selectedIndex) {
-                  ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                      .columnModelClass[i]
-                      .copyWith(columnDefault: defaultMenuArray[selectedIndex]);
-                  homeBloc.add(UpdateTableColumn(newClass));
-                },
-                children: List.generate(defaultMenuArray.length, (indexes) {
-                  final isSelected = defaultMenuArray[indexes] ==
-                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnDefault;
+                onTap: List.generate(flattenedDefaultMenuArray.length, (selectedIndex) {
+                  final item = flattenedDefaultMenuArray[selectedIndex];
+                  if (item['isGroup'] == true || item['isDivider'] == true) {
+                    return () {}; // No-op for group/divider
+                  }
+
+                  return () {
+                    final oldTable = state.addTableModelClassList[index];
+                    final oldColumns = oldTable.columnModelClass;
+
+                    if (oldColumns[i].columnDefault != item['label']) {
+                      final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                        ..[i] = oldColumns[i].copyWith(columnDefault: item['label']);
+
+                      final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                      final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                        ..[index] = updatedTable;
+
+                      homeBloc.add(UpdateNewTable(updatedTableList));
+                    }
+
+                  };
+                }),
+                children: List.generate(flattenedDefaultMenuArray.length, (idx) {
+                  final item = flattenedDefaultMenuArray[idx];
+
+                  if (item['isDivider'] == true) {
+                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                  }
+
+                  if (item['isGroup'] == true) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                      child: Text(
+                        item['label'],
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      ),
+                    );
+                  }
+
+                  final isSelected = item['label'] ==
+                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnType;
+
                   return Container(
-                    padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
                       child: SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
-                            Container(
+                            SizedBox(
                               height: 12.0,
                               width: 12.0,
                               child: isSelected
@@ -1504,9 +1793,9 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               )
                                   : null,
                             ),
-                            SizedBox(width: 8.0),
+                            const SizedBox(width: 8.0),
                             Text(
-                              defaultMenuArray[indexes],
+                              item['label'],
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Theme.of(context).colorScheme.onPrimary,
@@ -1517,14 +1806,6 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       ),
                     ),
                   );
-                }),
-                onTap: List.generate(defaultMenuArray.length, (indexes) {
-                  return () {
-                    ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                        .columnModelClass[i]
-                        .copyWith(columnDefault: defaultMenuArray[indexes]);
-                    homeBloc.add(UpdateTableColumn(newClass));
-                  };
                 }),
                 child: IgnorePointer(
                   ignoring: true,
@@ -1607,21 +1888,60 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
               const SizedBox(height: 9),
               RPopupMenuButton(
                 tooltip: "",
-                constraints: const BoxConstraints.tightFor(width: 125,),
+                constraints: const BoxConstraints.tightFor(width: 125,height: 500),
                 padding: EdgeInsets.zero,
                 backgroundColor: AppThemes.getCardColor(),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
-                onSelected: (selectedIndex) {
-                  ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                      .columnModelClass[i]
-                      .copyWith(columnCollation: collationTypes[selectedIndex]);
-                  homeBloc.add(UpdateTableColumn(newClass));
-                },
-                children: List.generate(collationTypes.length, (indexes) {
-                  final isSelected = collationTypes[indexes] ==
-                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnCollation;
+                onTap: List.generate(flattenedCollationMenuArray.length, (selectedIndex) {
+                  final item = flattenedCollationMenuArray[selectedIndex];
+                  if (item['isGroup'] == true || item['isDivider'] == true) {
+                    return () {}; // No-op for group/divider
+                  }
+
+                  return () {
+                    final oldTable = state.addTableModelClassList[index];
+                    final oldColumns = oldTable.columnModelClass;
+
+                    if (oldColumns[i].columnCollation != item['label']) {
+                      final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                        ..[i] = oldColumns[i].copyWith(columnCollation: item['label']);
+
+                      final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                      final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                        ..[index] = updatedTable;
+
+                      homeBloc.add(UpdateNewTable(updatedTableList));
+                    }
+
+                  };
+                }),
+                children: List.generate(flattenedCollationMenuArray.length, (idx) {
+                  final item = flattenedCollationMenuArray[idx];
+
+                  if (item['isDivider'] == true) {
+                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                  }
+
+                  if (item['isGroup'] == true) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                      child: Text(
+                        item['label'],
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      ),
+                    );
+                  }
+
+                  final isSelected = item['label'] ==
+                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnType;
+
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
@@ -1630,7 +1950,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
-                            Container(
+                            SizedBox(
                               height: 12.0,
                               width: 12.0,
                               child: isSelected
@@ -1645,7 +1965,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             ),
                             const SizedBox(width: 8.0),
                             Text(
-                              collationTypes[indexes],
+                              item['label'],
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Theme.of(context).colorScheme.onPrimary,
@@ -1656,14 +1976,6 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       ),
                     ),
                   );
-                }),
-                onTap: List.generate(collationTypes.length, (indexes) {
-                  return () {
-                    ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                        .columnModelClass[i]
-                        .copyWith(columnCollation: collationTypes[indexes]);
-                    homeBloc.add(UpdateTableColumn(newClass));
-                  };
                 }),
                 child: IgnorePointer(
                   ignoring: true,
@@ -1743,15 +2055,54 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
-                onSelected: (selectedIndex) {
-                  ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                      .columnModelClass[i]
-                      .copyWith(columnAttributes: attributeMenuArray[selectedIndex]);
-                  homeBloc.add(UpdateTableColumn(newClass));
-                },
-                children: List.generate(attributeMenuArray.length, (indexes) {
-                  final isSelected = attributeMenuArray[indexes] ==
-                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnAttributes;
+                onTap: List.generate(flattenedAttributeMenuArray.length, (selectedIndex) {
+                  final item = flattenedAttributeMenuArray[selectedIndex];
+                  if (item['isGroup'] == true || item['isDivider'] == true) {
+                    return () {}; // No-op for group/divider
+                  }
+
+                  return () {
+                    final oldTable = state.addTableModelClassList[index];
+                    final oldColumns = oldTable.columnModelClass;
+
+                    if (oldColumns[i].columnAttributes != item['label']) {
+                      final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                        ..[i] = oldColumns[i].copyWith(columnAttributes: item['label']);
+
+                      final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                      final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                        ..[index] = updatedTable;
+
+                      homeBloc.add(UpdateNewTable(updatedTableList));
+                    }
+
+                  };
+                }),
+                children: List.generate(flattenedAttributeMenuArray.length, (idx) {
+                  final item = flattenedAttributeMenuArray[idx];
+
+                  if (item['isDivider'] == true) {
+                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                  }
+
+                  if (item['isGroup'] == true) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                      child: Text(
+                        item['label'],
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      ),
+                    );
+                  }
+
+                  final isSelected = item['label'] ==
+                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnType;
+
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
@@ -1760,7 +2111,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
-                            Container(
+                            SizedBox(
                               height: 12.0,
                               width: 12.0,
                               child: isSelected
@@ -1775,7 +2126,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             ),
                             const SizedBox(width: 8.0),
                             Text(
-                              attributeMenuArray[indexes],
+                              item['label'],
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Theme.of(context).colorScheme.onPrimary,
@@ -1786,14 +2137,6 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       ),
                     ),
                   );
-                }),
-                onTap: List.generate(attributeMenuArray.length, (indexes) {
-                  return () {
-                    ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                        .columnModelClass[i]
-                        .copyWith(columnAttributes: attributeMenuArray[indexes]);
-                    homeBloc.add(UpdateTableColumn(newClass));
-                  };
                 }),
                 child: IgnorePointer(
                   ignoring: true,
@@ -1871,6 +2214,21 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       return RCheckBox(
                         value: state.addTableModelClassList[index??0].columnModelClass[i].columnNull, //  aiController.text.toLowerCase() == 'true',
                         onChanged: (value) {
+                          final oldTable = state.addTableModelClassList[index];
+                          final oldColumns = oldTable.columnModelClass;
+
+                          if (oldColumns[i].columnNull != value) {
+                            final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                              ..[i] = oldColumns[i].copyWith(columnNull: value);
+
+                            final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                            final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                              ..[index] = updatedTable;
+
+                            homeBloc.add(UpdateNewTable(updatedTableList));
+                          }
+
                           ColumnModelClass newClass = state.addTableModelClassList[index??0].columnModelClass[i].copyWith(columnNull: value);
                           BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
                         },
@@ -1913,15 +2271,54 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
-                onSelected: (selectedIndex) {
-                  ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                      .columnModelClass[i]
-                      .copyWith(columnIndex: indexMenuArray[selectedIndex]);
-                  homeBloc.add(UpdateTableColumn(newClass));
-                },
-                children: List.generate(indexMenuArray.length, (indexes) {
-                  final isSelected = indexMenuArray[indexes] ==
-                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnIndex;
+                onTap: List.generate(flattenedIndexMenuArray.length, (selectedIndex) {
+                  final item = flattenedIndexMenuArray[selectedIndex];
+                  if (item['isGroup'] == true || item['isDivider'] == true) {
+                    return () {}; // No-op for group/divider
+                  }
+
+                  return () {
+                    final oldTable = state.addTableModelClassList[index];
+                    final oldColumns = oldTable.columnModelClass;
+
+                    if (oldColumns[i].columnIndex != item['label']) {
+                      final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                        ..[i] = oldColumns[i].copyWith(columnIndex: item['label']);
+
+                      final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                      final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                        ..[index] = updatedTable;
+
+                      homeBloc.add(UpdateNewTable(updatedTableList));
+                    }
+
+                  };
+                }),
+                children: List.generate(flattenedIndexMenuArray.length, (idx) {
+                  final item = flattenedIndexMenuArray[idx];
+
+                  if (item['isDivider'] == true) {
+                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                  }
+
+                  if (item['isGroup'] == true) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                      child: Text(
+                        item['label'],
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      ),
+                    );
+                  }
+
+                  final isSelected = item['label'] ==
+                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnType;
+
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
@@ -1930,7 +2327,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
-                            Container(
+                            SizedBox(
                               height: 12.0,
                               width: 12.0,
                               child: isSelected
@@ -1945,7 +2342,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             ),
                             const SizedBox(width: 8.0),
                             Text(
-                              indexMenuArray[indexes],
+                              item['label'],
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Theme.of(context).colorScheme.onPrimary,
@@ -1956,14 +2353,6 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       ),
                     ),
                   );
-                }),
-                onTap: List.generate(indexMenuArray.length, (indexes) {
-                  return () {
-                    ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                        .columnModelClass[i]
-                        .copyWith(columnIndex: indexMenuArray[indexes]);
-                    homeBloc.add(UpdateTableColumn(newClass));
-                  };
                 }),
                 child: IgnorePointer(
                   ignoring: true,
@@ -2041,8 +2430,21 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       return RCheckBox(
                         value: state.addTableModelClassList[index??0].columnModelClass[i].columnAI, //  aiController.text.toLowerCase() == 'true',
                         onChanged: (value) {
-                          ColumnModelClass newClass = state.addTableModelClassList[index??0].columnModelClass[i].copyWith(columnAI: value);
-                          BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
+                          final oldTable = state.addTableModelClassList[index];
+                          final oldColumns = oldTable.columnModelClass;
+
+                          if (oldColumns[i].columnAI != value) {
+                            final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                              ..[i] = oldColumns[i].copyWith(columnAI: value);
+
+                            final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                            final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                              ..[index] = updatedTable;
+
+                            homeBloc.add(UpdateNewTable(updatedTableList));
+                          }
+
                         },
                         width: 20,
                         height: 20,
@@ -2097,8 +2499,21 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 onEditingComplete: () {},
                 onValued: (val) {},
                 onChange: (String value) async {
-                  ColumnModelClass newClass = state.addTableModelClassList[index??0].columnModelClass[i].copyWith(columnComment: value);
-                  BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
+                  final oldTable = state.addTableModelClassList[index];
+                  final oldColumns = oldTable.columnModelClass;
+
+                  if (oldColumns[i].columnComment != value) {
+                    final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                      ..[i] = oldColumns[i].copyWith(columnComment: value);
+
+                    final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                    final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                      ..[index] = updatedTable;
+
+                    homeBloc.add(UpdateNewTable(updatedTableList));
+                  }
+
                 },
               )
             ],
@@ -2130,15 +2545,54 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
-                onSelected: (selectedIndex) {
-                  ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                      .columnModelClass[i]
-                      .copyWith(columnVirtuality: virtualityMenuArray[selectedIndex]);
-                  homeBloc.add(UpdateTableColumn(newClass));
-                },
-                children: List.generate(virtualityMenuArray.length, (indexes) {
-                  final isSelected = virtualityMenuArray[indexes] ==
-                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnVirtuality;
+                onTap: List.generate(flattenedVirtualityMenuArray.length, (selectedIndex) {
+                  final item = flattenedVirtualityMenuArray[selectedIndex];
+                  if (item['isGroup'] == true || item['isDivider'] == true) {
+                    return () {}; // No-op for group/divider
+                  }
+
+                  return () {
+                    final oldTable = state.addTableModelClassList[index];
+                    final oldColumns = oldTable.columnModelClass;
+
+                    if (oldColumns[i].columnVirtuality != item['label']) {
+                      final updatedColumns = List<ColumnModelClass>.of(oldColumns)
+                        ..[i] = oldColumns[i].copyWith(columnVirtuality: item['label']);
+
+                      final updatedTable = oldTable.copyWith(columnModelClass: updatedColumns);
+
+                      final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                        ..[index] = updatedTable;
+
+                      homeBloc.add(UpdateNewTable(updatedTableList));
+                    }
+
+                  };
+                }),
+                children: List.generate(flattenedVirtualityMenuArray.length, (idx) {
+                  final item = flattenedVirtualityMenuArray[idx];
+
+                  if (item['isDivider'] == true) {
+                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                  }
+
+                  if (item['isGroup'] == true) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                      child: Text(
+                        item['label'],
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                          color: Theme.of(context).colorScheme.onPrimary,
+                        ),
+                      ),
+                    );
+                  }
+
+                  final isSelected = item['label'] ==
+                      state.addTableModelClassList[index ?? 0].columnModelClass[i].columnType;
+
                   return Container(
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
@@ -2147,7 +2601,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         scrollDirection: Axis.horizontal,
                         child: Row(
                           children: [
-                            Container(
+                            SizedBox(
                               height: 12.0,
                               width: 12.0,
                               child: isSelected
@@ -2162,7 +2616,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             ),
                             const SizedBox(width: 8.0),
                             Text(
-                              virtualityMenuArray[indexes],
+                              item['label'],
                               style: TextStyle(
                                 fontSize: 12,
                                 color: Theme.of(context).colorScheme.onPrimary,
@@ -2173,14 +2627,6 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       ),
                     ),
                   );
-                }),
-                onTap: List.generate(virtualityMenuArray.length, (indexes) {
-                  return () {
-                    ColumnModelClass newClass = state.addTableModelClassList[index ?? 0]
-                        .columnModelClass[i]
-                        .copyWith(columnVirtuality: virtualityMenuArray[indexes]);
-                    homeBloc.add(UpdateTableColumn(newClass));
-                  };
                 }),
                 child: IgnorePointer(
                   ignoring: true,
