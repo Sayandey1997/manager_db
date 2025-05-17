@@ -1025,7 +1025,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
               state.editStructureModelClassList[i].columnDefault.toLowerCase() == "as defined:" ?
               RInputText(
                 labelText: '',
-                controller: TextEditingController(text: state.editStructureModelClassList[i].columnDefaultValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnDefaultValue!.length)),
+                controller: TextEditingController(text: state.editStructureModelClassList[i].columnDefaultValue)..selection = TextSelection.fromPosition(
+                  TextPosition(offset: (state.editStructureModelClassList[i].columnDefaultValue ?? '').length),
+                ),
                 maxLines: 1,
                 isEndContainerShow: true,
                 height: 40,

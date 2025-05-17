@@ -1891,16 +1891,10 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     readOnly: true,
                     maxLines: 100,
                     controller: TextEditingController(
-                      text: state.addTableModelClassList[index ?? 0]
-                          .columnModelClass[i]
-                          .columnDefault,
-                    )..selection = TextSelection.fromPosition(
-                      TextPosition(
-                        offset: state.addTableModelClassList[index ?? 0]
-                            .columnModelClass[i]
-                            .columnDefault
-                            .length,
-                      ),
+                      text: state.addTableModelClassList[index ?? 0].columnModelClass[i].columnDefault,)..selection =
+                      TextSelection.fromPosition(
+                      TextPosition(offset: (state.addTableModelClassList[index ?? 0]
+                          .columnModelClass[i].columnDefaultValue ?? '').length),
                     ),
                     labelText: '',
                     isEndContainerShow: true,
