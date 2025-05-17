@@ -594,11 +594,12 @@ class _NewDashboardState extends State<NewDashboard>
                                         List<ColumnModelClass> newList = [];
                                         for (int i = 0; i < numberOfColumn; i++) {
                                           newList.add(ColumnModelClass(
-                                              columnName: "Column_" + (i + 1).toString(),
+                                              columnName: "",
                                               columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
-                                              columnType: "VARCHAR",
+                                              columnType: "",
                                               columnLength: "",
                                               columnDefault: "",
+                                              columnDefaultValue: "",
                                               columnCollation: "",
                                               columnAttributes: "",
                                               columnNull: false,
@@ -606,6 +607,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               columnAI: false,
                                               columnComment: "",
                                               columnVirtuality: "",
+                                              columnVirtualityValue: "",
                                               columnMoveType: "",
                                               columnMediaType: "",
                                               columnDisplayTransformation: "",

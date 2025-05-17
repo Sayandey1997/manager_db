@@ -6,6 +6,7 @@ class ColumnModelClass extends Equatable {
   final String columnType;
   final String columnLength;
   final String columnDefault;
+  final String? columnDefaultValue;
   final String columnCollation;
   final String columnAttributes;
   final bool columnNull;
@@ -13,6 +14,7 @@ class ColumnModelClass extends Equatable {
   final bool columnAI;
   final String columnComment;
   final String columnVirtuality;
+  final String columnVirtualityValue;
   final String columnMoveType;
   final String columnMediaType;
   final String columnDisplayTransformation;
@@ -26,6 +28,7 @@ class ColumnModelClass extends Equatable {
       required this.columnType,
       required this.columnLength,
       required this.columnDefault,
+      required this.columnDefaultValue,
       required this.columnCollation,
       required this.columnAttributes,
       required this.columnNull,
@@ -33,6 +36,7 @@ class ColumnModelClass extends Equatable {
       required this.columnAI,
       required this.columnComment,
       required this.columnVirtuality,
+      required this.columnVirtualityValue,
       required this.columnMoveType,
       required this.columnMediaType,
       required this.columnDisplayTransformation,
@@ -46,6 +50,7 @@ class ColumnModelClass extends Equatable {
     String? columnType,
     String? columnLength,
     String? columnDefault,
+    String? columnDefaultValue,
     String? columnCollation,
     String? columnAttributes,
     bool? columnNull,
@@ -53,6 +58,7 @@ class ColumnModelClass extends Equatable {
     bool? columnAI,
     String? columnComment,
     String? columnVirtuality,
+    String? columnVirtualityValue,
     String? columnMoveType,
     String? columnMediaType,
     String? columnDisplayTransformation,
@@ -66,6 +72,7 @@ class ColumnModelClass extends Equatable {
       columnType: columnType ?? this.columnType,
       columnLength: columnLength ?? this.columnLength,
       columnDefault: columnDefault ?? this.columnDefault,
+      columnDefaultValue: columnDefaultValue ?? this.columnDefaultValue,
       columnCollation: columnCollation ?? this.columnCollation,
       columnAttributes: columnAttributes ?? this.columnAttributes,
       columnNull: columnNull ?? this.columnNull,
@@ -73,6 +80,7 @@ class ColumnModelClass extends Equatable {
       columnAI: columnAI ?? this.columnAI,
       columnComment: columnComment ?? this.columnComment,
       columnVirtuality: columnVirtuality ?? this.columnVirtuality,
+      columnVirtualityValue: columnVirtualityValue ?? this.columnVirtualityValue,
       columnMoveType: columnMoveType ?? this.columnMoveType,
       columnMediaType: columnMediaType ?? this.columnMediaType,
       columnDisplayTransformation:
@@ -88,23 +96,25 @@ class ColumnModelClass extends Equatable {
 
   @override
   List<Object?> get props => [
-        columnName,
-        columnId,
-        columnType,
-        columnLength,
-        columnDefault,
-        columnCollation,
-        columnAttributes,
-        columnNull,
-        columnIndex,
-        columnAI,
-        columnComment,
-        columnVirtuality,
-        columnMoveType,
-        columnMediaType,
-        columnDisplayTransformation,
-        columnDisplayTransformationOption,
-        columnInputTransformation,
-        columnInputTransformationOption
-      ];
+    columnName,
+    columnId,
+    columnType,
+    columnLength,
+    columnDefault,
+    columnDefaultValue,
+    columnCollation,
+    columnAttributes,
+    columnNull,
+    columnIndex,
+    columnAI,
+    columnComment,
+    columnVirtuality,
+    columnVirtualityValue,
+    columnMoveType,
+    columnMediaType,
+    columnDisplayTransformation,
+    columnDisplayTransformationOption,
+    columnInputTransformation,
+    columnInputTransformationOption
+    ];
 }

@@ -1120,7 +1120,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
                                                             if (selectedData.isEmpty) {
                                                               showToastMessage(ctx!, false, "Please select atleast one table record!");
-                                                            }else{
+                                                            }
+                                                            else{
                                                               showDialog(
                                                                 context: context,
                                                                 builder: (BuildContext context) {

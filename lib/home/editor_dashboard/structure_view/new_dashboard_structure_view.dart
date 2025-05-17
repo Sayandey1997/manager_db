@@ -12,6 +12,7 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser
 import 'package:quick_diagram/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view_shimmer.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
@@ -380,26 +381,53 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                       ),
                                                                     ),
                                                                     SizedBox(width: 14.0),
-                                                                    RSVGIcon(
-                                                                      imageName: "browser",
-                                                                      imagePath: "svg",
-                                                                      width: 14,
-                                                                      height: 14,
-                                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                                    ),
-                                                                    SizedBox(width: 5),
-                                                                    RText(
-                                                                      text: "Browse",
-                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                        fontWeight: FontWeight.w500,
-                                                                        fontSize: 13,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
+                                                                    InkWell(
+                                                                      onTap: () {
+                                                                        final selectedRows = dataSource.rowChecked.entries
+                                                                            .where((entry) => entry.value)
+                                                                            .map((entry) => entry.key)
+                                                                            .toList();
+                                                                        final selectedData = selectedRows.map((row) {
+                                                                          return row.getCells().first.value as Columns;
+                                                                        }).toList();
+                                                                        if (selectedData.isEmpty) {
+                                                                          showToastMessage(ctx!, false, "Please select atleast one column!");
+                                                                        }else{
+                                                                          List<ColumnModelClass> newList = [];
+                                                                          final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                          final homeState = homeBloc.state;
+                                                                          final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
+
+                                                                          for (int actualRowIndex=0; actualRowIndex<selectedData.length; actualRowIndex++) {
+                                                                            String? rawDefault = data[actualRowIndex].columnDefault?.toString();
+                                                                          }
+                                                                        }
+                                                                      },
+                                                                      child: Row(
+                                                                        children: [
+                                                                          RSVGIcon(
+                                                                            imageName: "browser",
+                                                                            imagePath: "svg",
+                                                                            width: 14,
+                                                                            height: 14,
+                                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                                          ),
+                                                                          SizedBox(width: 5),
+                                                                          RText(
+                                                                            text: "Browse",
+                                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                              fontWeight: FontWeight.w500,
+                                                                              fontSize: 13,
+                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
                                                                     ),
+
                                                                     SizedBox(width: 14),
                                                                     InkWell(
                                                                       onTap: (){
-                                                                        widget.onEditTap!("structureEdit");
                                                                         List<ColumnModelClass> newList = [];
                                                                         final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
                                                                         final homeState = homeBloc.state;
@@ -416,6 +444,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                         if (selectedData.isEmpty) {
                                                                           showToastMessage(ctx!, false, "Please select atleast one column!");
                                                                         }else{
+                                                                          widget.onEditTap!("structureEdit");
                                                                           for (int actualRowIndex=0; actualRowIndex<selectedData.length; actualRowIndex++) {
                                                                             String? rawDefault = data[actualRowIndex].columnDefault?.toString();
                                                                             String columnDefaultDisplay;
@@ -426,7 +455,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                             } else if (rawDefault.toLowerCase().contains("current_timestamp")) {
                                                                               columnDefaultDisplay = "current_timestamp";
                                                                             } else {
-                                                                              columnDefaultDisplay = "as defined:";
+                                                                              columnDefaultDisplay = "As defined:";
                                                                             }
                                                                             String rawType = data[actualRowIndex].type.toString().trim();
                                                                             String extractedValue="";
@@ -442,6 +471,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                                 columnType: data[actualRowIndex].type.toString(),
                                                                                 columnLength: extractedValue,
                                                                                 columnDefault: columnDefaultDisplay,
+                                                                                columnDefaultValue: data[actualRowIndex].columnDefault,
                                                                                 columnCollation: data[actualRowIndex].collation?.toString() ?? "",
                                                                                 columnAttributes: "",
                                                                                 columnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
@@ -449,6 +479,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                                 columnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
                                                                                 columnComment: data[actualRowIndex].comment.toString(),
                                                                                 columnVirtuality: "",
+                                                                                columnVirtualityValue: "",
                                                                                 columnMoveType: "",
                                                                                 columnMediaType: "",
                                                                                 columnDisplayTransformation: "",
@@ -459,9 +490,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
 
                                                                           }
                                                                         }
-
-
-
                                                                         BlocProvider.of<HomeBloc>(context).add(NewDashboardSelectEditListEvent(params: newList));
                                                                       },
                                                                       child: Row(
@@ -487,22 +515,72 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                     ),
 
                                                                     SizedBox(width: 14),
-                                                                    RSVGIcon(
-                                                                      imageName: "deletes",
-                                                                      imagePath: "svg",
-                                                                      width: 12,
-                                                                      height: 14,
-                                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                                    ),
-                                                                    SizedBox(width: 5),
-                                                                    RText(
-                                                                      text: "Drop",
-                                                                      style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                        fontWeight: FontWeight.w500,
-                                                                        fontSize: 13,
-                                                                        color: Theme.of(context).colorScheme.onPrimary,
+                                                                    InkWell(
+                                                                      onTap: () {
+                                                                        final selectedRows = dataSource.rowChecked.entries
+                                                                            .where((entry) => entry.value)
+                                                                            .map((entry) => entry.key)
+                                                                            .toList();
+                                                                        final selectedData = selectedRows.map((row) {
+                                                                          return row.getCells().first.value as Columns;
+                                                                        }).toList();
+                                                                        if (selectedData.isEmpty) {
+                                                                          showToastMessage(ctx!, false, "Please select atleast one column!");
+                                                                        }else{
+                                                                          showDialog(
+                                                                            context: context,
+                                                                            builder: (BuildContext context) {
+                                                                              return BlocListener<HomeBloc, HomeState>(
+                                                                                listenWhen: (previous, current) =>
+                                                                                (previous.isStructureLoadingMap[Constants.tableId] ?? false) && !(current.isStructureLoadingMap[Constants.tableId] ?? false),
+                                                                                listener: (context, state) {Navigator.pop(context);},
+                                                                                child: StructureColumnDeletePopup(
+                                                                                  onCancelTap: () {
+                                                                                    Navigator.pop(context);
+                                                                                  },
+                                                                                  onDeleteTap: () {
+                                                                                    List<ColumnModelClass> newList = [];
+                                                                                    final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                                    final homeState = homeBloc.state;
+                                                                                    final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
+
+                                                                                    for (int actualRowIndex=0; actualRowIndex<selectedData.length; actualRowIndex++) {
+                                                                                      String? rawDefault = data[actualRowIndex].columnDefault?.toString();
+                                                                                    }
+                                                                                  },
+                                                                                  title: "Delete Column?",
+                                                                                  message: "Are you sure you want to delete this column?",
+
+                                                                                ),
+                                                                              );
+                                                                            },
+                                                                          );
+                                                                        }
+
+
+                                                                      },
+                                                                      child: Row(
+                                                                        children: [
+                                                                          RSVGIcon(
+                                                                            imageName: "deletes",
+                                                                            imagePath: "svg",
+                                                                            width: 12,
+                                                                            height: 14,
+                                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                                          ),
+                                                                          SizedBox(width: 5),
+                                                                          RText(
+                                                                            text: "Drop",
+                                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                              fontWeight: FontWeight.w500,
+                                                                              fontSize: 13,
+                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                            ),
+                                                                          ),
+                                                                        ],
                                                                       ),
                                                                     ),
+
                                                                     SizedBox(width: 14),
                                                                   ],
                                                                 ),

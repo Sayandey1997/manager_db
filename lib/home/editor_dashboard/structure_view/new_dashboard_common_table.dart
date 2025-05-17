@@ -8,6 +8,7 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
+import 'package:quick_diagram/home/editor_dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_common_table_shimmer.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/theme/data.dart';
@@ -161,6 +162,10 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
   Map<String, List<String>> groupedVirtualityMenu = {};
   List<Map<String, dynamic>> flattenedVirtualityMenuArray = [];
 
+  List<ValueNotifier<bool>> _columnNameErrorShowList = [];
+  bool _isErrorListInitialized = false;
+  final _formKey = GlobalKey<FormState>();
+
   @override
   void initState() {
     super.initState();
@@ -194,6 +199,10 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           return NewDashboardCommonTableShimmer();
                         }
                         else if(state.editStructureModelClassList!=null && state.editStructureModelClassList.isNotEmpty){
+                          if (!_isErrorListInitialized) {
+                            _initializeErrorList(state.editStructureModelClassList.length);
+                            _isErrorListInitialized = true;
+                          }
                           if(state.createTableDropdownList!=null){
                             groupedTypeMenu = {};
                             flattenedTypeMenuArray = [];
@@ -369,97 +378,114 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                             }
                           }
 
-                          return Column(
-                            children: [
-                              ScrollConfiguration(
-                                behavior: MyCustomScrollBehavior(),
-                                child: SingleChildScrollView(
-                                  scrollDirection: Axis.horizontal,
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      for (int i = 0; i < state.editStructureModelClassList.length; i++) ...[
-                                        RepaintBoundary(child: buildTableColumns(i,state))
+                          return Form(
+                            key: _formKey,
+                            child: Column(
+                              children: [
+                                ScrollConfiguration(
+                                  behavior: MyCustomScrollBehavior(),
+                                  child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        for (int i = 0; i < state.editStructureModelClassList.length; i++) ...[
+                                          RepaintBoundary(child: buildTableColumns(i,state))
+                                        ],
                                       ],
-                                    ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                              Align(
-                                alignment: Alignment.topRight,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(top:16,bottom:20.0),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                      RContainerButton(
-                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                        text: "Preview SQL",
-                                        height: 30,
-                                        width: 112,
-                                        decoration: BoxDecoration(
-                                          color: ColorConstants.transparent,
-                                          border: Border.all(
-                                            color: Theme.of(context).secondaryHeaderColor, // Border color
-                                            width: 1, // Border width
+                                Align(
+                                  alignment: Alignment.topRight,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(top:16,bottom:20.0),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      children: [
+                                        RContainerButton(
+                                          innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                          text: "Preview SQL",
+                                          height: 30,
+                                          width: 112,
+                                          decoration: BoxDecoration(
+                                            color: ColorConstants.transparent,
+                                            border: Border.all(
+                                              color: Theme.of(context).secondaryHeaderColor, // Border color
+                                              width: 1, // Border width
+                                            ),
+                                            borderRadius: BorderRadius.circular(4),
                                           ),
-                                          borderRadius: BorderRadius.circular(4),
-                                        ),
-                                        borderRadius: 4.0,
-                                        isIconSvg: false,
-                                        svgIconLeft: Padding(
-                                          padding: const EdgeInsets.only(left:5.0),
-                                          child: RSVGIcon(
-                                            imageName: "contact_plus",
-                                            imagePath: "svg",
-                                            color:Theme.of(context).colorScheme.onPrimary,
-                                            height: 15,
-                                            width: 15,
+                                          borderRadius: 4.0,
+                                          isIconSvg: false,
+                                          svgIconLeft: Padding(
+                                            padding: const EdgeInsets.only(left:5.0),
+                                            child: RSVGIcon(
+                                              imageName: "contact_plus",
+                                              imagePath: "svg",
+                                              color:Theme.of(context).colorScheme.onPrimary,
+                                              height: 15,
+                                              width: 15,
+                                            ),
                                           ),
-                                        ),
-                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                            fontWeight: FontWeight.w400,
-                                            color: Theme.of(context).colorScheme.onPrimary
-                                        ),
-                                        onPressed: () {
+                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                              fontWeight: FontWeight.w400,
+                                              color: Theme.of(context).colorScheme.onPrimary
+                                          ),
+                                          onPressed: () {
 
-                                        },
-                                      ),
-                                      SizedBox(width: 5,),
-                                      RContainerButton(
-                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                        text: "Save",
-                                        height: 30,
-                                        width: 68,
-                                        bgColor:  AppThemes.commonTableButtonColor,
-                                        borderRadius: 4.0,
-                                        isIconSvg: false,
-                                        svgIconLeft: Padding(
-                                          padding: const EdgeInsets.only(left:5.0),
-                                          child: RSVGIcon(
-                                            imageName: "contact_plus",
-                                            imagePath: "svg",
-                                            color:Theme.of(context).colorScheme.onPrimary,
-                                            height: 15,
-                                            width: 15,
+                                          },
+                                        ),
+                                        SizedBox(width: 5,),
+                                        RContainerButton(
+                                          innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                          text: "Save",
+                                          height: 30,
+                                          width: 68,
+                                          bgColor:  AppThemes.commonTableButtonColor,
+                                          borderRadius: 4.0,
+                                          isIconSvg: false,
+                                          svgIconLeft: Padding(
+                                            padding: const EdgeInsets.only(left:5.0),
+                                            child: RSVGIcon(
+                                              imageName: "contact_plus",
+                                              imagePath: "svg",
+                                              color:Theme.of(context).colorScheme.onPrimary,
+                                              height: 15,
+                                              width: 15,
+                                            ),
                                           ),
-                                        ),
-                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                            fontWeight: FontWeight.w400,
-                                            color: ColorConstants.white
-                                        ),
-                                        onPressed: () {
+                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                              fontWeight: FontWeight.w400,
+                                              color: ColorConstants.white
+                                          ),
+                                          onPressed: () {
+                                            if(_formKey.currentState!.validate()){
 
-                                        },
-                                      ),
-                                      SizedBox(width: 17,),
-                                    ],
+                                            }else{
+                                              final columns = state.editStructureModelClassList;
+                                              for (int i = 0; i < columns.length; i++) {
+                                                final columnName = columns[i].columnName ?? '';
+                                                print("columnName::${columnName}");
+                                                if(columnName.isEmpty){
+                                                  _columnNameErrorShowList[i].value = true;
+                                                }else{
+                                                  _columnNameErrorShowList[i].value = false;
+                                                }
+
+                                              }
+                                            }
+                                          },
+                                        ),
+                                        SizedBox(width: 17,),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              )
-                            ],
+                                )
+                              ],
+                            ),
                           );
                         }
                         else{
@@ -477,7 +503,10 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
     );
 
   }
-
+  void _initializeErrorList(int length) {
+    print("length::${length}");
+    _columnNameErrorShowList = List.generate(length, (_) => ValueNotifier<bool>(false));
+  }
   Widget buildTableColumns(int i, HomeState state,) {
     return Padding(
       padding: EdgeInsets.only(left: 17.0, right: 17.0, top: 17, bottom: i ==state.editStructureModelClassList.length-1?17:2),
@@ -497,46 +526,53 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 ),
               ),
               const SizedBox(height: 9),
-              RInputText(
-                labelText: '',
-                controller: TextEditingController(text: state.editStructureModelClassList[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnName.length)),
-                maxLines: 1,
-                isEndContainerShow: true,
-                height: 40,
-                width: 120,
-                textColor: Theme.of(context).colorScheme.onPrimary,
-                contentPadding: const EdgeInsets.only(
-                    left: 4.0,
-                    top: 4.0,
-                    right: 4,
-                    bottom: 4),
-                enabled: true,
-                cursorColor: Theme.of(context).colorScheme.onPrimary,
-                bgColor: ColorConstants.transparent,
-                hintTextColor: Theme.of(context).hintColor,
-                fontSize: 13,
-                verticalGap: 14,
-                cornerRadius: 4,
-                hintTextString: "Name",
-                borderWidth: 0,
-                borderColor: Theme.of(context).dividerColor,
-                focusColor: Theme.of(context).colorScheme.onPrimary,
-                fontWeight: FontWeight.w500,
-                inputType: InputType.Text,
-                isDropDownShow: false,
-                inputTextSuffixShow: false,
-                onEditingComplete: () {},
-                onValued: (val) {},
-                onChange: (String value) async {
-                  final oldClassList = state.editStructureModelClassList;
-                  if (oldClassList[i].columnName != value){
-                    final updatedClass = oldClassList[i].copyWith(columnName: value);
-                    final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
-                    BlocProvider.of<HomeBloc>(context).add(
-                      NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
-                    );
-                  }
-                },
+              ValueListenableBuilder<bool>(
+                  valueListenable: _columnNameErrorShowList[i],
+                  builder: (context, isErrorShown, child) {
+                  return RInputText(
+                    labelText: '',
+                    controller: TextEditingController(text: state.editStructureModelClassList[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnName.length)),
+                    maxLines: 1,
+                    isEndContainerShow: true,
+                    height: isErrorShown?60:40,
+                    width: 120,
+                    textColor: Theme.of(context).colorScheme.onPrimary,
+                    contentPadding: const EdgeInsets.only(
+                        left: 4.0,
+                        top: 4.0,
+                        right: 4,
+                        bottom: 4),
+                    enabled: true,
+                    cursorColor: Theme.of(context).colorScheme.onPrimary,
+                    bgColor: ColorConstants.transparent,
+                    hintTextColor: Theme.of(context).hintColor,
+                    fontSize: 13,
+                    verticalGap: 14,
+                    cornerRadius: 4,
+                    hintTextString: "Name",
+                    errorMessage: "Enter Column Name",
+                    isValidationRequired: true,
+                    borderWidth: 0,
+                    borderColor: Theme.of(context).dividerColor,
+                    focusColor: Theme.of(context).colorScheme.onPrimary,
+                    fontWeight: FontWeight.w500,
+                    inputType: InputType.Text,
+                    isDropDownShow: false,
+                    inputTextSuffixShow: false,
+                    onEditingComplete: () {},
+                    onValued: (val) {},
+                    onChange: (String value) async {
+                      final oldClassList = state.editStructureModelClassList;
+                      if (oldClassList[i].columnName != value){
+                        final updatedClass = oldClassList[i].copyWith(columnName: value);
+                        final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
+                        BlocProvider.of<HomeBloc>(context).add(
+                          NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
+                        );
+                      }
+                    },
+                  );
+                }
               ),
             ],
           ),
@@ -561,7 +597,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
               const SizedBox(height: 9),
               RPopupMenuButton(
                 tooltip: "",
-                constraints: BoxConstraints.tightFor(width: 125,height: 500.0),
+                elevation: 4,
+                shadowColor: AppThemes.getCardColor(),
+                constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                 //offset: Offset(0.0, 45),
                 padding: EdgeInsets.zero,
                 backgroundColor: AppThemes.getCardColor(),
@@ -672,6 +710,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     fontWeight: FontWeight.w500,
                     inputType: InputType.Text,
                     isDropDownShow: true,
+                    isValidationRequired: false,
                     inputTextSuffixShow: false,
                     suffixBoxContraints: const BoxConstraints(minWidth: 20, minHeight: 30),
                     suffixIcon: Padding(
@@ -769,6 +808,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 fontSize: 13,
                 verticalGap: 14,
                 cornerRadius: 4,
+                isValidationRequired: false,
                 hintTextString: "Length/Values",
                 borderWidth: 0,
                 fontWeight: FontWeight.w500,
@@ -934,9 +974,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     readOnly: true,
                     maxLines: 100,
                     controller: TextEditingController(
-                      text: state.editStructureModelClassList[i]
-                          .columnDefault,
-                    )..selection = TextSelection.fromPosition(
+                      text: state.editStructureModelClassList[i].columnDefault)..selection = TextSelection.fromPosition(
                       TextPosition(
                         offset: state.editStructureModelClassList[i].columnDefault.length,
                       ),
@@ -945,6 +983,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     isEndContainerShow: true,
                     height: 40,
                     width: 120,
+                    isValidationRequired: false,
                     textColor: Theme.of(context).colorScheme.onPrimary,
                     cursorColor: Theme.of(context).colorScheme.onPrimary,
                     bgColor: ColorConstants.transparent,
@@ -980,7 +1019,52 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   ),
                 ),
               ),
-
+              state.editStructureModelClassList[i].columnDefault.toLowerCase() == "as defined:" ?
+              SizedBox(height: 9):
+              SizedBox(height: 0,),
+              state.editStructureModelClassList[i].columnDefault.toLowerCase() == "as defined:" ?
+              RInputText(
+                labelText: '',
+                controller: TextEditingController(text: state.editStructureModelClassList[i].columnDefaultValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnDefaultValue!.length)),
+                maxLines: 1,
+                isEndContainerShow: true,
+                height: 40,
+                width: 120,
+                textColor: Theme.of(context).colorScheme.onPrimary,
+                contentPadding: const EdgeInsets.only(
+                    left: 4.0,
+                    top: 4.0,
+                    right: 4,
+                    bottom: 4),
+                enabled: true,
+                cursorColor: Theme.of(context).colorScheme.onPrimary,
+                bgColor: ColorConstants.transparent,
+                hintTextColor: Theme.of(context).hintColor,
+                fontSize: 13,
+                verticalGap: 14,
+                cornerRadius: 4,
+                hintTextString: "",
+                borderWidth: 0,
+                borderColor: Theme.of(context).dividerColor,
+                focusColor: Theme.of(context).colorScheme.onPrimary,
+                fontWeight: FontWeight.w500,
+                inputType: InputType.Text,
+                isDropDownShow: false,
+                inputTextSuffixShow: false,
+                onEditingComplete: () {},
+                onValued: (val) {},
+                onChange: (String value) async {
+                  final oldClassList = state.editStructureModelClassList;
+                  if (oldClassList[i].columnDefaultValue != value){
+                    final updatedClass = oldClassList[i].copyWith(columnDefaultValue: value);
+                    final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
+                    BlocProvider.of<HomeBloc>(context).add(
+                      NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
+                    );
+                  }
+                },
+              ):
+              Container(),
 
             ],
           ),
@@ -1005,7 +1089,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
               const SizedBox(height: 9),
               RPopupMenuButton(
                 tooltip: "",
-                constraints: const BoxConstraints.tightFor(width: 125,height: 500),
+                constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                 padding: EdgeInsets.zero,
                 backgroundColor: AppThemes.getCardColor(),
                 shape: RoundedRectangleBorder(
@@ -1107,6 +1191,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     focusColor: Theme.of(context).colorScheme.onPrimary,
                     contentPadding: const EdgeInsets.only(left: 4.0, top: 4.0, right: 4.0, bottom: 4.0),
                     enabled: true,
+                    isValidationRequired: false,
                     fontSize: 13,
                     verticalGap: 14,
                     cornerRadius: 4,
@@ -1262,6 +1347,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     focusColor: Theme.of(context).colorScheme.onPrimary,
                     contentPadding: const EdgeInsets.only(left: 4.0, top: 4.0, right: 4, bottom: 4),
                     enabled: true,
+                    isValidationRequired: false,
                     fontSize: 13,
                     verticalGap: 14,
                     cornerRadius: 4,
@@ -1415,6 +1501,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 contentPadding: const EdgeInsets.only(
                     left: 4.0, top: 4.0, right: 4, bottom: 4),
                 enabled: true,
+                isValidationRequired: false,
                 fontSize: 13,
                 verticalGap: 14,
                 cornerRadius: 4,
@@ -1562,6 +1649,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     focusColor: Theme.of(context).colorScheme.onPrimary,
                     contentPadding: const EdgeInsets.only(left: 4.0, top: 4.0, right: 4, bottom: 4),
                     enabled: true,
+                    isValidationRequired: false,
                     fontSize: 13,
                     verticalGap: 14,
                     cornerRadius: 4,
@@ -1589,6 +1677,52 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   ),
                 ),
               ),
+              state.editStructureModelClassList[i].columnVirtuality.toLowerCase() != "" ?
+              SizedBox(height: 9):
+              SizedBox(height: 0,),
+              state.editStructureModelClassList[i].columnVirtuality.toLowerCase() != "" ?
+              RInputText(
+                labelText: '',
+                controller: TextEditingController(text: state.editStructureModelClassList[i].columnVirtualityValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnVirtualityValue.length)),
+                maxLines: 1,
+                isEndContainerShow: true,
+                height: 40,
+                width: 120,
+                textColor: Theme.of(context).colorScheme.onPrimary,
+                contentPadding: const EdgeInsets.only(
+                    left: 4.0,
+                    top: 4.0,
+                    right: 4,
+                    bottom: 4),
+                enabled: true,
+                cursorColor: Theme.of(context).colorScheme.onPrimary,
+                bgColor: ColorConstants.transparent,
+                hintTextColor: Theme.of(context).hintColor,
+                fontSize: 13,
+                verticalGap: 14,
+                cornerRadius: 4,
+                hintTextString: "Expression",
+                borderWidth: 0,
+                borderColor: Theme.of(context).dividerColor,
+                focusColor: Theme.of(context).colorScheme.onPrimary,
+                fontWeight: FontWeight.w500,
+                inputType: InputType.Text,
+                isDropDownShow: false,
+                inputTextSuffixShow: false,
+                onEditingComplete: () {},
+                onValued: (val) {},
+                onChange: (String value) async {
+                  final oldClassList = state.editStructureModelClassList;
+                  if (oldClassList[i].columnVirtualityValue != value){
+                    final updatedClass = oldClassList[i].copyWith(columnVirtualityValue: value);
+                    final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
+                    BlocProvider.of<HomeBloc>(context).add(
+                      NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
+                    );
+                  }
+                },
+              ):
+              Container(),
 
 
             ],

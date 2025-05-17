@@ -4,6 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
+import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
@@ -166,7 +168,7 @@ class DynamicStructureDataSource extends DataGridSource {
                     } else if (rawDefault.toLowerCase().contains("current_timestamp")) {
                       columnDefaultDisplay = "current_timestamp";
                     } else {
-                      columnDefaultDisplay = "as defined:";
+                      columnDefaultDisplay = "As defined:";
                     }
                     String rawType = data[actualRowIndex].type.toString().trim();
                     String extractedValue="";
@@ -185,6 +187,7 @@ class DynamicStructureDataSource extends DataGridSource {
                         columnType: data[actualRowIndex].type.toString(),
                         columnLength: extractedValue,
                         columnDefault: columnDefaultDisplay,
+                        columnDefaultValue: data[actualRowIndex].columnDefault,
                         columnCollation: data[actualRowIndex].collation?.toString() ?? "",
                         columnAttributes: "",
                         columnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
@@ -192,6 +195,7 @@ class DynamicStructureDataSource extends DataGridSource {
                         columnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
                         columnComment: data[actualRowIndex].comment.toString(),
                         columnVirtuality: "",
+                        columnVirtualityValue: "",
                         columnMoveType: "",
                         columnMediaType: "",
                         columnDisplayTransformation: "",
@@ -213,7 +217,32 @@ class DynamicStructureDataSource extends DataGridSource {
                 ),
                 const SizedBox(width: 14),
                 InkWell(
-                  onTap: (){},
+                  onTap: () {
+                    showDialog(
+                      context: _context,
+                      builder: (BuildContext context) {
+                        return BlocListener<HomeBloc, HomeState>(
+                          listenWhen: (previous, current) =>
+                          (previous.isStructureLoadingMap[Constants.tableId] ?? false) && !(current.isStructureLoadingMap[Constants.tableId] ?? false),
+                          listener: (context, state) {Navigator.pop(context);},
+                          child: StructureColumnDeletePopup(
+                            onCancelTap: () {
+                              Navigator.pop(context);
+                            },
+                            onDeleteTap: () {
+                              final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                              final homeState = homeBloc.state;
+                              final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
+                              print("structureData::${data[actualRowIndex]}");
+                              String? rawDefault = data[actualRowIndex].columnDefault?.toString();
+                            },
+                            title: "Delete Column?",
+                            message: "Are you sure you want to delete this column?",
+                          ),
+                        );
+                      },
+                    );
+                  },
                   child: RSVGIcon(
                     imageName: "deletes",
                     imagePath: "svg",
