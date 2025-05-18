@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
@@ -270,6 +271,12 @@ class ColumnsListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class StructureListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 class SelectNewTableEvent extends HomeEvent {
   final Tables? selectedTable;
@@ -285,13 +292,87 @@ class SelectBothNewColumnAndTable extends HomeEvent{
   @override
   List<Object?> get props => [selectedRowId,selectedTable];
 }
-class BrowseListEvent extends HomeEvent{
+
+class BrowseDataEvent extends HomeEvent{
   final Map<String, dynamic> params;
-  BrowseListEvent({required this.params});
+  BrowseDataEvent({required this.params});
   @override
   List<Object?> get props => [params];
 }
 
+class BottomPanelHeight extends HomeEvent {
+  final double height;
+  BottomPanelHeight({required this.height});
+  @override
+  List<Object?> get props => [height];
+}
+
+class ShortByBrowserKeyListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ShortByBrowserKeyListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class NewDashboardInsertListEvent extends HomeEvent{
+  final  List<List<NewDashboardInsertDataModel>> params;
+  NewDashboardInsertListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class NewDashboardInsertListUpdateEvent extends HomeEvent{
+  final List<List<NewDashboardInsertDataModel>>  params;
+  NewDashboardInsertListUpdateEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class BrowserEditEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  BrowserEditEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class BrowserDeleteEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  BrowserDeleteEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class AddNewTable extends HomeEvent{
+  final TableModelClass tableModelClass;
+  AddNewTable(this.tableModelClass);
+  @override
+  List<Object?> get props => [tableModelClass];
+}
+class UpdateNewTable extends HomeEvent{
+  final List<TableModelClass> addTableModelClassList;
+  UpdateNewTable(this.addTableModelClassList);
+  @override
+  List<Object?> get props => [addTableModelClassList];
+}
+
+class NewDashboardSelectEditListEvent extends HomeEvent{
+  final  List<ColumnModelClass> params;
+  NewDashboardSelectEditListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class NewDashboardUpdateSelectEditListEvent extends HomeEvent{
+  final  List<ColumnModelClass> params;
+  NewDashboardUpdateSelectEditListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
+class CreateTableDropDownListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  CreateTableDropDownListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 

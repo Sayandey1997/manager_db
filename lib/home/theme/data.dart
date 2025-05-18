@@ -112,7 +112,7 @@ class AppThemes {
 
    
  /// dark mode colors
-  static const Color primaryColorDark = Color(0xFF272623); // Main color for dark mode 
+  static const Color primaryColorDark = Color(0xFF272623); // Main color for dark mode
   static const Color darkBackgroundColor = Color(0xFF272623); // Background for dark mode
   static const Color darkTextColor = Color(0xFFE6E6E6); // Text color for dark mode
   static const Color darkCardColor = Color(0xFF363636); // Card color for dark mode
@@ -224,12 +224,8 @@ static const Color darkDisabledColor=Color(0xFFA4A4A4);
           shadow:  lightShadowColor2,
             onSurfaceVariant: lightUnSelectedLabelColor,
             onSecondaryContainer: lightLabelColor
+          ),
 
-            
-      
-      
-     ),
-     
     brightness: Brightness.light,
     primaryColor: primaryColorLight,
     scaffoldBackgroundColor: backgroundColor,
@@ -309,13 +305,20 @@ static const Color darkDisabledColor=Color(0xFFA4A4A4);
       ),
     ),
     iconTheme: const IconThemeData(color: primaryColorDark, size: 24),
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: WidgetStateProperty.all(lightIndicatorColor), // Customize color
+      thickness: WidgetStateProperty.all(6.0),
+      radius: Radius.circular(4),
+    ),
   );
 
   // Dark Theme
   static final ThemeData darkTheme = ThemeData(
-    colorScheme: ColorScheme(brightness: Brightness.dark, 
- primary: primaryColorDark,         // Primary app color
-          secondary: ColorConstants.information,       // Accent color
+        colorScheme: ColorScheme(brightness: Brightness.dark,
+        primary: primaryColorDark,         // Primary app color
+          secondary: ColorConstants.information,
+        // Accent color
+
           background: darkBackgroundColor,      // Background color
           surface: darkCardColor,    // Surface color (e.g., cards)
           error: Colors.red,             // Error color
@@ -354,16 +357,16 @@ static const Color darkDisabledColor=Color(0xFFA4A4A4);
 
 
 
-    appBarTheme: const AppBarTheme(
-      backgroundColor: darkBackgroundColor,
-      titleTextStyle: TextStyle(
-        color: darkTextColor,
-        fontSize: 20,
-        fontWeight: FontWeight.bold,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: darkBackgroundColor,
+        titleTextStyle: TextStyle(
+          color: darkTextColor,
+          fontSize: 20,
+          fontWeight: FontWeight.bold,
+        ),
+        iconTheme: IconThemeData(color: lightTextColor),
       ),
-      iconTheme: IconThemeData(color: lightTextColor),
-    ),
-    textTheme: const TextTheme(
+      textTheme: const TextTheme(
        headlineSmall: TextStyle(
         fontSize: 18,
         color: darkTextColor
@@ -410,5 +413,10 @@ static const Color darkDisabledColor=Color(0xFFA4A4A4);
       ),
     ),
     iconTheme: const IconThemeData(color: accentColor, size: 24),
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: WidgetStateProperty.all(darkIndicatorColor), // Customize color
+      thickness: WidgetStateProperty.all(6.0),
+      radius: Radius.circular(4),
+    ),
   );
 }

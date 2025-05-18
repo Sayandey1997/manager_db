@@ -17,9 +17,7 @@ class WorkSpaceRepo {
       myMap['content-type'] = 'application/json;charset=UTF-8';
       myMap['token'] =  await getToken();
       ApiHeaders.workSpaceHeaders = myMap;
-      print("ApiHeaders.workSpaceHeaders:: ${ApiHeaders.workSpaceHeaders}");
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.workspaceLogin), headers: ApiHeaders.workSpaceHeaders);
-      print("response:: ${response.body}");
       final Map<String, dynamic> getData = jsonDecode(response.body);
       WorkSpaceModel dataModel = WorkSpaceModel.fromJson(getData);
       return dataModel;

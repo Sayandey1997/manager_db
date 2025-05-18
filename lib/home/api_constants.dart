@@ -14,11 +14,14 @@ class ApiKeys {
   static const String forgotPassword = 'api/redoq/user/forgotpassword';
   static const String onboarding = 'api/redoqcms/user/onboarding';
 
-  static const String showDatabases = 'api/quickdiagram/db/show-databases';
-  static const String showTables = 'api/quickdiagram/db/show-tables';
-  static const String showRelations = 'api/quickdiagram/db/table-relation';
-  static const String showBrowse = 'api/quickdiagram/db/browse';
-
+  static const String showDatabases = 'api/kuickdiagram/db/show-databases';
+  static const String showTables = 'api/kuickdiagram/db/show-tables';
+  static const String showRelations = 'api/kuickdiagram/db/table-relation';
+  static const String showBrowse = 'api/kuickdiagram/db/browse';
+  static const String showShortByKeyList= "api/kuickdiagram/db/table-indexes";
+  static const String editBrowse = 'api/kuickdiagram/db/table/update';
+  static const String deleteBrowse = 'api/kuickdiagram/db/table/delete';
+  static const String showCreateTableDropDownList = 'api/kuickdiagram/db/options/create-table';
 }
 class ApiHeaders {
   static Map<String, String> headers = {};

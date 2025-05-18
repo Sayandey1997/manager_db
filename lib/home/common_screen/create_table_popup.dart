@@ -59,7 +59,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return InkWell(
       onTap: (){
         if (overlayColumnMenu != null) {
           if (overlayColumnMenu!.mounted) {
@@ -166,7 +166,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                             cursorColor: Theme.of(context).colorScheme.onPrimary,
                             bgColor: ColorConstants.transparent,
                             textFieldDecorationFilled:true,
-                            fillColor: Theme.of(context).backgroundColor,
+                            fillColor: Theme.of(context).scaffoldBackgroundColor,
                             hintTextColor: Theme.of(context).hintColor,
                             borderColor: Theme.of(context).dividerColor,
                             focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -275,7 +275,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                                   cursorColor: Theme.of(context).colorScheme.onPrimary,
                                   bgColor: ColorConstants.transparent,
                                   textFieldDecorationFilled:true,
-                                  fillColor: Theme.of(context).backgroundColor,
+                                  fillColor: Theme.of(context).scaffoldBackgroundColor,
                                   hintTextColor: Theme.of(context).hintColor,
                                   borderColor: Theme.of(context).dividerColor,
                                   focusColor: Theme.of(context).colorScheme.onPrimary,
@@ -352,6 +352,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                               columnType: "VARCHAR",
                               columnLength: "",
                               columnDefault: "",
+                              columnDefaultValue: "",
                               columnCollation: "",
                               columnAttributes: "",
                               columnNull: false,
@@ -359,6 +360,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                               columnAI: false,
                               columnComment: "",
                               columnVirtuality: "",
+                              columnVirtualityValue: "",
                               columnMoveType: "",
                               columnMediaType: "",
                               columnDisplayTransformation: "",
@@ -413,6 +415,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                               columnType: "VARCHAR",
                               columnLength: "",
                               columnDefault: "",
+                              columnDefaultValue: "",
                               columnCollation: "",
                               columnAttributes: "",
                               columnNull: false,
@@ -420,6 +423,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                               columnAI: false,
                               columnComment: "",
                               columnVirtuality: "",
+                              columnVirtualityValue: "",
                               columnMoveType: "",
                               columnMediaType: "",
                               columnDisplayTransformation: "",

@@ -1,8 +1,12 @@
 import 'package:equatable/equatable.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
+import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/node_tap_model.dart';
@@ -40,11 +44,26 @@ class HomeState extends Equatable {
     this.tableListMap= const {},
     this.isTableLoadingMap= const {},
     this.columnListMap= const {},
+    this.structureListMap= const {},
+    this.indexesListMap= const {},
     this.isColumnLoadingMap= const {},
     this.databaseExpandedNodes= const {},
     this.selectedTable,
-    this.browseDataListMap= const {},
     this.isBrowseLoadingMap= const {},
+    this.isStructureLoadingMap= const {},
+    this.browseDataMap= const {},
+    this.bottomPanelHeight= 200.0,
+    this.shortByBrowserKeyListMap= const {},
+    this.isShortByBrowserKeyLoadingMap= const {},
+    this.newDashboardInsertModelList= const [],
+    this.isInsertDataLoading=false,
+    this.primaryKeyListMap= const {},
+    this.addTableModelClassList= const [],
+    this.createTableColumnLoading= false,
+    this.editStructureModelClassList= const [],
+    this.editStructureLoading= false,
+    this.createTableDropdownList,
+    this.createTableDropdownListLoading=false
 
   });
 
@@ -75,6 +94,8 @@ class HomeState extends Equatable {
   final Map<String, bool> expandedNodes;
   //for column list
   final Map<String,List<Columns>> columnListMap;
+  final Map<String,List<Index>> indexesListMap;
+  final Map<String,List<PrimaryKeys>> primaryKeyListMap;
   final Map<String, bool> isColumnLoadingMap;
   // for table selection
   final Tables? selectedTable;
@@ -84,10 +105,28 @@ class HomeState extends Equatable {
   //for column hover
   final Map<String, bool> hoverNodes;
   // for browse list
-  final Map<String,List<BrowseData>> browseDataListMap;
+  final Map<String,BrowseDataModel> browseDataMap;
   final Map<String, bool> isBrowseLoadingMap;
+  final Map<String, List<SortKey>> shortByBrowserKeyListMap;
+  final Map<String, bool> isShortByBrowserKeyLoadingMap;
+  // for structure list loading
+  final Map<String, bool> isStructureLoadingMap;
+  final Map<String,List<Columns>> structureListMap;
+  // for edit view
+  final List<ColumnModelClass> editStructureModelClassList;
+  final bool editStructureLoading;
 
 
+  // for insert view
+  final List<List<NewDashboardInsertDataModel>> newDashboardInsertModelList;
+  final bool isInsertDataLoading;
+  // for table creation
+  final List<TableModelClass> addTableModelClassList;
+  final bool createTableColumnLoading;
+  final List<CreateTableDropdownList>? createTableDropdownList;
+  final bool createTableDropdownListLoading;
+
+  final double bottomPanelHeight;
 
 
   HomeState copyWith(
@@ -117,12 +156,27 @@ class HomeState extends Equatable {
           Map<String, List<Tables>>? tableListMap,
           Map<String, bool>? isTableLoadingMap,
           Map<String, List<Columns>>? columnListMap,
+          Map<String, List<Columns>>? structureListMap,
+          Map<String,List<Index>>? indexesListMap,
+          Map<String,List<PrimaryKeys>>? primaryKeyListMap,
           Map<String, bool>? isColumnLoadingMap,
           Map<String, bool>? databaseExpandedNodes,
           Tables? selectedTable,
           Map<String,List<BrowseData>>? browseDataListMap,
           Map<String, bool>? isBrowseLoadingMap,
-
+          Map<String, bool>? isStructureLoadingMap,
+          Map<String,BrowseDataModel>? browseDataMap,
+          double? bottomPanelHeight,
+          Map<String, List<SortKey>>? shortByBrowserKeyListMap,
+          Map<String, bool>? isShortByBrowserKeyLoadingMap,
+          List<List<NewDashboardInsertDataModel>>? newDashboardInsertModelList,
+          bool? isInsertDataLoading,
+          List<TableModelClass>? addTableModelClassList,
+          bool? createTableColumnLoading,
+          List<ColumnModelClass>? editStructureModelClassList,
+          bool? editStructureLoading,
+          List<CreateTableDropdownList>? createTableDropdownList,
+          bool? createTableDropdownListLoading
           }
       ) =>
       HomeState(
@@ -158,21 +212,38 @@ class HomeState extends Equatable {
           tableListMap: tableListMap?? this.tableListMap,
           isTableLoadingMap: isTableLoadingMap?? this.isTableLoadingMap,
           columnListMap: columnListMap?? this.columnListMap,
+          structureListMap: structureListMap?? this.structureListMap,
+          indexesListMap: indexesListMap?? this.indexesListMap,
+          primaryKeyListMap: primaryKeyListMap?? this.primaryKeyListMap,
           isColumnLoadingMap: isColumnLoadingMap?? this.isColumnLoadingMap,
           databaseExpandedNodes: databaseExpandedNodes?? this.databaseExpandedNodes,
           selectedTable: selectedTable?? this.selectedTable,
-          browseDataListMap: browseDataListMap?? this.browseDataListMap,
-          isBrowseLoadingMap: isBrowseLoadingMap?? this.isBrowseLoadingMap
-
+          isBrowseLoadingMap: isBrowseLoadingMap?? this.isBrowseLoadingMap,
+          isStructureLoadingMap: isStructureLoadingMap?? this.isStructureLoadingMap,
+          browseDataMap: browseDataMap?? this.browseDataMap,
+          bottomPanelHeight: bottomPanelHeight?? this.bottomPanelHeight,
+          shortByBrowserKeyListMap: shortByBrowserKeyListMap?? this.shortByBrowserKeyListMap,
+          isShortByBrowserKeyLoadingMap: isShortByBrowserKeyLoadingMap?? this.isShortByBrowserKeyLoadingMap,
+          newDashboardInsertModelList: newDashboardInsertModelList?? this.newDashboardInsertModelList,
+          isInsertDataLoading: isInsertDataLoading?? this.isInsertDataLoading,
+          addTableModelClassList: addTableModelClassList?? this.addTableModelClassList,
+          createTableColumnLoading: createTableColumnLoading?? this.createTableColumnLoading,
+          editStructureModelClassList: editStructureModelClassList?? this.editStructureModelClassList,
+          editStructureLoading: editStructureLoading?? this.editStructureLoading,
+          createTableDropdownList: createTableDropdownList?? this.createTableDropdownList,
+          createTableDropdownListLoading: createTableDropdownListLoading?? this.createTableDropdownListLoading
       );
 
   @override
   List<Object?> get props => [selectedSchemaTableModel,expandedNodes,
-        sqlColumnSelectionNode, hoverNodes, tableHoverNodes, selectedRowId, hoverArrowTapModel, hoverArrowPullModel,
-        pathRelationShipModel, nodeTapModelWithRelationPath, dotPanStartNotifierState, dotPanEndNotifierState,
-        dotPositionsNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable, tableModelClassList,
-        tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
-        isTableLoadingMap, columnListMap,isColumnLoadingMap, databaseExpandedNodes, selectedTable, browseDataListMap,
-        isBrowseLoadingMap
+    sqlColumnSelectionNode, hoverNodes, tableHoverNodes, selectedRowId, hoverArrowTapModel, hoverArrowPullModel,
+    pathRelationShipModel, nodeTapModelWithRelationPath, dotPanStartNotifierState, dotPanEndNotifierState,
+    dotPositionsNotifierState, selectionArrowTapModel, selectionArrowPullModel, isScalable, tableModelClassList,
+    tablePositions, tableColumnHeightWidth, nodeTapNotifier, databaseList, isDBLoading, tableListMap,
+    isTableLoadingMap, columnListMap,structureListMap,indexesListMap,primaryKeyListMap,isColumnLoadingMap,
+    databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
+    shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading,
+    addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading,
+    createTableDropdownList, createTableDropdownListLoading
   ];
 }

@@ -3,7 +3,10 @@ import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/home/api_constants.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/new_table_model_class.dart';
@@ -18,7 +21,6 @@ class HomeRepo {
       ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showDatabases), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewDatabaseModel dataModel = NewDatabaseModel.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
@@ -38,7 +40,6 @@ class HomeRepo {
       ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewTableModelClass dataModel = NewTableModelClass.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
@@ -56,10 +57,8 @@ class HomeRepo {
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      print("params::${params}");
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showRelations), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewColumnModel dataModel = NewColumnModel.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
@@ -78,10 +77,8 @@ class HomeRepo {
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      print("params::${params}");
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
       BrowseDataModel dataModel = BrowseDataModel.fromJson(jsonDecode(response.body));
-      print("response::${jsonDecode(response.body)}");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
       } else {
@@ -91,6 +88,91 @@ class HomeRepo {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowseDataModel.fromJson({});
+    }
+  }
+  Future<BrowserDataUpdateModel> getBrowseDataUpdate(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.editBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
+      print("object==>>> ${jsonDecode(response.body)}");
+      BrowserDataUpdateModel dataModel = BrowserDataUpdateModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return BrowserDataUpdateModel.fromJson({});
+    }
+  }
+  Future<BrowserDataUpdateModel> getBrowseDataDelete(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.deleteBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
+      print("object==>>> ${jsonDecode(response.body)}");
+      BrowserDataUpdateModel dataModel = BrowserDataUpdateModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return BrowserDataUpdateModel.fromJson({});
+    }
+  }
+
+
+
+
+  Future<BrowserSortKeyList> getBrowserKeyData(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showShortByKeyList), headers: ApiHeaders.headers, body: jsonEncode(params));
+      BrowserSortKeyList dataModel = BrowserSortKeyList.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return BrowserSortKeyList.fromJson({});
+    }
+  }
+
+  Future<CreateTableDropDownMenu> getCreateTableDropDownList(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showCreateTableDropDownList), headers: ApiHeaders.headers, body: jsonEncode(params));
+      CreateTableDropDownMenu dataModel = CreateTableDropDownMenu.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return CreateTableDropDownMenu.fromJson({});
     }
   }
 }
