@@ -11,7 +11,7 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_common_browser_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
@@ -704,20 +704,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                     "table_id": table.id,
                                   }
                                 }));
-                                homeBloc!.add(
-                                  BrowseDataEvent(params: {
-                                    "inputData": {
-                                      "db_name": Constants.dbName,
-                                      "table_name":
-                                      table.tablesInSqlApp,
-                                      "table_id": table.id,
-                                      "limit": "25",
-                                      "page": "1",
-                                      "custom_query":
-                                      "Select * From ${table.tablesInSqlApp};",
-                                    }
-                                  }),
-                                );
                                 QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
                                 context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
                               }
@@ -758,13 +744,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   Constants.tableId = table.id ?? "";
                                                   widget.onTileTapped!(true);
                                                   editQueryStatus.value=false;
-                                                  homeBloc!.add(ColumnsListEvent(params: {
+                                                 /* homeBloc!.add(ColumnsListEvent(params: {
                                                     "inputData": {
                                                       "db_name": Constants.dbName,
                                                       "table_name": table.tablesInSqlApp,
                                                       "table_id": table.id,
                                                     }
-                                                  }));
+                                                  }));*/
 
                                                   homeBloc!.add(
                                                     BrowseDataEvent(params: {
@@ -777,19 +763,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         "page": "1",
                                                         "custom_query":
                                                         "Select * From ${table.tablesInSqlApp};",
-                                                      }
-                                                    }),
-                                                  );
-                                                  homeBloc!.add(
-                                                    ShortByBrowserKeyListEvent(params: {
-                                                      "inputData": {
-                                                        "db_name": Constants.dbName,
-                                                        "db_id": Constants.dbId,
-                                                        "table_name": Constants.tableName,
-                                                        "table_id": Constants.tableId,
-                                                        "limit": "25",
-                                                        "page": "1",
-                                                        "custom_query": QueryConstants.queryController.text,
                                                       }
                                                     }),
                                                   );
@@ -838,20 +811,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       }
                                                     }),
                                                   );
-                                                  homeBloc!.add(
-                                                    BrowseDataEvent(params: {
-                                                      "inputData": {
-                                                        "db_name": Constants.dbName,
-                                                        "table_name":
-                                                        table.tablesInSqlApp,
-                                                        "table_id": table.id,
-                                                        "limit": "25",
-                                                        "page": "1",
-                                                        "custom_query":
-                                                        "Select * From ${table.tablesInSqlApp};",
-                                                      }
-                                                    }),
-                                                  );
+
                                                   QueryConstants.queryController.text = "Select * From ${table.tablesInSqlApp};";
                                                 }
                                               },

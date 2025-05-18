@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
-import 'package:quick_diagram/home/model/browse_data_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
@@ -11,11 +11,11 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 
 
 
-class DynamicInsertDataShimmer extends DataGridSource {
+class DynamicStructureDataShimmer extends DataGridSource {
   final BuildContext _context;
   List<DataGridRow> _rows = [];
 
-  DynamicInsertDataShimmer(List<Map<String, dynamic>> data, BuildContext context)
+  DynamicStructureDataShimmer(List<Map<String, dynamic>> data, BuildContext context)
       : _context = context {
     _rows = data.map((map) {
       final cells = [

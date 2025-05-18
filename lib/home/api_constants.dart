@@ -20,6 +20,8 @@ class ApiKeys {
   static const String showBrowse = 'api/kuickdiagram/db/browse';
   static const String showShortByKeyList= "api/kuickdiagram/db/table-indexes";
   static const String editBrowse = 'api/kuickdiagram/db/table/update';
+  static const String deleteBrowse = 'api/kuickdiagram/db/table/delete';
+  static const String showCreateTableDropDownList = 'api/kuickdiagram/db/options/create-table';
 }
 class ApiHeaders {
   static Map<String, String> headers = {};
