@@ -41,8 +41,7 @@ import 'package:sqlparser/sqlparser.dart' as sql;
 class NewDashboardStructureView extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
   final void Function(String)? onEditTap;
-  final void Function(String)? onCopyTap;
-  const NewDashboardStructureView({super.key, this.onGoTap, this.onEditTap, this.onCopyTap});
+  const NewDashboardStructureView({super.key, this.onGoTap, this.onEditTap});
 
   @override
   State<NewDashboardStructureView> createState() => _NewDashboardStructureViewState();
@@ -154,7 +153,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           print("columnNames::${columnNames}");
 
                           columns = [
-                            // ❌ Remove columnWidthMode override — inherit from DataGrid
                             GridColumn(
                               columnName: 'Checkbox',
                               width: 70, // minimal width
@@ -180,7 +178,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               columnWidthMode: ColumnWidthMode.none,
                               width: 100,
                               label: Container(
-                                // ❌ Remove fixed width to allow auto sizing
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).scaffoldBackgroundColor,
                                   border: Border(
@@ -234,7 +231,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               width: 100,
                               columnWidthMode: ColumnWidthMode.none,
                               label: Container(
-                                // ❌ Remove width: 150 to allow dynamic sizing
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).scaffoldBackgroundColor,
                                   border: Border(
