@@ -6,6 +6,8 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
@@ -70,6 +72,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<CreateTableDropDownListEvent>(_onCreateTableDropDownListEvent);
 
     on<StructureListEvent>(_onStructureListEvent);
+    on<StructureColumnDeleteEvent>(_onStructureColumnDeleteEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
@@ -769,5 +772,62 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(
       editStructureModelClassList: newList,
     ));
+  }
+
+  Future<void> _onStructureColumnDeleteEvent(StructureColumnDeleteEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+      StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureColumnDataDelete(event.params);
+      if (structureDataUpdateModel.status == "success") {
+        structureDelete=true;
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        };
+
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[Constants.tableId] = true;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.structureListMap);
+          _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
+
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[event.params['inputData']['table_id']] = newColumnModel.data!.indexes??[];
+
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
+
+          emit(state.copyWith(structureListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        }else{
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        }
+
+      }else{
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+    }
+
+
+
+
   }
 }

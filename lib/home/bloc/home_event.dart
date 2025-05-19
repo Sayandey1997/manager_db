@@ -373,6 +373,12 @@ class CreateTableDropDownListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class StructureColumnDeleteEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureColumnDeleteEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 

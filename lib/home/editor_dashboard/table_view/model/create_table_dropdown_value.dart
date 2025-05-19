@@ -73,21 +73,21 @@ class Value {
 }
 
 class Group {
-  String? lable;
+  String? label;
   List<String>? value;
 
   Group({
-    this.lable,
+    this.label,
     this.value,
   });
 
   factory Group.fromJson(Map<String, dynamic> json) => Group(
-    lable: json["lable"],
+    label: json["label"],
     value: json["value"] == null ? [] : List<String>.from(json["value"]!.map((x) => x)),
   );
 
   Map<String, dynamic> toJson() => {
-    "lable": lable,
+    "label": label,
     "value": value == null ? [] : List<dynamic>.from(value!.map((x) => x)),
   };
 }

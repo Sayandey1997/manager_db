@@ -227,7 +227,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                                   for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                                     final group = value.groups![groupIndex];
-                                    final groupLabel = group.lable ?? "";
+                                    final groupLabel = group.label ?? "";
                                     final types = group.value ?? [];
                                     if (groupLabel.isNotEmpty && types.isNotEmpty) {
                                       groupedTypeMenu[groupLabel] = types;
@@ -253,7 +253,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                                   for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                                     final group = value.groups![groupIndex];
-                                    final groupLabel = group.lable ?? "";
+                                    final groupLabel = group.label ?? "";
                                     final types = group.value ?? [];
                                     if (groupLabel.isNotEmpty && types.isNotEmpty) {
                                       defaultMenu[groupLabel] = types;
@@ -279,7 +279,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                                   for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                                     final group = value.groups![groupIndex];
-                                    final groupLabel = group.lable ?? "";
+                                    final groupLabel = group.label ?? "";
                                     final types = group.value ?? [];
                                     if (groupLabel.isNotEmpty && types.isNotEmpty) {
                                       groupedCollationMenu[groupLabel] = types;
@@ -305,7 +305,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                                   for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                                     final group = value.groups![groupIndex];
-                                    final groupLabel = group.lable ?? "";
+                                    final groupLabel = group.label ?? "";
                                     final types = group.value ?? [];
                                     if (groupLabel.isNotEmpty && types.isNotEmpty) {
                                       groupedAttributeMenu[groupLabel] = types;
@@ -331,7 +331,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                                   for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                                     final group = value.groups![groupIndex];
-                                    final groupLabel = group.lable ?? "";
+                                    final groupLabel = group.label ?? "";
                                     final types = group.value ?? [];
                                     if (groupLabel.isNotEmpty && types.isNotEmpty) {
                                       groupedIndexMenu[groupLabel] = types;
@@ -357,7 +357,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                                   for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                                     final group = value.groups![groupIndex];
-                                    final groupLabel = group.lable ?? "";
+                                    final groupLabel = group.label ?? "";
                                     final types = group.value ?? [];
                                     if (groupLabel.isNotEmpty && types.isNotEmpty) {
                                       groupedVirtualityMenu[groupLabel] = types;

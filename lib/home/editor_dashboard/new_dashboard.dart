@@ -338,6 +338,9 @@ class _NewDashboardState extends State<NewDashboard>
     else if(tabController.index==1 && activeIndex.value.label=="structureEdit"){
       activeIndex.value = TabIndexData(1, "structureEdit");
     }
+    else if(tabController.index==0 && activeIndex.value.label=="structureBrowse"){
+      activeIndex.value = TabIndexData(0, "structureBrowse");
+    }
     else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
     }
@@ -440,21 +443,43 @@ class _NewDashboardState extends State<NewDashboard>
       );
       var homeState = homeBloc.state;
       List<Columns> data=[];
-      data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
-      if(browserEdit==false && browserCopy==false){
-        browserOperationType="insert";
 
-        List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
-        List<NewDashboardInsertDataModel> newDashboardInsertList=[];
-        for(int i=0; i<data.length; i++){
-          NewDashboardInsertDataModel  newDashboardInsertDataModel=
-          NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
-          newDashboardInsertList.add(newDashboardInsertDataModel);
+
+      if(structureDelete==false){
+        data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+        if(browserEdit==false && browserCopy==false && structureDelete==false){
+          browserOperationType="insert";
+
+          List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
+          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            newDashboardInsertList.add(newDashboardInsertDataModel);
+          }
+          newDashboardAllInsertList.add(newDashboardInsertList);
+          BlocProvider.of<HomeBloc>(context)
+              .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
         }
-        newDashboardAllInsertList.add(newDashboardInsertList);
-        BlocProvider.of<HomeBloc>(context)
-            .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
+      }else{
+        structureDelete=false;
+        data = List<Columns>.from(homeState.structureListMap[Constants.tableId]??[]);
+        if(browserEdit==false && browserCopy==false && structureDelete==false){
+          browserOperationType="insert";
+
+          List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
+          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            newDashboardInsertList.add(newDashboardInsertDataModel);
+          }
+          newDashboardAllInsertList.add(newDashboardInsertList);
+          BlocProvider.of<HomeBloc>(context)
+              .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
+        }
       }
+
     }
   }
 
@@ -915,6 +940,23 @@ class _NewDashboardState extends State<NewDashboard>
                   activeIndex.value = TabIndexData(1, value);
                   tabController!.animateTo(activeIndex.value.index);
                 },
+                onBrowseTap:(value,query){
+                  QueryConstants.queryController.text=query;
+                  homeBloc.add(
+                    BrowseDataEvent(params: {
+                      "inputData": {
+                        "db_name": Constants.dbName,
+                        "table_name": Constants.tableName,
+                        "table_id": Constants.tableId,
+                        "limit": "25",
+                        "page": "1",
+                        "custom_query": query,
+                      }
+                    }),
+                  );
+                  activeIndex.value = TabIndexData(0, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                } ,
               );
             case 2:
               return NewdashboardCommonQuerySection(

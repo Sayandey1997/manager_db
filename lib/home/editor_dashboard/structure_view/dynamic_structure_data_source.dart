@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -224,7 +226,9 @@ class DynamicStructureDataSource extends DataGridSource {
                         return BlocListener<HomeBloc, HomeState>(
                           listenWhen: (previous, current) =>
                           (previous.isStructureLoadingMap[Constants.tableId] ?? false) && !(current.isStructureLoadingMap[Constants.tableId] ?? false),
-                          listener: (context, state) {Navigator.pop(context);},
+                          listener: (context, state) {
+                            Navigator.pop(context);
+                          },
                           child: StructureColumnDeletePopup(
                             onCancelTap: () {
                               Navigator.pop(context);
@@ -234,7 +238,19 @@ class DynamicStructureDataSource extends DataGridSource {
                               final homeState = homeBloc.state;
                               final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
                               print("structureData::${data[actualRowIndex]}");
-                              String? rawDefault = data[actualRowIndex].columnDefault?.toString();
+                              List<String> columnNames = [];
+                              columnNames.add(data[actualRowIndex].name??"");
+                              String formattedOutput = jsonEncode(columnNames);
+                              print("formattedOutput::$formattedOutput");
+                              homeBloc.add(StructureColumnDeleteEvent(params: {
+                                "inputData": {
+                                  "db_name": Constants.dbName,
+                                  "table_name": Constants.tableName,
+                                  "table_id": Constants.tableId,
+                                  "modification_type": "drop",
+                                  "drop_columns": columnNames
+                                }
+                              }));
                             },
                             title: "Delete Column?",
                             message: "Are you sure you want to delete this column?",
