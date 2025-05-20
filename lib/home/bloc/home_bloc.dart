@@ -73,6 +73,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     on<StructureListEvent>(_onStructureListEvent);
     on<StructureColumnDeleteEvent>(_onStructureColumnDeleteEvent);
+    on<StructureColumnEditEvent>(_onStructureColumnEditEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
@@ -779,9 +780,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
       _isStructureLoadingMap[event.params['inputData']['table_id']] = true;
       emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
-      StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureColumnDataDelete(event.params);
+      StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureColumnDataModify(event.params);
       if (structureDataUpdateModel.status == "success") {
-        structureDelete=true;
+        structureModify=true;
         final Map<String, dynamic> params = {
           "inputData": {
             "db_name": Constants.dbName,
@@ -825,9 +826,75 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       _isStructureLoadingMap[event.params['inputData']['table_id']] = true;
       emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
     }
+  }
 
+  Future<void> _onStructureColumnEditEvent(StructureColumnEditEvent event, Emitter<HomeState> emit) async {
+    print("param::${event.params}");
+    try {
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[Constants.tableId] = true;
+      Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+      _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap, isStructureEditErrorMap: _isStructureEditErrorMap));
+      StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureColumnDataModify(event.params);
+      if (structureDataUpdateModel.status == "success") {
+        print("test1::");
+        structureModify=true;
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        };
 
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[Constants.tableId] = true;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
 
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.structureListMap);
+          _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
 
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[event.params['inputData']['table_id']] = newColumnModel.data!.indexes??[];
+
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
+
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+
+          Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+          _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
+
+          emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
+              structureListMap:_columnListMap,
+              indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+          ));
+
+        }else{
+          Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+          _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap,isStructureEditErrorMap:_isStructureEditErrorMap));
+        }
+
+      }else{
+        print("test2::");
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+        _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap, isStructureEditErrorMap:_isStructureEditErrorMap));
+      }
+    } catch (e) {
+      print("test3::");
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+    }
   }
 }

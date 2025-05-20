@@ -134,7 +134,7 @@ class HomeRepo {
     }
   }
 
-  Future<StructureDataUpdateModel> getStructureColumnDataDelete(Map<String, dynamic> params) async {
+  Future<StructureDataUpdateModel> getStructureColumnDataModify(Map<String, dynamic> params) async {
     try {
       Map<String, String> myMap = {};
       // Using the square brackets operator

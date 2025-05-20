@@ -2,6 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class ColumnModelClass extends Equatable {
   final String columnName;
+  final String columnOldName;
   final String columnId;
   final String columnType;
   final String columnLength;
@@ -24,6 +25,7 @@ class ColumnModelClass extends Equatable {
 
   ColumnModelClass(
       {required this.columnName,
+      required this.columnOldName,
       required this.columnId,
       required this.columnType,
       required this.columnLength,
@@ -46,6 +48,7 @@ class ColumnModelClass extends Equatable {
 
   ColumnModelClass copyWith({
     String? columnName,
+    String? columnOldName,
     String? columnId,
     String? columnType,
     String? columnLength,
@@ -68,6 +71,7 @@ class ColumnModelClass extends Equatable {
   }) {
     return ColumnModelClass(
       columnName: columnName ?? this.columnName,
+      columnOldName: columnOldName ?? this.columnOldName,
       columnId: columnId ?? this.columnId,
       columnType: columnType ?? this.columnType,
       columnLength: columnLength ?? this.columnLength,
@@ -97,6 +101,7 @@ class ColumnModelClass extends Equatable {
   @override
   List<Object?> get props => [
     columnName,
+    columnOldName,
     columnId,
     columnType,
     columnLength,

@@ -61,6 +61,7 @@ class HomeState extends Equatable {
     this.addTableModelClassList= const [],
     this.createTableColumnLoading= false,
     this.editStructureModelClassList= const [],
+    this.isStructureEditErrorMap= const {},
     this.editStructureLoading= false,
     this.createTableDropdownList,
     this.createTableDropdownListLoading=false
@@ -114,6 +115,7 @@ class HomeState extends Equatable {
   final Map<String,List<Columns>> structureListMap;
   // for edit view
   final List<ColumnModelClass> editStructureModelClassList;
+  final Map<String, bool> isStructureEditErrorMap;
   final bool editStructureLoading;
 
 
@@ -176,7 +178,8 @@ class HomeState extends Equatable {
           List<ColumnModelClass>? editStructureModelClassList,
           bool? editStructureLoading,
           List<CreateTableDropdownList>? createTableDropdownList,
-          bool? createTableDropdownListLoading
+          bool? createTableDropdownListLoading,
+          Map<String, bool>? isStructureEditErrorMap
           }
       ) =>
       HomeState(
@@ -231,7 +234,8 @@ class HomeState extends Equatable {
           editStructureModelClassList: editStructureModelClassList?? this.editStructureModelClassList,
           editStructureLoading: editStructureLoading?? this.editStructureLoading,
           createTableDropdownList: createTableDropdownList?? this.createTableDropdownList,
-          createTableDropdownListLoading: createTableDropdownListLoading?? this.createTableDropdownListLoading
+          createTableDropdownListLoading: createTableDropdownListLoading?? this.createTableDropdownListLoading,
+          isStructureEditErrorMap: isStructureEditErrorMap?? this.isStructureEditErrorMap
       );
 
   @override
@@ -244,6 +248,6 @@ class HomeState extends Equatable {
     databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
     shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading,
     addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading,
-    createTableDropdownList, createTableDropdownListLoading
+    createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap
   ];
 }

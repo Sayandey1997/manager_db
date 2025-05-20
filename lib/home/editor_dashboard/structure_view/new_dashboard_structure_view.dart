@@ -40,9 +40,11 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:sqlparser/sqlparser.dart' as sql;
 
-var structureDelete=false;
+var structureModify=false;
+TextEditingController columnInsertionController = TextEditingController();
+var columnModificationType="";
 class NewDashboardStructureView extends StatefulWidget implements PreferredSizeWidget {
-  final void Function(int)? onGoTap;
+  final void Function(String, String, String)? onGoTap;
   final void Function(String)? onEditTap;
   final void Function(String,String)? onBrowseTap;
   const NewDashboardStructureView({super.key, this.onGoTap, this.onEditTap, this.onBrowseTap});
@@ -55,9 +57,7 @@ class NewDashboardStructureView extends StatefulWidget implements PreferredSizeW
 }
 
 class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
-  List<String> typeMenuArray = [
-    "None"
-  ];
+  ValueNotifier<String> selectedColumnInsertionList = ValueNotifier<String>("");
   late HomeBloc homeBloc;
   final DataGridController _dataGridController = DataGridController();
   final GlobalKey<SfDataGridState> _dataGridKey = GlobalKey<SfDataGridState>();
@@ -106,6 +106,13 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         return NewDashboardStructureViewShimmer();
                       }
                       else if (state.structureListMap!=null && state.structureListMap.isNotEmpty && state.structureListMap[Constants.tableId]!=null) {
+                        List<String> columnInsertionList = [
+                          "at beginning of table",
+                        ];
+                        for(int i=0; i<state.structureListMap[Constants.tableId]!.length; i++){
+                          columnInsertionList.add("after ${state.structureListMap[Constants.tableId]![i].name!}");
+                        }
+
 
                         List<Columns> data=[];
                         late DynamicStructureDataSource dataSource;
@@ -125,7 +132,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
 
                         if(browserEdit==false && browserCopy==false){
                           browserOperationType="insert";
-                          print("enterStructureView>>>");
                           List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
                           List<NewDashboardInsertDataModel> newDashboardInsertList=[];
                           for(int i=0; i<data.length; i++){
@@ -155,7 +161,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           final columnNames = data.first.toJson().keys
                               .where((key) => key != 'id' && key != 'privileges');
 
-                          print("columnNames::${columnNames}");
 
                           columns = [
                             GridColumn(
@@ -416,7 +421,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                         }
                                                         String allColumnName = columnNames.join(", ");
                                                         String sqlQuery = "SELECT $allColumnName FROM ${Constants.tableName};";
-                                                        print("query::$sqlQuery");
+
                                                         if(widget.onBrowseTap!=null){
                                                           widget.onBrowseTap!("structureBrowse",sqlQuery);
                                                         }
@@ -462,6 +467,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                         showToastMessage(ctx!, false, "Please select atleast one column!");
                                                       }else{
                                                         widget.onEditTap!("structureEdit");
+                                                        columnModificationType="structureEdit";
                                                         for (int actualRowIndex=0; actualRowIndex<selectedData.length; actualRowIndex++) {
                                                           String? rawDefault = selectedData[actualRowIndex].columnDefault?.toString();
                                                           String columnDefaultDisplay;
@@ -484,10 +490,11 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
 
                                                           newList.add(ColumnModelClass(
                                                               columnName: selectedData[actualRowIndex].name.toString(),
+                                                              columnOldName: selectedData[actualRowIndex].name.toString(),
                                                               columnId: selectedData[actualRowIndex].id.toString(),
-                                                              columnType: selectedData[actualRowIndex].type.toString(),
+                                                              columnType: extractBaseType(selectedData[actualRowIndex].type.toString()),
                                                               columnLength: extractedValue,
-                                                              columnDefault: columnDefaultDisplay,
+                                                              columnDefault: selectedData[actualRowIndex].key=="PRI" ? "None": columnDefaultDisplay,
                                                               columnDefaultValue: selectedData[actualRowIndex].columnDefault,
                                                               columnCollation: selectedData[actualRowIndex].collation?.toString() ?? "",
                                                               columnAttributes: "",
@@ -563,8 +570,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                       columnNames.add(columnName);
                                                                     }
                                                                   }
-                                                                  String formattedOutput = jsonEncode(columnNames);
-                                                                  print("formattedOutput::$formattedOutput");
                                                                   homeBloc.add(StructureColumnDeleteEvent(params: {
                                                                     "inputData": {
                                                                       "db_name": Constants.dbName,
@@ -839,49 +844,61 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       shape: RoundedRectangleBorder(
                                                         borderRadius: BorderRadius.circular(4.0),
                                                       ),
-                                                      onTap: List.generate(typeMenuArray.length, (selectedIndex) {
+                                                      onTap: List.generate(columnInsertionList.length, (selectedIndex) {
                                                         return () {
-                                                          // Handle selection
-                                                          print("Selected: ${typeMenuArray[selectedIndex]}");
+                                                          final item = columnInsertionList[selectedIndex];
+                                                          selectedColumnInsertionList.value = item;
+                                                          columnInsertionController.text = item;
 
-                                                          // Example: Update controller or Bloc/callback
-                                                          // selectedColumnTypeNotifier.value = typeMenuArray[selectedIndex];
                                                         };
                                                       }),
-                                                      children: List.generate(typeMenuArray.length, (index) {
-                                                        return Container(
-                                                          padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
-                                                          child: ScrollConfiguration(
-                                                            behavior: MyCustomScrollBehavior(),
-                                                            child: SingleChildScrollView(
-                                                              scrollDirection: Axis.horizontal,
-                                                              child: Row(
-                                                                children: [
-                                                                  Container(
-                                                                    height: 12.0,
-                                                                    width: 12.0,
-                                                                    // Optional: Add tick icon logic here
-                                                                    // child: selected == typeMenuArray[index]
-                                                                    //   ? RSVGIcon(...)
-                                                                    //   : SizedBox(),
+                                                      children: List.generate(columnInsertionList.length, (idx) {
+                                                        final item = columnInsertionList[idx];
+                                                        return ValueListenableBuilder<String>(
+                                                          valueListenable: selectedColumnInsertionList,
+                                                          builder: (context, selectedColumnInsertionList, child) {
+                                                            final isSelected = item == selectedColumnInsertionList;
+                                                            return Container(
+                                                              padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                                              child: ScrollConfiguration(
+                                                                behavior: MyCustomScrollBehavior(),
+                                                                child: SingleChildScrollView(
+                                                                  scrollDirection: Axis.horizontal,
+                                                                  child: Row(
+                                                                    children: [
+                                                                      SizedBox(
+                                                                        height: 12.0,
+                                                                        width: 12.0,
+                                                                        child: isSelected
+                                                                            ? RSVGIcon(
+                                                                          imageName: "tick",
+                                                                          imagePath: "svg",
+                                                                          height: 12.0,
+                                                                          width: 12.0,
+                                                                          color: Theme.of(context).colorScheme.onPrimary,
+                                                                        )
+                                                                            : null,
+                                                                      ),
+                                                                      const SizedBox(width: 8.0),
+                                                                      Text(
+                                                                        columnInsertionList[idx],
+                                                                        style: TextStyle(
+                                                                          fontSize: 12,
+                                                                          color: Theme.of(context).colorScheme.onPrimary,
+                                                                        ),
+                                                                      ),
+                                                                    ],
                                                                   ),
-                                                                  SizedBox(width: 8.0),
-                                                                  Text(
-                                                                    typeMenuArray[index],
-                                                                    style: TextStyle(
-                                                                      fontSize: 12,
-                                                                      color: Theme.of(context).colorScheme.onPrimary,
-                                                                    ),
-                                                                  ),
-                                                                ],
+                                                                ),
                                                               ),
-                                                            ),
-                                                          ),
+                                                            );
+                                                          }
                                                         );
                                                       }),
                                                       child: IgnorePointer(
                                                         ignoring: true,
                                                         child: RInputText(
+                                                          controller: columnInsertionController,
                                                           readOnly: true,
                                                           maxLines: 100,
                                                           labelText: '',
@@ -932,6 +949,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       ),
                                                     ),
 
+
                                                     SizedBox(width:14),
                                                     RContainerButton(
                                                       innerPadding: EdgeInsets.only(left: 10,right: 10),
@@ -955,7 +973,38 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                           color: ColorConstants.white
                                                       ),
                                                       onPressed: () {
-                                                        widget.onGoTap!(1);
+                                                        int numberOfColumn = _columnValue.value;
+                                                        int counter = 0;
+                                                        List<ColumnModelClass> newList = [];
+                                                        for (int i = 0; i < numberOfColumn; i++) {
+                                                          newList.add(ColumnModelClass(
+                                                              columnName: "",
+                                                              columnOldName: "",
+                                                              columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+                                                              columnType: "",
+                                                              columnLength: "",
+                                                              columnDefault: "",
+                                                              columnDefaultValue: "",
+                                                              columnCollation: "",
+                                                              columnAttributes: "",
+                                                              columnNull: false,
+                                                              columnIndex: "",
+                                                              columnAI: false,
+                                                              columnComment: "",
+                                                              columnVirtuality: "",
+                                                              columnVirtualityValue: "",
+                                                              columnMoveType: "",
+                                                              columnMediaType: "",
+                                                              columnDisplayTransformation: "",
+                                                              columnDisplayTransformationOption: "",
+                                                              columnInputTransformation: "",
+                                                              columnInputTransformationOption: ""
+                                                          ));
+                                                        }
+                                                        BlocProvider.of<HomeBloc>(context).add(NewDashboardSelectEditListEvent(params: newList));
+                                                        columnModificationType="addStructureColumn";
+
+                                                        widget.onGoTap!(_columnValue.value.toString(), columnInsertionController.text,"addStructureColumn");
                                                       },
                                                     ),
                                                     SizedBox(width:14),
@@ -989,7 +1038,10 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
       ),
     );
   }
-
+  String extractBaseType(String rawType) {
+    final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
+    return match != null ? match.group(1)! : rawType;
+  }
 
 }
 

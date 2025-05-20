@@ -696,6 +696,9 @@ class QueryColorConstants {
 
 class QueryConstants {
   static ValueNotifier<String> queryValidationMessage = ValueNotifier<String>("Query is valid!");
+  static TextEditingController previewSQLController = HighlightTextController(
+      highlightWordsAndChars: QueryConstants.highlightCharacters
+  );
   static TextEditingController queryController = HighlightTextController(
       highlightWordsAndChars: QueryConstants.highlightCharacters
   );

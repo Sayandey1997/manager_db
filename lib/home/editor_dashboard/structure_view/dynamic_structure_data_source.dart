@@ -7,6 +7,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
@@ -128,7 +129,7 @@ class DynamicStructureDataSource extends DataGridSource {
         child: Padding(
           padding: const EdgeInsets.only(left:8.0, right:8),
           child: RText(
-            text: cell.value?.toString() ?? '',
+            text: cell.value.toString(),
             style: TextStyleTypography.typoNormalStyle14.copyWith(
               fontWeight: FontWeight.w400,
               color: Theme.of(_context).secondaryHeaderColor,
@@ -154,11 +155,11 @@ class DynamicStructureDataSource extends DataGridSource {
                 InkWell(
                   onTap: (){
                     onEditTap!("structureEdit");
-
+                    columnModificationType="structureEdit";
                     final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
                     final homeState = homeBloc.state;
                     final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
-                    print("structureData::${data[actualRowIndex]}");
+
 
                     String? rawDefault = data[actualRowIndex].columnDefault?.toString();
                     String columnDefaultDisplay;
@@ -185,10 +186,11 @@ class DynamicStructureDataSource extends DataGridSource {
                     List<ColumnModelClass> newList = [];
                     newList.add(ColumnModelClass(
                         columnName: data[actualRowIndex].name.toString(),
+                        columnOldName: data[actualRowIndex].name.toString(),
                         columnId: data[actualRowIndex].id.toString(),
-                        columnType: data[actualRowIndex].type.toString(),
+                        columnType: extractBaseType(data[actualRowIndex].type.toString()),
                         columnLength: extractedValue,
-                        columnDefault: columnDefaultDisplay,
+                        columnDefault: data[actualRowIndex].key=="PRI" ? "None": columnDefaultDisplay,
                         columnDefaultValue: data[actualRowIndex].columnDefault,
                         columnCollation: data[actualRowIndex].collation?.toString() ?? "",
                         columnAttributes: "",
@@ -237,11 +239,8 @@ class DynamicStructureDataSource extends DataGridSource {
                               final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
                               final homeState = homeBloc.state;
                               final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
-                              print("structureData::${data[actualRowIndex]}");
                               List<String> columnNames = [];
                               columnNames.add(data[actualRowIndex].name??"");
-                              String formattedOutput = jsonEncode(columnNames);
-                              print("formattedOutput::$formattedOutput");
                               homeBloc.add(StructureColumnDeleteEvent(params: {
                                 "inputData": {
                                   "db_name": Constants.dbName,
@@ -272,10 +271,15 @@ class DynamicStructureDataSource extends DataGridSource {
         ),
       ),
     ]);
+
   }
   void toggleAll(bool value) {
     _rowChecked.updateAll((key, _) => value);
     notifyListeners();
+  }
+  String extractBaseType(String rawType) {
+    final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
+    return match != null ? match.group(1)! : rawType;
   }
 }
 

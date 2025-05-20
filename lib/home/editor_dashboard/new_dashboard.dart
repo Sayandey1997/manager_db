@@ -338,6 +338,12 @@ class _NewDashboardState extends State<NewDashboard>
     else if(tabController.index==1 && activeIndex.value.label=="structureEdit"){
       activeIndex.value = TabIndexData(1, "structureEdit");
     }
+    else if(tabController.index==1 && activeIndex.value.label=="addStructureColumn"){
+      activeIndex.value = TabIndexData(1, "addStructureColumn");
+    }
+    else if(tabController.index==1 && activeIndex.value.label=="onStructureSave"){
+      activeIndex.value = TabIndexData(1, "onStructureSave");
+    }
     else if(tabController.index==0 && activeIndex.value.label=="structureBrowse"){
       activeIndex.value = TabIndexData(0, "structureBrowse");
     }
@@ -445,9 +451,9 @@ class _NewDashboardState extends State<NewDashboard>
       List<Columns> data=[];
 
 
-      if(structureDelete==false){
+      if(structureModify==false){
         data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
-        if(browserEdit==false && browserCopy==false && structureDelete==false){
+        if(browserEdit==false && browserCopy==false && structureModify==false){
           browserOperationType="insert";
 
           List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
@@ -462,9 +468,9 @@ class _NewDashboardState extends State<NewDashboard>
               .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
         }
       }else{
-        structureDelete=false;
+        structureModify=false;
         data = List<Columns>.from(homeState.structureListMap[Constants.tableId]??[]);
-        if(browserEdit==false && browserCopy==false && structureDelete==false){
+        if(browserEdit==false && browserCopy==false && structureModify==false){
           browserOperationType="insert";
 
           List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
@@ -620,6 +626,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         for (int i = 0; i < numberOfColumn; i++) {
                                           newList.add(ColumnModelClass(
                                               columnName: "",
+                                              columnOldName: "",
                                               columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
                                               columnType: "",
                                               columnLength: "",
@@ -933,8 +940,14 @@ class _NewDashboardState extends State<NewDashboard>
                 },
               );
             case 1:
-              return tabIndex.label == "structureEdit"
-                ? NewDashboardCommonTableView()
+              return tabIndex.label == "structureEdit" || tabIndex.label == "addStructureColumn"
+                ? NewDashboardCommonTableView(
+                onSaveTap: (value) {
+                  print("onSaveTap::${value}");
+                  activeIndex.value = TabIndexData(1, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              )
                 : NewDashboardStructureView(
                 onEditTap: (value){
                   activeIndex.value = TabIndexData(1, value);
@@ -957,6 +970,10 @@ class _NewDashboardState extends State<NewDashboard>
                   activeIndex.value = TabIndexData(0, value);
                   tabController!.animateTo(activeIndex.value.index);
                 } ,
+                onGoTap: (numberOfColumn,insertType,value){
+                  activeIndex.value = TabIndexData(1, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                },
               );
             case 2:
               return NewdashboardCommonQuerySection(

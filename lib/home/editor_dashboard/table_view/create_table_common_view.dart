@@ -180,10 +180,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
   void _increment() {
     _columnValue.value++;
+    _isErrorListInitialized=false;
   }
 
   void _decrement() {
-    if (_columnValue.value > 1) _columnValue.value--;
+    if (_columnValue.value > 1){
+      _columnValue.value--;
+      _isErrorListInitialized=false;
+    }
   }
 
   void _partitionIncrement() {
@@ -604,14 +608,16 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                         color: ColorConstants.white
                                                     ),
                                                     onPressed: () {
+                                                      _isTableNameErrorShow.value=false;
                                                       int counter = 0;
                                                       int numberOfColumn = _columnValue.value;
                                                       List<ColumnModelClass> newList = [];
                                                       for (int i = 0; i < numberOfColumn; i++) {
                                                         newList.add(ColumnModelClass(
-                                                            columnName: "Column_" + (i + 1).toString(),
+                                                            columnName: "",
+                                                            columnOldName: "",
                                                             columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
-                                                            columnType: "VARCHAR",
+                                                            columnType: "",
                                                             columnLength: "",
                                                             columnDefault: "",
                                                             columnDefaultValue: "",
@@ -1341,6 +1347,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                             ),
                                             onPressed: () {
                                               if(_formKey.currentState!.validate()){
+                                                _isTableNameErrorShow.value=false;
+                                                final columns = state.addTableModelClassList[index].columnModelClass;
+                                                for (int i = 0; i < columns.length; i++) {
+                                                  _columnNameErrorShowList[i].value = false;
+                                                }
 
                                               }else{
                                                 if(state.addTableModelClassList[index??0].tableName.isEmpty){

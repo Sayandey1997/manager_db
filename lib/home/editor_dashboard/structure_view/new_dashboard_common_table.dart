@@ -10,6 +10,7 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_common_table_shimmer.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';
@@ -22,8 +23,8 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 
 
 class NewDashboardCommonTableView extends StatefulWidget implements PreferredSizeWidget {
-
-  const NewDashboardCommonTableView({super.key});
+  final void Function(String)? onSaveTap;
+  const NewDashboardCommonTableView({super.key, this.onSaveTap});
 
   @override
   State<NewDashboardCommonTableView> createState() => _NewDashboardCommonTableViewState();
@@ -170,6 +171,12 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
   void initState() {
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    columnInsertionController.text="";
   }
 
   @override
@@ -439,45 +446,206 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                           },
                                         ),
                                         SizedBox(width: 5,),
-                                        RContainerButton(
-                                          innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                          text: "Save",
-                                          height: 30,
-                                          width: 68,
-                                          bgColor:  AppThemes.commonTableButtonColor,
-                                          borderRadius: 4.0,
-                                          isIconSvg: false,
-                                          svgIconLeft: Padding(
-                                            padding: const EdgeInsets.only(left:5.0),
-                                            child: RSVGIcon(
-                                              imageName: "contact_plus",
-                                              imagePath: "svg",
-                                              color:Theme.of(context).colorScheme.onPrimary,
-                                              height: 15,
-                                              width: 15,
-                                            ),
-                                          ),
-                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: ColorConstants.white
-                                          ),
-                                          onPressed: () {
-                                            if(_formKey.currentState!.validate()){
-
-                                            }else{
-                                              final columns = state.editStructureModelClassList;
-                                              for (int i = 0; i < columns.length; i++) {
-                                                final columnName = columns[i].columnName ?? '';
-                                                print("columnName::${columnName}");
-                                                if(columnName.isEmpty){
-                                                  _columnNameErrorShowList[i].value = true;
-                                                }else{
-                                                  _columnNameErrorShowList[i].value = false;
-                                                }
-
-                                              }
+                                        BlocListener<HomeBloc, HomeState>(
+                                          listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
+                                          listener: (context, state) {
+                                            final isError = state.isStructureEditErrorMap[Constants.tableId] ?? false;
+                                            print("isError::${isError}");
+                                            if (isError==false) {
+                                              columnInsertionController.text="";
+                                              widget.onSaveTap!("onStructureSave");
                                             }
                                           },
+                                          child: BlocBuilder<HomeBloc, HomeState>(
+                                              builder: (context, state) {
+                                              final isLoading = state.isStructureLoadingMap[Constants.tableId] ?? false;
+                                              final isError = state.isStructureEditErrorMap[Constants.tableId] ?? false;
+                                              return RContainerButton(
+                                                isLoading: isLoading,
+                                                loadingWidget: const SizedBox(
+                                                  height: 20,
+                                                  width: 20,
+                                                  child: CircularProgressIndicator(
+                                                    strokeWidth: 2,
+                                                    valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                  ),
+                                                ),
+                                                innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                text: "Save",
+                                                height: 30,
+                                                width: 68,
+                                                bgColor:  AppThemes.commonTableButtonColor,
+                                                borderRadius: 4.0,
+                                                isIconSvg: false,
+                                                svgIconLeft: Padding(
+                                                  padding: const EdgeInsets.only(left:5.0),
+                                                  child: RSVGIcon(
+                                                    imageName: "contact_plus",
+                                                    imagePath: "svg",
+                                                    color:Theme.of(context).colorScheme.onPrimary,
+                                                    height: 15,
+                                                    width: 15,
+                                                  ),
+                                                ),
+                                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: ColorConstants.white
+                                                ),
+                                                onPressed: () {
+                                                  if(_formKey.currentState!.validate()){
+                                                    final columns = state.editStructureModelClassList;
+                                                    for (int i = 0; i < columns.length; i++) {
+                                                      _columnNameErrorShowList[i].value = false;
+                                                    }
+
+
+                                                    if(columnModificationType=="structureEdit"){
+                                                      if(!isLoading){
+                                                        final columns = state.editStructureModelClassList;
+                                                        final List<Map<String, dynamic>> changeColumns = [];
+                                                        for (int i = 0; i < columns.length; i++) {
+
+                                                          changeColumns.add({
+                                                            "action": "change",
+                                                            "name": columns[i].columnOldName,
+                                                            "new_name": columns[i].columnName,
+                                                            "type": columns[i].columnType, // adjust based on your model
+                                                            "length": columns[i].columnLength,
+                                                            "default": columns[i].columnDefault,
+                                                            "default_value": columns[i].columnDefaultValue ?? "",
+                                                            "collation": columns[i].columnCollation ?? "",
+                                                            "attributes": columns[i].columnAttributes ?? "",
+                                                            "null": columns[i].columnNull ?? false,
+                                                            "a_i": columns[i].columnAI ?? false,
+                                                            "comments": columns[i].columnComment ?? "",
+                                                            "virtuality": columns[i].columnVirtuality,
+                                                            "expression": columns[i].columnVirtualityValue,
+                                                            "move_column": {
+                                                              "position": "",
+                                                              "column": ""
+                                                            }
+                                                          });
+                                                        }
+
+
+                                                        homeBloc.add(StructureColumnEditEvent(params: {
+                                                          "inputData": {
+                                                            "db_name": Constants.dbName,
+                                                            "table_name": Constants.tableName,
+                                                            "table_id": Constants.tableId,
+                                                            "modification_type": "change",
+                                                            "change_columns": changeColumns
+                                                          }
+                                                        }));
+                                                      }
+                                                    }
+                                                    else{
+                                                      print("_columnInsertionController::${columnInsertionController.text}");
+                                                      String text = columnInsertionController.text.toLowerCase();
+
+                                                      if (text.contains("after")) {
+                                                        List<String> parts = text.split(" ");
+
+                                                        if (parts.length >= 2) {
+                                                          print("First part: ${parts[0]}"); // "after"
+                                                          print("Second part: ${parts[1]}"); // "name"
+                                                        }
+                                                      }else if (text.contains("beginning")) {
+
+                                                      }else{
+
+                                                      }
+
+
+
+
+
+                                                      final columns = state.editStructureModelClassList;
+                                                      for (int i = 0; i < columns.length; i++) {
+                                                        _columnNameErrorShowList[i].value = false;
+                                                      }
+                                                      if(!isLoading){
+                                                        final columns = state.editStructureModelClassList;
+                                                        final List<Map<String, dynamic>> changeColumns = [];
+
+                                                        var position="";
+                                                        var column="";
+                                                        String text = columnInsertionController.text.toLowerCase();
+                                                        if (text.contains("after")) {
+                                                          List<String> parts = text.split(" ");
+
+                                                          if (parts.length >= 2) {
+                                                            position=parts[0];
+                                                            column=parts[1];
+                                                            print("First part: ${parts[0]}"); // "after"
+                                                            print("Second part: ${parts[1]}"); // "name"
+                                                          }
+                                                        }else if (text.contains("beginning")) {
+                                                          position="first";
+                                                          column="";
+                                                        }else{
+                                                          position="";
+                                                          column="";
+                                                        }
+                                                        for (int i = 0; i < columns.length; i++) {
+
+                                                          changeColumns.add({
+                                                            "action": "add",
+                                                            "name": columns[i].columnName,
+                                                            "new_name": columns[i].columnName,
+                                                            "type": columns[i].columnType, // adjust based on your model
+                                                            "length": columns[i].columnLength,
+                                                            "default": columns[i].columnDefault,
+                                                            "default_value": columns[i].columnDefaultValue ?? "",
+                                                            "collation": columns[i].columnCollation ?? "",
+                                                            "attributes": columns[i].columnAttributes ?? "",
+                                                            "null": columns[i].columnNull ?? false,
+                                                            "a_i": columns[i].columnAI ?? false,
+                                                            "comments": columns[i].columnComment ?? "",
+                                                            "virtuality": columns[i].columnVirtuality,
+                                                            "expression": columns[i].columnVirtualityValue,
+                                                            "move_column": {
+                                                              "position": position,
+                                                              "column": column
+                                                            }
+                                                          });
+                                                        }
+                                                        print("changeColumns::$changeColumns");
+
+                                                        homeBloc.add(StructureColumnEditEvent(params: {
+                                                          "inputData": {
+                                                            "db_name": Constants.dbName,
+                                                            "table_name": Constants.tableName,
+                                                            "table_id": Constants.tableId,
+                                                            "modification_type": "change",
+                                                            "change_columns": changeColumns
+                                                          }
+                                                        }));
+                                                      }
+                                                    }
+
+
+
+
+                                                  }else{
+                                                    //for validation error message set
+                                                    final columns = state.editStructureModelClassList;
+                                                    for (int i = 0; i < columns.length; i++) {
+                                                      final columnName = columns[i].columnName ?? '';
+                                                      if(columnName.isEmpty){
+                                                        print("columnName1::${columnName}");
+                                                        _columnNameErrorShowList[i].value = true;
+                                                      }else{
+                                                        print("columnName2::${columnName}");
+                                                        _columnNameErrorShowList[i].value = false;
+                                                      }
+
+                                                    }
+                                                  }
+                                                },
+                                              );
+                                            }
+                                          ),
                                         ),
                                         SizedBox(width: 17,),
                                       ],
@@ -1047,6 +1215,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 cornerRadius: 4,
                 hintTextString: "",
                 borderWidth: 0,
+                isValidationRequired: false,
                 borderColor: Theme.of(context).dividerColor,
                 focusColor: Theme.of(context).colorScheme.onPrimary,
                 fontWeight: FontWeight.w500,
@@ -1704,6 +1873,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 verticalGap: 14,
                 cornerRadius: 4,
                 hintTextString: "Expression",
+                isValidationRequired: false,
                 borderWidth: 0,
                 borderColor: Theme.of(context).dividerColor,
                 focusColor: Theme.of(context).colorScheme.onPrimary,

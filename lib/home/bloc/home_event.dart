@@ -379,6 +379,12 @@ class StructureColumnDeleteEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class StructureColumnEditEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureColumnEditEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 

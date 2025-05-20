@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_preview_sql.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
@@ -170,7 +171,6 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                 ),
               ),
 
-              SizedBox(height: 5,),
               Align(
                 alignment: Alignment.topRight,
                 child: Padding(
@@ -209,7 +209,13 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                             color: Theme.of(context).colorScheme.onPrimary
                         ),
                         onPressed: () {
-
+                          Navigator.pop(context);
+                          showDialog(
+                            context: context,
+                            builder: (BuildContext context) {
+                              return StructurePreviewSql();
+                            },
+                          );
                         },
                       ),
                       SizedBox(width: 5,),
@@ -236,6 +242,8 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                             color: ColorConstants.white
                         ),
                         onPressed: () {
+
+
                         },
                       ),
                     ],
