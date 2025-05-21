@@ -155,17 +155,17 @@ class HomeRepo {
       return StructureDataUpdateModel.fromJson({});
     }
   }
-
-
-  Future<BrowserSortKeyList> getBrowserKeyData(Map<String, dynamic> params) async {
+  Future<StructureDataUpdateModel> getStructureMoveColumn(Map<String, dynamic> params) async {
     try {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showShortByKeyList), headers: ApiHeaders.headers, body: jsonEncode(params));
-      BrowserSortKeyList dataModel = BrowserSortKeyList.fromJson(jsonDecode(response.body));
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.structureMoveColumn), headers: ApiHeaders.headers, body: jsonEncode(params));
+      print("object==>>> ${jsonDecode(response.body)}");
+      StructureDataUpdateModel dataModel = StructureDataUpdateModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
         return dataModel;
       } else {
         return dataModel;
@@ -173,9 +173,10 @@ class HomeRepo {
     } catch (e) {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
-      return BrowserSortKeyList.fromJson({});
+      return StructureDataUpdateModel.fromJson({});
     }
   }
+
 
   Future<CreateTableDropDownMenu> getCreateTableDropDownList(Map<String, dynamic> params) async {
     try {

@@ -15,6 +15,7 @@ import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
@@ -373,6 +374,8 @@ class _NewDashboardState extends State<NewDashboard>
     else{
       activeIndex.value = TabIndexData(tabController.index,"");
     }
+
+
     editQueryStatus.value=false;
     if(tabController.index==0 && activeIndex.value.label==""){
       print("activeIndex.value.label>>::${activeIndex.value.label}");
@@ -432,6 +435,34 @@ class _NewDashboardState extends State<NewDashboard>
           }
         }),
       );
+    }
+    else if(tabController.index==3 && activeIndex.value.label==""){
+      print(">>>>>>>>>");
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        }),
+      );
+      var homeState = homeBloc.state;
+      List<Columns> data=[];
+
+      data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+      List<List<NewDashboardSearchDataModel>> newDashboardAllSearchList=[];
+      List<NewDashboardSearchDataModel> newDashboardSearchList=[];
+      for(int i=0; i<data.length; i++){
+        NewDashboardSearchDataModel  newDashboardSearchDataModel=
+        NewDashboardSearchDataModel(column: data[i].name, type: data[i].type, collation: data[i].collation, operator:"",value:"");
+        newDashboardSearchList.add(newDashboardSearchDataModel);
+      }
+      newDashboardAllSearchList.add(newDashboardSearchList);
+      BlocProvider.of<HomeBloc>(context).add(NewDashboardSearchListEvent(params: newDashboardAllSearchList));
     }
     else if(tabController.index==4 && activeIndex.value.label==""){
       print(">>>>>>>>>");
@@ -827,7 +858,7 @@ class _NewDashboardState extends State<NewDashboard>
                               ),
                             ),
                           ),
-                          Padding(
+                          Container(
                             padding: const EdgeInsets.only(top: 35.0),
                             child: SizedBox(
                               width: double.infinity,

@@ -40,57 +40,62 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
 
   @override
   Widget build(BuildContext context) {
-    return Shimmer(
-      duration: Duration(seconds: 2),
-      color: Theme.of(context).shadowColor,
-      colorOpacity: 0.3,
-      enabled: true,
-      child: Column(
-        children: [
-          ScrollConfiguration(
-            behavior: MyCustomScrollBehavior(),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (int i = 0; i < 10; i++) ...[
-                    buildTableColumns(i)
-                  ],
-                ],
+    return ListView(
+      scrollDirection: Axis.vertical,
+      children: [
+        Shimmer(
+          duration: Duration(seconds: 2),
+          color: Theme.of(context).shadowColor,
+          colorOpacity: 0.3,
+          enabled: true,
+          child: Column(
+            children: [
+              ScrollConfiguration(
+                behavior: MyCustomScrollBehavior(),
+                child: SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (int i = 0; i < 10; i++) ...[
+                        buildTableColumns(i)
+                      ],
+                    ],
+                  ),
+                ),
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.only(top:16,bottom:20.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      height: 30,
+                      width: 112,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).dividerColor,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    SizedBox(width: 5,),
+                    Container(
+                      height: 30,
+                      width: 112,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).dividerColor,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ),
+                    SizedBox(width: 17,),
+                  ],
+                ),
+              )
+            ],
           ),
-          Padding(
-            padding: const EdgeInsets.only(top:16,bottom:20.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Container(
-                  height: 30,
-                  width: 112,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-                SizedBox(width: 5,),
-                Container(
-                  height: 30,
-                  width: 112,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                ),
-                SizedBox(width: 17,),
-              ],
-            ),
-          )
-        ],
-      ),
+        ),
+      ],
     );
   }
 

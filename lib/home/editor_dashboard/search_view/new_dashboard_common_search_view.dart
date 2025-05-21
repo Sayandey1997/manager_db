@@ -2,20 +2,34 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/dynamic_search_data_source.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/new_dashboard_common_search_view_shimmer.dart';
+import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
+import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
+import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
+import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
-import 'package:sqlparser/sqlparser.dart' as sql;
+
+
+import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 class NewDashboardCommonSearchView extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
+
   const NewDashboardCommonSearchView({super.key, this.onGoTap});
 
   @override
@@ -25,781 +39,272 @@ class NewDashboardCommonSearchView extends StatefulWidget implements PreferredSi
   Size get preferredSize => const Size.fromHeight(74);
 }
 
-class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchView> {
-  ValueNotifier<int> selectedIndex = ValueNotifier<int>(0);
-  ValueNotifier<int> lineCountNotifier = ValueNotifier<int>(1);
-  final List<String> tabs = ['tabler_icon_search', 'folder2', 'rounded_tick','rounded_cross','clear','battery'];
-  double _textFieldWidth = 300;  // Default width
-  ScrollController appBarController1= ScrollController();
+class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchView> with AutomaticKeepAliveClientMixin {
   late HomeBloc homeBloc;
-  // Calculate the number of lines in the code
-  int _calculateLines() {
-    final text = QueryConstants.queryController.text;
-    if (text.isEmpty) return 1;  // Always show at least one line
+  final Map<int, Map<int, TextEditingController>> controllersPerTable = {};
 
-    final span = TextSpan(
-      text: text,
-      style: TextStyle(fontSize: 14, height: 2),  // Match TextField style
-    );
+  Map<String, List<String>> defaultMenu = {};
+  List<Map<String, dynamic>> flattenedDefaultMenuArray = [];
 
-    final tp = TextPainter(
-      text: span,
-      maxLines: null,  // Allow unlimited lines
-      textDirection: TextDirection.ltr,
-    );
+  @override
+  bool get wantKeepAlive => true;
 
-    tp.layout(maxWidth: _textFieldWidth);  // Use dynamic width
-
-    // Calculate the total number of visual lines
-    return tp.computeLineMetrics().length;
-  }
   @override
   void initState() {
-    // Update the line count on initial load
-    lineCountNotifier.value = _calculateLines();
-    QueryConstants.queryController.addListener(() {
-      // Update the line count whenever the text changes
-      lineCountNotifier.value = _calculateLines();
-    });
-    homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
     super.initState();
+    homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+  }
+  @override
+  void dispose() {
+    controllersPerTable.forEach((tableIndex, controllers) {
+      controllers.forEach((key, controller) => controller.dispose());
+    });
+    super.dispose();
+  }
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return Scaffold(
+      body: Container(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        height: double.infinity,
+        width: double.infinity,
+        child: BlocConsumer<ConnectivityBloc, ConnectivityState>(
+          listener: (context, state) {
+            if (state is ConnectivityLoadSuccess && !state.isConnected) {
+              showToastMessage(context, false, "No Network Connection");
+            }
+          },
+          builder: (context, state) {
+            if (state is ConnectivityLoadSuccess && state.isConnected) {
+              return BlocBuilder<HomeBloc, HomeState>(
+                buildWhen: (prev, curr) =>
+                prev.isSearchDataLoading != curr.isSearchDataLoading ||
+                    prev.newDashboardSearchModelList != curr.newDashboardSearchModelList,
+                builder: (context, state) {
+                  if(state.createTableDropdownList!=null){
+                    defaultMenu = {};
+                    flattenedDefaultMenuArray = [];
+                    for(int index=0; index<state.createTableDropdownList!.length; index++){
+                      var type=state.createTableDropdownList![index].option;
+                      var value= state.createTableDropdownList![index].value;
+                      if(type=="Default"){
+                        if (value != null && value.common != null && value.common!.isNotEmpty) {
+                          defaultMenu[""] = value.common!;
+                        }
 
+                        if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                          for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                            final group = value.groups![groupIndex];
+                            final groupLabel = group.label ?? "";
+                            final types = group.value ?? [];
+                            if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                              defaultMenu[groupLabel] = types;
+                            }
+                          }
+                        }
+
+                        // Flatten into array
+                        defaultMenu.forEach((group, types) {
+                          if (group.isNotEmpty) {
+                            flattenedDefaultMenuArray.add({'label': group, 'isGroup': true});
+                          }
+
+                          for (var type in types) {
+                            flattenedDefaultMenuArray.add({'label': type, 'isGroup': false});
+                          }
+                        });
+                      }
+                    }
+                  }
+
+
+
+                  if (state.isSearchDataLoading == true) {
+                    return const NewDashboardCommonSearchViewShimmer();
+                  }
+
+                  final allData = state.newDashboardSearchModelList ?? [];
+
+
+                  if (allData.isEmpty) {
+                    return _NoDataFoundView();
+                  }
+
+                  return SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: ScrollConfiguration(
+                      behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
+                      child: RepaintBoundary(
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: allData.length,
+                          padding: const EdgeInsets.only(bottom: 8.0,right:10),
+                          itemBuilder: (context, index) {
+                            controllersPerTable.putIfAbsent(index, () => {});
+                            return RepaintBoundary(
+                              child: Padding(
+                                padding: const EdgeInsets.only(bottom: 15.0),
+                                child: _InsertDataGridItem(
+                                  data: allData[index],
+                                  index: index,
+                                  onGoTap: widget.onGoTap,
+                                  controllers: controllersPerTable[index]!,
+                                  flattenedDefaultMenuArray: flattenedDefaultMenuArray
+                                ),
+                              ),
+                            );
+
+                          },
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              );
+            }
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _InsertDataGridItem extends StatelessWidget {
+  final List<NewDashboardSearchDataModel> data;
+  final int index;
+  final void Function(int)? onGoTap;
+  final Map<int, TextEditingController> controllers;
+  final List<Map<String, dynamic>> flattenedDefaultMenuArray;
+
+  const _InsertDataGridItem({
+    Key? key,
+    required this.data,
+    required this.index,
+    this.onGoTap, required this.controllers, required this.flattenedDefaultMenuArray,
+  }) : super(key: key);
+
+  List<GridColumn> _buildColumns(List<String> columnNames, BuildContext context) {
+    return columnNames
+        .map((name) => GridColumn(
+      columnName: name,
+      label: Container(
+        color: Theme.of(context).scaffoldBackgroundColor,
+        alignment: Alignment.centerLeft,
+        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+        child: RText(
+          text: name.capitalizeFirstCharOnly(),
+          style: TextStyleTypography.typoNormalStyle14.copyWith(
+            fontWeight: FontWeight.w400,
+            color: Theme.of(context).secondaryHeaderColor,
+          ),
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    ))
+        .toList();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
+    if (data.isEmpty) return const SizedBox();
+
+    final columnNames = data.first.toJson().keys.toList();
+    final dataSource = DynamicSearchDataSource(data, context, index, controllers,flattenedDefaultMenuArray);
+    final columns = _buildColumns(columnNames, context);
+
+    return Column(
+      children: [
+        SfDataGrid(
+          shrinkWrapRows: true,
+          showVerticalScrollbar: false,
+          showHorizontalScrollbar: false,
+          isScrollbarAlwaysShown: false,
+          verticalScrollPhysics: const NeverScrollableScrollPhysics(),
+          horizontalScrollPhysics: const NeverScrollableScrollPhysics(),
+          source: dataSource,
+          columns: columns,
+          gridLinesVisibility: GridLinesVisibility.none,
+          headerGridLinesVisibility: GridLinesVisibility.none,
+          columnWidthMode: ColumnWidthMode.fill,
+          headerRowHeight: 35,
+          onQueryRowHeight: (details) {
+            return dataSource.getRowHeight(details.rowIndex);
+          },
         ),
-        height: double.infinity,
-        width: double.infinity,
-        child: ScrollConfiguration(
-          behavior: MyCustomScrollBehavior(),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.vertical,
-            child: ValueListenableBuilder<double>(
-                valueListenable: Constants.querySectionHeight,
-                builder: (context,querySectionHeights,child) {
-                  return Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        flex: 8,
-                        child: LayoutBuilder(
-                          builder: (context, constraints) {
-                            _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
-
-                            return Padding(
-                              padding: const EdgeInsets.only(left:25,right:0.0, top:10,),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Stack(
-                                    children: [
-                                      Container(
-                                        decoration: BoxDecoration(
-                                          color: Theme.of(context).colorScheme.surface,
-                                          borderRadius: BorderRadius.circular(4),
-                                        ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            // Line Numbers
-                                            Container(
-                                              padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 11),
-                                              child: ValueListenableBuilder<int>(
-                                                valueListenable: lineCountNotifier,
-                                                builder: (context, lineCount, child) {
-                                                  return Column(
-                                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                                    children: List.generate(
-                                                      lineCount,
-                                                          (index) => Text(
-                                                        '${index + 1}',
-                                                        style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 14, height: 2),
-                                                      ),
-                                                    ),
-                                                  );
-                                                },
-                                              ),
-                                            ),
-                                            // Code Editor (TextField)
-                                            Expanded(
-                                              child: Padding(
-                                                  padding: const EdgeInsets.only(right: 18.0, top: 3, bottom: 0),
-                                                  child: Column(
-                                                    mainAxisAlignment: MainAxisAlignment.start,
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      TextField(
-                                                        controller: QueryConstants.queryController,
-                                                        maxLines: null,  // Allow unlimited lines
-                                                        style: TextStyle(
-                                                            fontSize: 14,
-                                                            color: Theme.of(context).colorScheme.onPrimary,
-                                                            height: 2,
-                                                            fontWeight: FontWeight.w600
-                                                        ),
-                                                        decoration: InputDecoration(
-                                                          border: InputBorder.none,
-                                                          contentPadding: EdgeInsets.only(left: 11.0, right: 11.0, top:11, bottom: 11),
-                                                          constraints: BoxConstraints(
-                                                              minHeight: querySectionHeights
-                                                          ),
-
-                                                        ),
-                                                        onChanged: (value) {
-                                                          //_validateQuery(value);
-                                                        },
-                                                        cursorColor: Theme.of(context).colorScheme.onPrimary,
-                                                      ),
-                                                    ],
-                                                  )
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                      Positioned(
-                                        right:0,
-                                        bottom:0,
-                                        child: GestureDetector(
-                                          onVerticalDragUpdate: (details) {
-                                            // Update height while dragging
-                                            double newHeight = Constants.querySectionHeight.value +
-                                                details.primaryDelta!;
-                                            newHeight = newHeight.clamp(
-                                                200,
-                                                MediaQuery.sizeOf(context).height -
-                                                    100); // Min 100px, Max 500px
-                                            Constants.querySectionHeight.value = newHeight;
-                                          },
-                                          child: RSVGIcon(
-                                            imageName: "left_angle_triangle",
-                                            imagePath: "svg",
-                                            height: 14.0,
-                                            width: 12.0,
-                                            color: Theme.of(context).dividerColor, // Custom icon color
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  ValueListenableBuilder<String>(
-                                      valueListenable: QueryConstants.queryValidationMessage,
-                                      builder: (context, value, child) {
-                                        return Container(
-                                          padding: const EdgeInsets.only(right: 12.0, top: 5, bottom: 5),
-                                          child: value=="Query is valid!"?Container():
-                                          Text(
-                                            value,
-                                            style: TextStyle(color: value=="Query is valid!" ? QueryColorConstants.color29BB81 : Theme.of(context).colorScheme.error,
-                                                fontSize: 14, height: 2),
-                                          ),
-                                        );
-                                      }
-                                  ),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 12, bottom: 12),
-                                    child: ScrollConfiguration(
-                                      behavior: MyCustomScrollBehavior(),
-                                      child: SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            RContainerButton(
-                                              text: "Select*",
-                                              height: 31,
-                                              width: 82,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Select *";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Select",
-                                              height: 31,
-                                              width: 76,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Select";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Insert",
-                                              height: 31,
-                                              width: 73,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Insert";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Update",
-                                              height: 31,
-                                              width: 82,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Update";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-
-                                            RContainerButton(
-                                              text: "Delete",
-                                              height: 31,
-                                              width: 82,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                var text=QueryConstants.queryController.text;
-                                                QueryConstants.queryController.text=text+"Delete";
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-
-                                            RContainerButton(
-                                              text: "Where",
-                                              height: 31,
-                                              width: 70,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                _insertText("Where");
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "From",
-                                              height: 31,
-                                              width: 70,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                _insertText("From");
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Table",
-                                              height: 31,
-                                              width: 70,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-                                                _insertText("${Constants.tableName}");
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              text: "Get auto-saved query",
-                                              height: 31,
-                                              width: 165,
-                                              bgColor: Theme.of(context).colorScheme.surface,
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: Theme.of(context).colorScheme.onPrimary,
-                                              ),
-                                              onPressed: () {
-
-                                              },
-                                            ),
-                                            SizedBox(width: 5,),
-                                            GestureDetector(
-                                              onTap:(){
-                                                QueryConstants.queryController.text="";
-                                                _validateQuery(QueryConstants.queryController.text);
-                                              },
-                                              child: Container(
-                                                height:30,
-                                                width: 32,
-                                                padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
-                                                decoration: BoxDecoration(
-                                                  color: Theme.of(context).colorScheme.surface,
-                                                  borderRadius: BorderRadius.circular(4),
-                                                ),
-                                                child: RSVGIcon(
-                                                  imageName: "deletes",
-                                                  imagePath: "svg",
-                                                  height: 14.0,
-                                                  width: 12.0,
-                                                  color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
-                                                ),
-                                              ),
-                                            ),
-                                            SizedBox(width: 5,),
-                                            Container(
-                                              height:30,
-                                              width: 32,
-                                              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                                              decoration: BoxDecoration(
-                                                color: Theme.of(context).colorScheme.surface,
-                                                borderRadius: BorderRadius.circular(4),
-                                              ),
-                                              child: RSVGIcon(
-                                                imageName: "clear",
-                                                imagePath: "svg",
-                                                height: 14.0,
-                                                width: 12.0,
-                                                color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
-                                              ),
-                                            ),
-                                            SizedBox(width: 5,),
-                                            RContainerButton(
-                                              innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                              text: "Go",
-                                              height: 30,
-                                              width: 57,
-                                              bgColor:  AppThemes.commonTableButtonColor,
-                                              borderRadius: 4.0,
-                                              isIconSvg: false,
-                                              svgIconLeft: Padding(
-                                                padding: const EdgeInsets.only(left:5.0),
-                                                child: RSVGIcon(
-                                                  imageName: "contact_plus",
-                                                  imagePath: "svg",
-                                                  color:Theme.of(context).colorScheme.onPrimary,
-                                                  height: 15,
-                                                  width: 15,
-                                                ),
-                                              ),
-                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                  fontWeight: FontWeight.w400,
-                                                  color: ColorConstants.white
-                                              ),
-                                              onPressed: () {
-                                                _validateQuery(QueryConstants.queryController.text);
-                                                widget.onGoTap!(0);
-                                              },
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                      Expanded(
-                        flex:2,
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left:18.0, right:25, top: 10),
-                                child: Container(
-                                  constraints: BoxConstraints(
-                                    minHeight: 35,
-                                    maxHeight: querySectionHeights,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).colorScheme.surface,
-                                    borderRadius: BorderRadius.circular(4),
-                                  ),
-                                  child: ScrollConfiguration(
-                                    behavior: MyCustomScrollBehavior(),
-                                    child: SingleChildScrollView(
-                                      scrollDirection: Axis.vertical,
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          BlocBuilder<HomeBloc, HomeState>(
-                                              buildWhen: (previous, current) =>
-                                              previous.columnListMap != current.columnListMap || previous.sqlColumnSelectionNode != current.sqlColumnSelectionNode
-                                                  || previous.isColumnLoadingMap!=current.isColumnLoadingMap || previous.isStructureLoadingMap!= current.isStructureLoadingMap,
-                                              builder: (context, sqlColumnSelectionState) {
-                                                if (sqlColumnSelectionState.isColumnLoadingMap[Constants.tableId] == true || sqlColumnSelectionState.isStructureLoadingMap[Constants.tableId] == true ) {
-                                                  return Container(
-                                                    width: MediaQuery.sizeOf(context).width/8,
-                                                    child: Align(
-                                                      alignment: Alignment.center,
-                                                      child: Padding(
-                                                        padding: const EdgeInsets.only(top:4.0,bottom: 4.0,left: 4.0, right: 4.0),
-                                                        child: SingleChildScrollView(
-                                                          scrollDirection: Axis.horizontal,
-                                                          child: SizedBox(
-                                                            height: 24,
-                                                            width: 24,
-                                                            child: CircularProgressIndicator(
-                                                              color:Theme.of(context).colorScheme.onPrimary,
-                                                              strokeWidth: 3.0,
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  );
-                                                }
-                                                else if(sqlColumnSelectionState.columnListMap!=null && sqlColumnSelectionState.columnListMap.isNotEmpty && sqlColumnSelectionState.columnListMap[Constants.tableId]!=null){
-                                                  return  Column(
-                                                    mainAxisAlignment: MainAxisAlignment.start,
-                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                    children: [
-                                                      for (int i = 0; i < sqlColumnSelectionState.columnListMap[Constants.tableId]!.length; i++) ...[
-                                                        buildTableColumns(i,sqlColumnSelectionState)
-                                                      ],
-                                                    ],
-                                                  );
-                                                }
-                                                else{
-                                                  return Container();
-                                                }
-
-                                              }
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      )
-                    ],
-                  );
-                }
-            ),
-          ),
-        )
-    );
-  }
-
-  Widget buildTableColumns(int i, HomeState state) {
-    bool isSqlColumnSelection = state.sqlColumnSelectionNode[state.columnListMap[Constants.tableId]![i].id] ?? false;
-
-
-
-    return Padding(
-      padding: EdgeInsets.only(left:3.0, right:3.0,top: 1.0, bottom: i ==state.columnListMap[Constants.tableId]!.length-1? 0.0 : 1.0),
-      child: GestureDetector(
-        onTap: (){
-          _insertText("${state.columnListMap[Constants.tableId]![i].name}");
-          for(int i=0; i<state.columnListMap[Constants.tableId]!.length; i++){
-            context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[Constants.tableId]![i].id!, false));
-          }
-          context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[Constants.tableId]![i].id!, true));
-
-        },
-        child: Container(
-          width: MediaQuery.sizeOf(context).width/8,
-          //width: 208,
-          decoration: BoxDecoration(
-            color: isSqlColumnSelection? Theme.of(context).hoverColor:ColorConstants.transparent,
-          ),
+        const SizedBox(height: 5),
+        Padding(
+          padding: const EdgeInsets.only(right: 8.0),
           child: Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(top:4.0,bottom: 4.0,left: 4.0, right: 4.0),
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: RText(
-                  text: state.columnListMap[Constants.tableId]![i].name!,
-                  style: TextStyleTypography.typoNormalStyle12.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: Theme.of(context).colorScheme.onPrimary
-                  ),
+            alignment: Alignment.topRight,
+            child: RContainerButton(
+              innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+              text: "Go",
+              height: 30,
+              width: 57,
+              bgColor: AppThemes.commonTableButtonColor,
+              borderRadius: 4.0,
+              isIconSvg: false,
+              svgIconLeft: const Padding(
+                padding: EdgeInsets.only(left: 5.0),
+                child: RSVGIcon(
+                  imageName: "contact_plus",
+                  imagePath: "svg",
+                  height: 15,
+                  width: 15,
                 ),
               ),
+              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                fontWeight: FontWeight.w400,
+                color: ColorConstants.white,
+              ),
+              onPressed: () {
+
+              },
             ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _NoDataFoundView extends StatelessWidget {
+  const _NoDataFoundView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
+      child: Padding(
+        padding: const EdgeInsets.only(top: 100.0),
+        child: Align(
+          alignment: Alignment.center,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RSVGIcon(
+                imageName: "no_data_found",
+                imagePath: "svg",
+                width: 245,
+                height: 150,
+                color: Theme.of(context).colorScheme.onPrimary,
+              ),
+              const SizedBox(height: 20),
+              RText(
+                text: "No Data Found",
+                style: TextStyleTypography.typoNormalStyle14.copyWith(
+                  fontWeight: FontWeight.w400,
+                  fontSize: 14,
+                  color: AppThemes.commonExpansionTileTextColor,
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
-
-  void _insertText(String textToInsert) {
-    final text = QueryConstants.queryController.text;
-    final selection = QueryConstants.queryController.selection;
-
-    // If there's no valid cursor position, append to the end
-    final isValidSelection = selection.start >= 0 && selection.end >= 0;
-
-    final start = isValidSelection ? selection.start : text.length;
-    final end = isValidSelection ? selection.end : text.length;
-
-    final newText = text.replaceRange(start, end, textToInsert);
-    final newSelectionIndex = start + textToInsert.length;
-
-    QueryConstants.queryController.value = TextEditingValue(
-      text: newText,
-      selection: TextSelection.collapsed(offset: newSelectionIndex),
-    );
-  }
-
-  void _validateQuery(String query) {
-    final engine = sql.SqlEngine();
-
-    // Get state from Bloc
-    final state = BlocProvider.of<HomeBloc>(context).state;
-
-    if (state.tableModelClassList.isEmpty) {
-      QueryConstants.queryValidationMessage.value = 'No tables found.';
-      return;
-    }
-
-    // Register all tables
-    for (final tableModel in state.tableModelClassList) {
-      final columns = tableModel.columnModelClass.map((col) {
-        final columnType = _mapToBasicType(col.columnType);
-        final columnName = col.columnName;
-        return sql.TableColumn(
-          columnName,
-          sql.ResolvedType(type: columnType),
-        );
-      }).toList();
-
-      final table = sql.Table(
-        name: tableModel.tableName,
-        resolvedColumns: columns,
-      );
-
-      engine.registerTable(table);
-    }
-
-    // Validate the query
-    final result = engine.analyze(query);
-
-    if (result.errors.isEmpty) {
-      QueryConstants.queryValidationMessage.value = "Query is valid!";
-    } else {
-      QueryConstants.queryValidationMessage.value = "Invalid SQL:\n" +
-          result.errors.map((e) => e.message).join("\n");
-    }
-  }
-
-  sql.BasicType _mapToBasicType(String type) {
-    switch (type.toUpperCase()) {
-      case 'INT':
-      case 'TINYINT':
-      case 'SMALLINT':
-      case 'MEDIUMINT':
-      case 'BIGINT':
-      case 'YEAR':
-      case 'BOOLEAN':
-      case 'BIT':
-      case 'SERIAL':
-        return sql.BasicType.int;
-
-      case 'DECIMAL':
-      case 'FLOAT':
-      case 'DOUBLE':
-      case 'REAL':
-        return sql.BasicType.real;
-
-      case 'VARCHAR':
-      case 'CHAR':
-      case 'TEXT':
-      case 'TINYTEXT':
-      case 'MEDIUMTEXT':
-      case 'LONGTEXT':
-      case 'ENUM':
-      case 'SET':
-      case 'JSON':
-      case 'DATE':
-      case 'DATETIME':
-      case 'TIMESTAMP':
-      case 'TIME':
-        return sql.BasicType.text;
-
-    // Unsupported binary/geospatial types – fallback as text or ignore
-      case 'BINARY':
-      case 'VARBINARY':
-      case 'TINYBLOB':
-      case 'BLOB':
-      case 'MEDIUMBLOB':
-      case 'LONGBLOB':
-      case 'GEOMETRY':
-      case 'POINT':
-      case 'LINESTRING':
-      case 'POLYGON':
-      case 'MULTIPOINT':
-      case 'MULTILINESTRING':
-      case 'MULTIPOLYGON':
-      case 'GEOMETRYCOLLECTION':
-        return sql.BasicType.text; // or throw UnsupportedError if needed
-
-      default:
-        return sql.BasicType.text; // fallback
-    }
-  }
-
-  void extractQueryParts(String query) {
-    //Clean the query to handle line breaks, tabs, and multiple spaces
-    query = query.replaceAll(RegExp(r'\s+'), ' ').trim();
-    String? firstWord;
-    String? tableName;
-    List<String> columnList=[];
-    List<Map<String, String>> orderByList = [];
-    List<String> groupByColumns = [];
-    List<String> havingConditions = [];
-
-    print('First query: $query');
-    final lowerQuery = query.toLowerCase();
-
-    final fromIndex = lowerQuery.indexOf(' from ');
-    final groupByIndex = lowerQuery.indexOf(' group by ');
-    final havingIndex = lowerQuery.indexOf(' having ');
-    final orderByIndex = lowerQuery.indexOf(' order by ');
-
-    if (query.trim().isNotEmpty) {
-      firstWord = query.split(RegExp(r'\s+'))[0];
-    }
-
-    if (fromIndex != -1) {
-      final selectIndex = lowerQuery.indexOf('select') + 6;
-      final rawColumnList = query.substring(selectIndex, fromIndex).trim();
-
-      columnList = rawColumnList.split(',').map((col) => col.trim()).toList();
-
-      int tableEndIndex = query.length;
-      if (groupByIndex != -1) {
-        tableEndIndex = groupByIndex;
-      } else if (havingIndex != -1) {
-        tableEndIndex = havingIndex;
-      } else if (orderByIndex != -1) {
-        tableEndIndex = orderByIndex;
-      }
-
-      final afterFrom = query.substring(fromIndex + 6, tableEndIndex).trim();
-      final tableNameParts = afterFrom.split(RegExp(r'\s+'));
-      if (tableNameParts.isNotEmpty) {
-        tableName = tableNameParts[0];
-      }
-    }
-
-    if (groupByIndex != -1) {
-      int groupByEnd = (havingIndex != -1)
-          ? havingIndex
-          : (orderByIndex != -1 ? orderByIndex : query.length);
-      String groupByClause = query.substring(groupByIndex + 9, groupByEnd).trim();
-
-      if (groupByClause.endsWith(';')) {
-        groupByClause = groupByClause.substring(0, groupByClause.length - 1).trim();
-      }
-
-      groupByColumns = groupByClause.split(',').map((col) => col.trim()).toList();
-    }
-
-    if (havingIndex != -1) {
-      int havingEnd = (orderByIndex != -1) ? orderByIndex : query.length;
-      String rawHaving = query.substring(havingIndex + 7, havingEnd).trim();
-
-      if (rawHaving.endsWith(';')) {
-        rawHaving = rawHaving.substring(0, rawHaving.length - 1).trim();
-      }
-
-      // Split by AND/OR (case insensitive), keep them as part of conditions
-      final parts = rawHaving.split(RegExp(r'\s+(AND|OR)\s+', caseSensitive: false));
-      for (int i = 0; i < parts.length; i++) {
-        havingConditions.add(parts[i].trim());
-      }
-    }
-
-    if (orderByIndex != -1) {
-      String orderByClause = query.substring(orderByIndex + 9).trim();
-      if (orderByClause.endsWith(';')) {
-        orderByClause = orderByClause.substring(0, orderByClause.length - 1).trim();
-      }
-
-      final orderings = orderByClause.split(',');
-
-      for (var part in orderings) {
-        final parts = part.trim().split(RegExp(r'\s+'));
-        if (parts.isNotEmpty) {
-          final column = parts[0];
-          final order = (parts.length > 1) ? parts[1].toUpperCase() : 'ASC';
-          orderByList.add({'column': column, 'order': order});
-        }
-      }
-    }
-
-    // Print results
-    print('First word: $firstWord');
-    print('Column list: $columnList');
-    print('Table name: $tableName');
-    print('Group By Columns: $groupByColumns');
-    print('Having Conditions: $havingConditions');
-    print('Order By List: $orderByList');
-  }
-
 }
-
-
-
-
-

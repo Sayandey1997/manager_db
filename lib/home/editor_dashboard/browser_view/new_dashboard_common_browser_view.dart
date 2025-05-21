@@ -971,38 +971,47 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                               showToastMessage(ctx!, false, "Please select atleast one table record!");
                                                             }
                                                             else{
-                                                              browserOperationType = "edit";
-                                                              browserEdit = true;
-                                                              widget.onEditTap!("edit");
-
                                                               final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
                                                               final homeState = homeBloc.state;
-                                                              final columns = List<Columns>.from(
-                                                                homeState.columnListMap[Constants.tableId] ?? [],
-                                                              );
+                                                              final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                                                              if(primaryKeyList.isEmpty){
+                                                                showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid edit features are not available. ");
+                                                              }else{
+                                                                browserOperationType = "edit";
+                                                                browserEdit = true;
+                                                                widget.onEditTap!("edit");
 
-                                                              // ✅ Correctly group inserts per row
-                                                              final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
+                                                                final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                final homeState = homeBloc.state;
+                                                                final columns = List<Columns>.from(
+                                                                  homeState.columnListMap[Constants.tableId] ?? [],
+                                                                );
 
-                                                              for (final browseData in selectedData) {
-                                                                final List<NewDashboardInsertDataModel> newDashboardInsertList = [];
+                                                                // ✅ Correctly group inserts per row
+                                                                final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
 
-                                                                for (final column in columns) {
-                                                                  final insertModel = NewDashboardInsertDataModel(
-                                                                    column: column.name,
-                                                                    type: column.type,
-                                                                    isNull: "No",
-                                                                    value: browseData.toJson()[column.name]?.toString() ?? "",
-                                                                  );
-                                                                  newDashboardInsertList.add(insertModel);
+                                                                for (final browseData in selectedData) {
+                                                                  final List<NewDashboardInsertDataModel> newDashboardInsertList = [];
+
+                                                                  for (final column in columns) {
+                                                                    final insertModel = NewDashboardInsertDataModel(
+                                                                      column: column.name,
+                                                                      type: column.type,
+                                                                      isNull: "No",
+                                                                      value: browseData.toJson()[column.name]?.toString() ?? "",
+                                                                    );
+                                                                    newDashboardInsertList.add(insertModel);
+                                                                  }
+
+                                                                  newDashboardAllInsertList.add(newDashboardInsertList);
                                                                 }
 
-                                                                newDashboardAllInsertList.add(newDashboardInsertList);
+                                                                BlocProvider.of<HomeBloc>(context).add(
+                                                                  NewDashboardInsertListEvent(params: newDashboardAllInsertList),
+                                                                );
                                                               }
 
-                                                              BlocProvider.of<HomeBloc>(context).add(
-                                                                NewDashboardInsertListEvent(params: newDashboardAllInsertList),
-                                                              );
+
                                                             }
                                                           },
                                                           child: Row(
@@ -1046,38 +1055,45 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             if (selectedData.isEmpty) {
                                                               showToastMessage(ctx!, false, "Please select atleast one table record!");
                                                             }else{
-                                                              browserOperationType = "copy";
-                                                              browserCopy = true;
-                                                              widget.onCopyTap!("copy");
-
                                                               final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
                                                               final homeState = homeBloc.state;
-                                                              final columns = List<Columns>.from(
-                                                                homeState.columnListMap[Constants.tableId] ?? [],
-                                                              );
+                                                              final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                                                              if(primaryKeyList.isEmpty){
+                                                                showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid copy features are not available. ");
+                                                              }else{
+                                                                browserOperationType = "copy";
+                                                                browserCopy = true;
+                                                                widget.onCopyTap!("copy");
 
-                                                              // ✅ Correctly group inserts per row
-                                                              final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
+                                                                final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                final homeState = homeBloc.state;
+                                                                final columns = List<Columns>.from(
+                                                                  homeState.columnListMap[Constants.tableId] ?? [],
+                                                                );
 
-                                                              for (final browseData in selectedData) {
-                                                                final List<NewDashboardInsertDataModel> newDashboardInsertList = [];
+                                                                // ✅ Correctly group inserts per row
+                                                                final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
 
-                                                                for (final column in columns) {
-                                                                  final insertModel = NewDashboardInsertDataModel(
-                                                                    column: column.name,
-                                                                    type: column.type,
-                                                                    isNull: "No",
-                                                                    value: browseData.toJson()[column.name]?.toString() ?? "",
-                                                                  );
-                                                                  newDashboardInsertList.add(insertModel);
+                                                                for (final browseData in selectedData) {
+                                                                  final List<NewDashboardInsertDataModel> newDashboardInsertList = [];
+
+                                                                  for (final column in columns) {
+                                                                    final insertModel = NewDashboardInsertDataModel(
+                                                                      column: column.name,
+                                                                      type: column.type,
+                                                                      isNull: "No",
+                                                                      value: browseData.toJson()[column.name]?.toString() ?? "",
+                                                                    );
+                                                                    newDashboardInsertList.add(insertModel);
+                                                                  }
+
+                                                                  newDashboardAllInsertList.add(newDashboardInsertList);
                                                                 }
 
-                                                                newDashboardAllInsertList.add(newDashboardInsertList);
+                                                                BlocProvider.of<HomeBloc>(context).add(
+                                                                  NewDashboardInsertListEvent(params: newDashboardAllInsertList),
+                                                                );
                                                               }
-
-                                                              BlocProvider.of<HomeBloc>(context).add(
-                                                                NewDashboardInsertListEvent(params: newDashboardAllInsertList),
-                                                              );
                                                             }
                                                           },
                                                           child: Row(
@@ -1122,89 +1138,97 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                               showToastMessage(ctx!, false, "Please select atleast one table record!");
                                                             }
                                                             else{
-                                                              showDialog(
-                                                                context: context,
-                                                                builder: (BuildContext context) {
-                                                                  return BlocListener<HomeBloc, HomeState>(
-                                                                    listenWhen: (previous, current) =>
-                                                                    (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
-                                                                    listener: (context, state) {Navigator.pop(context);},
-                                                                    child: BrowserDeletePopup(
-                                                                        onCancelTap: () {
-                                                                          Navigator.pop(context);
-                                                                        },
-                                                                        onDeleteTap: () {
-                                                                          final selectedRows = dataSource.rowChecked.entries
-                                                                              .where((entry) => entry.value)
-                                                                              .map((entry) => entry.key)
-                                                                              .toList();
+                                                              final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                              final homeState = homeBloc.state;
+                                                              final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                                                              if(primaryKeyList.isEmpty){
+                                                                showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid copy features are not available. ");
+                                                              }else{
+                                                                showDialog(
+                                                                  context: context,
+                                                                  builder: (BuildContext context) {
+                                                                    return BlocListener<HomeBloc, HomeState>(
+                                                                      listenWhen: (previous, current) =>
+                                                                      (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
+                                                                      listener: (context, state) {Navigator.pop(context);},
+                                                                      child: BrowserDeletePopup(
+                                                                          onCancelTap: () {
+                                                                            Navigator.pop(context);
+                                                                          },
+                                                                          onDeleteTap: () {
+                                                                            final selectedRows = dataSource.rowChecked.entries
+                                                                                .where((entry) => entry.value)
+                                                                                .map((entry) => entry.key)
+                                                                                .toList();
 
-                                                                          final selectedData = selectedRows.map((row) {
-                                                                            return row.getCells().first.value as BrowseData;
-                                                                          }).toList();
-
-                                                                          if (selectedData.isEmpty) return;
-
-                                                                          final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-                                                                          final homeState = homeBloc.state;
-
-                                                                          final columns = List<Columns>.from(
-                                                                            homeState.columnListMap[Constants.tableId] ?? [],
-                                                                          );
-                                                                          final primaryKeyList = List<PrimaryKeys>.from(
-                                                                            homeState.primaryKeyListMap[Constants.tableId] ?? [],
-                                                                          );
-
-                                                                          // Build the list of insert models grouped per row
-                                                                          final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = selectedData.map((browseData) {
-                                                                            return columns.map((column) {
-                                                                              return NewDashboardInsertDataModel(
-                                                                                column: column.name,
-                                                                                type: column.type,
-                                                                                isNull: "No",
-                                                                                value: browseData.toJson()[column.name]?.toString() ?? "",
-                                                                              );
+                                                                            final selectedData = selectedRows.map((row) {
+                                                                              return row.getCells().first.value as BrowseData;
                                                                             }).toList();
-                                                                          }).toList();
 
-                                                                          // Get the primary key column name
-                                                                          final primaryKeyColumn = primaryKeyList.isNotEmpty
-                                                                              ? primaryKeyList[0].columnName
-                                                                              : "";
+                                                                            if (selectedData.isEmpty) return;
 
-                                                                          // Extract primary key value from each row
-                                                                          final List<Map<String?, String?>> tableRecords = newDashboardAllInsertList.map((rowData) {
-                                                                            final pkModel = rowData.firstWhere(
-                                                                                  (element) => element.column == primaryKeyColumn,
-                                                                              orElse: () => NewDashboardInsertDataModel(
-                                                                                column: primaryKeyColumn,
-                                                                                type: '',
-                                                                                isNull: "Yes",
-                                                                                value: '',
-                                                                              ),
+                                                                            final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                            final homeState = homeBloc.state;
+
+                                                                            final columns = List<Columns>.from(
+                                                                              homeState.columnListMap[Constants.tableId] ?? [],
                                                                             );
-                                                                            return {primaryKeyColumn: pkModel.value};
-                                                                          }).toList();
+                                                                            final primaryKeyList = List<PrimaryKeys>.from(
+                                                                              homeState.primaryKeyListMap[Constants.tableId] ?? [],
+                                                                            );
 
-                                                                          print("tableRecords: $tableRecords");
+                                                                            // Build the list of insert models grouped per row
+                                                                            final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = selectedData.map((browseData) {
+                                                                              return columns.map((column) {
+                                                                                return NewDashboardInsertDataModel(
+                                                                                  column: column.name,
+                                                                                  type: column.type,
+                                                                                  isNull: "No",
+                                                                                  value: browseData.toJson()[column.name]?.toString() ?? "",
+                                                                                );
+                                                                              }).toList();
+                                                                            }).toList();
 
-                                                                          // Trigger the delete event
-                                                                          homeBloc.add(BrowserDeleteEvent(params: {
-                                                                            "inputData": {
-                                                                              "db_name": Constants.dbName,
-                                                                              "table_name": Constants.tableName,
-                                                                              "table_id": Constants.tableId,
-                                                                              "primary_key_column": primaryKeyColumn,
-                                                                              "table_records": tableRecords,
-                                                                            }
-                                                                          }));
-                                                                        }
+                                                                            // Get the primary key column name
+                                                                            final primaryKeyColumn = primaryKeyList.isNotEmpty
+                                                                                ? primaryKeyList[0].columnName
+                                                                                : "";
+
+                                                                            // Extract primary key value from each row
+                                                                            final List<Map<String?, String?>> tableRecords = newDashboardAllInsertList.map((rowData) {
+                                                                              final pkModel = rowData.firstWhere(
+                                                                                    (element) => element.column == primaryKeyColumn,
+                                                                                orElse: () => NewDashboardInsertDataModel(
+                                                                                  column: primaryKeyColumn,
+                                                                                  type: '',
+                                                                                  isNull: "Yes",
+                                                                                  value: '',
+                                                                                ),
+                                                                              );
+                                                                              return {primaryKeyColumn: pkModel.value};
+                                                                            }).toList();
+
+                                                                            print("tableRecords: $tableRecords");
+
+                                                                            // Trigger the delete event
+                                                                            homeBloc.add(BrowserDeleteEvent(params: {
+                                                                              "inputData": {
+                                                                                "db_name": Constants.dbName,
+                                                                                "table_name": Constants.tableName,
+                                                                                "table_id": Constants.tableId,
+                                                                                "primary_key_column": primaryKeyColumn,
+                                                                                "table_records": tableRecords,
+                                                                              }
+                                                                            }));
+                                                                          }
 
 
-                                                                    ),
-                                                                  );
-                                                                },
-                                                              );
+                                                                      ),
+                                                                    );
+                                                                  },
+                                                                );
+                                                              }
+
                                                             }
 
                                                           },

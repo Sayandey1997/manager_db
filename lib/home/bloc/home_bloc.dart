@@ -60,7 +60,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<TablesListEvent>(_onTablesListEvent);
     on<ColumnsListEvent>(_onColumnsListEvent);
     on<BrowseDataEvent>(_onBrowseDataEvent);
-    on<ShortByBrowserKeyListEvent>(_onShortByBrowserKeyListEvent);
     on<NewDashboardInsertListEvent>(_onNewDashboardInsertListEvent);
     on<NewDashboardInsertListUpdateEvent>(_onNewDashboardInsertListUpdateEvent);
     on<BrowserEditEvent>(_onBrowserEditEvent);
@@ -74,10 +73,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<StructureListEvent>(_onStructureListEvent);
     on<StructureColumnDeleteEvent>(_onStructureColumnDeleteEvent);
     on<StructureColumnEditEvent>(_onStructureColumnEditEvent);
+    on<StructureMoveColumnEvent>(_onStructureMoveColumnEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
     on<BottomPanelHeight>(_onBottomPanelHeight);
+    on<NewDashboardSearchListEvent>(_onNewDashboardSearchListEvent);
   }
 
 
@@ -94,8 +95,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onSqlColumnSelection(SqlColumnSelectionEvent event, Emitter<HomeState> emit) {
     final updatedSqlColumnSelectionState = Map<String, bool>.from(state.sqlColumnSelectionNode);
     updatedSqlColumnSelectionState[event.nodeId] = event.nodeValue??false;
-
-    print("isSqlColumnSelection:: $updatedSqlColumnSelectionState");
     emit(state.copyWith(sqlColumnSelectionNode: updatedSqlColumnSelectionState));
   }
 
@@ -566,33 +565,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(bottomPanelHeight: event.height));
   }
 
-  Future<void> _onShortByBrowserKeyListEvent(ShortByBrowserKeyListEvent event, Emitter<HomeState> emit) async {
-    try {
-      Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
-      _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = true;
-      emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
 
-      BrowserSortKeyList newTableModelClass = await _homeRepo.getBrowserKeyData(event.params);
-      if (newTableModelClass.status == "success") {
-        Map<String, List<SortKey>> _shortByBrowserKeyListMap = Map<String, List<SortKey>>.from(state.shortByBrowserKeyListMap);
-        _shortByBrowserKeyListMap[event.params['inputData']['table_id']] = newTableModelClass.data??[];
-        emit(state.copyWith(shortByBrowserKeyListMap: _shortByBrowserKeyListMap ));
-
-        Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
-        _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = false;
-        emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
-
-      }else{
-        Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
-        _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = false;
-        emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
-      }
-    } catch (e) {
-      Map<String, bool> _isShortByBrowserKeyLoadingMap = Map<String, bool>.from(state.isShortByBrowserKeyLoadingMap);
-      _isShortByBrowserKeyLoadingMap[event.params['inputData']['table_id']] = false;
-      emit(state.copyWith(isShortByBrowserKeyLoadingMap: _isShortByBrowserKeyLoadingMap));
-    }
-  }
 
   Future<void> _onNewDashboardInsertListEvent(NewDashboardInsertListEvent event, Emitter<HomeState> emit) async {
     // 1️⃣ Emit loading=true and clear old data
@@ -624,6 +597,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
 
   Future<void> _onBrowserEditEvent(BrowserEditEvent event, Emitter<HomeState> emit) async {
+    print("BrowserEditEvent:${event.params}");
     try {
       Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
       _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
@@ -720,7 +694,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onAddNewTable(AddNewTable event, Emitter<HomeState> emit) async {
-    print("event.tableModelClass::${event.tableModelClass}");
     emit(state.copyWith(
       //newDashboardInsertModelList: [],
       createTableColumnLoading: true,
@@ -730,7 +703,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(addTableModelClassList: newList, createTableColumnLoading: false));
   }
   Future<void> _onUpdateNewTable(UpdateNewTable event, Emitter<HomeState> emit) async {
-    print("event.tableModelClass::${event.addTableModelClassList}");
     final newList = event.addTableModelClassList;
     emit(state.copyWith(addTableModelClassList: newList));
   }
@@ -829,7 +801,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onStructureColumnEditEvent(StructureColumnEditEvent event, Emitter<HomeState> emit) async {
-    print("param::${event.params}");
     try {
       Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
       _isStructureLoadingMap[Constants.tableId] = true;
@@ -838,7 +809,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap, isStructureEditErrorMap: _isStructureEditErrorMap));
       StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureColumnDataModify(event.params);
       if (structureDataUpdateModel.status == "success") {
-        print("test1::");
         structureModify=true;
         final Map<String, dynamic> params = {
           "inputData": {
@@ -883,7 +853,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         }
 
       }else{
-        print("test2::");
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
         Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
@@ -891,10 +860,90 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap, isStructureEditErrorMap:_isStructureEditErrorMap));
       }
     } catch (e) {
-      print("test3::");
       Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
       _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
       emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
     }
   }
+
+  Future<void> _onStructureMoveColumnEvent(StructureMoveColumnEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[Constants.tableId] = true;
+      Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+      _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap, isStructureEditErrorMap: _isStructureEditErrorMap));
+      StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureMoveColumn(event.params);
+      if (structureDataUpdateModel.status == "success") {
+        structureModify=true;
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        };
+
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[Constants.tableId] = true;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.structureListMap);
+          _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
+
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[event.params['inputData']['table_id']] = newColumnModel.data!.indexes??[];
+
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
+
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+
+          Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+          _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
+
+          emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
+            structureListMap:_columnListMap,
+            indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+          ));
+
+        }else{
+          Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+          _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap,isStructureEditErrorMap:_isStructureEditErrorMap));
+        }
+
+      }else{
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+        _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap, isStructureEditErrorMap:_isStructureEditErrorMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+      _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+    }
+  }
+
+  Future<void> _onNewDashboardSearchListEvent(NewDashboardSearchListEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(
+      isSearchDataLoading: true,
+    ));
+    final newList = event.params; // your fetched data
+    await Future.delayed(Duration(seconds: 1)); // for example purposes
+    emit(state.copyWith(
+      isSearchDataLoading: false,
+      newDashboardSearchModelList: newList,
+    ));
+  }
+
 }
+
+

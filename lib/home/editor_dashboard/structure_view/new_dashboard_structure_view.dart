@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:nativewrappers/_internal/vm/lib/typed_data_patch.dart';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -14,6 +15,7 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit, browserOperationType;
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart';
@@ -39,6 +41,8 @@ import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:sqlparser/sqlparser.dart' as sql;
+import 'package:syncfusion_flutter_pdf/pdf.dart';
+import 'package:printing/printing.dart';
 
 var structureModify=false;
 TextEditingController columnInsertionController = TextEditingController();
@@ -681,7 +685,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                     Padding(
                                                       padding: const EdgeInsets.only(top:4.0),
                                                       child: InkWell(
-                                                        onTap: (){},
+                                                        onTap: (){
+
+                                                        },
                                                         child: RSVGIcon(
                                                             imageName: "print",
                                                             imagePath: "svg",
@@ -1042,6 +1048,37 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
     final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
     return match != null ? match.group(1)! : rawType;
   }
+
+  void exportAndPrint(DynamicInsertDataSource dataSource, List<GridColumn> columns) async {
+    final PdfDocument document = PdfDocument();
+    final PdfGrid pdfGrid = PdfGrid();
+
+    pdfGrid.columns.add(count: columns.length);
+    pdfGrid.headers.add(1);
+
+    final headerRow = pdfGrid.headers[0];
+    for (int i = 0; i < columns.length; i++) {
+      headerRow.cells[i].value = columns[i].columnName;
+    }
+
+    for (final dataGridRow in dataSource.rows) {
+      final pdfRow = pdfGrid.rows.add();
+      for (int i = 0; i < dataGridRow.getCells().length; i++) {
+        pdfRow.cells[i].value = dataGridRow.getCells()[i].value?.toString() ?? '';
+      }
+    }
+
+    pdfGrid.draw(
+      page: document.pages.add(),
+      bounds: const Rect.fromLTWH(0, 0, 500, 500),
+    );
+
+    final bytes = document.save();
+    document.dispose();
+
+
+  }
+
 
 }
 

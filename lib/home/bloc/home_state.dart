@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
@@ -64,7 +65,9 @@ class HomeState extends Equatable {
     this.isStructureEditErrorMap= const {},
     this.editStructureLoading= false,
     this.createTableDropdownList,
-    this.createTableDropdownListLoading=false
+    this.createTableDropdownListLoading=false,
+    this.newDashboardSearchModelList= const [],
+    this.isSearchDataLoading=false,
 
   });
 
@@ -127,6 +130,9 @@ class HomeState extends Equatable {
   final bool createTableColumnLoading;
   final List<CreateTableDropdownList>? createTableDropdownList;
   final bool createTableDropdownListLoading;
+  // for search view
+  final List<List<NewDashboardSearchDataModel>> newDashboardSearchModelList;
+  final bool isSearchDataLoading;
 
   final double bottomPanelHeight;
 
@@ -179,7 +185,9 @@ class HomeState extends Equatable {
           bool? editStructureLoading,
           List<CreateTableDropdownList>? createTableDropdownList,
           bool? createTableDropdownListLoading,
-          Map<String, bool>? isStructureEditErrorMap
+          Map<String, bool>? isStructureEditErrorMap,
+          List<List<NewDashboardSearchDataModel>>? newDashboardSearchModelList,
+          bool? isSearchDataLoading
           }
       ) =>
       HomeState(
@@ -235,7 +243,9 @@ class HomeState extends Equatable {
           editStructureLoading: editStructureLoading?? this.editStructureLoading,
           createTableDropdownList: createTableDropdownList?? this.createTableDropdownList,
           createTableDropdownListLoading: createTableDropdownListLoading?? this.createTableDropdownListLoading,
-          isStructureEditErrorMap: isStructureEditErrorMap?? this.isStructureEditErrorMap
+          isStructureEditErrorMap: isStructureEditErrorMap?? this.isStructureEditErrorMap,
+          newDashboardSearchModelList: newDashboardSearchModelList?? this.newDashboardSearchModelList,
+          isSearchDataLoading: isSearchDataLoading?? this.isSearchDataLoading
       );
 
   @override
@@ -248,6 +258,7 @@ class HomeState extends Equatable {
     databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
     shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading,
     addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading,
-    createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap
+    createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap, newDashboardSearchModelList,
+    isSearchDataLoading
   ];
 }

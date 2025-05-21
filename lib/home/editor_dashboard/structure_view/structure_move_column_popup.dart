@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
+import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_preview_sql.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
@@ -21,20 +22,17 @@ class StructureMoveColumnPopup extends StatefulWidget {
 
 class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopup> {
   final ValueNotifier<List<String>> itemsNotifier = ValueNotifier([]);
+  late HomeBloc homeBloc;
   @override
   void initState() {
     super.initState();
-    final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+    homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
     final homeState = homeBloc.state;
     final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
     // Extract list of strings (e.g., names)
     final List<String> columnNames = data.map((column) => column.name??"").toList();
-
     // Update notifier value
     itemsNotifier.value = columnNames;
-
-    print("Data::$columnNames");
-
   }
   @override
   Widget build(BuildContext context) {
@@ -219,32 +217,67 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                         },
                       ),
                       SizedBox(width: 5,),
-                      RContainerButton(
-                        innerPadding: EdgeInsets.only(left: 10,right: 10),
-                        text: "Go",
-                        height: 30,
-                        width: 57,
-                        bgColor:  AppThemes.commonTableButtonColor,
-                        borderRadius: 4.0,
-                        isIconSvg: false,
-                        svgIconLeft: Padding(
-                          padding: const EdgeInsets.only(left:5.0),
-                          child: RSVGIcon(
-                            imageName: "contact_plus",
-                            imagePath: "svg",
-                            color:Theme.of(context).colorScheme.onPrimary,
-                            height: 15,
-                            width: 15,
-                          ),
-                        ),
-                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                            fontWeight: FontWeight.w400,
-                            color: ColorConstants.white
-                        ),
-                        onPressed: () {
-
-
+                      BlocListener<HomeBloc, HomeState>(
+                        listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
+                        listener: (context, state) {
+                          final isError = state.isStructureEditErrorMap[Constants.tableId] ?? false;
+                          print("isError::${isError}");
+                          if (isError==false) {
+                            Navigator.pop(context);
+                          }
                         },
+                        child: BlocBuilder<HomeBloc, HomeState>(
+                            builder: (context, state) {
+                              final isLoading = state.isStructureLoadingMap[Constants.tableId] ?? false;
+                              return RContainerButton(
+                                isLoading: isLoading,
+                                loadingWidget: const SizedBox(
+                                  height: 20,
+                                  width: 20,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                  ),
+                                ),
+                                innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                text: "Go",
+                                height: 30,
+                                width: 57,
+                                bgColor:  AppThemes.commonTableButtonColor,
+                                borderRadius: 4.0,
+                                isIconSvg: false,
+                                svgIconLeft: Padding(
+                                  padding: const EdgeInsets.only(left:5.0),
+                                  child: RSVGIcon(
+                                    imageName: "contact_plus",
+                                    imagePath: "svg",
+                                    color:Theme.of(context).colorScheme.onPrimary,
+                                    height: 15,
+                                    width: 15,
+                                  ),
+                                ),
+                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                    fontWeight: FontWeight.w400,
+                                    color: ColorConstants.white
+                                ),
+                                onPressed: () {
+                                  var items = itemsNotifier.value;
+                                  List<Map<String, String>> columnOrders = [];
+                                  for (var item in items) {
+                                    columnOrders.add({"column_name": item});
+                                  }
+                                  homeBloc.add(StructureMoveColumnEvent(params: {
+                                    "inputData": {
+                                      "db_name": Constants.dbName,
+                                      "table_name": Constants.tableName,
+                                      "table_id": Constants.tableId,
+                                      "column_orders": columnOrders
+                                    }
+                                  }));
+                                },
+                              );
+                            }
+                        ),
                       ),
                     ],
                   ),
