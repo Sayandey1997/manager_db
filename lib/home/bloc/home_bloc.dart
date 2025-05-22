@@ -79,6 +79,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
     on<BottomPanelHeight>(_onBottomPanelHeight);
     on<NewDashboardSearchListEvent>(_onNewDashboardSearchListEvent);
+    on<SearchDataEvent>(_onSearchDataEvent);
   }
 
 
@@ -510,6 +511,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
+        QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
 
         Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
         _browseDataMap[Constants.tableId] = browseDataModel;
@@ -539,9 +541,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
           _isStructureLoadingMap[Constants.tableId] = false;
 
-          //emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
 
-          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
 
         }else{
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
@@ -599,11 +600,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   Future<void> _onBrowserEditEvent(BrowserEditEvent event, Emitter<HomeState> emit) async {
     print("BrowserEditEvent:${event.params}");
     try {
+      Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+      _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
       Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
       _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
-      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureEditErrorMap: _isStructureEditErrorMap));
       BrowserDataUpdateModel browserDataUpdateModel = await _homeRepo.getBrowseDataUpdate(event.params);
       if (browserDataUpdateModel.status == "success") {
+        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+        _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
         emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
         final Map<String, dynamic> params = {
@@ -621,11 +626,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         if (browseDataModel.status == "success") {
           Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
           _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
-          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
-
           Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
           _browseDataMap[event.params['inputData']['table_id']] = browseDataModel;
-          emit(state.copyWith(browseDataMap: _browseDataMap));
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureEditErrorMap: _isStructureEditErrorMap,browseDataMap: _browseDataMap));
 
         }else{
           Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
@@ -942,6 +945,70 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       isSearchDataLoading: false,
       newDashboardSearchModelList: newList,
     ));
+  }
+
+  Future<FutureOr<void>> _onSearchDataEvent(SearchDataEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+      _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureEditErrorMap: _isStructureEditErrorMap));
+
+      BrowseDataModel browseDataModel = await _homeRepo.getSearchData(event.params);
+      if (browseDataModel.status == "success") {
+        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+        _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        Constants.tableName = browseDataModel.table??Constants.tableName;
+        Constants.tableId = browseDataModel.table_id??Constants.tableId;
+
+        Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
+        _browseDataMap[Constants.tableId] = browseDataModel;
+
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        };
+
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[Constants.tableId] = true;
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+          _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
+
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[Constants.tableId] = newColumnModel.data!.indexes??[];
+
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureEditErrorMap: _isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+
+        }else{
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        }
+
+      }else{
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+    }
   }
 
 }

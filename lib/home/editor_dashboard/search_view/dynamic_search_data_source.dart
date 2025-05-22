@@ -24,18 +24,22 @@ class DynamicSearchDataSource extends DataGridSource {
   List<DataGridRow> _rows = [];
   int? tableIndex;
   final Map<int, double> _rowHeights = {};
-  final List<Map<String, dynamic>> _flattenedDefaultMenuArray;
-
+  final List<Map<String, dynamic>> _integerOperatorMenuArray;
   final Map<int, TextEditingController> _controllers;
-
+  final Map<int, TextEditingController> _controllerOperator;
+  final List<Map<String, dynamic>> _stringOperatorMenuArray;
+  final Map<int, ValueNotifier<String>> selectedValuesNotifier = {};
 
   DynamicSearchDataSource(
       List<NewDashboardSearchDataModel> data,
       BuildContext context,
       int tableIndex,
-      Map<int, TextEditingController> controllers, List<Map<String, dynamic>> flattenedDefaultMenuArray,
+      Map<int, TextEditingController> controllers, List<Map<String, dynamic>> integerOperatorMenuArray,
+      Map<int, TextEditingController> controllerOperator, List<Map<String, dynamic>> stringOperatorMenuArray,
       )  : _controllers = controllers,
-        _flattenedDefaultMenuArray = flattenedDefaultMenuArray,
+        _controllerOperator = controllerOperator,
+        _integerOperatorMenuArray = integerOperatorMenuArray,
+        _stringOperatorMenuArray = stringOperatorMenuArray,
         _context = context,
         tableIndex = tableIndex {
     _rows = data.map((map) {
@@ -55,7 +59,6 @@ class DynamicSearchDataSource extends DataGridSource {
     final cells = row.getCells();
     final rowIndex = _rows.indexOf(row);
     final headerSkipRowIndex = rowIndex+1;
-    print("_flattenedDefaultMenuArray:${_flattenedDefaultMenuArray}");
 
     _controllers.putIfAbsent(rowIndex, () {
       final initialValue = cells.last.value?.toString() ?? '';
@@ -64,16 +67,24 @@ class DynamicSearchDataSource extends DataGridSource {
             TextPosition(offset: initialValue.length));
 
     });
+    _controllerOperator.putIfAbsent(rowIndex, () {
+      final initialValue = cells.last.value?.toString() ?? '';
+      return TextEditingController(text: initialValue)
+        ..selection = TextSelection.fromPosition(
+            TextPosition(offset: initialValue.length));
+
+    });
+
+    selectedValuesNotifier.putIfAbsent(rowIndex, () => ValueNotifier<String>(''));
 
     final controller = _controllers[rowIndex]!;
+    final controllerOperator = _controllerOperator[rowIndex]!;
 
     final secondLastIndex = cells.length - 4;
     final secondLastValue = (secondLastIndex >= 0)
         ? (cells[secondLastIndex].value?.toString() ?? '')
         : '';
 
-    String checkValue = _getCheckValue(rowIndex); // "YES" or "NO"
-    bool isChecked = checkValue.toUpperCase() == "YES";
 
 
     Widget buildInputField({String showType = ""}) {
@@ -196,7 +207,7 @@ class DynamicSearchDataSource extends DataGridSource {
                     borderColor: Theme.of(_context).colorScheme.onPrimary,
                     focusColor: Theme.of(_context).colorScheme.onPrimary,
                     fontWeight: FontWeight.w500,
-                    inputType: InputType.Number,
+                    inputType: InputType.Text,
                     isDropDownShow: false,
                     inputTextSuffixShow: false,
                     onEditingComplete: () {},
@@ -320,6 +331,178 @@ class DynamicSearchDataSource extends DataGridSource {
         }
 
         if (isSecondLast) {
+          if (secondLastValue.toLowerCase().contains('int')) {
+            controllerOperator.text="=";
+            if (!selectedValuesNotifier.containsKey(rowIndex)) {
+              selectedValuesNotifier[rowIndex] = ValueNotifier<String>('');
+            }
+            selectedValuesNotifier[rowIndex]!.value = "=";
+            return Container(
+                alignment: Alignment.centerLeft,
+                decoration: BoxDecoration(
+                  color: Theme.of(_context).colorScheme.onSurface,
+                ),
+                child: Container(
+                  alignment: Alignment.centerLeft,
+                  decoration: BoxDecoration(
+                    color: Theme.of(_context).colorScheme.onSurface,
+                    border: Border(
+                      bottom: BorderSide(
+                        color: Theme.of(_context).scaffoldBackgroundColor,
+                        width: 2,
+                      ),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 6.0, bottom: 6.0),
+                    child: RPopupMenuButton(
+                      tooltip: "",
+                      constraints: BoxConstraints.tightFor(width: 160),
+                      padding: EdgeInsets.zero,
+                      backgroundColor: AppThemes.getCardColor(),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(4.0),
+                      ),
+                      onTap: List.generate(_integerOperatorMenuArray.length, (selectedIndex) {
+                        final item = _integerOperatorMenuArray[selectedIndex];
+                        if (item['isGroup'] == true || item['isDivider'] == true) {
+                          return () {}; // No-op for group/divider
+                        }
+
+                        return () {
+                          controllerOperator.text=item['label'];
+                          if (!selectedValuesNotifier.containsKey(rowIndex)) {
+                            selectedValuesNotifier[rowIndex] = ValueNotifier<String>('');
+                          }
+
+                          if (selectedValuesNotifier[rowIndex]!.value == item['label']) {
+                            selectedValuesNotifier[rowIndex]!.value = '';
+                          } else {
+                            selectedValuesNotifier[rowIndex]!.value = item['label'];
+                          }
+                        };
+                      }),
+                      children: List.generate(_integerOperatorMenuArray.length, (idx) {
+                        final item = _integerOperatorMenuArray[idx];
+
+                        if (item['isDivider'] == true) {
+                          return Divider(height: 1, thickness: 1, color: Theme.of(_context).dividerColor);
+                        }
+
+                        if (item['isGroup'] == true) {
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                            child: Text(
+                              item['label'],
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                color: Theme.of(_context).colorScheme.onPrimary,
+                              ),
+                            ),
+                          );
+                        }
+
+                        var rowNotifier = selectedValuesNotifier.putIfAbsent(
+                          rowIndex, () => ValueNotifier<String>(''),
+                        );
+
+                        return ValueListenableBuilder<String>(
+                            valueListenable: rowNotifier,
+                            builder: (context, selectedValues, _) {
+                              final isSelected = selectedValues == item['label'];
+                            return Container(
+                              padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                              child: ScrollConfiguration(
+                                behavior: MyCustomScrollBehavior(),
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    children: [
+                                      SizedBox(
+                                        height: 12.0,
+                                        width: 12.0,
+                                        child: isSelected
+                                            ? RSVGIcon(
+                                          imageName: "tick",
+                                          imagePath: "svg",
+                                          height: 12.0,
+                                          width: 12.0,
+                                          color: Theme.of(_context).colorScheme.onPrimary,
+                                        )
+                                            : null,
+                                      ),
+                                      const SizedBox(width: 8.0),
+                                      Text(
+                                        item['label'],
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Theme.of(_context).colorScheme.onPrimary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                        );
+                      }),
+                      child: IgnorePointer(
+                        ignoring: true,
+                        child: RInputText(
+                          controller: controllerOperator,
+                          readOnly: true,
+                          maxLines: 100,
+                          labelText: '',
+                          isEndContainerShow: true,
+                          height: 49,
+                          width: 155,
+                          isValidationRequired: false,
+                          textColor: Theme.of(_context).colorScheme.onPrimary,
+                          cursorColor: Theme.of(_context).colorScheme.onPrimary,
+                          bgColor: ColorConstants.transparent,
+                          hintTextColor: Theme.of(_context).hintColor,
+                          borderColor: Theme.of(_context).dividerColor,
+                          focusColor: Theme.of(_context).colorScheme.onPrimary,
+                          contentPadding: const EdgeInsets.all(4),
+                          enabled: true,
+                          fontSize: 13,
+                          verticalGap: 14,
+                          cornerRadius: 4,
+                          hintTextString: "",
+                          borderWidth: 0,
+                          fontWeight: FontWeight.w500,
+                          inputType: InputType.Text,
+                          isDropDownShow: false,
+                          inputTextSuffixShow: false,
+                          suffixIcon: Padding(
+                            padding: EdgeInsets.only(left: 14.0, right: 8.0),
+                            child: InkWell(
+                              onTap: () {},
+                              child: RSVGIcon(
+                                imageName: "arrow_down",
+                                imagePath: "svg",
+                                height: 16.0,
+                                width: 16.0,
+                                color: Theme.of(_context).colorScheme.onPrimary,
+                              ),
+                            ),
+                          ),
+                          onChange: (val) {},
+                          onTab: () {},
+                        ),
+                      ),
+                    ),
+                  ),
+                )
+            );
+          }
+          controllerOperator.text="LIKE";
+          if (!selectedValuesNotifier.containsKey(rowIndex)) {
+            selectedValuesNotifier[rowIndex] = ValueNotifier<String>('');
+          }
+          selectedValuesNotifier[rowIndex]!.value = "LIKE";
           return Container(
             alignment: Alignment.centerLeft,
             decoration: BoxDecoration(
@@ -332,27 +515,37 @@ class DynamicSearchDataSource extends DataGridSource {
               ),
             ),
             child: Padding(
-              padding: const EdgeInsets.all(8.0),
+              padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 6.0, bottom: 6.0),
               child: RPopupMenuButton(
                 tooltip: "",
-                constraints: BoxConstraints.tightFor(width: 135),
+                constraints: BoxConstraints.tightFor(width: 160),
                 padding: EdgeInsets.zero,
                 backgroundColor: AppThemes.getCardColor(),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
-                onTap: List.generate(_flattenedDefaultMenuArray.length, (selectedIndex) {
-                  final item = _flattenedDefaultMenuArray[selectedIndex];
+                onTap: List.generate(_stringOperatorMenuArray.length, (selectedIndex) {
+                  final item = _stringOperatorMenuArray[selectedIndex];
                   if (item['isGroup'] == true || item['isDivider'] == true) {
                     return () {}; // No-op for group/divider
                   }
 
                   return () {
+                    controllerOperator.text=item['label'];
 
+                    if (!selectedValuesNotifier.containsKey(rowIndex)) {
+                      selectedValuesNotifier[rowIndex] = ValueNotifier<String>('');
+                    }
+
+                    if (selectedValuesNotifier[rowIndex]!.value == item['label']) {
+                      selectedValuesNotifier[rowIndex]!.value = '';
+                    } else {
+                      selectedValuesNotifier[rowIndex]!.value = item['label'];
+                    }
                   };
                 }),
-                children: List.generate(_flattenedDefaultMenuArray.length, (idx) {
-                  final item = _flattenedDefaultMenuArray[idx];
+                children: List.generate(_stringOperatorMenuArray.length, (idx) {
+                  final item = _stringOperatorMenuArray[idx];
 
                   if (item['isDivider'] == true) {
                     return Divider(height: 1, thickness: 1, color: Theme.of(_context).dividerColor);
@@ -371,53 +564,61 @@ class DynamicSearchDataSource extends DataGridSource {
                       ),
                     );
                   }
+                  var rowNotifier = selectedValuesNotifier.putIfAbsent(
+                    rowIndex, () => ValueNotifier<String>(''),
+                  );
 
-                  //final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].columnModelClass[i].columnDefault;
-
-                  return Container(
-                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
-                    child: ScrollConfiguration(
-                      behavior: MyCustomScrollBehavior(),
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(_context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                            const SizedBox(width: 8.0),
-                            Text(
-                              item['label'],
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Theme.of(_context).colorScheme.onPrimary,
-                              ),
+                  return ValueListenableBuilder<String>(
+                      valueListenable: rowNotifier,
+                      builder: (context, selectedValues, _) {
+                        final isSelected = selectedValues == item['label'];
+                      return Container(
+                        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                        child: ScrollConfiguration(
+                          behavior: MyCustomScrollBehavior(),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  height: 12.0,
+                                  width: 12.0,
+                                  child: isSelected
+                                      ? RSVGIcon(
+                                    imageName: "tick",
+                                    imagePath: "svg",
+                                    height: 12.0,
+                                    width: 12.0,
+                                    color: Theme.of(_context).colorScheme.onPrimary,
+                                  )
+                                      : null,
+                                ),
+                                const SizedBox(width: 8.0),
+                                Text(
+                                  item['label'],
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Theme.of(_context).colorScheme.onPrimary,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
+                      );
+                    }
                   );
                 }),
                 child: IgnorePointer(
                   ignoring: true,
                   child: RInputText(
+                    controller: controllerOperator,
                     readOnly: true,
                     maxLines: 100,
                     labelText: '',
                     isEndContainerShow: true,
-                    height: 40,
-                    width: 135,
+                    height: 49,
+                    width: 155,
                     isValidationRequired: false,
                     textColor: Theme.of(_context).colorScheme.onPrimary,
                     cursorColor: Theme.of(_context).colorScheme.onPrimary,
@@ -502,28 +703,12 @@ class DynamicSearchDataSource extends DataGridSource {
     notifyListeners();
   }
 
-  String _getCheckValue(int rowIndex) {
-    if (rowIndex >= 0 && rowIndex < _rows.length) {
-      final jsonData = Map.fromEntries(
-          _rows[rowIndex].getCells().map((cell) => MapEntry(cell.columnName, cell.value)));
-      final model = NewDashboardInsertDataModel.fromJson(jsonData);
-      return model.isNull ?? "NO"; // default to "NO"
-    }
-    return "NO";
-  }
-
-  void _updateCheckValue(int rowIndex, String newCheckValue) {
-    if (rowIndex >= 0 && rowIndex < _rows.length) {
-      if (newCheckValue == "YES") {
-        _controllers[rowIndex]?.text = ""; // clear controller if checked
-      }
-    }
-  }
-
-
 
   void disposeControllers() {
     for (var c in _controllers.values) {
+      c.dispose();
+    }
+    for (var c in _controllerOperator.values) {
       c.dispose();
     }
 

@@ -393,6 +393,12 @@ class NewDashboardSearchListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class SearchDataEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  SearchDataEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 

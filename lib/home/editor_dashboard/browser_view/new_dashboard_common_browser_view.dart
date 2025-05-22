@@ -27,6 +27,7 @@ import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
+import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_input_text.dart';
 import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
@@ -608,45 +609,71 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                         ),
                                                                                       ),
                                                                                       SizedBox(width: 5,),
-                                                                                      RContainerButton(
-                                                                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                                                                        text: "Go",
-                                                                                        height: 30,
-                                                                                        width: 57,
-                                                                                        bgColor:  AppThemes.commonTableButtonColor,
-                                                                                        borderRadius: 4.0,
-                                                                                        isIconSvg: false,
-                                                                                        svgIconLeft: Padding(
-                                                                                          padding: const EdgeInsets.only(left:5.0),
-                                                                                          child: RSVGIcon(
-                                                                                            imageName: "contact_plus",
-                                                                                            imagePath: "svg",
-                                                                                            color:Theme.of(context).colorScheme.onPrimary,
-                                                                                            height: 15,
-                                                                                            width: 15,
-                                                                                          ),
-                                                                                        ),
-                                                                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                            fontWeight: FontWeight.w400,
-                                                                                            color: ColorConstants.white
-                                                                                        ),
-                                                                                        onPressed: () {
+                                                                                      BlocBuilder<HomeBloc, HomeState>(
+                                                                                          buildWhen: (previous, current) =>
+                                                                                          previous.isBrowseLoadingMap != current.isBrowseLoadingMap ||
+                                                                                              previous.browseDataMap != current.browseDataMap,
+                                                                                          builder: (context, state) {
+                                                                                            final isLoading = state.isBrowseLoadingMap[Constants.tableId] ?? false;
+                                                                                            return isLoading?
+                                                                                            RContainer(
+                                                                                                height: 30,
+                                                                                                width: 57,
+                                                                                                alignment: Alignment.center,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  color: ColorConstants.information0,
+                                                                                                  borderRadius: BorderRadius.circular(4),
+                                                                                                ),
+                                                                                                child: SizedBox(
+                                                                                                  height: 20,
+                                                                                                  width: 20,
+                                                                                                  child: CircularProgressIndicator(
+                                                                                                    strokeWidth: 2,
+                                                                                                    valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                                                                  ),
+                                                                                                )
+                                                                                            ):
+                                                                                            RContainerButton(
+                                                                                              innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                                                              text: "Go",
+                                                                                              height: 30,
+                                                                                              width: 57,
+                                                                                              bgColor:  AppThemes.commonTableButtonColor,
+                                                                                              borderRadius: 4.0,
+                                                                                              isIconSvg: false,
+                                                                                              svgIconLeft: Padding(
+                                                                                                padding: const EdgeInsets.only(left:5.0),
+                                                                                                child: RSVGIcon(
+                                                                                                  imageName: "contact_plus",
+                                                                                                  imagePath: "svg",
+                                                                                                  color:Theme.of(context).colorScheme.onPrimary,
+                                                                                                  height: 15,
+                                                                                                  width: 15,
+                                                                                                ),
+                                                                                              ),
+                                                                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                                                                  fontWeight: FontWeight.w400,
+                                                                                                  color: ColorConstants.white
+                                                                                              ),
+                                                                                              onPressed: () {
 
-                                                                                          //_validateQuery(QueryConstants.queryController.text);
-                                                                                          homeBloc.add(
-                                                                                            BrowseDataEvent(params: {
-                                                                                              "inputData": {
-                                                                                                "db_name": Constants.dbName,
-                                                                                                "table_name": Constants.tableName,
-                                                                                                "table_id": Constants.tableId,
-                                                                                                "limit": _limitController.text,
-                                                                                                "page": _pageController.text,
-                                                                                                "custom_query": QueryConstants.queryController.text,
-                                                                                              }
-                                                                                            }),
-                                                                                          );
+                                                                                                //_validateQuery(QueryConstants.queryController.text);
+                                                                                                homeBloc.add(
+                                                                                                  BrowseDataEvent(params: {
+                                                                                                    "inputData": {
+                                                                                                      "db_name": Constants.dbName,
+                                                                                                      "table_name": Constants.tableName,
+                                                                                                      "table_id": Constants.tableId,
+                                                                                                      "limit": _limitController.text,
+                                                                                                      "page": _pageController.text,
+                                                                                                      "custom_query": QueryConstants.queryController.text,
+                                                                                                    }
+                                                                                                  }),
+                                                                                                );
 
-                                                                                        },
+                                                                                              },
+                                                                                            );
+                                                                                          }
                                                                                       ),
                                                                                     ],
                                                                                   ),

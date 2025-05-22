@@ -348,6 +348,9 @@ class _NewDashboardState extends State<NewDashboard>
     else if(tabController.index==0 && activeIndex.value.label=="structureBrowse"){
       activeIndex.value = TabIndexData(0, "structureBrowse");
     }
+    else if(tabController.index==0 && activeIndex.value.label=="search"){
+      activeIndex.value = TabIndexData(0, "search");
+    }
     else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
     }
@@ -1009,7 +1012,7 @@ class _NewDashboardState extends State<NewDashboard>
             case 2:
               return NewdashboardCommonQuerySection(
                 onGoTap: (index) {
-                  homeBloc.add(
+                  /*homeBloc.add(
                     BrowseDataEvent(params: {
                       "inputData": {
                         "db_name": Constants.dbName,
@@ -1020,13 +1023,18 @@ class _NewDashboardState extends State<NewDashboard>
                         "custom_query": QueryConstants.queryController.text,
                       }
                     }),
-                  );
+                  );*/
                   activeIndex.value = TabIndexData(index, "sql");
                   tabController!.animateTo(activeIndex.value.index);
                 },
               );
             case 3:
-              return NewDashboardCommonSearchView();
+              return NewDashboardCommonSearchView(
+                onGoTap: (index,value) {
+                  activeIndex.value = TabIndexData(index, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              );
             case 4:
               return NewDashboardInsertView(
                 onGoTap: (value) {

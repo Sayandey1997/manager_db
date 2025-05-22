@@ -20,6 +20,7 @@ import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
+import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
@@ -28,7 +29,7 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 class NewDashboardCommonSearchView extends StatefulWidget implements PreferredSizeWidget {
-  final void Function(int)? onGoTap;
+  final void Function(int, String)? onGoTap;
 
   const NewDashboardCommonSearchView({super.key, this.onGoTap});
 
@@ -42,9 +43,13 @@ class NewDashboardCommonSearchView extends StatefulWidget implements PreferredSi
 class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchView> with AutomaticKeepAliveClientMixin {
   late HomeBloc homeBloc;
   final Map<int, Map<int, TextEditingController>> controllersPerTable = {};
+  final Map<int, Map<int, TextEditingController>> controllersOperatorPerTable = {};
 
-  Map<String, List<String>> defaultMenu = {};
-  List<Map<String, dynamic>> flattenedDefaultMenuArray = [];
+
+  Map<String, List<String>> integerOperatorMenu = {};
+  List<Map<String, dynamic>> integerOperatorMenuArray = [];
+  Map<String, List<String>> stringOperatorMenu = {};
+  List<Map<String, dynamic>> stringOperatorMenuArray = [];
 
   @override
   bool get wantKeepAlive => true;
@@ -57,6 +62,9 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
   @override
   void dispose() {
     controllersPerTable.forEach((tableIndex, controllers) {
+      controllers.forEach((key, controller) => controller.dispose());
+    });
+    controllersOperatorPerTable.forEach((tableIndex, controllers) {
       controllers.forEach((key, controller) => controller.dispose());
     });
     super.dispose();
@@ -83,14 +91,16 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
                     prev.newDashboardSearchModelList != curr.newDashboardSearchModelList,
                 builder: (context, state) {
                   if(state.createTableDropdownList!=null){
-                    defaultMenu = {};
-                    flattenedDefaultMenuArray = [];
+                    integerOperatorMenu = {};
+                    integerOperatorMenuArray = [];
+                    stringOperatorMenu = {};
+                    stringOperatorMenuArray = [];
                     for(int index=0; index<state.createTableDropdownList!.length; index++){
                       var type=state.createTableDropdownList![index].option;
                       var value= state.createTableDropdownList![index].value;
-                      if(type=="Default"){
+                      if(type=="IntegerOperators"){
                         if (value != null && value.common != null && value.common!.isNotEmpty) {
-                          defaultMenu[""] = value.common!;
+                          integerOperatorMenu[""] = value.common!;
                         }
 
                         if (value != null && value.groups != null && value.groups!.isNotEmpty) {
@@ -99,19 +109,46 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
                             final groupLabel = group.label ?? "";
                             final types = group.value ?? [];
                             if (groupLabel.isNotEmpty && types.isNotEmpty) {
-                              defaultMenu[groupLabel] = types;
+                              integerOperatorMenu[groupLabel] = types;
                             }
                           }
                         }
 
                         // Flatten into array
-                        defaultMenu.forEach((group, types) {
+                        integerOperatorMenu.forEach((group, types) {
                           if (group.isNotEmpty) {
-                            flattenedDefaultMenuArray.add({'label': group, 'isGroup': true});
+                            integerOperatorMenuArray.add({'label': group, 'isGroup': true});
                           }
 
                           for (var type in types) {
-                            flattenedDefaultMenuArray.add({'label': type, 'isGroup': false});
+                            integerOperatorMenuArray.add({'label': type, 'isGroup': false});
+                          }
+                        });
+                      }
+                      else  if(type=="StringOperators"){
+                        if (value != null && value.common != null && value.common!.isNotEmpty) {
+                          stringOperatorMenu[""] = value.common!;
+                        }
+
+                        if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                          for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                            final group = value.groups![groupIndex];
+                            final groupLabel = group.label ?? "";
+                            final types = group.value ?? [];
+                            if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                              stringOperatorMenu[groupLabel] = types;
+                            }
+                          }
+                        }
+
+                        // Flatten into array
+                        stringOperatorMenu.forEach((group, types) {
+                          if (group.isNotEmpty) {
+                            stringOperatorMenuArray.add({'label': group, 'isGroup': true});
+                          }
+
+                          for (var type in types) {
+                            stringOperatorMenuArray.add({'label': type, 'isGroup': false});
                           }
                         });
                       }
@@ -143,6 +180,7 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
                           padding: const EdgeInsets.only(bottom: 8.0,right:10),
                           itemBuilder: (context, index) {
                             controllersPerTable.putIfAbsent(index, () => {});
+                            controllersOperatorPerTable.putIfAbsent(index, () => {});
                             return RepaintBoundary(
                               child: Padding(
                                 padding: const EdgeInsets.only(bottom: 15.0),
@@ -151,7 +189,9 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
                                   index: index,
                                   onGoTap: widget.onGoTap,
                                   controllers: controllersPerTable[index]!,
-                                  flattenedDefaultMenuArray: flattenedDefaultMenuArray
+                                  integerOperatorMenuArray: integerOperatorMenuArray,
+                                  controllerOperator: controllersOperatorPerTable[index]!,
+                                  stringOperatorMenuArray: stringOperatorMenuArray
                                 ),
                               ),
                             );
@@ -175,15 +215,17 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
 class _InsertDataGridItem extends StatelessWidget {
   final List<NewDashboardSearchDataModel> data;
   final int index;
-  final void Function(int)? onGoTap;
+  final void Function(int, String)? onGoTap;
   final Map<int, TextEditingController> controllers;
-  final List<Map<String, dynamic>> flattenedDefaultMenuArray;
+  final List<Map<String, dynamic>> integerOperatorMenuArray;
+  final Map<int, TextEditingController> controllerOperator;
+  final List<Map<String, dynamic>> stringOperatorMenuArray;
 
   const _InsertDataGridItem({
     Key? key,
     required this.data,
     required this.index,
-    this.onGoTap, required this.controllers, required this.flattenedDefaultMenuArray,
+    this.onGoTap, required this.controllers, required this.integerOperatorMenuArray, required this.controllerOperator, required this.stringOperatorMenuArray,
   }) : super(key: key);
 
   List<GridColumn> _buildColumns(List<String> columnNames, BuildContext context) {
@@ -212,7 +254,7 @@ class _InsertDataGridItem extends StatelessWidget {
     if (data.isEmpty) return const SizedBox();
 
     final columnNames = data.first.toJson().keys.toList();
-    final dataSource = DynamicSearchDataSource(data, context, index, controllers,flattenedDefaultMenuArray);
+    final dataSource = DynamicSearchDataSource(data, context, index, controllers,integerOperatorMenuArray, controllerOperator, stringOperatorMenuArray);
     final columns = _buildColumns(columnNames, context);
 
     return Column(
@@ -235,35 +277,99 @@ class _InsertDataGridItem extends StatelessWidget {
           },
         ),
         const SizedBox(height: 5),
-        Padding(
-          padding: const EdgeInsets.only(right: 8.0),
-          child: Align(
-            alignment: Alignment.topRight,
-            child: RContainerButton(
-              innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-              text: "Go",
-              height: 30,
-              width: 57,
-              bgColor: AppThemes.commonTableButtonColor,
-              borderRadius: 4.0,
-              isIconSvg: false,
-              svgIconLeft: const Padding(
-                padding: EdgeInsets.only(left: 5.0),
-                child: RSVGIcon(
-                  imageName: "contact_plus",
-                  imagePath: "svg",
-                  height: 15,
-                  width: 15,
-                ),
-              ),
-              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                fontWeight: FontWeight.w400,
-                color: ColorConstants.white,
-              ),
-              onPressed: () {
+        BlocListener<HomeBloc, HomeState>(
+          listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
+          listener: (context, state) {
+            final isError = state.isStructureEditErrorMap[Constants.tableId] ?? false;
+            print("isError::${isError}");
+            if (isError==false) {
+              if (onGoTap != null) onGoTap!(0,"search");
 
-              },
-            ),
+            }
+          },
+          child: BlocBuilder<HomeBloc, HomeState>(
+              buildWhen: (previous, current) =>
+              previous.isBrowseLoadingMap != current.isBrowseLoadingMap ||
+                  previous.browseDataMap != current.browseDataMap,
+              builder: (context, state) {
+                final isLoading = state.isBrowseLoadingMap[Constants.tableId] ?? false;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8.0),
+                  child: Align(
+                    alignment: Alignment.topRight,
+                    child: isLoading?
+                    RContainer(
+                        height: 30,
+                        width: 57,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: ColorConstants.information0,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                          ),
+                        )
+                    ):
+                    RContainerButton(
+                      innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                      text: "Go",
+                      height: 30,
+                      width: 57,
+                      bgColor: AppThemes.commonTableButtonColor,
+                      borderRadius: 4.0,
+                      isIconSvg: false,
+                      svgIconLeft: const Padding(
+                        padding: EdgeInsets.only(left: 5.0),
+                        child: RSVGIcon(
+                          imageName: "contact_plus",
+                          imagePath: "svg",
+                          height: 15,
+                          width: 15,
+                        ),
+                      ),
+                      textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                        fontWeight: FontWeight.w400,
+                        color: ColorConstants.white,
+                      ),
+                      onPressed: () {
+                        final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                        final homeState = homeBloc.state;
+
+                        final newDashboardSearchModelLists = List<List<NewDashboardSearchDataModel>>.from(
+                          homeState.newDashboardSearchModelList ?? [],
+                        );
+                        List<Map<String, dynamic>> tableRecords = [];
+                        if (newDashboardSearchModelLists.isNotEmpty && index < newDashboardSearchModelLists.length) {
+                          tableRecords = newDashboardSearchModelLists[index].map((e) => e.toJson()).toList();
+
+                          for (int i = 0; i < tableRecords.length && i < controllerOperator.length; i++) {
+                            tableRecords[i]['operator'] = controllerOperator[i]?.text ?? '';
+                            tableRecords[i]['value'] = controllers[i]?.text ?? '';
+                          }
+                        }
+                        print("processedTableRecord::${tableRecords}");
+
+
+                        homeBloc.add(SearchDataEvent(params: {
+                          "inputData": {
+                            "db_name": Constants.dbName,
+                            "table_name": Constants.tableName,
+                            "table_id": Constants.tableId,
+                            "conditions": tableRecords,
+                            "page": 1,
+                            "limit": 25
+                          }
+                        }));
+                      },
+                    ),
+                  ),
+                );
+              }
           ),
         ),
       ],
