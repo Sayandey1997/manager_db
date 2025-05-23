@@ -109,6 +109,7 @@ class AppThemes {
  static const Color commonAddTableTextColor=ColorConstants.information0;
  static const Color commonTableColor=ColorConstants.colorB310CA;
  static const Color commonTableButtonColor=ColorConstants.information0;
+ static const Color commonCheckColor=ColorConstants.information0;
 
    
  /// dark mode colors

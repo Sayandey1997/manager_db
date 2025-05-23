@@ -38,8 +38,7 @@ import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:sqlparser/sqlparser.dart' as sql;
-import 'package:syncfusion_flutter_pdf/pdf.dart';
-import 'package:printing/printing.dart';
+
 
 var structureModify=false;
 TextEditingController columnInsertionController = TextEditingController();
@@ -1046,7 +1045,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
     return match != null ? match.group(1)! : rawType;
   }
 
-  void exportAndPrint(DynamicInsertDataSource dataSource, List<GridColumn> columns) async {
+ /* void exportAndPrint(DynamicInsertDataSource dataSource, List<GridColumn> columns) async {
     final PdfDocument document = PdfDocument();
     final PdfGrid pdfGrid = PdfGrid();
 
@@ -1074,7 +1073,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
     document.dispose();
 
 
-  }
+  }*/
 
 
 }
