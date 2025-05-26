@@ -15,6 +15,7 @@ import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
 import 'package:quick_diagram/home/common_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
@@ -338,6 +339,18 @@ class _NewDashboardState extends State<NewDashboard>
     else if(tabController.index==1 && activeIndex.value.label=="structureEdit"){
       activeIndex.value = TabIndexData(1, "structureEdit");
     }
+    else if(tabController.index==1 && activeIndex.value.label=="addStructureColumn"){
+      activeIndex.value = TabIndexData(1, "addStructureColumn");
+    }
+    else if(tabController.index==1 && activeIndex.value.label=="onStructureSave"){
+      activeIndex.value = TabIndexData(1, "onStructureSave");
+    }
+    else if(tabController.index==0 && activeIndex.value.label=="structureBrowse"){
+      activeIndex.value = TabIndexData(0, "structureBrowse");
+    }
+    else if(tabController.index==0 && activeIndex.value.label=="search"){
+      activeIndex.value = TabIndexData(0, "search");
+    }
     else if(tabController.index==0 && activeIndex.value.label=="sql"){
       activeIndex.value = TabIndexData(0, "sql");
     }
@@ -364,6 +377,8 @@ class _NewDashboardState extends State<NewDashboard>
     else{
       activeIndex.value = TabIndexData(tabController.index,"");
     }
+
+
     editQueryStatus.value=false;
     if(tabController.index==0 && activeIndex.value.label==""){
       print("activeIndex.value.label>>::${activeIndex.value.label}");
@@ -424,6 +439,34 @@ class _NewDashboardState extends State<NewDashboard>
         }),
       );
     }
+    else if(tabController.index==3 && activeIndex.value.label==""){
+      print(">>>>>>>>>");
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": QueryConstants.queryController.text,
+          }
+        }),
+      );
+      var homeState = homeBloc.state;
+      List<Columns> data=[];
+
+      data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+      List<List<NewDashboardSearchDataModel>> newDashboardAllSearchList=[];
+      List<NewDashboardSearchDataModel> newDashboardSearchList=[];
+      for(int i=0; i<data.length; i++){
+        NewDashboardSearchDataModel  newDashboardSearchDataModel=
+        NewDashboardSearchDataModel(column: data[i].name, type: data[i].type, collation: data[i].collation, operator:"",value:"");
+        newDashboardSearchList.add(newDashboardSearchDataModel);
+      }
+      newDashboardAllSearchList.add(newDashboardSearchList);
+      BlocProvider.of<HomeBloc>(context).add(NewDashboardSearchListEvent(params: newDashboardAllSearchList));
+    }
     else if(tabController.index==4 && activeIndex.value.label==""){
       print(">>>>>>>>>");
       homeBloc.add(
@@ -440,21 +483,43 @@ class _NewDashboardState extends State<NewDashboard>
       );
       var homeState = homeBloc.state;
       List<Columns> data=[];
-      data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
-      if(browserEdit==false && browserCopy==false){
-        browserOperationType="insert";
 
-        List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
-        List<NewDashboardInsertDataModel> newDashboardInsertList=[];
-        for(int i=0; i<data.length; i++){
-          NewDashboardInsertDataModel  newDashboardInsertDataModel=
-          NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
-          newDashboardInsertList.add(newDashboardInsertDataModel);
+
+      if(structureModify==false){
+        data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+        if(browserEdit==false && browserCopy==false && structureModify==false){
+          browserOperationType="insert";
+
+          List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
+          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            newDashboardInsertList.add(newDashboardInsertDataModel);
+          }
+          newDashboardAllInsertList.add(newDashboardInsertList);
+          BlocProvider.of<HomeBloc>(context)
+              .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
         }
-        newDashboardAllInsertList.add(newDashboardInsertList);
-        BlocProvider.of<HomeBloc>(context)
-            .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
+      }else{
+        structureModify=false;
+        data = List<Columns>.from(homeState.structureListMap[Constants.tableId]??[]);
+        if(browserEdit==false && browserCopy==false && structureModify==false){
+          browserOperationType="insert";
+
+          List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
+          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            newDashboardInsertList.add(newDashboardInsertDataModel);
+          }
+          newDashboardAllInsertList.add(newDashboardInsertList);
+          BlocProvider.of<HomeBloc>(context)
+              .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
+        }
       }
+
     }
   }
 
@@ -595,6 +660,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         for (int i = 0; i < numberOfColumn; i++) {
                                           newList.add(ColumnModelClass(
                                               columnName: "",
+                                              columnOldName: "",
                                               columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
                                               columnType: "",
                                               columnLength: "",
@@ -795,7 +861,7 @@ class _NewDashboardState extends State<NewDashboard>
                               ),
                             ),
                           ),
-                          Padding(
+                          Container(
                             padding: const EdgeInsets.only(top: 35.0),
                             child: SizedBox(
                               width: double.infinity,
@@ -908,10 +974,37 @@ class _NewDashboardState extends State<NewDashboard>
                 },
               );
             case 1:
-              return tabIndex.label == "structureEdit"
-                ? NewDashboardCommonTableView()
+              return tabIndex.label == "structureEdit" || tabIndex.label == "addStructureColumn"
+                ? NewDashboardCommonTableView(
+                onSaveTap: (value) {
+                  print("onSaveTap::${value}");
+                  activeIndex.value = TabIndexData(1, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              )
                 : NewDashboardStructureView(
                 onEditTap: (value){
+                  activeIndex.value = TabIndexData(1, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+                onBrowseTap:(value,query){
+                  QueryConstants.queryController.text=query;
+                  homeBloc.add(
+                    BrowseDataEvent(params: {
+                      "inputData": {
+                        "db_name": Constants.dbName,
+                        "table_name": Constants.tableName,
+                        "table_id": Constants.tableId,
+                        "limit": "25",
+                        "page": "1",
+                        "custom_query": query,
+                      }
+                    }),
+                  );
+                  activeIndex.value = TabIndexData(0, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                } ,
+                onGoTap: (numberOfColumn,insertType,value){
                   activeIndex.value = TabIndexData(1, value);
                   tabController!.animateTo(activeIndex.value.index);
                 },
@@ -919,7 +1012,7 @@ class _NewDashboardState extends State<NewDashboard>
             case 2:
               return NewdashboardCommonQuerySection(
                 onGoTap: (index) {
-                  homeBloc.add(
+                  /*homeBloc.add(
                     BrowseDataEvent(params: {
                       "inputData": {
                         "db_name": Constants.dbName,
@@ -930,13 +1023,18 @@ class _NewDashboardState extends State<NewDashboard>
                         "custom_query": QueryConstants.queryController.text,
                       }
                     }),
-                  );
+                  );*/
                   activeIndex.value = TabIndexData(index, "sql");
                   tabController!.animateTo(activeIndex.value.index);
                 },
               );
             case 3:
-              return NewDashboardCommonSearchView();
+              return NewDashboardCommonSearchView(
+                onGoTap: (index,value) {
+                  activeIndex.value = TabIndexData(index, value);
+                  tabController!.animateTo(activeIndex.value.index);
+                },
+              );
             case 4:
               return NewDashboardInsertView(
                 onGoTap: (value) {

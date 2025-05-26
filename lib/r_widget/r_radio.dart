@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
+import '../constants/constants.dart' show ColorConstants;
 
 class RRadio extends StatelessWidget {
   final String title;
@@ -16,10 +16,23 @@ class RRadio extends StatelessWidget {
   final ValueNotifier<String> selectedOption;
   final double titleGap;
   final Color textColor;
+  final BoxShape boxShape;
+  final BorderRadius? borderRadius;
 
-  const RRadio({required this.title, required this.selectedOption, this.checkColor=ColorConstants.white, this.selectedBorderColor=ColorConstants.blue,
-    this.unSelectedBorderColor=ColorConstants.blue,this.height=18, this.width=18, this.radioBorderWidth=2,required this.textStyle, this.titleGap=10.0,
-    this.textColor=ColorConstants.black
+  const RRadio({
+    required this.title,
+    required this.selectedOption,
+    this.checkColor = ColorConstants.white,
+    this.selectedBorderColor = ColorConstants.blue,
+    this.unSelectedBorderColor = ColorConstants.blue,
+    this.height = 18,
+    this.width = 18,
+    this.radioBorderWidth = 2,
+    required this.textStyle,
+    this.titleGap = 10.0,
+    this.textColor = ColorConstants.black,
+    this.boxShape = BoxShape.circle,
+    this.borderRadius,
   });
 
   @override
@@ -36,18 +49,23 @@ class RRadio extends StatelessWidget {
                 width: width,
                 height: height,
                 decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: isSelected?Border.all(color: selectedBorderColor, width:radioBorderWidth):Border.all(color: unSelectedBorderColor, width: radioBorderWidth),
-                  color: isSelected ? Colors.blue : Colors.transparent,
+                  shape: boxShape,
+                  border: Border.all(
+                    color: isSelected ? selectedBorderColor : unSelectedBorderColor,
+                    width: radioBorderWidth,
+                  ),
+                  color: isSelected ? selectedBorderColor : Colors.transparent,
+                  borderRadius: boxShape == BoxShape.rectangle ? borderRadius : null,
                 ),
                 child: isSelected
                     ? Center(
                   child: Container(
-                    width: width-2,
-                    height: height-2,
+                    width: width,
+                    height: height,
                     decoration: BoxDecoration(
-                      shape: BoxShape.circle,
+                      shape: boxShape,
                       color: checkColor,
+                      borderRadius: boxShape == BoxShape.rectangle ? borderRadius : null,
                     ),
                   ),
                 )
@@ -55,11 +73,10 @@ class RRadio extends StatelessWidget {
               ),
               SizedBox(width: titleGap),
               RText(
-                  text: title,
-                  style: textStyle,
-                  color: textColor
+                text: title,
+                style: textStyle,
+                color: textColor,
               ),
-
             ],
           ),
         );
@@ -67,3 +84,4 @@ class RRadio extends StatelessWidget {
     );
   }
 }
+

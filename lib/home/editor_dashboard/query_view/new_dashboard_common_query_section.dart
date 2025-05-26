@@ -9,6 +9,7 @@ import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
@@ -414,33 +415,81 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                             ),
                                           ),
                                           SizedBox(width: 5,),
-                                          RContainerButton(
-                                            innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                            text: "Go",
-                                            height: 30,
-                                            width: 57,
-                                            bgColor:  AppThemes.commonTableButtonColor,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            svgIconLeft: Padding(
-                                              padding: const EdgeInsets.only(left:5.0),
-                                              child: RSVGIcon(
-                                                imageName: "contact_plus",
-                                                imagePath: "svg",
-                                                color:Theme.of(context).colorScheme.onPrimary,
-                                                height: 15,
-                                                width: 15,
-                                              ),
-                                            ),
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                fontWeight: FontWeight.w400,
-                                                color: ColorConstants.white
-                                            ),
-                                            onPressed: () {
-                                              //_validateQuery(QueryConstants.queryController.text);
-                                              widget.onGoTap!(0);
+                                          BlocListener<HomeBloc, HomeState>(
+                                            listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
+                                            listener: (context, state) {
+                                              final isError = state.isStructureEditErrorMap[Constants.tableId] ?? false;
+                                              print("isError::${isError}");
+                                              if (isError==false) {
+                                                widget.onGoTap!(0);
+                                              }
                                             },
+                                            child: BlocBuilder<HomeBloc, HomeState>(
+                                                buildWhen: (previous, current) =>
+                                                previous.isBrowseLoadingMap != current.isBrowseLoadingMap ||
+                                                    previous.browseDataMap != current.browseDataMap,
+                                                builder: (context, state) {
+                                                  final isLoading = state.isBrowseLoadingMap[Constants.tableId] ?? false;
+                                                  return isLoading?
+                                                  RContainer(
+                                                      height: 30,
+                                                      width: 57,
+                                                      alignment: Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        color: ColorConstants.information0,
+                                                        borderRadius: BorderRadius.circular(4),
+                                                      ),
+                                                      child: SizedBox(
+                                                        height: 20,
+                                                        width: 20,
+                                                        child: CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                        ),
+                                                      )
+                                                  ):
+                                                  RContainerButton(
+                                                    innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                    text: "Go",
+                                                    height: 30,
+                                                    width: 57,
+                                                    bgColor:  AppThemes.commonTableButtonColor,
+                                                    borderRadius: 4.0,
+                                                    isIconSvg: false,
+                                                    svgIconLeft: Padding(
+                                                      padding: const EdgeInsets.only(left:5.0),
+                                                      child: RSVGIcon(
+                                                        imageName: "contact_plus",
+                                                        imagePath: "svg",
+                                                        color:Theme.of(context).colorScheme.onPrimary,
+                                                        height: 15,
+                                                        width: 15,
+                                                      ),
+                                                    ),
+                                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                        fontWeight: FontWeight.w400,
+                                                        color: ColorConstants.white
+                                                    ),
+                                                    onPressed: () {
+                                                      //_validateQuery(QueryConstants.queryController.text);
+                                                      homeBloc.add(
+                                                        BrowseDataEvent(params: {
+                                                          "inputData": {
+                                                            "db_name": Constants.dbName,
+                                                            "table_name": Constants.tableName,
+                                                            "table_id": Constants.tableId,
+                                                            "limit": "25",
+                                                            "page": "1",
+                                                            "custom_query": QueryConstants.queryController.text,
+                                                          }
+                                                        }),
+                                                      );
+                                                    },
+                                                  );
+                                                }
+                                            ),
                                           ),
+
                                         ],
                                       ),
                                     ),

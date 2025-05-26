@@ -348,6 +348,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         for (int i = 0; i < int.parse(numberOfColumn!); i++) {
                           newList.add(ColumnModelClass(
                               columnName: "Column_" + (i + 1).toString(),
+                              columnOldName: "Column_" + (i + 1).toString(),
                               columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
                               columnType: "VARCHAR",
                               columnLength: "",
@@ -411,6 +412,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         for (int i = 0; i < int.parse(numberOfColumn!); i++) {
                           newList.add(ColumnModelClass(
                               columnName: "Column_" + (i + 1).toString(),
+                              columnOldName: "Column_" + (i + 1).toString(),
                               columnId: DateTime.now().add(Duration(minutes: i)).millisecondsSinceEpoch.toString(),
                               columnType: "VARCHAR",
                               columnLength: "",

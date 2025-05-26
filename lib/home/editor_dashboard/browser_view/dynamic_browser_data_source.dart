@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
@@ -108,27 +109,30 @@ class DynamicDataSource extends DataGridSource {
                 SizedBox(width: 14),
                 InkWell(
                   onTap: () {
-                    browserOperationType = "edit";
-                    browserEdit = true;
-                    onEditTap!("edit");
-                    final browseData =
-                    row.getCells().first.value as BrowseData;
-                    final homeBloc =
-                    BlocProvider.of<HomeBloc>(_context, listen: false);
+                    final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
                     final homeState = homeBloc.state;
-                    final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
-                    final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
-                      column: column.name,
-                      type: column.type,
-                      isNull: "No",
-                      value: browseData.toJson()[column.name]?.toString() ?? "",
-                    )).toList();
+                    final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                    if(primaryKeyList.isEmpty){
+                      showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid edit features are not available. ");
+                    }else{
+                      browserOperationType = "edit";
+                      browserEdit = true;
+                      onEditTap!("edit");
+                      final browseData = row.getCells().first.value as BrowseData;
+                      final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+                      final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
+                        column: column.name,
+                        type: column.type,
+                        isNull: "No",
+                        value: browseData.toJson()[column.name]?.toString() ?? "",
+                      )).toList();
 
-                    BlocProvider.of<HomeBloc>(_context).add(
-                      NewDashboardInsertListEvent(
-                        params: [newDashboardInsertList],
-                      ),
-                    );
+                      BlocProvider.of<HomeBloc>(_context).add(
+                        NewDashboardInsertListEvent(
+                          params: [newDashboardInsertList],
+                        ),
+                      );
+                    }
                   },
                   child: RSVGIcon(
                     imageName: "edit_icon",
@@ -141,28 +145,32 @@ class DynamicDataSource extends DataGridSource {
                 SizedBox(width: 14),
                 InkWell(
                   onTap: () {
-                    browserCopy = true;
-                    browserOperationType = "copy";
-                    onCopyTap!("copy");
-                    final browseData =
-                    row.getCells().first.value as BrowseData;
-                    final homeBloc =
-                    BlocProvider.of<HomeBloc>(_context, listen: false);
+                    final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
                     final homeState = homeBloc.state;
-                    final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+                    final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                    if(primaryKeyList.isEmpty){
+                      showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid Copy features are not available. ");
+                    }
+                    else{
+                      browserCopy = true;
+                      browserOperationType = "copy";
+                      onCopyTap!("copy");
+                      final browseData = row.getCells().first.value as BrowseData;
+                      final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
 
-                    final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
-                      column: column.name,
-                      type: column.type,
-                      isNull: "No",
-                      value: browseData.toJson()[column.name]?.toString() ?? "",
-                    )).toList();
+                      final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
+                        column: column.name,
+                        type: column.type,
+                        isNull: "No",
+                        value: browseData.toJson()[column.name]?.toString() ?? "",
+                      )).toList();
 
-                    BlocProvider.of<HomeBloc>(_context).add(
-                      NewDashboardInsertListEvent(
-                        params: [newDashboardInsertList],
-                      ),
-                    );
+                      BlocProvider.of<HomeBloc>(_context).add(
+                        NewDashboardInsertListEvent(
+                          params: [newDashboardInsertList],
+                        ),
+                      );
+                    }
                   },
                   child: RSVGIcon(
                     imageName: "copy",
@@ -175,57 +183,64 @@ class DynamicDataSource extends DataGridSource {
                 SizedBox(width: 14),
                 InkWell(
                   onTap: () {
-                    showDialog(
-                      context: _context,
-                      builder: (BuildContext context) {
-                        return BlocListener<HomeBloc, HomeState>(
-                          listenWhen: (previous, current) =>
-                          (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
-                          listener: (context, state) {Navigator.pop(context);},
-                          child: BrowserDeletePopup(
-                            onCancelTap: () {
-                              Navigator.pop(context);
-                            },
-                            onDeleteTap: () {
-                              final browseData =
-                              row.getCells().first.value as BrowseData;
-                              final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-                              final homeState = homeBloc.state;
-                              final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
-                              final columnList = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+                    final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                    final homeState = homeBloc.state;
+                    final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                    if(primaryKeyList.isEmpty){
+                      showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid delete features are not available. ");
+                    }else{
+                      showDialog(
+                        context: _context,
+                        builder: (BuildContext context) {
+                          return BlocListener<HomeBloc, HomeState>(
+                            listenWhen: (previous, current) =>
+                            (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
+                            listener: (context, state) {Navigator.pop(context);},
+                            child: BrowserDeletePopup(
+                              onCancelTap: () {
+                                Navigator.pop(context);
+                              },
+                              onDeleteTap: () {
+                                final browseData = row.getCells().first.value as BrowseData;
+                                final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                                final homeState = homeBloc.state;
+                                final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                                final columnList = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
 
-                              final newDashboardInsertList = columnList.map((col) => NewDashboardInsertDataModel(
-                                column: col.name,
-                                type: col.type,
-                                isNull: "No",
-                                value: browseData.toJson()[col.name]?.toString() ?? "",
-                              )).toList();
+                                final newDashboardInsertList = columnList.map((col) => NewDashboardInsertDataModel(
+                                  column: col.name,
+                                  type: col.type,
+                                  isNull: "No",
+                                  value: browseData.toJson()[col.name]?.toString() ?? "",
+                                )).toList();
 
-                              final tableRecords = newDashboardInsertList.map((e) => e.toJson()).toList();
+                                final tableRecords = newDashboardInsertList.map((e) => e.toJson()).toList();
 
-                              final primaryKeyColumn = primaryKeyList.isNotEmpty
-                                  ? primaryKeyList[0].columnName
-                                  : "";
-                              final processedTableRecord = {
-                                for (var rec in tableRecords)
-                                  if (rec["column"] == primaryKeyColumn)
-                                    rec["column"]: rec["value"]
-                              };
+                                final primaryKeyColumn = primaryKeyList.isNotEmpty
+                                    ? primaryKeyList[0].columnName
+                                    : "";
+                                final processedTableRecord = {
+                                  for (var rec in tableRecords)
+                                    if (rec["column"] == primaryKeyColumn)
+                                      rec["column"]: rec["value"]
+                                };
 
-                              homeBloc.add(BrowserDeleteEvent(params: {
-                                "inputData": {
-                                  "db_name": Constants.dbName,
-                                  "table_name": Constants.tableName,
-                                  "table_id": Constants.tableId,
-                                  "primary_key_column": primaryKeyColumn,
-                                  "table_records": [processedTableRecord]
-                                }
-                              }));
-                            },
-                          ),
-                        );
-                      },
-                    );
+                                homeBloc.add(BrowserDeleteEvent(params: {
+                                  "inputData": {
+                                    "db_name": Constants.dbName,
+                                    "table_name": Constants.tableName,
+                                    "table_id": Constants.tableId,
+                                    "primary_key_column": primaryKeyColumn,
+                                    "table_records": [processedTableRecord]
+                                  }
+                                }));
+                              },
+                            ),
+                          );
+                        },
+                      );
+                    }
+
                   },
                   child: RSVGIcon(
                     imageName: "deletes",
