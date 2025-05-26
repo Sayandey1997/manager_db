@@ -75,6 +75,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<StructureColumnDeleteEvent>(_onStructureColumnDeleteEvent);
     on<StructureColumnEditEvent>(_onStructureColumnEditEvent);
     on<StructureMoveColumnEvent>(_onStructureMoveColumnEvent);
+    on<StructureMoveColumnPreviewEvent>(_onStructureMoveColumnPreviewEvent);
     on<DatabaseToggleExpansionEvent>(_onDatabaseToggleExpansionEvent);
     on<SelectNewTableEvent>(_onSelectNewTable);
     on<SelectBothNewColumnAndTable>(_onSelectBothNewColumnAndTable);
@@ -1000,6 +1001,36 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
       _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
       emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+    }
+  }
+
+  Future<void> _onStructureMoveColumnPreviewEvent(StructureMoveColumnPreviewEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+      _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = true;
+      Map<String, bool> _isStructurePreviewErrorMap = Map<String, bool>.from(state.isStructurePreviewErrorMap);
+      _isStructurePreviewErrorMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap, isStructurePreviewErrorMap: _isStructurePreviewErrorMap));
+      StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureMoveColumn(event.params);
+      if (structureDataUpdateModel.status == "success") {
+        Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+        _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = false;
+        Map<String, bool> _isStructurePreviewErrorMap = Map<String, bool>.from(state.isStructurePreviewErrorMap);
+        _isStructurePreviewErrorMap[event.params['inputData']['table_id']] = false;
+
+        emit(state.copyWith(isStructurePreviewErrorMap:_isStructurePreviewErrorMap, isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap,));
+
+      }else{
+        Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+        _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = false;
+        Map<String, bool> _isStructurePreviewErrorMap = Map<String, bool>.from(state.isStructurePreviewErrorMap);
+        _isStructurePreviewErrorMap[event.params['inputData']['table_id']] = true;
+        emit(state.copyWith(isStructurePreviewErrorMap:_isStructurePreviewErrorMap, isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap,));
+      }
+    } catch (e) {
+      Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+      _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap));
     }
   }
 
