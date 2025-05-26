@@ -114,6 +114,10 @@ flutter_spinkit
 2.12
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_spinkit-5.2.1/
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_spinkit-5.2.1/lib/
+flutter_sticky_header
+2.17
+file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_sticky_header-0.7.0/
+file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_sticky_header-0.7.0/lib/
 flutter_svg
 2.19
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/flutter_svg-2.0.10+1/
@@ -334,6 +338,10 @@ uuid
 3.0
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/uuid-4.5.1/
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/uuid-4.5.1/lib/
+value_layout_builder
+2.17
+file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/value_layout_builder-0.4.0/
+file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/value_layout_builder-0.4.0/lib/
 vector_graphics
 2.17
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/vector_graphics-1.1.11+1/
@@ -355,9 +363,9 @@ vm_service
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/vm_service-14.3.1/
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/vm_service-14.3.1/lib/
 web
-3.3
-file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/web-0.5.1/
-file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/web-0.5.1/lib/
+3.4
+file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/web-1.1.1/
+file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/web-1.1.1/lib/
 xdg_directories
 3.3
 file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/xdg_directories-1.1.0/
@@ -384,6 +392,6 @@ file:///C:/Users/suman/flutter/SDK/packages/flutter_web_plugins/
 file:///C:/Users/suman/flutter/SDK/packages/flutter_web_plugins/lib/
 quick_diagram
 3.3
-file:///C:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/
-file:///C:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/lib/
+file:///C:/Users/suman/flutter/projects/kuick-diagram-build/kuick-diagram/
+file:///C:/Users/suman/flutter/projects/kuick-diagram-build/kuick-diagram/lib/
 2
