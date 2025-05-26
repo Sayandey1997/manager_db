@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/api_constants.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
@@ -11,6 +12,8 @@ import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_tabl
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/new_table_model_class.dart';
+
+import '../editor_dashboard/structure_view/structure_move_column_popup.dart';
 
 
 class HomeRepo {
@@ -165,6 +168,8 @@ class HomeRepo {
       print("object==>>> ${jsonDecode(response.body)}");
       StructureDataUpdateModel dataModel = StructureDataUpdateModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        previewSQLQuery=dataModel.query??"No Query Found!";
+        QueryConstants.previewSQLController.text=previewSQLQuery;
         showToastMessage(ctx!, true, dataModel.msg);
         return dataModel;
       } else {

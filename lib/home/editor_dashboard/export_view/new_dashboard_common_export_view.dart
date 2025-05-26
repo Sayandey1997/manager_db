@@ -2457,7 +2457,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                     ),
                   ),
                   Padding(
-                    padding: const EdgeInsets.only(left:20,right:16.0,top:14.0),
+                    padding: const EdgeInsets.only(left:20,right:16.0,top:14.0,bottom:14.0),
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -2741,7 +2741,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                     titleGap: 10,
                                     boxShape: BoxShape.rectangle,
                                     borderRadius: BorderRadius.circular(4),
-                                    textColor: selectedOptions=="both of the above"?Theme.of(context).colorScheme.onPrimary:Theme.of(context).secondaryHeaderColor
+                                    textColor: selectedOptions=="neither of the above"?Theme.of(context).colorScheme.onPrimary:Theme.of(context).secondaryHeaderColor
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.only(left:50,right:16.0,top:12.0),
