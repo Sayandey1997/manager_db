@@ -678,7 +678,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                   mainAxisAlignment: MainAxisAlignment.start,
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
-                                                    Padding(
+                                                    /*Padding(
                                                       padding: const EdgeInsets.only(top:4.0),
                                                       child: InkWell(
                                                         onTap: (){
@@ -707,7 +707,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                         ),
                                                       ),
                                                     ),
-                                                    SizedBox(width:14),
+                                                    SizedBox(width:14),*/
                                                     InkWell(
                                                       onTap: (){
                                                         showDialog(
