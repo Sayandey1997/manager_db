@@ -473,7 +473,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                     onPressed: () {
                                                       //_validateQuery(QueryConstants.queryController.text);
                                                       homeBloc.add(
-                                                        BrowseDataEvent(params: {
+                                                        SQLDataEvent(params: {
                                                           "inputData": {
                                                             "db_name": Constants.dbName,
                                                             "table_name": Constants.tableName,
