@@ -63,11 +63,15 @@ class HomeState extends Equatable {
     this.createTableColumnLoading= false,
     this.editStructureModelClassList= const [],
     this.isStructureEditErrorMap= const {},
+    this.isStructurePreviewErrorMap= const {},
+    this.isStructurePreviewLoadingMap= const {},
     this.editStructureLoading= false,
     this.createTableDropdownList,
     this.createTableDropdownListLoading=false,
     this.newDashboardSearchModelList= const [],
     this.isSearchDataLoading=false,
+    this.isEditStructurePreviewErrorMap= const {},
+    this.isEditStructurePreviewLoadingMap= const {},
 
   });
 
@@ -119,6 +123,11 @@ class HomeState extends Equatable {
   // for edit view
   final List<ColumnModelClass> editStructureModelClassList;
   final Map<String, bool> isStructureEditErrorMap;
+  final Map<String,bool> isStructurePreviewErrorMap;
+  final Map<String,bool> isStructurePreviewLoadingMap;
+
+  final Map<String,bool> isEditStructurePreviewErrorMap;
+  final Map<String,bool> isEditStructurePreviewLoadingMap;
   final bool editStructureLoading;
 
 
@@ -186,8 +195,12 @@ class HomeState extends Equatable {
           List<CreateTableDropdownList>? createTableDropdownList,
           bool? createTableDropdownListLoading,
           Map<String, bool>? isStructureEditErrorMap,
+          Map<String,bool>? isStructurePreviewErrorMap,
+          Map<String,bool>? isStructurePreviewLoadingMap,
           List<List<NewDashboardSearchDataModel>>? newDashboardSearchModelList,
-          bool? isSearchDataLoading
+          bool? isSearchDataLoading,
+          Map<String,bool>? isEditStructurePreviewErrorMap,
+          Map<String,bool>? isEditStructurePreviewLoadingMap
           }
       ) =>
       HomeState(
@@ -244,8 +257,12 @@ class HomeState extends Equatable {
           createTableDropdownList: createTableDropdownList?? this.createTableDropdownList,
           createTableDropdownListLoading: createTableDropdownListLoading?? this.createTableDropdownListLoading,
           isStructureEditErrorMap: isStructureEditErrorMap?? this.isStructureEditErrorMap,
+          isStructurePreviewErrorMap: isStructurePreviewErrorMap?? this.isStructurePreviewErrorMap,
+          isStructurePreviewLoadingMap: isStructurePreviewLoadingMap?? this.isStructurePreviewLoadingMap,
           newDashboardSearchModelList: newDashboardSearchModelList?? this.newDashboardSearchModelList,
-          isSearchDataLoading: isSearchDataLoading?? this.isSearchDataLoading
+          isSearchDataLoading: isSearchDataLoading?? this.isSearchDataLoading,
+          isEditStructurePreviewErrorMap: isEditStructurePreviewErrorMap?? this.isEditStructurePreviewErrorMap,
+          isEditStructurePreviewLoadingMap: isEditStructurePreviewLoadingMap?? this.isEditStructurePreviewLoadingMap
       );
 
   @override
@@ -258,7 +275,9 @@ class HomeState extends Equatable {
     databaseExpandedNodes, selectedTable, isBrowseLoadingMap,isStructureLoadingMap, browseDataMap, bottomPanelHeight,
     shortByBrowserKeyListMap, isShortByBrowserKeyLoadingMap, newDashboardInsertModelList, isInsertDataLoading,
     addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading,
-    createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap, newDashboardSearchModelList,
-    isSearchDataLoading
+    createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap,isStructurePreviewErrorMap,
+    isStructurePreviewLoadingMap, newDashboardSearchModelList, isSearchDataLoading,isEditStructurePreviewErrorMap,
+    isEditStructurePreviewLoadingMap
+
   ];
 }

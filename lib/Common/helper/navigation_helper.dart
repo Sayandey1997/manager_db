@@ -42,9 +42,11 @@ class CustomNavigationHelper {
   static Future<void> initialize() async {
     var token = await _instance.getToken();
     //print('token in helper:::: $token +++++ ${token.length}');
-    var routerConfigVal = loginPath;
+    //var routerConfigVal = loginPath;
+    var routerConfigVal = diagramDashboardPath;
     if (token.isEmpty) {
-      routerConfigVal = loginPath;
+      //routerConfigVal = loginPath;
+      routerConfigVal = diagramDashboardPath;
     } else {
       routerConfigVal = diagramDashboardPath;
     }

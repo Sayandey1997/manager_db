@@ -87,29 +87,17 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                   ),
                 ],
               ),
-              SizedBox(height: 28,),
+              SizedBox(height: 16,),
               Expanded(
                 child: SingleChildScrollView(
-                  scrollDirection: Axis.vertical,
-                  child: TextField(
-                    controller: QueryConstants.previewSQLController,
-                    maxLines: null,  // Allow unlimited lines
-                    style: TextStyle(
-                        fontSize: 14,
-                        color: Theme.of(context).colorScheme.onPrimary,
-                        height: 2,
-                        fontWeight: FontWeight.w600
+                  child: SelectableText.rich(
+                    QueryConstants.previewSQLController.buildTextSpan(
+                      context: context,
+                      style: TextStyle(fontSize: 14),
+                      withComposing: false,
                     ),
-                    decoration: InputDecoration(
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.only(left: 11.0, right: 11.0, top:11, bottom: 11),
-                    ),
-                    onChanged: (value) {
-                      //_validateQuery(value);
-                    },
-                    cursorColor: Theme.of(context).colorScheme.onPrimary,
                   ),
-                )
+                ),
               ),
               Align(
                 alignment: Alignment.topRight,

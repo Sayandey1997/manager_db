@@ -6,12 +6,12 @@ class Urls {
 class ApiKeys {
   static const String workspaceLogin = 'api/redoqcms/user/check-login';
 
-  static const String signup = 'api/redoq/user/signup';
-  static const String verifyOTP = 'api/redoq/user/verify';
-  static const String updateUserDetails = 'api/redoq/user/update';
-  static const String login = 'api/redoq/user/login';
+  static const String signup = 'api/redoqcms/user/signup';
+  static const String verifyOTP = 'api/redoqcms/user/verify';
+  static const String updateUserDetails = 'api/redoqcms/user/update';
+  static const String login = 'api/redoqcms/user/signin';
   static const String registration = 'api/redoqcms/user/register';
-  static const String forgotPassword = 'api/redoq/user/forgotpassword';
+  static const String forgotPassword = 'api/redoqcms/user/forgotpassword';
   static const String onboarding = 'api/redoqcms/user/onboarding';
 
   static const String showDatabases = 'api/kuickdiagram/db/show-databases';

@@ -12,7 +12,7 @@ import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
-
+var previewSQLQuery="";
 class StructureMoveColumnPopup extends StatefulWidget {
   const StructureMoveColumnPopup({super.key,});
 
@@ -177,44 +177,82 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      RContainerButton(
-                        innerPadding: EdgeInsets.only(left: 10,right: 10),
-                        text: "Preview SQL",
-                        height: 30,
-                        width: 112,
-                        decoration: BoxDecoration(
-                          color: ColorConstants.transparent,
-                          border: Border.all(
-                            color: Theme.of(context).secondaryHeaderColor, // Border color
-                            width: 1, // Border width
-                          ),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        borderRadius: 4.0,
-                        isIconSvg: false,
-                        svgIconLeft: Padding(
-                          padding: const EdgeInsets.only(left:5.0),
-                          child: RSVGIcon(
-                            imageName: "contact_plus",
-                            imagePath: "svg",
-                            color:Theme.of(context).colorScheme.onPrimary,
-                            height: 15,
-                            width: 15,
-                          ),
-                        ),
-                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                            fontWeight: FontWeight.w400,
-                            color: Theme.of(context).colorScheme.onPrimary
-                        ),
-                        onPressed: () {
-                          Navigator.pop(context);
-                          showDialog(
-                            context: context,
-                            builder: (BuildContext context) {
-                              return StructurePreviewSql();
-                            },
-                          );
+                      BlocListener<HomeBloc, HomeState>(
+                        listenWhen: (previous, current) => previous.isStructurePreviewErrorMap[Constants.tableId] != current.isStructurePreviewErrorMap[Constants.tableId],
+                        listener: (context, state) {
+                          final isError = state.isStructurePreviewErrorMap[Constants.tableId] ?? false;
+                          print("isError::${isError}");
+                          if (isError==false) {
+                            Navigator.pop(context);
+                            showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return StructurePreviewSql();
+                              },
+                            );
+                          }
                         },
+                        child: BlocBuilder<HomeBloc, HomeState>(
+                          buildWhen: (previous, current) => previous.isStructurePreviewLoadingMap[Constants.tableId] != current.isStructurePreviewLoadingMap[Constants.tableId],
+                            builder: (context, state) {
+                              final isLoading = state.isStructurePreviewLoadingMap[Constants.tableId] ?? false;
+                            return RContainerButton(
+                              isLoading: isLoading,
+                              loadingWidget: const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                ),
+                              ),
+                              innerPadding: EdgeInsets.only(left: 10,right: 10),
+                              text: "Preview SQL",
+                              height: 30,
+                              width: 112,
+                              decoration: BoxDecoration(
+                                color: ColorConstants.transparent,
+                                border: Border.all(
+                                  color: Theme.of(context).secondaryHeaderColor, // Border color
+                                  width: 1, // Border width
+                                ),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              borderRadius: 4.0,
+                              isIconSvg: false,
+                              svgIconLeft: Padding(
+                                padding: const EdgeInsets.only(left:5.0),
+                                child: RSVGIcon(
+                                  imageName: "contact_plus",
+                                  imagePath: "svg",
+                                  color:Theme.of(context).colorScheme.onPrimary,
+                                  height: 15,
+                                  width: 15,
+                                ),
+                              ),
+                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  color: Theme.of(context).colorScheme.onPrimary
+                              ),
+                              onPressed: () {
+                                var items = itemsNotifier.value;
+                                List<Map<String, String>> columnOrders = [];
+                                for (var item in items) {
+                                  columnOrders.add({"column_name": item});
+                                }
+                                homeBloc.add(StructureMoveColumnPreviewEvent(params: {
+                                  "inputData": {
+                                    "db_name": Constants.dbName,
+                                    "table_name": Constants.tableName,
+                                    "table_id": Constants.tableId,
+                                    "type": "query",
+                                    "column_orders": columnOrders
+                                  }
+                                }));
+                              },
+                            );
+                          }
+                        ),
                       ),
                       SizedBox(width: 5,),
                       BlocListener<HomeBloc, HomeState>(
@@ -271,6 +309,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                       "db_name": Constants.dbName,
                                       "table_name": Constants.tableName,
                                       "table_id": Constants.tableId,
+                                      "type": "execute",
                                       "column_orders": columnOrders
                                     }
                                   }));

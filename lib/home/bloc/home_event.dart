@@ -392,6 +392,13 @@ class StructureMoveColumnEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class StructureMoveColumnPreviewEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureMoveColumnPreviewEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
 
 class NewDashboardSearchListEvent extends HomeEvent{
   final  List<List<NewDashboardSearchDataModel>> params;
