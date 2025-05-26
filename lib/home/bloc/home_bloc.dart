@@ -574,10 +574,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
       if (browseDataModel.status == "success") {
-        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
-        _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
-        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
         QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
@@ -592,7 +588,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             "table_id": Constants.tableId,
           }
         };
-
+        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+        _isStructureEditErrorMap[Constants.tableId] = false;
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[Constants.tableId] = false;
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[Constants.tableId] = true;
         emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
