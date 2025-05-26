@@ -13,6 +13,7 @@ class RCheckBox extends StatefulWidget {
   final Color selectionColor;
   final Color unSelectionColor;
   final Color unSelectionBorderColor;
+  final Color selectionBorderColor;
   final Color? selectionTickColor;
   final Color? disabledColor;
   final Color? hoverColor;
@@ -46,6 +47,7 @@ class RCheckBox extends StatefulWidget {
     this.border = QCheckBoxConstant.border,
     this.selectionColor = ColorConstants.primaryColor,
     this.unSelectionColor = ColorConstants.transparent,
+    this.selectionBorderColor = ColorConstants.transparent,
     this.unSelectionBorderColor = ColorConstants.secondaryColor,
     this.selectionTickColor,
     this.disabledColor,
@@ -129,7 +131,9 @@ class _RCheckBoxState extends State<RCheckBox> {
                               ? widget.unSelectionBorderColor
                               : (widget.disabledColor ?? ColorConstants.secondaryColor),
                           width: widget.value ? 0 : 1)
-                          : null,
+                          : Border.all(
+                          color: widget.selectionBorderColor,
+                          width: widget.selectionBorderColor==ColorConstants.transparent ? 0 : 1),
                       borderRadius: BorderRadius.circular(QCheckBoxConstant.borderRadius),
                       color: _hovered && !widget.value
                           ? widget.hoverColor

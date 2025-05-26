@@ -22,6 +22,9 @@ class ApiKeys {
   static const String editBrowse = 'api/kuickdiagram/db/table/update';
   static const String deleteBrowse = 'api/kuickdiagram/db/table/delete';
   static const String showCreateTableDropDownList = 'api/kuickdiagram/db/options/create-table';
+  static const String structureColumnModify = 'api/kuickdiagram/db/table/modify';
+  static const String structureMoveColumn = 'api/kuickdiagram/db/table/columns-reorder';
+  static const String showSearchData = 'api/kuickdiagram/db/table/search';
 }
 class ApiHeaders {
   static Map<String, String> headers = {};

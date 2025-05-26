@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/hover_arrow_model.dart';
@@ -307,12 +308,6 @@ class BottomPanelHeight extends HomeEvent {
   List<Object?> get props => [height];
 }
 
-class ShortByBrowserKeyListEvent extends HomeEvent{
-  final Map<String, dynamic> params;
-  ShortByBrowserKeyListEvent({required this.params});
-  @override
-  List<Object?> get props => [params];
-}
 
 class NewDashboardInsertListEvent extends HomeEvent{
   final  List<List<NewDashboardInsertDataModel>> params;
@@ -373,9 +368,37 @@ class CreateTableDropDownListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class StructureColumnDeleteEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureColumnDeleteEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class StructureColumnEditEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureColumnEditEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class StructureMoveColumnEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructureMoveColumnEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
-
-
+class NewDashboardSearchListEvent extends HomeEvent{
+  final  List<List<NewDashboardSearchDataModel>> params;
+  NewDashboardSearchListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class SearchDataEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  SearchDataEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 

@@ -180,10 +180,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
   void _increment() {
     _columnValue.value++;
+    _isErrorListInitialized=false;
   }
 
   void _decrement() {
-    if (_columnValue.value > 1) _columnValue.value--;
+    if (_columnValue.value > 1){
+      _columnValue.value--;
+      _isErrorListInitialized=false;
+    }
   }
 
   void _partitionIncrement() {
@@ -243,7 +247,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                       for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                         final group = value.groups![groupIndex];
-                        final groupLabel = group.lable ?? "";
+                        final groupLabel = group.label ?? "";
                         final types = group.value ?? [];
                         if (groupLabel.isNotEmpty && types.isNotEmpty) {
                           groupedTypeMenu[groupLabel] = types;
@@ -269,7 +273,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                       for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                         final group = value.groups![groupIndex];
-                        final groupLabel = group.lable ?? "";
+                        final groupLabel = group.label ?? "";
                         final types = group.value ?? [];
                         if (groupLabel.isNotEmpty && types.isNotEmpty) {
                           defaultMenu[groupLabel] = types;
@@ -295,7 +299,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                       for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                         final group = value.groups![groupIndex];
-                        final groupLabel = group.lable ?? "";
+                        final groupLabel = group.label ?? "";
                         final types = group.value ?? [];
                         if (groupLabel.isNotEmpty && types.isNotEmpty) {
                           groupedCollationMenu[groupLabel] = types;
@@ -321,7 +325,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                       for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                         final group = value.groups![groupIndex];
-                        final groupLabel = group.lable ?? "";
+                        final groupLabel = group.label ?? "";
                         final types = group.value ?? [];
                         if (groupLabel.isNotEmpty && types.isNotEmpty) {
                           groupedAttributeMenu[groupLabel] = types;
@@ -347,7 +351,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                       for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                         final group = value.groups![groupIndex];
-                        final groupLabel = group.lable ?? "";
+                        final groupLabel = group.label ?? "";
                         final types = group.value ?? [];
                         if (groupLabel.isNotEmpty && types.isNotEmpty) {
                           groupedIndexMenu[groupLabel] = types;
@@ -373,7 +377,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                     if (value != null && value.groups != null && value.groups!.isNotEmpty) {
                       for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
                         final group = value.groups![groupIndex];
-                        final groupLabel = group.lable ?? "";
+                        final groupLabel = group.label ?? "";
                         final types = group.value ?? [];
                         if (groupLabel.isNotEmpty && types.isNotEmpty) {
                           groupedVirtualityMenu[groupLabel] = types;
@@ -604,14 +608,16 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                         color: ColorConstants.white
                                                     ),
                                                     onPressed: () {
+                                                      _isTableNameErrorShow.value=false;
                                                       int counter = 0;
                                                       int numberOfColumn = _columnValue.value;
                                                       List<ColumnModelClass> newList = [];
                                                       for (int i = 0; i < numberOfColumn; i++) {
                                                         newList.add(ColumnModelClass(
-                                                            columnName: "Column_" + (i + 1).toString(),
+                                                            columnName: "",
+                                                            columnOldName: "",
                                                             columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
-                                                            columnType: "VARCHAR",
+                                                            columnType: "",
                                                             columnLength: "",
                                                             columnDefault: "",
                                                             columnDefaultValue: "",
@@ -1341,6 +1347,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                             ),
                                             onPressed: () {
                                               if(_formKey.currentState!.validate()){
+                                                _isTableNameErrorShow.value=false;
+                                                final columns = state.addTableModelClassList[index].columnModelClass;
+                                                for (int i = 0; i < columns.length; i++) {
+                                                  _columnNameErrorShowList[i].value = false;
+                                                }
 
                                               }else{
                                                 if(state.addTableModelClassList[index??0].tableName.isEmpty){
