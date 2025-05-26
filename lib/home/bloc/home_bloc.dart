@@ -574,10 +574,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
       if (browseDataModel.status == "success") {
-        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
-        _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
-        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
         QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
@@ -592,7 +588,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             "table_id": Constants.tableId,
           }
         };
-
+        Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
+        _isStructureEditErrorMap[Constants.tableId] = false;
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[Constants.tableId] = false;
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[Constants.tableId] = true;
         emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
@@ -667,7 +666,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
 
   Future<void> _onBrowserEditEvent(BrowserEditEvent event, Emitter<HomeState> emit) async {
-    print("BrowserEditEvent:${event.params}");
+
     try {
       Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
       _isStructureEditErrorMap[event.params['inputData']['table_id']] = true;
@@ -1026,7 +1025,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       BrowseDataModel browseDataModel = await _homeRepo.getSearchData(event.params);
       if (browseDataModel.status == "success") {
-        print("test::");
+
         Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
         _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
@@ -1052,7 +1051,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
         NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
         if (newColumnModel.status == "success") {
-          print("test::1");
+
           Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
           _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
 
