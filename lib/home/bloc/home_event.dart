@@ -300,6 +300,12 @@ class BrowseDataEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class SQLDataEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  SQLDataEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 class BottomPanelHeight extends HomeEvent {
   final double height;
