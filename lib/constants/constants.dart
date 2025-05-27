@@ -702,27 +702,61 @@ class QueryConstants {
   static TextEditingController queryController = HighlightTextController(
       highlightWordsAndChars: QueryConstants.highlightCharacters
   );
-  static final Set<String> clauses ={
+
+  static final Set<String> clauses = {
     'select', 'insert', 'update', 'delete', 'from', 'where', 'group by', 'order by',
-    'having', 'limit', 'offset', 'values', 'set', 'into'
+    'having', 'limit', 'offset', 'values', 'set', 'into', 'on', 'using', 'returning',
+    'with', 'union', 'intersect', 'except'
   };
-  static final Set<String> joins ={
+  static final Set<String> joins = {
     'join', 'inner join', 'left join', 'right join', 'full outer join', 'cross join',
-    'left outer join', 'right outer join'
+    'left outer join', 'right outer join', 'natural join', 'self join', 'anti join'
   };
-  static final Set<String> logicalOperators ={
-    'and', 'or', 'not', 'in', 'between', 'like', 'is', 'is null', 'is not null'
+  static final Set<String> logicalOperators = {
+    'and', 'or', 'not', 'in', 'between', 'like', 'is', 'is null', 'is not null',
+    'exists', 'any', 'all', 'some', 'unique', 'overlaps', 'similar to', 'regexp'
   };
-  static final Set<String> aggregateFunctions ={
-    'count', 'sum', 'avg', 'min', 'max'
+  static final Set<String> aggregateFunctions = {
+    'count', 'sum', 'avg', 'min', 'max', 'array_agg', 'json_agg', 'group_concat',
+    'string_agg', 'bit_and', 'bit_or', 'bool_and', 'bool_or', 'median', 'percentile_cont', 'percentile_disc'
   };
-  static final Set<String> controlFlow ={
-    'case', 'when', 'then', 'else', 'end'
+  static final Set<String> controlFlow = {
+    'case', 'when', 'then', 'else', 'end', 'if', 'else if', 'elseif', 'loop', 'while', 'for', 'begin', 'declare', 'continue', 'break'
   };
-  static final Set<String> otherKeywords ={
-    'distinct', 'as', 'asc', 'desc', 'null', 'true', 'false', 'exists', 'all', 'any', 'union', 'intersect', 'except'
+  static final Set<String> otherKeywords = {
+    'distinct', 'as', 'asc', 'desc', 'null', 'true', 'false', 'default', 'exists',
+    'all', 'any', 'some', 'unique', 'union', 'intersect', 'except', 'limit', 'offset',
+    'fetch', 'first', 'only', 'row', 'rows', 'next', 'prior', 'connect by', 'start with','auto_increment',
+    'after', 'before', 'on update', 'on delete', 'cascade', 'restrict', 'set null', 'set default','modify column',
+    'alter table', 'change column', 'collate'
   };
 
+
+  static final Set<String> dataTypes = {
+    'int', 'integer', 'smallint', 'bigint', 'decimal', 'numeric', 'float', 'double',
+    'real', 'char', 'varchar', 'text', 'date', 'time', 'timestamp', 'boolean', 'blob',
+    'clob', 'uuid', 'json', 'jsonb', 'xml', 'bytea', 'serial', 'bigserial'
+  };
+  static final Set<String> mathFunctions = {
+    'abs', 'ceil', 'ceiling', 'floor', 'round', 'power', 'mod', 'sqrt', 'exp', 'log',
+    'ln', 'log10', 'pi', 'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'degrees', 'radians', 'random'
+  };
+  static final Set<String> dateFunctions = {
+    'current_date', 'current_time', 'current_timestamp', 'now', 'date_part', 'extract', 'age',
+    'date_trunc', 'to_char', 'to_date', 'to_timestamp', 'interval'
+  };
+  static final Set<String> stringFunctions = {
+    'length', 'char_length', 'character_length', 'lower', 'upper', 'substring',
+    'trim', 'ltrim', 'rtrim', 'replace', 'position', 'concat', 'concat_ws', 'initcap',
+    'left', 'right', 'reverse'
+  };
+  static final Set<String> windowFunctions = {
+    'row_number', 'rank', 'dense_rank', 'percent_rank', 'cume_dist', 'ntile', 'lag', 'lead', 'first_value', 'last_value'
+  };
+  static final Set<String> constraints = {
+    'primary key', 'foreign key', 'unique', 'check', 'constraint', 'references', 'index',
+    'create', 'alter', 'drop', 'truncate', 'comment', 'rename', 'cascade', 'restrict', 'validate'
+  };
 
   static final Set<String> validKeywords = {
     ...clauses,
@@ -731,6 +765,13 @@ class QueryConstants {
     ...aggregateFunctions,
     ...controlFlow,
     ...otherKeywords,
+    ...dataTypes,
+    ...mathFunctions,
+    ...dateFunctions,
+    ...stringFunctions,
+    ...windowFunctions,
+    ...constraints
+
   };
 
 

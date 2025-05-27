@@ -1,6 +1,9 @@
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_dropzone/flutter_dropzone.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
@@ -47,11 +50,13 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
     'utf8',
     'utf-8',
   ];
+  ValueNotifier<String> selectedCharacterSetsList = ValueNotifier<String>("utf-8");
   List<String> formatSets = [
     'SQL',
     'CSV',
     'JSON'
   ];
+  ValueNotifier<String> selectedFormatSetsList = ValueNotifier<String>("SQL");
   List<String> formatCompatibility = [
     'NONE',
     'ANSI',
@@ -63,6 +68,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
     'ORACLE',
     'TRADITIONAL'
   ];
+  ValueNotifier<String> selectedFormatCompatibilityList = ValueNotifier<String>("NONE");
   final ValueNotifier<int> _skipQuery = ValueNotifier<int>(0);
   final ValueNotifier<bool> partialImportSwitch = ValueNotifier<bool>(false);
   final ValueNotifier<bool> otherOptionSwitch = ValueNotifier<bool>(true);
@@ -70,11 +76,16 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
   final TextEditingController _charSetController = TextEditingController();
   final TextEditingController _formatController = TextEditingController();
   final TextEditingController _formatCompatibilityController = TextEditingController();
-
+  ValueNotifier<PlatformFile?> selectedFile = ValueNotifier<PlatformFile?>(null);
+  late DropzoneViewController dropzoneController;
+  ValueNotifier<bool> isHighlighted = ValueNotifier<bool>(false);
 
   @override
   void initState() {
     super.initState();
+    _charSetController.text="utf-8";
+    _formatController.text = "SQL";
+    _formatCompatibilityController.text="NONE";
 
   }
   void _increment() {
@@ -180,262 +191,322 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
     );
   }
   Widget fileToImportView(){
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surface,
-        borderRadius: BorderRadius.circular(0),
-      ),
-      child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(left:16,right:16.0,top:16.0),
-              child: RText(
-                text: "File to import:",
-                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13,
-                    color: Theme.of(context).colorScheme.onPrimary
+    return Stack(
+      children: [
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: Theme.of(context).colorScheme.surface,
+            borderRadius: BorderRadius.circular(0),
+          ),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(left:16,right:16.0,top:16.0),
+                  child: RText(
+                    text: "File to import:",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left:16,right:16.0,top:16.0),
-              child: RText(
-                text: "File may be compressed (gzip, bzip2, zip) or uncompressed",
-                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 13,
-                  color: AppThemes.commonExpansionTileTextColor,
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left:16,right:16.0,top: 12.0),
-              child: Text.rich(
-                TextSpan(
-                  children: [
-                    TextSpan(text: 'A compressed file’s name must end in ', style: TextStyleTypography.typoNormalStyle14.copyWith(
+                Padding(
+                  padding: const EdgeInsets.only(left:16,right:16.0,top:16.0),
+                  child: RText(
+                    text: "File may be compressed (gzip, bzip2, zip) or uncompressed",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
                       fontWeight: FontWeight.w400,
                       fontSize: 13,
                       color: AppThemes.commonExpansionTileTextColor,
-                    )),
-                    TextSpan(text: '.[format].[compression]. ', style: TextStyleTypography.typoNormalStyle14.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 13,
-                        color: Theme.of(context).colorScheme.onPrimary
-                    )),
-                    TextSpan(text: 'Example. ', style: TextStyleTypography.typoNormalStyle14.copyWith(
-                      fontWeight: FontWeight.w400,
-                      fontSize: 13,
-                      color: AppThemes.commonExpansionTileTextColor,
-                    )),
-                    TextSpan(text: '.sql.zip', style: TextStyleTypography.typoNormalStyle14.copyWith(
-                        fontWeight: FontWeight.w400,
-                        fontSize: 13,
-                        color: Theme.of(context).colorScheme.onPrimary
-                    )),
-                  ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left:16,right:16.0,top: 28),
-              child: RText(
-                text: "Browse your computer: (Max: 300MB)",
-                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13,
-                    color: Theme.of(context).colorScheme.onPrimary
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left:16,top: 12),
-              child: Container(
-                width: MediaQuery.of(context).size.width-leftPanelWidth.value-32,
-                height: 30,
-                decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor,
-                    borderRadius: BorderRadius.circular(4),
-                    border:  Border.all(color: Theme.of(context).dividerColor, width: .5,)
-                ),
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left:18,right:18.0,top:0.0,bottom:0.0),
-                      child: RText(
-                        text: "Choose file",
-                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                Padding(
+                  padding: const EdgeInsets.only(left:16,right:16.0,top: 12.0),
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: 'A compressed file’s name must end in ', style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 13,
+                          color: AppThemes.commonExpansionTileTextColor,
+                        )),
+                        TextSpan(text: '.[format].[compression]. ', style: TextStyleTypography.typoNormalStyle14.copyWith(
                             fontWeight: FontWeight.w400,
-                            fontSize: 14,
+                            fontSize: 13,
                             color: Theme.of(context).colorScheme.onPrimary
-                        ),
+                        )),
+                        TextSpan(text: 'Example. ', style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          fontWeight: FontWeight.w400,
+                          fontSize: 13,
+                          color: AppThemes.commonExpansionTileTextColor,
+                        )),
+                        TextSpan(text: '.sql.zip', style: TextStyleTypography.typoNormalStyle14.copyWith(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 13,
+                            color: Theme.of(context).colorScheme.onPrimary
+                        )),
+                      ],
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left:16,right:16.0,top: 28),
+                  child: RText(
+                    text: "Browse your computer: (Max: 300MB)",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.only(left:16,top: 12),
+                  child: InkWell(
+                    onTap: (){
+                      _pickFile();
+                    },
+                    child: Container(
+                      width: MediaQuery.of(context).size.width-leftPanelWidth.value-32,
+                      height: 30,
+                      decoration: BoxDecoration(
+                          color: Theme.of(context).dividerColor,
+                          borderRadius: BorderRadius.circular(4),
+                          border:  Border.all(color: Theme.of(context).dividerColor, width: .5,)
+                      ),
+                      child: Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(left:18,right:18.0,top:0.0,bottom:0.0),
+                            child: RText(
+                              text: "Choose file",
+                              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: Theme.of(context).colorScheme.onPrimary
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Container(
+                              padding: const EdgeInsets.only(left:10,right:10.0,top:5.0,bottom:5.0),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).primaryColor,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              child: ValueListenableBuilder<PlatformFile?>(
+                                valueListenable: selectedFile,
+                                builder: (context, file, _) {
+                                  return RText(
+                                    text: file != null ? file.name : "No file chosen",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 14,
+                                      color: AppThemes.commonExpansionTileTextColor,
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+                          )
+                        ],
                       ),
                     ),
-                    Expanded(
-                      child: Container(
-                        padding: const EdgeInsets.only(left:10,right:10.0,top:5.0,bottom:5.0),
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: RText(
-                          text: "No file chosen",
-                          style: TextStyleTypography.typoNormalStyle14.copyWith(
-                              fontWeight: FontWeight.w400,
-                              fontSize: 14,
-                              color: AppThemes.commonExpansionTileTextColor
-                          ),
-                        ),
-                      ),
-                    )
-                  ],
+                  ),
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left:16,right:16.0,top:28.0),
-              child: RText(
-                text: "You may also drag and drop a file on any page",
-                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 13,
-                  color: AppThemes.commonExpansionTileTextColor,
+                Padding(
+                  padding: const EdgeInsets.only(left:16,right:16.0,top:28.0),
+                  child: RText(
+                    text: "You may also drag and drop a file on any page",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                      fontWeight: FontWeight.w400,
+                      fontSize: 13,
+                      color: AppThemes.commonExpansionTileTextColor,
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left:16,right:16.0,top: 25,bottom: 12.0),
-              child: RText(
-                text: "Character set of the file:",
-                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                    fontWeight: FontWeight.w500,
-                    fontSize: 13,
-                    color: Theme.of(context).colorScheme.onPrimary
+                Padding(
+                  padding: const EdgeInsets.only(left:16,right:16.0,top: 25,bottom: 12.0),
+                  child: RText(
+                    text: "Character set of the file:",
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Theme.of(context).colorScheme.onPrimary
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(left: 16.0,bottom: 15.0),
-              child: RPopupMenuButton(
-                tooltip: "",
-                constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
-                padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(4.0),
-                ),
-                children: List.generate(characterSets.length, (idx) {
-                  final item = characterSets[idx];
-                  //final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
+                Padding(
+                  padding: const EdgeInsets.only(left: 16.0,bottom: 15.0),
+                  child: RPopupMenuButton(
+                    tooltip: "",
+                    constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
+                    padding: EdgeInsets.zero,
+                    backgroundColor: AppThemes.getCardColor(),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(4.0),
+                    ),
+                    children: List.generate(characterSets.length, (idx) {
+                      final item = characterSets[idx];
+                      return ValueListenableBuilder<String>(
+                          valueListenable: selectedCharacterSetsList,
+                          builder: (context, _selectedCharacterSetsList, child) {
+                            final isSelected = item == _selectedCharacterSetsList;
+                            return Container(
+                              padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                              child: ScrollConfiguration(
+                                behavior: MyCustomScrollBehavior(),
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: Row(
+                                    children: [
+                                      SizedBox(
+                                        height: 12.0,
+                                        width: 12.0,
+                                        child: isSelected
+                                            ? RSVGIcon(
+                                          imageName: "tick",
+                                          imagePath: "svg",
+                                          height: 12.0,
+                                          width: 12.0,
+                                          color: Theme.of(context).colorScheme.onPrimary,
+                                        )
+                                            : null,
+                                      ),
+                                      const SizedBox(width: 8.0),
+                                      Text(
+                                        item,
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Theme.of(context).colorScheme.onPrimary,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                      );
+                    }),
+                    onTap: List.generate(characterSets.length, (selectedIndex) {
+                      final item = characterSets[selectedIndex];
+                      return () {
+                        _charSetController.text=item;
+                        selectedCharacterSetsList.value= item;
+                      };
+                    }),
+                    child: IgnorePointer(
+                        ignoring: true,
+                        child: RInputText(
+                          readOnly: true,
+                          maxLines: 100,
+                          controller:_charSetController,
+                          labelText: '',
+                          isEndContainerShow: true,
+                          height: 30,
+                          width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
+                          isValidationRequired: false,
+                          contentPadding: const EdgeInsets.only(
+                              left: 4.0, top: 4.0, right: 4, bottom: 4),
+                          enabled: true,
+                          textColor: Theme.of(context).colorScheme.onPrimary,
+                          cursorColor: Theme.of(context).colorScheme.onPrimary,
+                          bgColor: ColorConstants.transparent,
+                          textFieldDecorationFilled:true,
+                          fillColor: Theme.of(context).scaffoldBackgroundColor,
+                          hintTextColor: Theme.of(context).hintColor,
+                          borderColor: Theme.of(context).dividerColor,
+                          focusColor: Theme.of(context).colorScheme.onPrimary,
+                          fontSize: 13,
+                          verticalGap: 14,
+                          cornerRadius: 4,
+                          hintTextString: "",
+                          borderWidth: 0,
+                          fontWeight: FontWeight.w500,
+                          inputType: InputType.Text,
+                          isDropDownShow: true,
+                          inputTextSuffixShow: false,
+                          suffixIcon: Padding(
+                            padding: EdgeInsets.only(left: 14.0, right: 8.0),
+                            child: InkWell(
+                              onTap:(){
 
-                  return Container(
-                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
-                    child: ScrollConfiguration(
-                      behavior: MyCustomScrollBehavior(),
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.horizontal,
-                        child: Row(
-                          children: [
-                            /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
+                              },
+                              child: RSVGIcon(
+                                imageName: "arrow_down",
                                 imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                            const SizedBox(width: 8.0),
-                            Text(
-                              item,
-                              style: TextStyle(
-                                fontSize: 12,
+                                height: 16.0,
+                                width: 16.0,
                                 color: Theme.of(context).colorScheme.onPrimary,
                               ),
                             ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  );
-                }),
-                onTap: List.generate(characterSets.length, (selectedIndex) {
-                  final item = characterSets[selectedIndex];
-                  return () {
-                    _charSetController.text=item;
-
-                  };
-                }),
-                child: IgnorePointer(
-                    ignoring: true,
-                    child: RInputText(
-                      readOnly: true,
-                      maxLines: 100,
-                      controller:_charSetController,
-                      labelText: '',
-                      isEndContainerShow: true,
-                      height: 30,
-                      width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
-                      isValidationRequired: false,
-                      contentPadding: const EdgeInsets.only(
-                          left: 4.0, top: 4.0, right: 4, bottom: 4),
-                      enabled: true,
-                      textColor: Theme.of(context).colorScheme.onPrimary,
-                      cursorColor: Theme.of(context).colorScheme.onPrimary,
-                      bgColor: ColorConstants.transparent,
-                      textFieldDecorationFilled:true,
-                      fillColor: Theme.of(context).scaffoldBackgroundColor,
-                      hintTextColor: Theme.of(context).hintColor,
-                      borderColor: Theme.of(context).dividerColor,
-                      focusColor: Theme.of(context).colorScheme.onPrimary,
-                      fontSize: 13,
-                      verticalGap: 14,
-                      cornerRadius: 4,
-                      hintTextString: "",
-                      borderWidth: 0,
-                      fontWeight: FontWeight.w500,
-                      inputType: InputType.Text,
-                      isDropDownShow: true,
-                      inputTextSuffixShow: false,
-                      suffixIcon: Padding(
-                        padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                        child: InkWell(
-                          onTap:(){
+                          ),
+                          onChange: (val) {
 
                           },
-                          child: RSVGIcon(
-                            imageName: "arrow_down",
-                            imagePath: "svg",
-                            height: 16.0,
-                            width: 16.0,
-                            color: Theme.of(context).colorScheme.onPrimary,
-                          ),
-                        ),
-                      ),
-                      onChange: (val) {
+                          onTab: (){
 
-                      },
-                      onTab: (){
-
-                      },
-                    )
+                          },
+                        )
+                    ),
+                  ),
                 ),
-              ),
+              ],
             ),
-          ],
+          ),
         ),
-      ),
+        Positioned.fill(
+          child: IgnorePointer(
+            // This allows taps to pass through when not dragging
+            ignoring: !isHighlighted.value,
+            child: DropzoneView(
+              operation: DragOperation.copy,
+              onCreated: (controller) => dropzoneController = controller,
+              onHover: () {
+                isHighlighted.value = true;
+              },
+              onLeave: () {
+                isHighlighted.value = false;
+              },
+              onDropFile: (file) async {
+                isHighlighted.value = false;
+                final name = file.name;
+                final extension = name.split('.').last.toLowerCase(); // Extract extension
+                // Allowed extensions
+                const allowedExtensions = ['sql', 'zip', 'gz', 'bz2'];
+                if (!allowedExtensions.contains(extension)) {
+                  showToastMessage(context, false,'Unsupported file type "$extension". Please select a file with one of the following extensions: .sql, .zip, .gz, .bz2');
+                  return;
+                }
+                final bytes = await dropzoneController.getFileData(file);
+                _handleSelectedFile(PlatformFile(name: name, size: bytes.length, bytes: bytes));
+              },
+            ),
+          ),
+        ),
+        ValueListenableBuilder<bool>(
+            valueListenable: isHighlighted,
+            builder: (context, _isHighlighted, child) {
+              return _isHighlighted?
+              Positioned.fill(
+                child: Container(
+                  color: Colors.blue.withOpacity(0.2),
+                ),
+              ):
+              Container();
+            }
+        ),
+      ],
     );
+
   }
 
   Widget partialImportView() {
@@ -749,47 +820,52 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                     ),
                     children: List.generate(formatSets.length, (idx) {
                       final item = formatSets[idx];
-                      //final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
-
-                      return Container(
-                        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
-                        child: ScrollConfiguration(
-                          behavior: MyCustomScrollBehavior(),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: [
-                                /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                                const SizedBox(width: 8.0),
-                                Text(
-                                  item,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Theme.of(context).colorScheme.onPrimary,
-                                  ),
+                      return ValueListenableBuilder<String>(
+                          valueListenable: selectedFormatSetsList,
+                          builder: (context, _selectedFormatSetsList, child) {
+                            final isSelected = item == _selectedFormatSetsList;
+                          return Container(
+                            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                            child: ScrollConfiguration(
+                              behavior: MyCustomScrollBehavior(),
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      height: 12.0,
+                                      width: 12.0,
+                                      child: isSelected
+                                          ? RSVGIcon(
+                                        imageName: "tick",
+                                        imagePath: "svg",
+                                        height: 12.0,
+                                        width: 12.0,
+                                        color: Theme.of(context).colorScheme.onPrimary,
+                                      )
+                                          : null,
+                                    ),
+                                    const SizedBox(width: 8.0),
+                                    Text(
+                                      item,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: Theme.of(context).colorScheme.onPrimary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
-                        ),
+                          );
+                        }
                       );
                     }),
                     onTap: List.generate(formatSets.length, (selectedIndex) {
                       final item = formatSets[selectedIndex];
                       return () {
                         _formatController.text = item;
+                        selectedFormatSetsList.value = item;
 
                       };
                     }),
@@ -917,47 +993,52 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                     ),
                     children: List.generate(formatCompatibility.length, (idx) {
                       final item = formatCompatibility[idx];
-                      //final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
-
-                      return Container(
-                        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
-                        child: ScrollConfiguration(
-                          behavior: MyCustomScrollBehavior(),
-                          child: SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              children: [
-                                /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                                const SizedBox(width: 8.0),
-                                Text(
-                                  item,
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Theme.of(context).colorScheme.onPrimary,
-                                  ),
+                      return ValueListenableBuilder<String>(
+                          valueListenable: selectedFormatCompatibilityList,
+                          builder: (context, _selectedFormatCompatibilityList, child) {
+                            final isSelected = item == _selectedFormatCompatibilityList;
+                          return Container(
+                            padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                            child: ScrollConfiguration(
+                              behavior: MyCustomScrollBehavior(),
+                              child: SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      height: 12.0,
+                                      width: 12.0,
+                                      child: isSelected
+                                          ? RSVGIcon(
+                                        imageName: "tick",
+                                        imagePath: "svg",
+                                        height: 12.0,
+                                        width: 12.0,
+                                        color: Theme.of(context).colorScheme.onPrimary,
+                                      )
+                                          : null,
+                                    ),
+                                    const SizedBox(width: 8.0),
+                                    Text(
+                                      item,
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: Theme.of(context).colorScheme.onPrimary,
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                              ],
+                              ),
                             ),
-                          ),
-                        ),
+                          );
+                        }
                       );
                     }),
                     onTap: List.generate(formatCompatibility.length, (selectedIndex) {
                       final item = formatCompatibility[selectedIndex];
                       return () {
                         _formatCompatibilityController.text = item;
+                        selectedFormatCompatibilityList.value=item;
 
                       };
                     }),
@@ -1065,7 +1146,26 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
       ],
     );
   }
-  
+
+  void _handleSelectedFile(PlatformFile file) {
+    if (file.size <= 300 * 1024 * 1024) { // 300MB
+      selectedFile.value = file;
+    } else {
+      showToastMessage(context, false,"File size should be less than 300MB");
+    }
+  }
+
+  Future<void> _pickFile() async {
+    print("_pickFile");
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      withData: true, // get bytes
+      type: FileType.custom,
+      allowedExtensions: ['sql', 'zip', 'gz', 'bz2'],
+    );
+    if (result != null && result.files.isNotEmpty) {
+      _handleSelectedFile(result.files.first);
+    }
+  }
 
 }
 

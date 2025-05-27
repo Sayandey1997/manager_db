@@ -165,7 +165,7 @@ class HighlightTextController extends TextEditingController {
   @override
   TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) {
     String text = this.text;
-    final defaultStyle = style ?? const TextStyle(color: Colors.black);
+    final defaultStyle = style ??  TextStyle(color: Theme.of(context).colorScheme.onPrimary);
 
     // Define regex patterns
     final numberRegex = RegExp(r'\b\d+(\.\d+)?\b|\b\.\d+\b');
@@ -191,7 +191,7 @@ class HighlightTextController extends TextEditingController {
       final dotIndex = text.indexOf('.', match.start);
       if (dotIndex != -1) {
         matches.add(_MatchInfo(match.start, dotIndex, Theme.of(context).colorScheme.onPrimary));
-        matches.add(_MatchInfo(dotIndex, dotIndex + 1, defaultStyle.color ?? Colors.black));
+        matches.add(_MatchInfo(dotIndex, dotIndex + 1, defaultStyle.color ?? Theme.of(context).colorScheme.onPrimary));
         matches.add(_MatchInfo(dotIndex + 1, match.end, QueryColorConstants.color5297E8));
       }
     }
