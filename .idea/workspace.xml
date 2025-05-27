@@ -4,7 +4,9 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="build update" />
+    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="build update">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -37,7 +39,7 @@
     &quot;git-widget-placeholder&quot;: &quot;suman__kuick__diagram__build&quot;,
     &quot;io.flutter.reload.alreadyRun&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/suman/flutter/projects/kuick-diagram-build/kuick-diagram&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.tabs&quot;,
     &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;
   }

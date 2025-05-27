@@ -3,9 +3,10 @@ const MANIFEST = 'flutter-app-manifest';
 const TEMP = 'flutter-temp-cache';
 const CACHE_NAME = 'flutter-app-cache';
 
-const RESOURCES = {"assets/AssetManifest.bin": "0569c834228a5b951ce8a22683a4d4bd",
-"assets/AssetManifest.bin.json": "9fb00bc3e726a8bd02ab9fadab2ef720",
-"assets/AssetManifest.json": "23d20ed0a98b73b3330bd5887ede721f",
+const RESOURCES = {"7a5577a5": "0f31be342b5ba4f0b727edcc21f23c0f",
+"assets/AssetManifest.bin": "fc84ee33728cb71e989c50a6e8ba28be",
+"assets/AssetManifest.bin.json": "4be778ba6ac6c7aa39076e63aac4d893",
+"assets/AssetManifest.json": "1d648b2a5ea191038bcf2c6fd7efc315",
 "assets/assets/icons/color_image.png": "aea8b8628bf1727664bc73010c87653d",
 "assets/assets/icons/db_background.png": "673dc31b181bdbb8af9aab60afa6df3c",
 "assets/assets/icons/db_background_common.png": "673dc31b181bdbb8af9aab60afa6df3c",
@@ -126,8 +127,9 @@ const RESOURCES = {"assets/AssetManifest.bin": "0569c834228a5b951ce8a22683a4d4bd
 "assets/assets/welcome_sql.png": "9c85892dd0e2af676e677a4bbac151f0",
 "assets/FontManifest.json": "dc3d03800ccca4601324923c0b1d6d57",
 "assets/fonts/MaterialIcons-Regular.otf": "0ee5241a6e2a8a0b6f5f657781f39749",
-"assets/NOTICES": "fd75268e82da5b988d89dda0c50f9ef9",
+"assets/NOTICES": "2e939c7ab7b3cf3f89993adc55da3347",
 "assets/packages/cupertino_icons/assets/CupertinoIcons.ttf": "33b7d9392238c04c131b6ce224e13711",
+"assets/packages/flutter_dropzone_web/assets/flutter_dropzone.js": "dddc5c70148f56609c3fb6b29929388e",
 "assets/shaders/ink_sparkle.frag": "ecc85a2e95f5e9f53123dcaf8cb9b6ce",
 "canvaskit/canvaskit.js": "86e461cf471c1640fd2b461ece4589df",
 "canvaskit/canvaskit.js.symbols": "68eb703b9a609baef8ee0e413b442f33",
@@ -143,14 +145,14 @@ const RESOURCES = {"assets/AssetManifest.bin": "0569c834228a5b951ce8a22683a4d4bd
 "canvaskit/skwasm_st.wasm": "56c3973560dfcbf28ce47cebe40f3206",
 "favicon.png": "5dcef449791fa27946b3d35ad8803796",
 "flutter.js": "76f08d47ff9f5715220992f993002504",
-"flutter_bootstrap.js": "935d0f3bd5e934c2c7e6d5cc376d05da",
+"flutter_bootstrap.js": "872dddcafad70e3009e6cb0610b87664",
 "icons/Icon-192.png": "ac9a721a12bbc803b44f645561ecb1e1",
 "icons/Icon-512.png": "96e752610906ba2a93c65f8abe1645f1",
 "icons/Icon-maskable-192.png": "c457ef57daa1d16f64b27b786ec2ea3c",
 "icons/Icon-maskable-512.png": "301a7604d45b3e739efc881eb04896ea",
-"index.html": "072eb226a925f46daf969119f152cca4",
-"/": "072eb226a925f46daf969119f152cca4",
-"main.dart.js": "e2ec8170ea147a7a75de6b34f7c614bd",
+"index.html": "c2352a2940cad4b29ed2e3b6315e2400",
+"/": "c2352a2940cad4b29ed2e3b6315e2400",
+"main.dart.js": "0f31be342b5ba4f0b727edcc21f23c0f",
 "manifest.json": "1f131c8f801bd0b7acc8d9406f2c559d",
 "version.json": "41d415fc5353d369298d18ac6ed72514"};
 // The application shell files that are downloaded before a service worker can
