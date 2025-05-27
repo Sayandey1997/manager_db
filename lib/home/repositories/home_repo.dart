@@ -147,6 +147,8 @@ class HomeRepo {
       print("object==>>> ${jsonDecode(response.body)}");
       StructureDataUpdateModel dataModel = StructureDataUpdateModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        previewSQLQuery=dataModel.query??"No Query Found!";
+        QueryConstants.previewSQLController.text=previewSQLQuery;
         showToastMessage(ctx!, true, dataModel.msg);
         return dataModel;
       } else {

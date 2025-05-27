@@ -42,7 +42,10 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
       ),
       elevation: 0.0,
       backgroundColor: Colors.transparent,
-      child: contentBox(context),
+      child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: contentBox(context)
+      ),
     );
   }
 
@@ -183,7 +186,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                           final isError = state.isStructurePreviewErrorMap[Constants.tableId] ?? false;
                           print("isError::${isError}");
                           if (isError==false) {
-                            Navigator.pop(context);
+                            //Navigator.pop(context);
                             showDialog(
                               context: context,
                               builder: (BuildContext context) {
@@ -245,7 +248,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                     "db_name": Constants.dbName,
                                     "table_name": Constants.tableName,
                                     "table_id": Constants.tableId,
-                                    "type": "query",
+                                    "action_type": "query",
                                     "column_orders": columnOrders
                                   }
                                 }));
@@ -309,7 +312,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                       "db_name": Constants.dbName,
                                       "table_name": Constants.tableName,
                                       "table_id": Constants.tableId,
-                                      "type": "execute",
+                                      "action_type": "execute",
                                       "column_orders": columnOrders
                                     }
                                   }));

@@ -386,6 +386,12 @@ class StructureColumnEditEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class StructurePreviewSQLEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  StructurePreviewSQLEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 class StructureMoveColumnEvent extends HomeEvent{
   final Map<String, dynamic> params;
   StructureMoveColumnEvent({required this.params});
