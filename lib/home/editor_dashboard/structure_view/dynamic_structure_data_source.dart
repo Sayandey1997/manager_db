@@ -266,6 +266,7 @@ class DynamicStructureDataSource extends DataGridSource {
                                   "table_name": Constants.tableName,
                                   "table_id": Constants.tableId,
                                   "modification_type": "drop",
+                                  "action_type": "execute",
                                   "drop_columns": columnNames
                                 }
                               }));

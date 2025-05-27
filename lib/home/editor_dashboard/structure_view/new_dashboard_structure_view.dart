@@ -595,6 +595,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                       "table_name": Constants.tableName,
                                                                       "table_id": Constants.tableId,
                                                                       "modification_type": "drop",
+                                                                      "action_type": "execute",
                                                                       "drop_columns": columnNames
                                                                     }
                                                                   }));

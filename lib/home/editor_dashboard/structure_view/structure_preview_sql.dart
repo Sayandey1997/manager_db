@@ -43,21 +43,24 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
       ),
       elevation: 0.0,
       backgroundColor: Colors.transparent,
-      child: contentBox(context),
+      child: SingleChildScrollView(
+          scrollDirection: Axis.vertical,
+          child: contentBox(context)
+      ),
     );
   }
 
   Widget contentBox(BuildContext context) {
     return RContainer(
-        height: 400,
+        //height: 400,
         width: 551,
         bgColor: AppThemes.getCardColor(),
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(24.0),
-          child: Column(
+          child: Column(mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
@@ -88,7 +91,10 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                 ],
               ),
               SizedBox(height: 16,),
-              Expanded(
+              Container(
+                constraints: BoxConstraints(
+                  maxHeight: 200,
+                ),
                 child: SingleChildScrollView(
                   child: SelectableText.rich(
                     QueryConstants.previewSQLController.buildTextSpan(
@@ -102,7 +108,7 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
               Align(
                 alignment: Alignment.topRight,
                 child: Padding(
-                  padding: const EdgeInsets.only(top:16,bottom:20.0),
+                  padding: const EdgeInsets.only(top:16),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.end,

@@ -70,6 +70,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<NewDashboardSelectEditListEvent>(_onNewDashboardSelectEditListEvent);
     on<NewDashboardUpdateSelectEditListEvent>(_onNewDashboardUpdateSelectEditListEvent);
     on<CreateTableDropDownListEvent>(_onCreateTableDropDownListEvent);
+    on<StructurePreviewSQLEvent>(_onStructurePreviewSQLEvent);
 
     on<StructureListEvent>(_onStructureListEvent);
     on<StructureColumnDeleteEvent>(_onStructureColumnDeleteEvent);
@@ -1113,6 +1114,36 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     }
   }
 
+
+  Future<void> _onStructurePreviewSQLEvent(StructurePreviewSQLEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+      _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = true;
+      Map<String, bool> _isStructurePreviewErrorMap = Map<String, bool>.from(state.isStructurePreviewErrorMap);
+      _isStructurePreviewErrorMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap, isStructurePreviewErrorMap: _isStructurePreviewErrorMap));
+      StructureDataUpdateModel structureDataUpdateModel = await _homeRepo.getStructureColumnDataModify(event.params);
+      if (structureDataUpdateModel.status == "success") {
+        Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+        _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = false;
+        Map<String, bool> _isStructurePreviewErrorMap = Map<String, bool>.from(state.isStructurePreviewErrorMap);
+        _isStructurePreviewErrorMap[event.params['inputData']['table_id']] = false;
+
+        emit(state.copyWith(isStructurePreviewErrorMap:_isStructurePreviewErrorMap, isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap,));
+
+      }else{
+        Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+        _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = false;
+        Map<String, bool> _isStructurePreviewErrorMap = Map<String, bool>.from(state.isStructurePreviewErrorMap);
+        _isStructurePreviewErrorMap[event.params['inputData']['table_id']] = true;
+        emit(state.copyWith(isStructurePreviewErrorMap:_isStructurePreviewErrorMap, isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap,));
+      }
+    } catch (e) {
+      Map<String, bool> _isStructurePreviewLoadingMap = Map<String, bool>.from(state.isStructurePreviewLoadingMap);
+      _isStructurePreviewLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isStructurePreviewLoadingMap: _isStructurePreviewLoadingMap));
+    }
+  }
 }
 
 
