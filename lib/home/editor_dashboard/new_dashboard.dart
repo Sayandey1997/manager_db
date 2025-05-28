@@ -7,6 +7,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
@@ -32,6 +33,7 @@ import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
+import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/tab_index_data.dart';
 import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
@@ -47,7 +49,15 @@ import 'syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
 class NewDashboard extends StatefulWidget {
-  const NewDashboard({super.key});
+  final String? dbName;
+  final String? dbId;
+  final String? tableName;
+  final String? tableId;
+  final bool? isBottomPanel;
+  final bool? isCreateTable;
+  final int? activeIndex;
+  final String? active_index_label;
+  const NewDashboard({super.key, this.dbName, this.dbId, this.tableName, this.tableId, this.isBottomPanel, this.isCreateTable, this.activeIndex, this.active_index_label});
 
   @override
   State<NewDashboard> createState() => _NewDashboardState();
@@ -82,6 +92,47 @@ class _NewDashboardState extends State<NewDashboard>
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
     homeBloc.add(DatabaseListEvent(params: const {}));
     homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+
+
+    if(widget.dbName!=null && widget.tableName!=null && widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null){
+      print("widget.dbName ${widget.dbName} widget.tableName ${widget.tableName} widget.tableId ${widget.tableId} widget.activeIndex ${widget.activeIndex} widget.active_index_label ${widget.active_index_label}");
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      Constants.tableName = widget.tableName!;
+      Constants.tableId = widget.tableId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query":
+            "Select * From ${Constants.tableName};",
+          }
+        }),
+      );
+      homeBloc.add(TablesListEvent(params: {
+        "inputData": {
+          "db_name": Constants.dbName,
+          "db_id": Constants.dbId
+        }
+      }));
+      context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(tablesInSqlApp: Constants.tableName, id: Constants.tableId)));
+    }
+
+
+
+
+
+
+
     tabController = TabController(vsync: this, length: getTemplateTabsTitle().length);
     tabController?.addListener(
           () {
@@ -393,6 +444,23 @@ class _NewDashboardState extends State<NewDashboard>
             "custom_query": QueryConstants.queryController.text,
           }
         }),
+      );
+
+      CustomNavigationHelper.router.go(
+        '${CustomNavigationHelper.diagramEditorPath}'
+            '?route=/${Constants.dbName}/${Constants.tableName}/browser'
+            '&db=${Constants.dbName}'
+            '&table=${Constants.tableName}',
+        extra: {
+          'dbName': Constants.dbName,
+          'dbId': Constants.dbId,
+          'tableName': Constants.tableName,
+          'tableId': Constants.tableId,
+          'isBottomPanel': true,
+          'isCreateTable': false,
+          'activeIndex': 0,
+          'active_index_label': "",
+        },
       );
     }
     else if(tabController.index==1 && activeIndex.value.label==""){
@@ -752,6 +820,23 @@ class _NewDashboardState extends State<NewDashboard>
                                         _isCreateTable.value = false;
                                         activeIndex.value = TabIndexData(0,"leftPanel");
                                         tabController!.animateTo(activeIndex.value.index);
+                                        CustomNavigationHelper.router.go(
+                                          '${CustomNavigationHelper.diagramEditorPath}'
+                                              '?route=/${Constants.dbName}/${Constants.tableName}/browser'
+                                              '&db=${Constants.dbName}'
+                                              '&table=${Constants.tableName}',
+                                            extra: {
+                                              'dbName': Constants.dbName,
+                                              'dbId': Constants.dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': isBottomPanel,
+                                              'isCreateTable': false,
+                                              'activeIndex': activeIndex.value.index,
+                                              'active_index_label': activeIndex.value.label,
+                                            },
+                                        );
+
                                       },
                                       searchController: _searchController,
 

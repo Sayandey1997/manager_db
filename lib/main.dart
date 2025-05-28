@@ -16,12 +16,14 @@ import 'package:quick_diagram/home/theme/bloc/state.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_event.dart';
 import 'package:quick_diagram/workspace/bloc/work_space_bloc.dart';
-
+import 'package:flutter_web_plugins/url_strategy.dart';
 
 //final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 String staticConfig = "";
 Future<void> main() async {
+  usePathUrlStrategy(); // for # remove
   await CustomNavigationHelper.initialize();
+
   WidgetsFlutterBinding.ensureInitialized();
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);

@@ -99,8 +99,7 @@ class CustomNavigationHelper {
           path: forgotPasswordPath,
           pageBuilder: (context, state) {
             if (state.extra != null) {
-              final Map<String, dynamic> params =
-              state.extra as Map<String, dynamic>;
+              final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               return getPage(
                 child: ForgetPasswordPage(
                   email: params['emailId'] ?? '',
@@ -143,10 +142,67 @@ class CustomNavigationHelper {
           path: '${CustomNavigationHelper.diagramEditorPath}',
           pageBuilder: (context, state) {
             print("state.extra: ${state.extra}");
-            return getPage(
-              child:NewDashboard(),
-              state: state,
-            );
+            if (state.extra != null) {
+              print("state.extra>>>> ${state.extra}");
+             /* final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
+              var dbName = params['dbName'];
+              var tableName = params['tableName'];
+              var tableId = params['tableId'];
+              var isBottomPanel = params['isBottomPanel'];
+              var isCreateTable = params['isCreateTable'];
+              var activeIndex = params['activeIndex'];
+              var active_index_label = params['active_index_label'];
+
+              print("dbName:${params['dbName']}");
+              print("tableName:${params['tableName']}");
+              print("tableId:${params['tableId']}");
+              print("isBottomPanel:${params['isBottomPanel']}");
+              print("isCreateTable:${params['isCreateTable']}");
+              print("activeIndex:${params['activeIndex']}");
+              print("active_index_label:${params['active_index_label']}");*/
+              return getPage(
+                child: NewDashboard(
+                  /*dbName: dbName,
+                  tableName: tableName,
+                  tableId: tableId,
+                  isBottomPanel: isBottomPanel,
+                  isCreateTable: isCreateTable,
+                  activeIndex: activeIndex,
+                  active_index_label: active_index_label*/
+                ),
+                state: state,
+              );
+            }
+            else {
+              print("state.extra:>>>11 ${state.extra}");
+              var baseUri = Uri.base.toString();
+              // Parse the Uri
+              Uri uri = Uri.parse(baseUri);
+              // Get the query parameters
+              String? db = uri.queryParameters['db'];
+              var dbId = uri.queryParameters['dbId']??"db:$db";
+              String? table = uri.queryParameters['table'];
+              var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
+              var activeIndex = uri.queryParameters['activeIndex'];
+              var active_index_label = uri.queryParameters['active_index_label'];
+
+
+              print('db: $db');
+              print('table: $table');
+              return getPage(
+                child: NewDashboard(
+                  dbName: db,
+                  dbId: dbId,
+                  tableName: table,
+                  tableId: tableId,
+                  isBottomPanel: true,
+                  isCreateTable: false,
+                  activeIndex: 0,
+                  active_index_label: ""
+                ),
+                state: state,
+              );
+            }
           },
         ),
 

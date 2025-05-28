@@ -475,6 +475,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   FutureOr<void> _onDatabaseToggleExpansionEvent(DatabaseToggleExpansionEvent event, Emitter<HomeState> emit) {
+    print("event.nodeId::${event.nodeId}");
     final updatedExpansionState = Map<String, bool>.from(state.databaseExpandedNodes);
     updatedExpansionState[event.nodeId] = !(updatedExpansionState[event.nodeId] ?? false);
 
