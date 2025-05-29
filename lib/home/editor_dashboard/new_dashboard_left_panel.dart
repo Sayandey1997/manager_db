@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
@@ -695,12 +696,12 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               if(!isExpanded){
                                 Constants.dbName = databaseName ?? "";
                                 Constants.dbId = databaseId ?? "";
-                                Constants.tableName = table.tablesInSqlApp ?? "";
+                                Constants.tableName = table.table_name ?? "";
                                 Constants.tableId = table.id ?? "";
                                 homeBloc!.add(ColumnsListEvent(params: {
                                   "inputData": {
                                     "db_name": Constants.dbName,
-                                    "table_name": table.tablesInSqlApp,
+                                    "table_name": table.table_name,
                                     "table_id": table.id,
                                   }
                                 }));
@@ -740,10 +741,29 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 onTap: () {
                                                   Constants.dbName = databaseName ?? "";
                                                   Constants.dbId = databaseId ?? "";
-                                                  Constants.tableName = table.tablesInSqlApp ?? "";
+                                                  Constants.tableName = table.table_name ?? "";
                                                   Constants.tableId = table.id ?? "";
                                                   widget.onTileTapped!(true);
                                                   editQueryStatus.value=false;
+                                                  CustomNavigationHelper.router.go(
+                                                    Uri(
+                                                      path: '/connection/${Constants.connectionSlug}/browser',
+                                                      queryParameters: {
+                                                        'db': Constants.dbName,
+                                                        'table': Constants.tableName,
+                                                      },
+                                                    ).toString(),
+                                                    extra: {
+                                                      'dbName': Constants.dbName,
+                                                      'dbId': Constants.dbId,
+                                                      'tableName': Constants.tableName,
+                                                      'tableId': Constants.tableId,
+                                                      'isBottomPanel': true,
+                                                      'isCreateTable': false,
+                                                      'activeIndex': 0,
+                                                      'active_index_label': "leftPanel",
+                                                    },
+                                                  );
                                                  /* homeBloc!.add(ColumnsListEvent(params: {
                                                     "inputData": {
                                                       "db_name": Constants.dbName,
@@ -757,12 +777,12 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       "inputData": {
                                                         "db_name": Constants.dbName,
                                                         "table_name":
-                                                        table.tablesInSqlApp,
+                                                        table.table_name,
                                                         "table_id": table.id,
                                                         "limit": "25",
                                                         "page": "1",
                                                         "custom_query":
-                                                        "Select * From ${table.tablesInSqlApp};",
+                                                        "Select * From ${table.table_name};",
                                                       }
                                                     }),
                                                   );
@@ -770,7 +790,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
                                                 },
                                                 child: RText(
-                                                  text: table.tablesInSqlApp ?? "",
+                                                  text: table.table_name ?? "",
                                                   style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                     color: AppThemes.commonExpansionTileTextColor,
                                                     fontWeight: FontWeight.w500,
@@ -806,13 +826,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     ColumnsListEvent(params: {
                                                       "inputData": {
                                                         "db_name": Constants.dbName,
-                                                        "table_name": table.tablesInSqlApp,
+                                                        "table_name": table.table_name,
                                                         "table_id": table.id,
                                                       }
                                                     }),
                                                   );
 
-                                                  QueryConstants.queryController.text = "Select * From ${table.tablesInSqlApp};";
+                                                  QueryConstants.queryController.text = "Select * From ${table.table_name};";
                                                 }
                                               },
                                               child: Icon(
@@ -880,7 +900,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             padding: const EdgeInsets.only(left: 20.0),
                             child: _buildTableExpansionTile(
                               table.id,
-                              table.tablesInSqlApp,
+                              table.table_name,
                               table,
                               databaseName,
                               databaseId,
