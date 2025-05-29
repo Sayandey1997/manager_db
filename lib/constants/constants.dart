@@ -95,6 +95,22 @@ class Constants {
   static String columnId = 'columnId';
   static String columnItem = '';
 
+
+  static Map<String, dynamic> workspaceConnection = {
+    "workspace": {
+      "id": 100,
+      "name": "Personal",
+      "slug": "my-workspace",
+    },
+    "connection": {
+      "id": 100,
+      "name": "My Connection",
+      "slug": "my-connection",
+    },
+  };
+
+  static String connectionSlug = '';
+
 }
 
 const List<Color> mainColors = [

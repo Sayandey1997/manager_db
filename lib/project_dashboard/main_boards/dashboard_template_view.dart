@@ -31,6 +31,8 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
   @override
   void initState() {
     super.initState();
+    Constants.connectionSlug = Constants.workspaceConnection["connection"]["slug"];
+    print("connectionSlug>>>${Constants.connectionSlug}");
   }
 
   @override
@@ -349,16 +351,9 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                               //projectBloc,
                               widget.onMenuTapped),
                           onTap: (){
-                            CustomNavigationHelper.router.go(
-                              '${CustomNavigationHelper.diagramEditorPath}',
-                              extra: {
-                                'id': "12",
-                              }
-                            );
-                           /* Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (context) => NewDashboard()),
-                            );*/
+                            CustomNavigationHelper.router.go( Uri(
+                              path: '/connection/${Constants.connectionSlug}'
+                            ).toString(),);
                           },
                         ),
                       ),
