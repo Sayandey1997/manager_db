@@ -419,5 +419,12 @@ class SearchDataEvent extends HomeEvent{
   List<Object?> get props => [params];
 }
 
+class BrowseSearchDataEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  BrowseSearchDataEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+
 
 

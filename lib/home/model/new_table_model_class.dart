@@ -41,24 +41,24 @@ class NewTableModelClass extends Equatable {
 }
 
 class Tables extends Equatable {
-  final String? tablesInSqlApp;
+  final String? table_name;
   final String? id;
 
   const Tables({
-    this.tablesInSqlApp,
+    this.table_name,
     this.id,
   });
 
   factory Tables.fromJson(Map<String, dynamic> json) => Tables(
-    tablesInSqlApp: json["tables_in_sql_app"],
+    table_name: json["table_name"],
     id: json["id"],
   );
 
   Map<String, dynamic> toJson() => {
-    "tables_in_sql_app": tablesInSqlApp,
+    "table_name": table_name,
     "id": id,
   };
 
   @override
-  List<Object?> get props => [tablesInSqlApp, id];
+  List<Object?> get props => [table_name, id];
 }

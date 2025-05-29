@@ -48,6 +48,7 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 import 'syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
+var dataBaseListInitialCall=false;
 class NewDashboard extends StatefulWidget {
   final String? dbName;
   final String? dbId;
@@ -57,7 +58,9 @@ class NewDashboard extends StatefulWidget {
   final bool? isCreateTable;
   final int? activeIndex;
   final String? active_index_label;
-  const NewDashboard({super.key, this.dbName, this.dbId, this.tableName, this.tableId, this.isBottomPanel, this.isCreateTable, this.activeIndex, this.active_index_label});
+  final String? routeType;
+  const NewDashboard({super.key, this.dbName, this.dbId, this.tableName, this.tableId, this.isBottomPanel,
+    this.isCreateTable, this.activeIndex, this.active_index_label, this.routeType});
 
   @override
   State<NewDashboard> createState() => _NewDashboardState();
@@ -90,12 +93,152 @@ class _NewDashboardState extends State<NewDashboard>
   void initState() {
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
-    homeBloc.add(DatabaseListEvent(params: const {}));
-    homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+    if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+    widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+    widget.routeType!=null){
+      homeBloc.add(DatabaseListEvent(params: const {}));
+      homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+    }
+    if(dataBaseListInitialCall==false){
+      homeBloc.add(DatabaseListEvent(params: const {}));
+      homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+      dataBaseListInitialCall=true;
+    }
 
 
-    if(widget.dbName!=null && widget.tableName!=null && widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null){
-      print("widget.dbName ${widget.dbName} widget.tableName ${widget.tableName} widget.tableId ${widget.tableId} widget.activeIndex ${widget.activeIndex} widget.active_index_label ${widget.active_index_label}");
+    tabController = TabController(vsync: this, length: getTemplateTabsTitle().length);
+    tabController?.addListener(
+          () {
+        if (tabController!.indexIsChanging) return;
+        _handleTabSelection(tabController);
+      },
+    );
+
+    tableTabController = TabController(vsync: this, length: getTemplateTableTabsTitle().length);
+    tableTabController?.addListener(
+          () {
+        if (tableTabController!.indexIsChanging) return;
+        _handleTableTabSelection(tableTabController);
+      },
+    );
+
+    Constants.connectionSlug = Constants.workspaceConnection["connection"]["slug"];
+
+    if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="table" && widget.isCreateTable!=null){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      _isCreateTable.value = widget.isCreateTable!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+    if(widget.dbName!=null && widget.dbId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="table"){
+      homeBloc.add(DatabaseListEvent(params: const {}));
+      homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+      int counter = 0;
+      int numberOfColumn = 3;
+      List<ColumnModelClass> newList = [];
+      for (int i = 0; i < numberOfColumn; i++) {
+        newList.add(ColumnModelClass(
+            columnName: "",
+            columnOldName: "",
+            columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+            oldColumnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+            columnType: "",
+            oldColumnType: "",
+            columnLength: "",
+            oldColumnLength: "",
+            columnDefault: "",
+            oldColumnDefault: "",
+            columnDefaultValue: "",
+            oldColumnDefaultValue: "",
+            columnCollation: "",
+            oldColumnCollation: "",
+            columnAttributes: "",
+            oldColumnAttributes: "",
+            columnNull: false,
+            oldColumnNull: false,
+            columnIndex: "",
+            oldColumnIndex:"",
+            columnAI: false,
+            oldColumnAI: false,
+            columnComment: "",
+            oldColumnComment: "",
+            columnVirtuality: "",
+            oldColumnVirtuality: "",
+            columnVirtualityValue: "",
+            oldColumnVirtualityValue: "",
+            columnMoveType: "",
+            oldColumnMoveType: "",
+            columnMediaType: "",
+            oldColumnMediaType: "",
+            columnDisplayTransformation: "",
+            oldColumnDisplayTransformation: "",
+            columnDisplayTransformationOption: "",
+            oldColumnDisplayTransformationOption: "",
+            columnInputTransformation: "",
+            oldColumnInputTransformation: "",
+            columnInputTransformationOption: "",
+            oldColumnInputTransformationOption: ""
+        ));
+      }
+
+
+      TableModelClass tableModelClass = TableModelClass(
+          tableName: "",
+          numberOfColumn: numberOfColumn.toString(),
+          bg_color: "",
+          tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+          columnModelClass: newList);
+
+      BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
+    }
+
+
+    if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="browser"){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+    else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="structure"){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+    else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="sql"){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+    else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="search"){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+    else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="insert"){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+    else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="export"){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+    else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="import"){
+      _isBottomPanel.value = widget.isBottomPanel!;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+    }
+
+    if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+        widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="browser"){
       Constants.dbName = widget.dbName!;
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
@@ -103,6 +246,7 @@ class _NewDashboardState extends State<NewDashboard>
       _isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
       homeBloc.add(
         BrowseDataEvent(params: {
           "inputData": {
@@ -122,34 +266,278 @@ class _NewDashboardState extends State<NewDashboard>
           "db_id": Constants.dbId
         }
       }));
-      context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      var homeState = context.read<HomeBloc>().state;
+      final Map<String, bool> databaseExpandedNodes = homeState.databaseExpandedNodes ?? {};
+      var isExpanded=databaseExpandedNodes[Constants.dbId] ?? false;
+      if(!isExpanded){
+        context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      }
       QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
-      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(tablesInSqlApp: Constants.tableName, id: Constants.tableId)));
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
     }
+    else if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+        widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="structure"){
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      Constants.tableName = widget.tableName!;
+      Constants.tableId = widget.tableId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+      homeBloc.add(
+        StructureListEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        }),
+      );
+      homeBloc.add(TablesListEvent(params: {
+        "inputData": {
+          "db_name": Constants.dbName,
+          "db_id": Constants.dbId
+        }
+      }));
+      var homeState = context.read<HomeBloc>().state;
+      final Map<String, bool> databaseExpandedNodes = homeState.databaseExpandedNodes ?? {};
+      var isExpanded=databaseExpandedNodes[Constants.dbId] ?? false;
+      if(!isExpanded){
+        context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      }
+      QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
+    else if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+        widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="sql"){
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      Constants.tableName = widget.tableName!;
+      Constants.tableId = widget.tableId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query":
+            "Select * From ${Constants.tableName};",
+          }
+        }),
+      );
+
+      homeBloc.add(TablesListEvent(params: {
+        "inputData": {
+          "db_name": Constants.dbName,
+          "db_id": Constants.dbId
+        }
+      }));
+      var homeState = context.read<HomeBloc>().state;
+      final Map<String, bool> databaseExpandedNodes = homeState.databaseExpandedNodes ?? {};
+      var isExpanded=databaseExpandedNodes[Constants.dbId] ?? false;
+      if(!isExpanded){
+        context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      }
+      QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
+    else if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+        widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="search"){
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      Constants.tableName = widget.tableName!;
+      Constants.tableId = widget.tableId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": "Select * From ${Constants.tableName};",
+          }
+        }),
+      );
+      var homeState = homeBloc.state;
+      List<Columns> data=[];
+
+      data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+      List<List<NewDashboardSearchDataModel>> newDashboardAllSearchList=[];
+      List<NewDashboardSearchDataModel> newDashboardSearchList=[];
+      for(int i=0; i<data.length; i++){
+        NewDashboardSearchDataModel  newDashboardSearchDataModel=
+        NewDashboardSearchDataModel(column: data[i].name, type: data[i].type, collation: data[i].collation, operator:"",value:"");
+        newDashboardSearchList.add(newDashboardSearchDataModel);
+      }
+      newDashboardAllSearchList.add(newDashboardSearchList);
+      BlocProvider.of<HomeBloc>(context).add(NewDashboardSearchListEvent(params: newDashboardAllSearchList));
+
+
+      homeBloc.add(TablesListEvent(params: {
+        "inputData": {
+          "db_name": Constants.dbName,
+          "db_id": Constants.dbId
+        }
+      }));
+      final Map<String, bool> databaseExpandedNodes = homeState.databaseExpandedNodes ?? {};
+      var isExpanded=databaseExpandedNodes[Constants.dbId] ?? false;
+      if(!isExpanded){
+        context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      }
+      QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
+    else if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+        widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="insert"){
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      Constants.tableName = widget.tableName!;
+      Constants.tableId = widget.tableId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
+
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query": "Select * From ${Constants.tableName};",
+          }
+        }),
+      );
+      var homeState = homeBloc.state;
+      List<Columns> data=[];
+
+
+      if(structureModify==false){
+        data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
+        if(browserEdit==false && browserCopy==false && structureModify==false){
+          browserOperationType="insert";
+
+          List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
+          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            newDashboardInsertList.add(newDashboardInsertDataModel);
+          }
+          newDashboardAllInsertList.add(newDashboardInsertList);
+          BlocProvider.of<HomeBloc>(context)
+              .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
+        }
+      }
+      else{
+        structureModify=false;
+        data = List<Columns>.from(homeState.structureListMap[Constants.tableId]??[]);
+        if(browserEdit==false && browserCopy==false && structureModify==false){
+          browserOperationType="insert";
+
+          List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
+          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            newDashboardInsertList.add(newDashboardInsertDataModel);
+          }
+          newDashboardAllInsertList.add(newDashboardInsertList);
+          BlocProvider.of<HomeBloc>(context)
+              .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
+        }
+      }
 
 
 
 
+      homeBloc.add(TablesListEvent(params: {
+        "inputData": {
+          "db_name": Constants.dbName,
+          "db_id": Constants.dbId
+        }
+      }));
+      final Map<String, bool> databaseExpandedNodes = homeState.databaseExpandedNodes ?? {};
+      var isExpanded=databaseExpandedNodes[Constants.dbId] ?? false;
+      if(!isExpanded){
+        context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      }
+      QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
+    else if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+        widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="export"){
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      Constants.tableName = widget.tableName!;
+      Constants.tableId = widget.tableId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
 
+      homeBloc.add(TablesListEvent(params: {
+        "inputData": {
+          "db_name": Constants.dbName,
+          "db_id": Constants.dbId
+        }
+      }));
+      var homeState = context.read<HomeBloc>().state;
+      final Map<String, bool> databaseExpandedNodes = homeState.databaseExpandedNodes ?? {};
+      var isExpanded=databaseExpandedNodes[Constants.dbId] ?? false;
+      if(!isExpanded){
+        context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      }
+      QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
+    else if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+        widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+        widget.routeType!=null && widget.routeType=="import"){
+      Constants.dbName = widget.dbName!;
+      Constants.dbId = widget.dbId!;
+      Constants.tableName = widget.tableName!;
+      Constants.tableId = widget.tableId!;
+      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      _isCreateTable.value = widget.isCreateTable ?? false;
+      activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
+      tabController!.animateTo(activeIndex.value.index);
 
-
-    tabController = TabController(vsync: this, length: getTemplateTabsTitle().length);
-    tabController?.addListener(
-          () {
-        if (tabController!.indexIsChanging) return;
-        _handleTabSelection(tabController);
-      },
-    );
-
-    tableTabController = TabController(vsync: this, length: getTemplateTableTabsTitle().length);
-    tableTabController?.addListener(
-          () {
-        if (tableTabController!.indexIsChanging) return;
-        _handleTableTabSelection(tableTabController);
-      },
-    );
-
-
+      homeBloc.add(TablesListEvent(params: {
+        "inputData": {
+          "db_name": Constants.dbName,
+          "db_id": Constants.dbId
+        }
+      }));
+      var homeState = context.read<HomeBloc>().state;
+      final Map<String, bool> databaseExpandedNodes = homeState.databaseExpandedNodes ?? {};
+      var isExpanded=databaseExpandedNodes[Constants.dbId] ?? false;
+      if(!isExpanded){
+        context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(Constants.dbId));
+      }
+      QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+      context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
   }
   @override
   void didChangeDependencies() {
@@ -383,8 +771,9 @@ class _NewDashboardState extends State<NewDashboard>
   }
 
   void _handleTabSelection(TabController? tabController) {
+
     print("activeIndex.value.label::${activeIndex.value.label}${tabController!.index}");
-    if(tabController!.index==1 && activeIndex.value.label=="browserEdit"){
+    if(tabController.index==1 && activeIndex.value.label=="browserEdit"){
       activeIndex.value = TabIndexData(1, "browserEdit");
     }
     else if(tabController.index==1 && activeIndex.value.label=="structureEdit"){
@@ -432,7 +821,6 @@ class _NewDashboardState extends State<NewDashboard>
 
     editQueryStatus.value=false;
     if(tabController.index==0 && activeIndex.value.label==""){
-      print("activeIndex.value.label>>::${activeIndex.value.label}");
       homeBloc.add(
         BrowseDataEvent(params: {
           "inputData": {
@@ -445,12 +833,15 @@ class _NewDashboardState extends State<NewDashboard>
           }
         }),
       );
-
+      print("activeIndex.value.label>>::${activeIndex.value.label}");
       CustomNavigationHelper.router.go(
-        '${CustomNavigationHelper.diagramEditorPath}'
-            '?route=/${Constants.dbName}/${Constants.tableName}/browser'
-            '&db=${Constants.dbName}'
-            '&table=${Constants.tableName}',
+        Uri(
+          path: '/connection/${Constants.connectionSlug}/browser',
+          queryParameters: {
+            'db': Constants.dbName,
+            'table': Constants.tableName,
+          },
+        ).toString(),
         extra: {
           'dbName': Constants.dbName,
           'dbId': Constants.dbId,
@@ -458,8 +849,8 @@ class _NewDashboardState extends State<NewDashboard>
           'tableId': Constants.tableId,
           'isBottomPanel': true,
           'isCreateTable': false,
-          'activeIndex': 0,
-          'active_index_label': "",
+          'activeIndex': activeIndex.value.index,
+          'active_index_label': activeIndex.value.label,
         },
       );
     }
@@ -472,6 +863,25 @@ class _NewDashboardState extends State<NewDashboard>
             "table_id": Constants.tableId,
           }
         }),
+      );
+      CustomNavigationHelper.router.go(
+        Uri(
+          path: '/connection/${Constants.connectionSlug}/structure',
+          queryParameters: {
+            'db': Constants.dbName,
+            'table': Constants.tableName,
+          },
+        ).toString(),
+        extra: {
+          'dbName': Constants.dbName,
+          'dbId': Constants.dbId,
+          'tableName': Constants.tableName,
+          'tableId': Constants.tableId,
+          'isBottomPanel': true,
+          'isCreateTable': false,
+          'activeIndex': tabController.index,
+          'active_index_label': activeIndex.value.label,
+        },
       );
     }
     else if(tabController.index==1 && activeIndex.value.label=="browserEdit"){
@@ -507,7 +917,29 @@ class _NewDashboardState extends State<NewDashboard>
         }),
       );
     }
+    else if(tabController.index==2){
+      CustomNavigationHelper.router.go(
+        Uri(
+          path: '/connection/${Constants.connectionSlug}/sql',
+          queryParameters: {
+            'db': Constants.dbName,
+            'table': Constants.tableName,
+          },
+        ).toString(),
+        extra: {
+          'dbName': Constants.dbName,
+          'dbId': Constants.dbId,
+          'tableName': Constants.tableName,
+          'tableId': Constants.tableId,
+          'isBottomPanel': true,
+          'isCreateTable': false,
+          'activeIndex': tabController.index,
+          'active_index_label': activeIndex.value.label,
+        },
+      );
+    }
     else if(tabController.index==3 && activeIndex.value.label==""){
+
       print(">>>>>>>>>");
       homeBloc.add(
         BrowseDataEvent(params: {
@@ -534,9 +966,29 @@ class _NewDashboardState extends State<NewDashboard>
       }
       newDashboardAllSearchList.add(newDashboardSearchList);
       BlocProvider.of<HomeBloc>(context).add(NewDashboardSearchListEvent(params: newDashboardAllSearchList));
+
+
+      CustomNavigationHelper.router.go(
+        Uri(
+          path: '/connection/${Constants.connectionSlug}/search',
+          queryParameters: {
+            'db': Constants.dbName,
+            'table': Constants.tableName,
+          },
+        ).toString(),
+        extra: {
+          'dbName': Constants.dbName,
+          'dbId': Constants.dbId,
+          'tableName': Constants.tableName,
+          'tableId': Constants.tableId,
+          'isBottomPanel': true,
+          'isCreateTable': false,
+          'activeIndex': tabController.index,
+          'active_index_label': activeIndex.value.label,
+        },
+      );
     }
     else if(tabController.index==4 && activeIndex.value.label==""){
-      print(">>>>>>>>>");
       homeBloc.add(
         BrowseDataEvent(params: {
           "inputData": {
@@ -569,7 +1021,8 @@ class _NewDashboardState extends State<NewDashboard>
           BlocProvider.of<HomeBloc>(context)
               .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
         }
-      }else{
+      }
+      else{
         structureModify=false;
         data = List<Columns>.from(homeState.structureListMap[Constants.tableId]??[]);
         if(browserEdit==false && browserCopy==false && structureModify==false){
@@ -588,6 +1041,69 @@ class _NewDashboardState extends State<NewDashboard>
         }
       }
 
+
+      CustomNavigationHelper.router.go(
+        Uri(
+          path: '/connection/${Constants.connectionSlug}/insert',
+          queryParameters: {
+            'db': Constants.dbName,
+            'table': Constants.tableName,
+          },
+        ).toString(),
+        extra: {
+          'dbName': Constants.dbName,
+          'dbId': Constants.dbId,
+          'tableName': Constants.tableName,
+          'tableId': Constants.tableId,
+          'isBottomPanel': true,
+          'isCreateTable': false,
+          'activeIndex': tabController.index,
+          'active_index_label': activeIndex.value.label,
+        },
+      );
+
+    }
+    else if (tabController.index == 5 && activeIndex.value.label == "") {
+      CustomNavigationHelper.router.go(
+        Uri(
+          path: '/connection/${Constants.connectionSlug}/export',
+          queryParameters: {
+            'db': Constants.dbName,
+            'table': Constants.tableName,
+          },
+        ).toString(),
+        extra: {
+          'dbName': Constants.dbName,
+          'dbId': Constants.dbId,
+          'tableName': Constants.tableName,
+          'tableId': Constants.tableId,
+          'isBottomPanel': true,
+          'isCreateTable': false,
+          'activeIndex': tabController.index,
+          'active_index_label': activeIndex.value.label,
+        },
+      );
+    }
+    else if (tabController.index == 6 && activeIndex.value.label == "") {
+      CustomNavigationHelper.router.go(
+        Uri(
+          path: '/connection/${Constants.connectionSlug}/import',
+          queryParameters: {
+            'db': Constants.dbName,
+            'table': Constants.tableName,
+          },
+        ).toString(),
+        extra: {
+          'dbName': Constants.dbName,
+          'dbId': Constants.dbId,
+          'tableName': Constants.tableName,
+          'tableId': Constants.tableId,
+          'isBottomPanel': true,
+          'isCreateTable': false,
+          'activeIndex': tabController.index,
+          'active_index_label': activeIndex.value.label,
+        },
+      );
     }
   }
 
@@ -633,19 +1149,6 @@ class _NewDashboardState extends State<NewDashboard>
   void _handleTableTabSelection(TabController? tabController) {
     print("table.activeIndex.value.label::${activeIndex.value.label}${tabController!.index}");
     if(tabController.index==0 && activeIndex.value.label==""){
-      print("activeIndex.value.label>>::${activeIndex.value.label}");
-      homeBloc.add(
-        BrowseDataEvent(params: {
-          "inputData": {
-            "db_name": Constants.dbName,
-            "table_name": Constants.tableName,
-            "table_id": Constants.tableId,
-            "limit": "25",
-            "page": "1",
-            "custom_query": QueryConstants.queryController.text,
-          }
-        }),
-      );
     }
   }
 
@@ -781,7 +1284,24 @@ class _NewDashboardState extends State<NewDashboard>
                                         BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
 
 
-
+                                        CustomNavigationHelper.router.go(
+                                          Uri(
+                                            path: '/connection/${Constants.connectionSlug}/table',
+                                            queryParameters: {
+                                              'db': Constants.dbName,
+                                            },
+                                          ).toString(),
+                                          extra: {
+                                            'dbName': Constants.dbName,
+                                            'dbId': Constants.dbId,
+                                            'tableName': Constants.tableName,
+                                            'tableId': Constants.tableId,
+                                            'isBottomPanel': true,
+                                            'isCreateTable': false,
+                                            'activeIndex': activeIndex.value.index,
+                                            'active_index_label': activeIndex.value.label,
+                                          },
+                                        );
 
 
 
@@ -818,25 +1338,6 @@ class _NewDashboardState extends State<NewDashboard>
                                       onTileTapped: (isBottomPanel) {
                                         _isBottomPanel.value = isBottomPanel;
                                         _isCreateTable.value = false;
-                                        activeIndex.value = TabIndexData(0,"leftPanel");
-                                        tabController!.animateTo(activeIndex.value.index);
-                                        CustomNavigationHelper.router.go(
-                                          '${CustomNavigationHelper.diagramEditorPath}'
-                                              '?route=/${Constants.dbName}/${Constants.tableName}/browser'
-                                              '&db=${Constants.dbName}'
-                                              '&table=${Constants.tableName}',
-                                            extra: {
-                                              'dbName': Constants.dbName,
-                                              'dbId': Constants.dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': isBottomPanel,
-                                              'isCreateTable': false,
-                                              'activeIndex': activeIndex.value.index,
-                                              'active_index_label': activeIndex.value.label,
-                                            },
-                                        );
-
                                       },
                                       searchController: _searchController,
 
