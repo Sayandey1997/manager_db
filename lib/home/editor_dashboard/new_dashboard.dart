@@ -500,6 +500,9 @@ class _NewDashboardState extends State<NewDashboard>
           builder: (context, _activeIndex, child) {
             return InkWell(
               onTap: (){
+                //activeIndex.value=TabIndexData(0,"");
+                tabController!.animateTo(0);
+
                 homeBloc.add(
                   BrowseDataEvent(params: {
                     "inputData": {
@@ -567,6 +570,8 @@ class _NewDashboardState extends State<NewDashboard>
           builder: (context, _activeIndex, child) {
             return InkWell(
               onTap: (){
+                //activeIndex.value=TabIndexData(1,"");
+                tabController!.animateTo(1);
                 homeBloc.add(
                   StructureListEvent(params: {
                     "inputData": {
@@ -630,6 +635,8 @@ class _NewDashboardState extends State<NewDashboard>
           builder: (context, _activeIndex, child) {
             return InkWell(
               onTap: (){
+                //activeIndex.value=TabIndexData(2,"");
+                tabController!.animateTo(2);
                 CustomNavigationHelper.router.go(
                   Uri(
                     path: '/connection/${Constants.connectionSlug}/sql',
@@ -684,7 +691,9 @@ class _NewDashboardState extends State<NewDashboard>
           builder: (context, _activeIndex, child) {
             return InkWell(
               onTap: (){
-                homeBloc.add(
+                //activeIndex.value=TabIndexData(3,"");
+                tabController!.animateTo(3);
+               /* homeBloc.add(
                 BrowseDataEvent(params: {
                   "inputData": {
                     "db_name": Constants.dbName,
@@ -708,9 +717,20 @@ class _NewDashboardState extends State<NewDashboard>
                   newDashboardSearchList.add(newDashboardSearchDataModel);
                 }
                 newDashboardAllSearchList.add(newDashboardSearchList);
-                BlocProvider.of<HomeBloc>(context).add(NewDashboardSearchListEvent(params: newDashboardAllSearchList));
+                BlocProvider.of<HomeBloc>(context).add(NewDashboardSearchListEvent(params: newDashboardAllSearchList));*/
 
-
+                homeBloc.add(
+                  BrowseSearchDataEvent(params: {
+                    "inputData": {
+                      "db_name": Constants.dbName,
+                      "table_name": Constants.tableName,
+                      "table_id": Constants.tableId,
+                      "limit": "25",
+                      "page": "1",
+                      "custom_query": "Select * From ${Constants.tableName};",
+                    }
+                  }),
+                );
                   CustomNavigationHelper.router.go(
                     Uri(
                       path: '/connection/${Constants.connectionSlug}/search',
@@ -765,7 +785,9 @@ class _NewDashboardState extends State<NewDashboard>
           builder: (context, _activeIndex, child) {
             return InkWell(
               onTap: (){
-                homeBloc.add(
+                //activeIndex.value=TabIndexData(4,"");
+                tabController!.animateTo(4);
+                /*homeBloc.add(
                   BrowseDataEvent(params: {
                     "inputData": {
                       "db_name": Constants.dbName,
@@ -816,7 +838,20 @@ class _NewDashboardState extends State<NewDashboard>
                         .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
                   }
                 }
+*/
 
+                homeBloc.add(
+                  NewDashboardColumnInsertListEvent(params: {
+                    "inputData": {
+                      "db_name": Constants.dbName,
+                      "table_name": Constants.tableName,
+                      "table_id": Constants.tableId,
+                      "limit": "25",
+                      "page": "1",
+                      "custom_query": "Select * From ${Constants.tableName};",
+                    }
+                  }),
+                );
                 CustomNavigationHelper.router.go(
                   Uri(
                     path: '/connection/${Constants.connectionSlug}/insert',
@@ -871,6 +906,8 @@ class _NewDashboardState extends State<NewDashboard>
           builder: (context, _activeIndex, child) {
             return InkWell(
               onTap: (){
+                //activeIndex.value=TabIndexData(5,"");
+                tabController!.animateTo(5);
                 CustomNavigationHelper.router.go(
                   Uri(
                     path: '/connection/${Constants.connectionSlug}/export',
@@ -925,6 +962,8 @@ class _NewDashboardState extends State<NewDashboard>
           builder: (context, _activeIndex, child) {
             return InkWell(
               onTap: (){
+                //activeIndex.value=TabIndexData(6,"");
+                tabController!.animateTo(6);
                 CustomNavigationHelper.router.go(
                   Uri(
                     path: '/connection/${Constants.connectionSlug}/import',
