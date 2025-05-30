@@ -425,6 +425,12 @@ class BrowseSearchDataEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class NewDashboardColumnInsertListEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  NewDashboardColumnInsertListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
 
