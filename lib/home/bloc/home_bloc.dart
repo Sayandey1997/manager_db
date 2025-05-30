@@ -3,9 +3,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
@@ -64,6 +66,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<SQLDataEvent>(_onSQLDataEvent);
     on<NewDashboardInsertListEvent>(_onNewDashboardInsertListEvent);
     on<NewDashboardInsertListUpdateEvent>(_onNewDashboardInsertListUpdateEvent);
+    on<NewDashboardColumnInsertListEvent>(_onNewDashboardColumnInsertListEvent);
     on<BrowserEditEvent>(_onBrowserEditEvent);
     on<BrowserDeleteEvent>(_onNewDashboardBrowserDeleteEvent);
     on<AddNewTable>(_onAddNewTable);
@@ -1151,7 +1154,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     try {
       Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
       _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
-      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isSearchDataLoading:true));
 
       BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
       if (browseDataModel.status == "success") {
@@ -1172,9 +1175,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           }
         };
 
-        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-        _isStructureLoadingMap[Constants.tableId] = true;
-        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap,isSearchDataLoading:true));
 
         NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
         if (newColumnModel.status == "success") {
@@ -1189,12 +1189,93 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
           _isStructureLoadingMap[Constants.tableId] = false;
 
-          //isSearchDataLoading: false,
-    //newDashboardSearchModelList: newList,
+          List<Columns> data=[];
+
+          data = _columnListMap[Constants.tableId]??[];
+          List<List<NewDashboardSearchDataModel>> newDashboardAllSearchList=[];
+          List<NewDashboardSearchDataModel> newDashboardSearchList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardSearchDataModel  newDashboardSearchDataModel=
+            NewDashboardSearchDataModel(column: data[i].name, type: data[i].type, collation: data[i].collation, operator:"",value:"");
+            newDashboardSearchList.add(newDashboardSearchDataModel);
+          }
+          newDashboardAllSearchList.add(newDashboardSearchList);
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap,
+            indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,newDashboardSearchModelList: newDashboardAllSearchList,isSearchDataLoading:false));
+
+        }else{
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        }
+
+      }else{
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+      }
+    } catch (e) {
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+    }
+  }
+  Future<FutureOr<void>> _onNewDashboardColumnInsertListEvent(NewDashboardColumnInsertListEvent event, Emitter<HomeState> emit) async {
+    try {
+      Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+      _isBrowseLoadingMap[event.params['inputData']['table_id']] = true;
+      emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isInsertDataLoading:true));
+
+      BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
+      if (browseDataModel.status == "success") {
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        Constants.tableName = browseDataModel.table??Constants.tableName;
+        Constants.tableId = browseDataModel.table_id??Constants.tableId;
+        QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
+
+        Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
+        _browseDataMap[Constants.tableId] = browseDataModel;
+
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        };
 
 
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+          _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
 
-          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[Constants.tableId] = newColumnModel.data!.indexes??[];
+
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+
+
+          List<Columns> data=[];
+          List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
+          browserOperationType="insert";
+          structureModify=false;
+          data = List<Columns>.from(_columnListMap[Constants.tableId]??[]);
+          newDashboardAllInsertList=[];
+          List<NewDashboardInsertDataModel> newDashboardInsertList=[];
+          for(int i=0; i<data.length; i++){
+            NewDashboardInsertDataModel  newDashboardInsertDataModel=
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            newDashboardInsertList.add(newDashboardInsertDataModel);
+          }
+          newDashboardAllInsertList.add(newDashboardInsertList);
+
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap,
+              indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,newDashboardInsertModelList: newDashboardAllInsertList,isInsertDataLoading:false));
 
         }else{
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
