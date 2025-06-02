@@ -1235,7 +1235,7 @@ class _NewDashboardState extends State<NewDashboard>
                                           },
                                         );
                                       },
-                                      onCreateTable: (isCreatedTable,node,tableType) {
+                                      onCreateTable: (isCreatedTable,node,tableType, dbname,dbId) {
                                         _isBottomPanel.value = true;
                                         _isCreateTable.value = true;
                                         activeIndex.value = TabIndexData(0,"CreateTable");
@@ -1299,25 +1299,28 @@ class _NewDashboardState extends State<NewDashboard>
 
                                         BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
 
-
-                                        CustomNavigationHelper.router.go(
-                                          Uri(
-                                            path: '/connection/${Constants.connectionSlug}/table',
-                                            queryParameters: {
-                                              'db': Constants.dbName,
+                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                          CustomNavigationHelper.router.go(
+                                            Uri(
+                                              path: '/connection/${Constants.connectionSlug}/table',
+                                              queryParameters: {
+                                                'db': dbname,
+                                              },
+                                            ).toString(),
+                                            extra: {
+                                              'dbName': dbname,
+                                              'dbId': dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': activeIndex.value.index,
+                                              'active_index_label': activeIndex.value.label,
                                             },
-                                          ).toString(),
-                                          extra: {
-                                            'dbName': Constants.dbName,
-                                            'dbId': Constants.dbId,
-                                            'tableName': Constants.tableName,
-                                            'tableId': Constants.tableId,
-                                            'isBottomPanel': true,
-                                            'isCreateTable': false,
-                                            'activeIndex': activeIndex.value.index,
-                                            'active_index_label': activeIndex.value.label,
-                                          },
-                                        );
+                                          );
+                                        });
+
+
 
 
 
@@ -1345,11 +1348,101 @@ class _NewDashboardState extends State<NewDashboard>
                                           tabController!.animateTo(2);
                                         }
                                       },
-                                      onTableColumnMenuItemTapped:(value){
-                                        if(value!=null && value.isNotEmpty && value=="browserEdit"){
-                                          activeIndex.value = TabIndexData(2,"browserEdit");
-                                          tabController!.animateTo(2);
+                                      onTableColumnMenuItemTapped:(value, columnData){
+                                        _isBottomPanel.value = true;
+                                        _isCreateTable.value = false;
+                                        activeIndex.value = TabIndexData(1,"structureEdit");
+                                        tabController!.animateTo(1);
+
+                                        print("value::${value}");
+                                        if(value!=null && value.isNotEmpty && value=="structureEdit"){
+                                          String? rawDefault = columnData.columnDefault?.toString();
+                                          String columnDefaultDisplay = (rawDefault == null)
+                                              ? "NULL"
+                                              : (rawDefault.trim().isEmpty)
+                                              ? "NONE"
+                                              : (rawDefault.toLowerCase().contains("current_timestamp"))
+                                              ? "current_timestamp"
+                                              : "As defined:";
+                                          String rawType = columnData.type.toString().trim();
+                                          String extractedValue = "";
+                                          final regex = RegExp(r'\(([^)]+)\)$');
+                                          final match = regex.firstMatch(rawType);
+                                          if (match != null) {
+                                            extractedValue = match.group(1) ?? "";
+                                          }
+
+                                          List<ColumnModelClass> newList = [
+                                            ColumnModelClass(
+                                              columnName: columnData.name.toString(),
+                                              columnOldName: columnData.name.toString(),
+                                              columnId: columnData.id.toString(),
+                                              oldColumnId: columnData.id.toString(),
+                                              columnType: extractBaseType(columnData.type.toString()),
+                                              oldColumnType: extractBaseType(columnData.type.toString()),
+                                              columnLength: extractedValue,
+                                              oldColumnLength: extractedValue,
+                                              columnDefault: columnData.key == "PRI" ? "None" : columnDefaultDisplay,
+                                              oldColumnDefault: columnData.key == "PRI" ? "None" : columnDefaultDisplay,
+                                              columnDefaultValue: columnData.columnDefault,
+                                              oldColumnDefaultValue: columnData.columnDefault,
+                                              columnCollation: columnData.collation?.toString() ?? "",
+                                              oldColumnCollation: columnData.collation?.toString() ?? "",
+                                              columnAttributes: "",
+                                              oldColumnAttributes: "",
+                                              columnNull: columnData.columnNull.toString().toLowerCase().contains('yes'),
+                                              oldColumnNull: columnData.columnNull.toString().toLowerCase().contains('yes'),
+                                              columnIndex: columnData.key.toString(),
+                                              oldColumnIndex: columnData.key.toString(),
+                                              columnAI: columnData.extra.toString().toLowerCase().contains('auto_increment'),
+                                              oldColumnAI: columnData.extra.toString().toLowerCase().contains('auto_increment'),
+                                              columnComment: columnData.comment.toString(),
+                                              oldColumnComment: columnData.comment.toString(),
+                                              columnVirtuality: "",
+                                              oldColumnVirtuality: "",
+                                              columnVirtualityValue: "",
+                                              oldColumnVirtualityValue: "",
+                                              columnMoveType: "",
+                                              oldColumnMoveType: "",
+                                              columnMediaType: "",
+                                              oldColumnMediaType: "",
+                                              columnDisplayTransformation: "",
+                                              oldColumnDisplayTransformation: "",
+                                              columnDisplayTransformationOption: "",
+                                              oldColumnDisplayTransformationOption: "",
+                                              columnInputTransformation: "",
+                                              oldColumnInputTransformation: "",
+                                              columnInputTransformationOption: "",
+                                              oldColumnInputTransformationOption: "",
+                                            )
+                                          ];
+                                          homeBloc.add(NewDashboardSelectEditListEvent(params: newList));
+
                                         }
+
+                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                          CustomNavigationHelper.router.go(
+                                            Uri(
+                                              path: '/connection/${Constants.connectionSlug}/structure',
+                                              queryParameters: {
+                                                'db': Constants.dbName,
+                                                'table': Constants.tableName,
+                                              },
+                                            ).toString(),
+                                            extra: {
+                                              'dbName': Constants.dbName,
+                                              'dbId': Constants.dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': 1,
+                                              'active_index_label': "structureEdit",
+                                            },
+                                          );
+                                        });
+
+
                                       },
                                       onTileTapped: (isBottomPanel) {
                                         _isBottomPanel.value = isBottomPanel;
@@ -1714,5 +1807,8 @@ class _NewDashboardState extends State<NewDashboard>
       }),
     );
   }
-
+  String extractBaseType(String rawType) {
+    final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
+    return match != null ? match.group(1)! : rawType;
+  }
 }

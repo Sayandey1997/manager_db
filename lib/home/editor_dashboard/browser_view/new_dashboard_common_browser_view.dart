@@ -105,6 +105,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
       lineCountNotifier.value = _calculateLines();
     });
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
+    _sortKeyController.text="None";
+
 
     searchController.addListener(_filterSearchResults);
 
@@ -187,7 +189,17 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                           browserData = List<BrowseData>.from(newData);
                           filteredBrowseDataNotifier.value = List.from(browserData);
                           searchController.text = "";
-                          _sortKeyController.text ="None";
+                          if (!QueryConstants.queryController.text.toLowerCase().contains("asc")) {
+                            if (!QueryConstants.queryController.text.toLowerCase().contains("desc")) {
+                              _sortKeyController.text = "None";
+                            }
+                          }
+                          if (!QueryConstants.queryController.text.toLowerCase().contains("desc")) {
+                            if (!QueryConstants.queryController.text.toLowerCase().contains("asc")) {
+                              _sortKeyController.text = "None";
+                            }
+                          }
+                         // _sortKeyController.text ="None";
                         }
                         // Ensure listener is added only once
                         if (!_searchListenerAttached) {
@@ -656,7 +668,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                   color: ColorConstants.white
                                                                                               ),
                                                                                               onPressed: () {
-
                                                                                                 //_validateQuery(QueryConstants.queryController.text);
                                                                                                 homeBloc.add(
                                                                                                   BrowseDataEvent(params: {
@@ -1384,7 +1395,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           onTap: (){
                                                             var pageNo=1;
                                                             _pageController.text =pageNo.toString();
-                                                            _sortKeyController.text="None";
+                                                            //_sortKeyController.text="None";
                                                             homeBloc.add(
                                                               BrowseDataEvent(params: {
                                                                 "inputData": {
@@ -1415,7 +1426,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           onTap: (){
                                                             var pageNo=int.parse(_pageController.text)>1?int.parse(_pageController.text)-1:1;
                                                             _pageController.text =pageNo.toString();
-                                                            _sortKeyController.text="None";
+                                                            //_sortKeyController.text="None";
                                                             homeBloc.add(
                                                               BrowseDataEvent(params: {
                                                                 "inputData": {
@@ -1450,7 +1461,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           return () {
                                                             // Handle your selected index here
                                                             _pageController.text = pages[selectedIndex].toString();
-                                                            _sortKeyController.text="None";
+                                                            //_sortKeyController.text="None";
                                                             Future.delayed(Duration(milliseconds: 300), () async {
                                                               homeBloc.add(
                                                                 BrowseDataEvent(params: {
@@ -1557,7 +1568,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             var pageNo=int.parse(_pageController.text)>=pages.length ?
                                                             pages.length : int.parse(_pageController.text)+1;
                                                             _pageController.text =pageNo.toString();
-                                                            _sortKeyController.text="None";
+                                                            //_sortKeyController.text="None";
                                                             homeBloc.add(
                                                               BrowseDataEvent(params: {
                                                                 "inputData": {
@@ -1588,7 +1599,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           onTap: (){
                                                             var pageNo=pages.length;
                                                             _pageController.text =pageNo.toString();
-                                                            _sortKeyController.text="None";
+                                                            //_sortKeyController.text="None";
                                                             homeBloc.add(
                                                               BrowseDataEvent(params: {
                                                                 "inputData": {
@@ -1643,7 +1654,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                   pageNo = (totalRows ~/ limitList[selectedIndex])+1;
                                                   _limitController.text=limitList[selectedIndex].toString();
                                                   _pageController.text =pageNo.toString();
-                                                  _sortKeyController.text="None";
+                                                 // _sortKeyController.text="None";
                                                   Future.delayed(Duration(milliseconds: 300), () async {
                                                     homeBloc.add(
                                                       BrowseDataEvent(params: {
@@ -1896,7 +1907,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                     List<SortKey> shortIndexLists = <SortKey>[];
                                                     if (lastIndexListMap != newIndexListMap) {
                                                       lastIndexListMap = newIndexListMap;
-                                                      _sortKeyController.text="None";
+                                                      //_sortKeyController.text="None";
                                                     }
 
                                                     for (final index in lastIndexListMap) {

@@ -856,7 +856,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
           _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
 
-          emit(state.copyWith(structureListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+          emit(state.copyWith(structureListMap:_columnListMap,columnListMap: _columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
           _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
           emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
@@ -919,6 +919,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
           emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
               structureListMap:_columnListMap,
+              columnListMap: _columnListMap,
               indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
           ));
 
@@ -985,6 +986,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
           emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
             structureListMap:_columnListMap,
+            columnListMap: _columnListMap,
             indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
           ));
 
