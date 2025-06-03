@@ -83,6 +83,7 @@ class MyApp extends StatelessWidget {
         child:  BlocBuilder<ThemeBloc,ThemeState>(
             builder: (context,state) {
               return MaterialApp.router(
+
                 builder: (context, child) {
                   child = EasyLoading.init()(context, child);
                   return child;

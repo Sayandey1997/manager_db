@@ -6,7 +6,7 @@ import 'event.dart';
 
 
 class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
-  ThemeBloc() : super(ThemeState()) {
+  ThemeBloc() : super(ThemeState(themeData: AppThemes.darkTheme)) {
     on<ToggleThemeEvent>(_toggleTheme);
     on<GetThemeEvent>(_getTheme);
   }
@@ -15,7 +15,7 @@ class ThemeBloc extends Bloc<ThemeEvent, ThemeState> {
     /// Save to Hive
     bool isDarkMode = state.themeData == AppThemes.lightTheme;
     await HiveDBService().hiveSetDarkMode(isDarkMode);
-   
+
     /// Emit new theme
     emit(state.copyWith(themeData: isDarkMode ? AppThemes.darkTheme : AppThemes.lightTheme));
   }

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
@@ -58,8 +59,8 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
     double dynamicWidth = (items.length > maxItemsToShow ? maxItemsToShow : items.length) * itemWidth;
     return Material(
       elevation: 8,
-      shadowColor: Theme.of(context).colorScheme.shadow,
-      color: Theme.of(context).colorScheme.primary,
+      shadowColor: AppThemes.canvasBg,
+      color: AppThemes.canvasBg,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
@@ -72,7 +73,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
-                    GestureDetector(
+                    InkWell(
                       onTap: (){
                         CustomNavigationHelper.router.go(
                           CustomNavigationHelper.diagramDashboardPath,
@@ -86,10 +87,10 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                             imagePath: "svg",
                             height: 24.0,
                             width: 24.0,
-                            color: Theme.of(context).colorScheme.onPrimary,
+                            color: AppThemes.color9,
                           )),
                     ),
-                    RText(text: "Database Manager", style: TextStyleTypography.typoBoldStyle16.copyWith(fontStyle: FontStyle.italic), color: Theme.of(context).colorScheme.onPrimary),
+                    RText(text: "Database Manager", style: TextStyleTypography.typoBoldStyle16.copyWith(fontStyle: FontStyle.italic),  color: AppThemes.color9,),
                   ],
                 ),
               ),
@@ -112,95 +113,114 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
-                          child: RInputText(
-                            labelText: '',
-                            controller: searchController,
-                            suffixIcon: Padding(
-                              padding: EdgeInsets.only(left: 12.0, right: 8.0),
-                              child: RSVGIcon(
-                                imageName: "icon_search",
-                                imagePath: "svg",
-                                height: 16.0,
-                                width: 16.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              ),
-                            ),
-                            suffixBoxContraints: const BoxConstraints(
-                              minWidth: 24,
-                              minHeight: 24,
-                            ),
-                            isEndContainerShow: true,
-                            height: 31,
-                            width: 300,
-                            textColor: Theme.of(context).colorScheme.onPrimary,
-                            contentPadding: const EdgeInsets.only(
-                                left: 14.0, top: 4.0, right: 14, bottom: 4),
-                            enabled: true,
-                            cursorColor: Theme.of(context).colorScheme.onPrimary,
-                            bgColor: AppThemes.getCardColor(),
-                            hintTextColor: Theme.of(context).unselectedWidgetColor,
-                            fontSize: 14,
-                            verticalGap: 14,
-                            cornerRadius: 4,
-                            hintTextString: "Search",
-                            borderWidth: 0,
-                            borderColor: AppThemes.getCardColor(),
-                            focusColor: AppThemes.getCardColor(),
-                            fontWeight: FontWeight.w400,
-                            inputType: InputType.Text,
-                            isDropDownShow: false,
-                            inputTextSuffixShow: false,
-                            onChange: (val) {
-                              if(widget.onSearchController!=null){
-                                widget.onSearchController!(searchController,val);
-                              }
-                            },
+                          child: HoverBuilder(
+                            builder: (isHovered) {
+                              print("isHovered::${isHovered}");
+                              return RInputText(
+                                labelText: '',
+                                controller: searchController,
+                                suffixIcon: Padding(
+                                  padding: EdgeInsets.only(left: 12.0, right: 8.0),
+                                  child: RSVGIcon(
+                                    imageName: "icon_search",
+                                    imagePath: "svg",
+                                    height: 16.0,
+                                    width: 16.0,
+                                    color: AppThemes.color9,
+                                  ),
+                                ),
+                                suffixBoxContraints: const BoxConstraints(
+                                  minWidth: 24,
+                                  minHeight: 24,
+                                ),
+                                isEndContainerShow: true,
+                                height: 31,
+                                width: 300,
+                                textColor: AppThemes.color9,
+                                contentPadding: const EdgeInsets.only(
+                                    left: 14.0, top: 4.0, right: 14, bottom: 4),
+                                enabled: true,
+                                cursorColor: AppThemes.color9,
+                                bgColor: AppThemes.color6,
+                                hintTextColor: AppThemes.color8,
+                                fontSize: 14,
+                                verticalGap: 14,
+                                cornerRadius: 4,
+                                hintTextString: "Search",
+                                borderWidth: 1.0,
+                                borderColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                borderType: BorderType.Default,
+                                textFieldDecorationFilled: true,
+                                isSetting: true,
+                                fontWeight: FontWeight.w400,
+                                inputType: InputType.Text,
+                                isDropDownShow: false,
+                                inputTextSuffixShow: false,
+                                onChange: (val) {
+                                  if(widget.onSearchController!=null){
+                                    widget.onSearchController!(searchController,val);
+                                  }
+                                },
+                              );
+                            }
                           ),
                         ),
                         ThemeSwitch(
                           onToggle: (isOn) {
-                            context.read<ThemeBloc>().add( ToggleThemeEvent());
+                            context.read<ThemeBloc>().add(ToggleThemeEvent());
                           },
                           isOn: context.read<ThemeBloc>().state.themeData==AppThemes.darkTheme,
 
                         ),
                         SizedBox(width: 10.0,),
-                        Stack(
-                          children: [
-                            RContainer(
-                              width: 36,
-                              height: 31,
-                              bgColor: Theme.of(context).cardColor,
-                              borderRadius: 4.0,
-                              paddingLeft: 10,
-                              paddingRight: 10,
-                              paddingBottom: 7,
-                              paddingTop: 7,
-                              child: RSVGIcon(
-                                imageName: "icon_notification",
-                                imagePath: "svg",
-                                height: 17.0,
-                                width: 17.0,
-                                color:Theme.of(context).colorScheme.onPrimary,
+                        HoverBuilder(
+                            builder: (isHovered) {
+                            return InkWell(
+                              splashColor: ColorConstants.transparent,
+                              focusColor: ColorConstants.transparent,
+                              hoverColor: ColorConstants.transparent,
+                              highlightColor: ColorConstants.transparent,
+                              onTap: (){},
+                              child: Stack(
+                                children: [
+                                  RContainer(
+                                    width: 36,
+                                    height: 31,
+                                    bgColor: isHovered? AppThemes.color7 : AppThemes.color6,
+                                    borderRadius: 4.0,
+                                    paddingLeft: 10,
+                                    paddingRight: 10,
+                                    paddingBottom: 7,
+                                    paddingTop: 7,
+                                    child: RSVGIcon(
+                                      imageName: "icon_notification",
+                                      imagePath: "svg",
+                                      height: 17.0,
+                                      width: 17.0,
+                                      color:AppThemes.color9,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    right: 4,
+                                    top: -1,
+                                    child: RContainer(
+                                      padding: 4,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Theme.of(context).colorScheme.primaryFixed,
+                                      ),
+                                      child: RText(
+                                        text: '2',
+                                        style: Theme.of(context).textTheme.bodySmall,
+                                        color: AppThemes.notificationCount,
+                                      ),
+                                    ),
+                                  )
+                                ],
                               ),
-                            ),
-                            Positioned(
-                              right: 4,
-                              top: -2,
-                              child: RContainer(
-                                padding: 4,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: ColorConstants.information0,
-                                ),
-                                child: RText(
-                                  text: '2',
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                  color: ColorConstants.white,
-                                ),
-                              ),
-                            )
-                          ],
+                            );
+                          }
                         ),
                         SizedBox(
                           width: 10,
@@ -240,7 +260,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                                 imagePath: "svg",
                                 height: 8.0,
                                 width: 10.0,
-                                color:Theme.of(context).colorScheme.onPrimary,
+                                color:AppThemes.color9,
                               ),
                             ],
                           ),
@@ -272,21 +292,25 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
     return Row(
       children: [
         ClipOval(
-          child: Container(
-            color: ColorConstants.indigo, // Apply color here instead of RContainer
-            child: RContainer(
-              height: 30.0,
-              width: 30.0,
-              child: Align(
-                alignment: Alignment.center,
-                child: RSVGIcon(
-                  imageName: "n_image",
-                  imagePath: "svg",
-                  height: 15.0,
-                  width: 10,
+          child: HoverBuilder(
+              builder: (isHovered) {
+              return Container(
+                color: isHovered? AppThemes.profileShade : AppThemes.profileShade, // Apply color here instead of RContainer
+                child: RContainer(
+                  height: 30.0,
+                  width: 30.0,
+                  child: Align(
+                    alignment: Alignment.center,
+                    child: RSVGIcon(
+                      imageName: "n_image",
+                      imagePath: "svg",
+                      height: 15.0,
+                      width: 10,
+                    ),
+                  ),
                 ),
-              ),
-            ),
+              );
+            }
           ),
         ),
         if (index != listSize)

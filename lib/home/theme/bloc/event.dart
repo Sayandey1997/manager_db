@@ -1,8 +1,7 @@
-
 abstract class ThemeEvent {}
 
 class ToggleThemeEvent extends ThemeEvent {
-   // true if Dark Mode, false if Light Mode
+  // true if Dark Mode, false if Light Mode
   ToggleThemeEvent();
 }
 

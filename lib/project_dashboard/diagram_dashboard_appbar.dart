@@ -80,8 +80,8 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
           if (state.isConnected == true) {
             return Material(
               elevation: 8,
-              shadowColor: Theme.of(context).colorScheme.shadow,
-              color: Theme.of(context).colorScheme.primary,
+              shadowColor: AppThemes.canvasBg,
+              color: AppThemes.canvasBg,
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
@@ -245,7 +245,7 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                                 ),
                                 ThemeSwitch(
                                   onToggle: (isOn) {
-                                    context.read<ThemeBloc>().add( ToggleThemeEvent());
+                                    context.read<ThemeBloc>().add(ToggleThemeEvent());
                                   },
                                   isOn: context.read<ThemeBloc>().state.themeData==AppThemes.darkTheme,
 
