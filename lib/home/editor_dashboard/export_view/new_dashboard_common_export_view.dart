@@ -304,7 +304,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                       tooltip: "",
                       constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
                       padding: EdgeInsets.zero,
-                      backgroundColor: AppThemes.getCardColor(),
+                      backgroundColor: AppThemes.color5,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4.0),
                       ),
@@ -313,6 +313,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         //final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
 
                         return Container(
+                          width: double.infinity,
                           padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                           child: ScrollConfiguration(
                             behavior: MyCustomScrollBehavior(),
@@ -338,7 +339,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                     item,
                                     style: TextStyle(
                                       fontSize: 12,
-                                      color: Theme.of(context).colorScheme.onPrimary,
+                                      color: AppThemes.color9,
                                     ),
                                   ),
                                 ],
@@ -935,7 +936,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 158),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.getCardColor(),
+                        backgroundColor: AppThemes.color5,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                         ),
@@ -944,6 +945,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                           //final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
 
                           return Container(
+                            width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
@@ -969,7 +971,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                       item,
                                       style: TextStyle(
                                         fontSize: 12,
-                                        color: Theme.of(context).colorScheme.onPrimary,
+                                        color: AppThemes.color9,
                                       ),
                                     ),
                                   ],
@@ -1062,7 +1064,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 132),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.getCardColor(),
+                        backgroundColor: AppThemes.color5,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                         ),
@@ -1071,6 +1073,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                           //final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
 
                           return Container(
+                            width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
@@ -1096,7 +1099,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                       item,
                                       style: TextStyle(
                                         fontSize: 12,
-                                        color: Theme.of(context).colorScheme.onPrimary,
+                                        color: AppThemes.color5,
                                       ),
                                     ),
                                   ],

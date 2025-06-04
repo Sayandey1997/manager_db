@@ -747,6 +747,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   Constants.tableId = table.id ?? "";
                                                   widget.onTileTapped!(true);
                                                   editQueryStatus.value=false;
+                                                  Constants.querySectionHeight = ValueNotifier<double>(200);
                                                   CustomNavigationHelper.router.go(
                                                     Uri(
                                                       path: '/connection/${Constants.connectionSlug}/browser',
@@ -849,13 +850,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               constraints: BoxConstraints.tightFor(width: 159),
                                               offset: Offset(10, 0),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.getCardColor(),
+                                              backgroundColor: AppThemes.color5,
                                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.0),),
                                               onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {}),
                                               children: List.generate(
                                                   tableMenuArray.length,
                                                       (index) {
                                                     return Container(
+                                                      width: double.infinity,
                                                       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                       child: ScrollConfiguration(
                                                         behavior: MyCustomScrollBehavior(),
@@ -867,7 +869,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               const SizedBox(width: 8.0),*/
                                                               Text(
                                                                 tableMenuArray[index],
-                                                                style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onPrimary,),
+                                                                style: TextStyle(fontSize: 12, color: AppThemes.color9,),
                                                               ),
                                                             ],
                                                           ),
@@ -1141,7 +1143,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             constraints: const BoxConstraints.tightFor(width: 159),
                                             offset: const Offset(10, 0),
                                             padding: EdgeInsets.zero,
-                                            backgroundColor: AppThemes.getCardColor(),
+                                            backgroundColor: AppThemes.color5,
                                             shape: RoundedRectangleBorder(
                                               borderRadius: BorderRadius.circular(4.0),
                                             ),
@@ -1209,6 +1211,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             }),
                                             children: List.generate(columnMenuArray.length, (menuIndex) {
                                               return Container(
+                                                width: double.infinity,
                                                 padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                 child: ScrollConfiguration(
                                                   behavior: MyCustomScrollBehavior(),
@@ -1216,16 +1219,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        /*Container(
-                                                          height: 12.0,
-                                                          width: 12.0,
-                                                        ),
-                                                        const SizedBox(width: 8.0),*/
                                                         Text(
                                                           columnMenuArray[menuIndex],
                                                           style: TextStyle(
                                                             fontSize: 12,
-                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                            color: AppThemes.color9,
                                                           ),
                                                         ),
                                                       ],

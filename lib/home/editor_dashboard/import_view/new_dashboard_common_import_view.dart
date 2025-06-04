@@ -349,7 +349,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                     tooltip: "",
                     constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
                     padding: EdgeInsets.zero,
-                    backgroundColor: AppThemes.getCardColor(),
+                    backgroundColor: AppThemes.color5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4.0),
                     ),
@@ -360,6 +360,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                           builder: (context, _selectedCharacterSetsList, child) {
                             final isSelected = item == _selectedCharacterSetsList;
                             return Container(
+                              width: double.infinity,
                               padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                               child: ScrollConfiguration(
                                 behavior: MyCustomScrollBehavior(),
@@ -376,7 +377,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                           imagePath: "svg",
                                           height: 12.0,
                                           width: 12.0,
-                                          color: Theme.of(context).colorScheme.onPrimary,
+                                          color: AppThemes.color9,
                                         )
                                             : null,
                                       ),
@@ -385,7 +386,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                         item,
                                         style: TextStyle(
                                           fontSize: 12,
-                                          color: Theme.of(context).colorScheme.onPrimary,
+                                          color: AppThemes.color9,
                                         ),
                                       ),
                                     ],
@@ -814,7 +815,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                     tooltip: "",
                     constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
                     padding: EdgeInsets.zero,
-                    backgroundColor: AppThemes.getCardColor(),
+                    backgroundColor: AppThemes.color5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4.0),
                     ),
@@ -825,6 +826,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                           builder: (context, _selectedFormatSetsList, child) {
                             final isSelected = item == _selectedFormatSetsList;
                           return Container(
+                            width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
@@ -987,7 +989,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                     tooltip: "",
                     constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
                     padding: EdgeInsets.zero,
-                    backgroundColor: AppThemes.getCardColor(),
+                    backgroundColor: AppThemes.color5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4.0),
                     ),
@@ -998,6 +1000,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                           builder: (context, _selectedFormatCompatibilityList, child) {
                             final isSelected = item == _selectedFormatCompatibilityList;
                           return Container(
+                            width: double.infinity,
                             padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
@@ -1014,7 +1017,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                         imagePath: "svg",
                                         height: 12.0,
                                         width: 12.0,
-                                        color: Theme.of(context).colorScheme.onPrimary,
+                                        color: AppThemes.color9,
                                       )
                                           : null,
                                     ),
@@ -1023,7 +1026,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                       item,
                                       style: TextStyle(
                                         fontSize: 12,
-                                        color: Theme.of(context).colorScheme.onPrimary,
+                                        color: AppThemes.color9,
                                       ),
                                     ),
                                   ],

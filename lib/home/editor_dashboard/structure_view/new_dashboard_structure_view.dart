@@ -86,6 +86,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppThemes.color1,
       body:  BlocConsumer<ConnectivityBloc, ConnectivityState>(
           listener: (context, state) {
             if (state is ConnectivityLoadSuccess) {
@@ -862,7 +863,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       constraints: BoxConstraints.tightFor(width: 177),
                                                       //offset: Offset(0.0, 45),
                                                       padding: EdgeInsets.zero,
-                                                      backgroundColor: AppThemes.getCardColor(),
+                                                      backgroundColor: AppThemes.color5,
                                                       shape: RoundedRectangleBorder(
                                                         borderRadius: BorderRadius.circular(4.0),
                                                       ),
@@ -881,6 +882,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                           builder: (context, selectedColumnInsertionList, child) {
                                                             final isSelected = item == selectedColumnInsertionList;
                                                             return Container(
+                                                              width: double.infinity,
                                                               padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                               child: ScrollConfiguration(
                                                                 behavior: MyCustomScrollBehavior(),
@@ -897,7 +899,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                           imagePath: "svg",
                                                                           height: 12.0,
                                                                           width: 12.0,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
+                                                                          color: AppThemes.color9,
                                                                         )
                                                                             : null,
                                                                       ),
@@ -906,7 +908,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                         columnInsertionList[idx],
                                                                         style: TextStyle(
                                                                           fontSize: 12,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
+                                                                          color: AppThemes.color9,
                                                                         ),
                                                                       ),
                                                                     ],

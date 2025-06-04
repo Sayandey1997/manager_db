@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/theme/data.dart';
 
 
 class RPopupMenuButton extends StatelessWidget {
@@ -72,11 +74,40 @@ class RPopupMenuButton extends StatelessWidget {
               padding: EdgeInsets.zero,
               onTap: onTap[i],
               height: menuItemHeight ?? QInputTextConstant.popupMenuItemHeight,
-              child: children[i],
+              child: HoverableMenuItem(
+                child: children[i],
+              ),
             )
         ],
         child: child,
       ),
+    );
+  }
+}
+
+class HoverableMenuItem extends StatefulWidget {
+  final Widget child;
+
+  const HoverableMenuItem({required this.child});
+
+  @override
+  _HoverableMenuItemState createState() => _HoverableMenuItemState();
+}
+
+class _HoverableMenuItemState extends State<HoverableMenuItem> {
+
+
+  @override
+  Widget build(BuildContext context) {
+    return HoverBuilder(
+      builder: (isHovered) {
+        return GestureDetector(
+          child: Container(
+            color: isHovered ? AppThemes.color7 : ColorConstants.transparent,
+            child: widget.child,
+          ),
+        );
+      }
     );
   }
 }

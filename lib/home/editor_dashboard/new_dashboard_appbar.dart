@@ -225,48 +225,60 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                         SizedBox(
                           width: 10,
                         ),
-                        InkWell(
-                          splashColor: ColorConstants.transparent,
-                          focusColor: ColorConstants.transparent,
-                          hoverColor: ColorConstants.transparent,
-                          highlightColor: ColorConstants.transparent,
-                          onTap: () {},
-                          child: Row(
-                            key: _profileKeyDropDown,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              // const SizedBox(
-                              //   width: 12.0,
-                              // ),
-                              RContainer(
-                                width: dynamicWidth,
-                                height: 31,
-                                child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: items.length,
-                                  physics:const NeverScrollableScrollPhysics(),
-                                  itemBuilder: (context, index) {
-                                    return RContainer(
-                                      child: contributionWidget(context, index, items.length),
-                                    );
-                                  },
+                        HoverBuilder(
+                          builder: (isHovered) {
+                            return Container(
+                              height: 31,
+                              padding: EdgeInsets.only(left: 3, right: 6),
+                              decoration:  BoxDecoration(
+                                borderRadius: BorderRadius.circular(4),
+                                color: isHovered? AppThemes.color7:ColorConstants.transparent, // Switch handle color
+                              ),
+                              child: InkWell(
+                                splashColor: ColorConstants.transparent,
+                                focusColor: ColorConstants.transparent,
+                                hoverColor: ColorConstants.transparent,
+                                highlightColor: ColorConstants.transparent,
+                                onTap: () {},
+                                child: Row(
+                                  key: _profileKeyDropDown,
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    // const SizedBox(
+                                    //   width: 12.0,
+                                    // ),
+                                    RContainer(
+                                      width: dynamicWidth,
+                                      height: 31,
+                                      child: ListView.builder(
+                                        scrollDirection: Axis.horizontal,
+                                        itemCount: items.length,
+                                        physics:const NeverScrollableScrollPhysics(),
+                                        itemBuilder: (context, index) {
+                                          return RContainer(
+                                            child: contributionWidget(context, index, items.length),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: 2.0,
+                                    ),
+                                    RSVGIcon(
+                                      imageName: "icon_arrow_down",
+                                      imagePath: "svg",
+                                      height: 8.0,
+                                      width: 10.0,
+                                      color:AppThemes.color9,
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(
-                                width: 2.0,
-                              ),
-                              RSVGIcon(
-                                imageName: "icon_arrow_down",
-                                imagePath: "svg",
-                                height: 8.0,
-                                width: 10.0,
-                                color:AppThemes.color9,
-                              ),
-                            ],
-                          ),
+                            );
+                          }
                         ),
                         const SizedBox(
-                          width: 28.0,
+                          width: 18.0,
                         ),
                       ],
                     ),

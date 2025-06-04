@@ -771,7 +771,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       constraints: BoxConstraints.tightFor(width: 356,height: 200),
                                                       //offset: Offset(0.0, 45),
                                                       padding: EdgeInsets.zero,
-                                                      backgroundColor: AppThemes.getCardColor(),
+                                                      backgroundColor: AppThemes.color5,
                                                       shape: RoundedRectangleBorder(
                                                         borderRadius: BorderRadius.circular(4.0),
                                                       ),
@@ -790,6 +790,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                             builder: (context, selectedColumnInsertionList, child) {
                                                               final isSelected = item == selectedColumnInsertionList;
                                                               return Container(
+                                                                width: double.infinity,
                                                                 padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                                 child: ScrollConfiguration(
                                                                   behavior: MyCustomScrollBehavior(),
@@ -806,7 +807,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                             imagePath: "svg",
                                                                             height: 12.0,
                                                                             width: 12.0,
-                                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                                            color: AppThemes.color9,
                                                                           )
                                                                               : null,
                                                                         ),
@@ -815,7 +816,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                           collationTypes[idx],
                                                                           style: TextStyle(
                                                                             fontSize: 12,
-                                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                                            color: AppThemes.color9,
                                                                           ),
                                                                         ),
                                                                       ],
@@ -920,7 +921,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                         constraints: BoxConstraints.tightFor(width: 164,height: 200),
                                                         //offset: Offset(0.0, 45),
                                                         padding: EdgeInsets.zero,
-                                                        backgroundColor: AppThemes.getCardColor(),
+                                                        backgroundColor: AppThemes.color5,
                                                         shape: RoundedRectangleBorder(
                                                           borderRadius: BorderRadius.circular(4.0),
                                                         ),
@@ -939,6 +940,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                               builder: (context, selectedColumnInsertionList, child) {
                                                                 final isSelected = item == selectedColumnInsertionList;
                                                                 return Container(
+                                                                  width: double.infinity,
                                                                   padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                                   child: ScrollConfiguration(
                                                                     behavior: MyCustomScrollBehavior(),
@@ -955,7 +957,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                               imagePath: "svg",
                                                                               height: 12.0,
                                                                               width: 12.0,
-                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                              color: AppThemes.color9,
                                                                             )
                                                                                 : null,
                                                                           ),
@@ -964,7 +966,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                             collationTypes[idx],
                                                                             style: TextStyle(
                                                                               fontSize: 12,
-                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                              color: AppThemes.color9,
                                                                             ),
                                                                           ),
                                                                         ],
@@ -1098,7 +1100,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                         constraints: BoxConstraints.tightFor(width: 233,height: 200),
                                                         //offset: Offset(0.0, 45),
                                                         padding: EdgeInsets.zero,
-                                                        backgroundColor: AppThemes.getCardColor(),
+                                                        backgroundColor: AppThemes.color5,
                                                         shape: RoundedRectangleBorder(
                                                           borderRadius: BorderRadius.circular(4.0),
                                                         ),
@@ -1117,6 +1119,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                               builder: (context, selectedColumnInsertionList, child) {
                                                                 final isSelected = item == selectedColumnInsertionList;
                                                                 return Container(
+                                                                  width: double.infinity,
                                                                   padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                                   child: ScrollConfiguration(
                                                                     behavior: MyCustomScrollBehavior(),
@@ -1133,7 +1136,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                               imagePath: "svg",
                                                                               height: 12.0,
                                                                               width: 12.0,
-                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                              color: AppThemes.color9,
                                                                             )
                                                                                 : null,
                                                                           ),
@@ -1142,7 +1145,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                             collationTypes[idx],
                                                                             style: TextStyle(
                                                                               fontSize: 12,
-                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                              color: AppThemes.color9,
                                                                             ),
                                                                           ),
                                                                         ],
@@ -1575,7 +1578,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 constraints: BoxConstraints.expand(width: 125,height: bottomPanelHeight.value-50),
                 //offset: Offset(0.0, 45),
                 padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
+                backgroundColor: AppThemes.color5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -1608,18 +1611,26 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final item = flattenedTypeMenuArray[idx];
 
                   if (item['isDivider'] == true) {
-                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                    return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                   }
 
                   if (item['isGroup'] == true) {
-                    return Padding(
+                    return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: Text(
-                        item['label'],
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            Text(
+                              item['label'],
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                color: AppThemes.color9,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     );
@@ -1629,6 +1640,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       state.addTableModelClassList[index ?? 0].columnModelClass[i].columnType;
 
                   return Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
@@ -1645,7 +1657,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 imagePath: "svg",
                                 height: 12.0,
                                 width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               )
                                   : null,
                             ),
@@ -1654,7 +1666,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               item['label'],
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               ),
                             ),
                           ],
@@ -1880,7 +1892,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 tooltip: "",
                 constraints: BoxConstraints.tightFor(width: 125),
                 padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
+                backgroundColor: AppThemes.color5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -1912,18 +1924,22 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final item = flattenedDefaultMenuArray[idx];
 
                   if (item['isDivider'] == true) {
-                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                    return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                   }
 
                   if (item['isGroup'] == true) {
-                    return Padding(
+                    return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: Text(
-                        item['label'],
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Text(
+                          item['label'],
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            color: AppThemes.color9,
+                          ),
                         ),
                       ),
                     );
@@ -1932,6 +1948,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].columnModelClass[i].columnDefault;
 
                   return Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
@@ -1948,7 +1965,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 imagePath: "svg",
                                 height: 12.0,
                                 width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               )
                                   : null,
                             ),
@@ -1957,7 +1974,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               item['label'],
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               ),
                             ),
                           ],
@@ -2095,7 +2112,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 tooltip: "",
                 constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                 padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
+                backgroundColor: AppThemes.color5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -2127,18 +2144,22 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final item = flattenedCollationMenuArray[idx];
 
                   if (item['isDivider'] == true) {
-                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                    return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                   }
 
                   if (item['isGroup'] == true) {
-                    return Padding(
+                    return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: Text(
-                        item['label'],
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Text(
+                          item['label'],
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            color: AppThemes.color9,
+                          ),
                         ),
                       ),
                     );
@@ -2147,6 +2168,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].columnModelClass[i].columnCollation;
 
                   return Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
@@ -2163,7 +2185,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 imagePath: "svg",
                                 height: 12.0,
                                 width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               )
                                   : null,
                             ),
@@ -2172,7 +2194,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               item['label'],
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               ),
                             ),
                           ],
@@ -2256,7 +2278,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 tooltip: "",
                 constraints: const BoxConstraints.tightFor(width: 125),
                 padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
+                backgroundColor: AppThemes.color5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -2288,18 +2310,22 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final item = flattenedAttributeMenuArray[idx];
 
                   if (item['isDivider'] == true) {
-                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                    return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                   }
 
                   if (item['isGroup'] == true) {
-                    return Padding(
+                    return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: Text(
-                        item['label'],
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Text(
+                          item['label'],
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            color: AppThemes.color9,
+                          ),
                         ),
                       ),
                     );
@@ -2308,6 +2334,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].columnModelClass[i].columnAttributes;
 
                   return Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
@@ -2324,7 +2351,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 imagePath: "svg",
                                 height: 12.0,
                                 width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               )
                                   : null,
                             ),
@@ -2333,7 +2360,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               item['label'],
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               ),
                             ),
                           ],
@@ -2472,7 +2499,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 tooltip: "",
                 constraints: const BoxConstraints.tightFor(width: 125),
                 padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
+                backgroundColor: AppThemes.color5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -2504,18 +2531,22 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final item = flattenedIndexMenuArray[idx];
 
                   if (item['isDivider'] == true) {
-                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                    return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                   }
 
                   if (item['isGroup'] == true) {
-                    return Padding(
+                    return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: Text(
-                        item['label'],
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Text(
+                          item['label'],
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            color: AppThemes.color9,
+                          ),
                         ),
                       ),
                     );
@@ -2524,6 +2555,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].columnModelClass[i].columnIndex;
 
                   return Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
@@ -2540,7 +2572,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 imagePath: "svg",
                                 height: 12.0,
                                 width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               )
                                   : null,
                             ),
@@ -2549,7 +2581,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               item['label'],
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               ),
                             ),
                           ],
@@ -2746,7 +2778,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 tooltip: "",
                 constraints: const BoxConstraints.tightFor(width: 125),
                 padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
+                backgroundColor: AppThemes.color5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -2778,18 +2810,22 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final item = flattenedVirtualityMenuArray[idx];
 
                   if (item['isDivider'] == true) {
-                    return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                    return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                   }
 
                   if (item['isGroup'] == true) {
-                    return Padding(
+                    return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: Text(
-                        item['label'],
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: Theme.of(context).colorScheme.onPrimary,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Text(
+                          item['label'],
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            color: AppThemes.color9,
+                          ),
                         ),
                       ),
                     );
@@ -2798,6 +2834,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].columnModelClass[i].columnVirtuality;
 
                   return Container(
+                    width: double.infinity,
                     padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                     child: ScrollConfiguration(
                       behavior: MyCustomScrollBehavior(),
@@ -2814,7 +2851,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 imagePath: "svg",
                                 height: 12.0,
                                 width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               )
                                   : null,
                             ),
@@ -2823,7 +2860,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               item['label'],
                               style: TextStyle(
                                 fontSize: 12,
-                                color: Theme.of(context).colorScheme.onPrimary,
+                                color: AppThemes.color9,
                               ),
                             ),
                           ],

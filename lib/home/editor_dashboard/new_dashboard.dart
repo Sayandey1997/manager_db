@@ -1088,7 +1088,7 @@ class _NewDashboardState extends State<NewDashboard>
 
 
     editQueryStatus.value=false;
-
+    Constants.querySectionHeight = ValueNotifier<double>(200);
     if(tabController.index==1 && activeIndex.value.label=="browserEdit"){
       homeBloc.add(
         StructureListEvent(params: {
