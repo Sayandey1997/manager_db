@@ -77,6 +77,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   List<Index> lastIndexListMap=[];
   List<int> limitList = [25, 50, 100, 250, 500];
 
+  bool isManuallyResized = false;
+
   // Calculate the number of lines in the code
   int _calculateLines() {
     final text = QueryConstants.queryController.text;
@@ -427,6 +429,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                     TextField(
                                                                                                       controller: QueryConstants.queryController,
                                                                                                       maxLines: null,  // Allow unlimited lines
+                                                                                                      cursorColor: AppThemes.color9,
                                                                                                       style: TextStyle(
                                                                                                           fontSize: 14,
                                                                                                           //color: Theme.of(context).colorScheme.onPrimary,
@@ -441,7 +444,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                         ),
 
                                                                                                       ),
-                                                                                                      onChanged: (value) {
+                                                                                                      /*onChanged: (value) {
                                                                                                         double basePadding = 22;
                                                                                                         int lineCount = '\n'.allMatches(value).length + 1;
                                                                                                         double lineHeight = 14 * 2; // fontSize * height multiplier
@@ -455,8 +458,28 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                           Constants.querySectionHeight.value = newHeight;
                                                                                                         }
                                                                                                         //_validateQuery(value);
+                                                                                                      },*/
+                                                                                                      onChanged: (value) {
+                                                                                                        double basePadding = 22;
+                                                                                                        int lineCount = '\n'.allMatches(value).length + 1;
+                                                                                                        double lineHeight = 14 * 2; // fontSize * height
+                                                                                                        double calculatedHeight = (lineCount * lineHeight) + basePadding;
+
+                                                                                                        double newHeight = math.max(200, calculatedHeight);
+
+                                                                                                        // If user dragged manually, only allow auto-grow (not shrink)
+                                                                                                        if (isManuallyResized) {
+                                                                                                          if (newHeight > Constants.querySectionHeight.value) {
+                                                                                                            Constants.querySectionHeight.value = newHeight;
+                                                                                                          }
+                                                                                                        } else {
+                                                                                                          Constants.querySectionHeight.value = newHeight;
+                                                                                                        }
                                                                                                       },
-                                                                                                      cursorColor: AppThemes.color9,
+
+
+
+
                                                                                                     ),
                                                                                                   ],
                                                                                                 )
@@ -465,28 +488,48 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                         ],
                                                                                       ),
                                                                                     ),
-                                                                                    Positioned(
-                                                                                      right:0,
-                                                                                      bottom:0,
-                                                                                      child: GestureDetector(
-                                                                                        onVerticalDragUpdate: (details) {
-                                                                                          // Update height while dragging
-                                                                                          double newHeight = Constants.querySectionHeight.value +
-                                                                                              details.primaryDelta!;
-                                                                                          newHeight = newHeight.clamp(
-                                                                                              200,
-                                                                                              MediaQuery.sizeOf(context).height -
-                                                                                                  100); // Min 100px, Max 500px
-                                                                                          Constants.querySectionHeight.value = newHeight;
-                                                                                        },
-                                                                                        child: RSVGIcon(
-                                                                                          imageName: "left_angle_triangle",
-                                                                                          imagePath: "svg",
-                                                                                          height: 14.0,
-                                                                                          width: 12.0,
-                                                                                          color: AppThemes.color4, // Custom icon color
-                                                                                        ),
-                                                                                      ),
+                                                                                    ValueListenableBuilder<int>(
+                                                                                      valueListenable: lineCountNotifier,
+                                                                                      builder: (context, lineNo, child) {
+                                                                                        return Positioned(
+                                                                                          right:0,
+                                                                                          bottom:0,
+                                                                                          child: GestureDetector(
+                                                                                            onVerticalDragUpdate: (details) {
+                                                                                              isManuallyResized = true;
+                                                                                              double basePadding = 22;
+                                                                                              double lineHeight = 14 * 2; // fontSize * height
+                                                                                              double calculatedHeight = (lineNo * lineHeight) + basePadding;
+
+                                                                                              // Update height while dragging
+                                                                                              double newHeight = Constants.querySectionHeight.value +
+                                                                                                  details.primaryDelta!;
+                                                                                              newHeight = newHeight.clamp(
+                                                                                                  200,
+                                                                                                  MediaQuery.sizeOf(context).height -
+                                                                                                      100); // Min 100px, Max 500px
+
+                                                                                              if(newHeight>calculatedHeight){
+                                                                                                Constants.querySectionHeight.value = newHeight;
+                                                                                              }
+
+                                                                                            },
+                                                                                            onVerticalDragEnd: (_) {
+                                                                                              Future.delayed(Duration(milliseconds: 500), () {
+                                                                                                isManuallyResized = false;
+                                                                                              });
+                                                                                            },
+
+                                                                                            child: RSVGIcon(
+                                                                                              imageName: "left_angle_triangle",
+                                                                                              imagePath: "svg",
+                                                                                              height: 14.0,
+                                                                                              width: 12.0,
+                                                                                              color: AppThemes.color4, // Custom icon color
+                                                                                            ),
+                                                                                          ),
+                                                                                        );
+                                                                                      }
                                                                                     ),
                                                                                   ],
                                                                                 ),
