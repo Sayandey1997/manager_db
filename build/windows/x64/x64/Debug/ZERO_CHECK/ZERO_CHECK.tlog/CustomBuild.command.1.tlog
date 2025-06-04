@@ -1,0 +1,10 @@
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\QUICK_DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\3CCE96F9730BD93E0D07FD93E91CBD34\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/windows -BC:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/build/windows/x64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/build/windows/x64/quick_diagram.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
