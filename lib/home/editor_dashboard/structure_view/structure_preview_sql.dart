@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
@@ -54,7 +55,7 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
     return RContainer(
         //height: 400,
         width: 551,
-        bgColor: AppThemes.getCardColor(),
+        bgColor: AppThemes.color5,
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -69,7 +70,7 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                     style: TextStyleTypography.typoNormalStyle14.copyWith(
                       fontWeight: FontWeight.w600,
                       fontSize: 24,
-                      color: Theme.of(context).colorScheme.onPrimary,
+                      color: AppThemes.color9,
                     ),
                   ),
                   Spacer(),
@@ -84,7 +85,7 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                         imagePath: "svg",
                         width: 14,
                         height: 14,
-                        color: Theme.of(context).colorScheme.onPrimary,
+                        color: AppThemes.color9,
                       ),
                     ),
                   ),
@@ -113,31 +114,35 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
-                      RContainerButton(
-                        innerPadding: EdgeInsets.only(left: 10,right: 10),
-                        text: "Go Back",
-                        height: 30,
-                        width: 95,
-                        bgColor:  AppThemes.commonTableButtonColor,
-                        borderRadius: 4.0,
-                        isIconSvg: false,
-                        svgIconLeft: Padding(
-                          padding: const EdgeInsets.only(left:5.0),
-                          child: RSVGIcon(
-                            imageName: "contact_plus",
-                            imagePath: "svg",
-                            color:Theme.of(context).colorScheme.onPrimary,
-                            height: 15,
-                            width: 15,
-                          ),
-                        ),
-                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                            fontWeight: FontWeight.w400,
-                            color: ColorConstants.white
-                        ),
-                        onPressed: () {
-                          Navigator.pop(context);
-                        },
+                      HoverBuilder(
+                        builder: (isHovered) {
+                          return RContainerButton(
+                            innerPadding: EdgeInsets.only(left: 10,right: 10),
+                            text: "Go Back",
+                            height: 30,
+                            width: 95,
+                            bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                            borderRadius: 4.0,
+                            isIconSvg: false,
+                            svgIconLeft: Padding(
+                              padding: const EdgeInsets.only(left:5.0),
+                              child: RSVGIcon(
+                                imageName: "contact_plus",
+                                imagePath: "svg",
+                                color: AppThemes.notificationCount,
+                                height: 15,
+                                width: 15,
+                              ),
+                            ),
+                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                              fontWeight: FontWeight.w400,
+                              color: AppThemes.notificationCount,
+                            ),
+                            onPressed: () {
+                              Navigator.pop(context);
+                            },
+                          );
+                        }
                       ),
                     ],
                   ),

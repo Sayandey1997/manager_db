@@ -78,9 +78,9 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
           columnName: 'Checkbox',
           label: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color:AppThemes.color8, width: .2), // Vertical divider color
 
               ),
             ),
@@ -91,7 +91,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                 width: 40,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -104,9 +104,9 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
           label: Container(
             width: 50,
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color: AppThemes.color8, width: .2), // Vertical divider color
 
               ),
             ),
@@ -117,7 +117,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                 width: 70,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -128,9 +128,9 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
           columnName: name,
           label: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color: AppThemes.color8, width: .2), // Vertical divider color
 
               ),
             ),
@@ -141,7 +141,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                 width: 70,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -154,9 +154,9 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
           label: Container(
             width: 150,
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color: AppThemes.color8, width: .2), // Vertical divider color
 
               ),
             ),
@@ -167,7 +167,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                 width: 70,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -185,7 +185,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
         enabled: true,
         child: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
             ),
             height: double.infinity,
             width: double.infinity,
@@ -218,7 +218,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                                           width: 85,
                                           height: 10,
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context).dividerColor,
+                                            color: AppThemes.color4,
                                             borderRadius: BorderRadius.circular(4),
                                           )
                                         ),
@@ -227,7 +227,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                                             width: 85,
                                             height: 10,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             )
                                         ),
@@ -255,7 +255,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                                                 child: Container(
                                                   width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
                                                   decoration: BoxDecoration(
-                                                    color: Theme.of(context).scaffoldBackgroundColor,
+                                                    color: AppThemes.color2,
                                                   ),
                                                   child: SfDataGrid(
                                                     source: dataSource,
@@ -266,100 +266,6 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                                                     rowHeight: 30,
                                                     headerRowHeight: 30,
                                                   ),
-                                                ),
-                                              ),
-                                              Padding(
-                                                padding: const EdgeInsets.only(top: 20.0, left: 25),
-                                                child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.start,
-                                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                                  children: [
-                                                    Padding(
-                                                      padding: const EdgeInsets.only(top: 3.0),
-                                                      child: Container(
-                                                        width: 9,
-                                                        height: 10,
-                                                        decoration: BoxDecoration(
-                                                          color: Theme.of(context).dividerColor,
-                                                          borderRadius: BorderRadius.circular(4),
-                                                        ),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 10),
-                                                    Container(
-                                                      width: 61,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 28),
-                                                    Container(
-                                                      width: 78,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 14.0,),
-                                                    Container(
-                                                      width: 9,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 5),
-                                                    Container(
-                                                      width: 26,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 14),
-                                                    Container(
-                                                      width: 9,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 5),
-                                                    Container(
-                                                      width: 35,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 14),
-                                                    Container(
-                                                      width: 9,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 5),
-                                                    Container(
-                                                      width: 44,
-                                                      height: 10,
-                                                      decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
-                                                        borderRadius: BorderRadius.circular(4),
-                                                      ),
-                                                    ),
-                                                    SizedBox(width: 14),
-
-                                                  ],
                                                 ),
                                               ),
                                             ],
@@ -377,187 +283,309 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                       ),
                       Positioned(
                         bottom: 0.0,
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Container(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: MediaQuery.of(context).size.width - leftPanelWidth.value,
                               decoration: BoxDecoration(
-                                color: Theme.of(context).scaffoldBackgroundColor,
+                                color:AppThemes.color2,
                               ),
-                              child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                      width: MediaQuery.sizeOf(context).width,
-                                      child: SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(top:5.0,bottom:5,left: 25),
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.start,
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.only(top:4.0),
-                                                child: Container(
-                                                    width: 11,
+                              child: ScrollConfiguration(
+                                behavior: MyCustomScrollBehavior(),
+                                child: SingleChildScrollView(
+                                    scrollDirection: Axis.horizontal,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(
+                                          top: 7.0, bottom: 7),
+                                      child: Row(
+                                        mainAxisAlignment: MainAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(top: 20.0, left: 25),
+                                            child: Row(
+                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                Padding(
+                                                  padding: const EdgeInsets.only(top: 3.0),
+                                                  child: Container(
+                                                    width: 9,
                                                     height: 10,
                                                     decoration: BoxDecoration(
-                                                      color: Theme.of(context).dividerColor,
+                                                      color: AppThemes.color4,
                                                       borderRadius: BorderRadius.circular(4),
-                                                    )
-                                                ),
-                                              ),
-                                              SizedBox(width:10),
-                                              Padding(
-                                                padding: const EdgeInsets.only(top:2.0),
-                                                child: Container(
-                                                    width: 45,
-                                                    height: 10,
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).dividerColor,
-                                                      borderRadius: BorderRadius.circular(4),
-                                                    )
-                                                ),
-                                              ),
-                                              SizedBox(width:14),
-                                              Padding(
-                                                padding: const EdgeInsets.only(top:5.0),
-                                                child: Container(
-                                                    width: 11,
-                                                    height: 10,
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).dividerColor,
-                                                      borderRadius: BorderRadius.circular(4),
-                                                    )
-                                                ),
-                                              ),
-                                              SizedBox(width:10),
-                                              Padding(
-                                                padding: const EdgeInsets.only(top:2.0),
-                                                child: Container(
-                                                    width: 45,
-                                                    height: 10,
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).dividerColor,
-                                                      borderRadius: BorderRadius.circular(4),
-                                                    )
-                                                ),
-                                              ),
-                                              SizedBox(width:14),
-                                              Padding(
-                                                padding: const EdgeInsets.only(top:2.0),
-                                                child: Container(
-                                                    width: 35,
-                                                    height: 10,
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).dividerColor,
-                                                      borderRadius: BorderRadius.circular(4),
-                                                    )
-                                                ),
-                                              ),
-                                              SizedBox(width:10),
-                                              Container(
-                                                height: 25,
-                                                width: 172,
-                                                decoration: BoxDecoration(
-                                                  color: Theme.of(context).colorScheme.surface,
-                                                  border: Border.all(color: Theme.of(context).dividerColor),
-                                                  borderRadius: BorderRadius.circular(4),
-                                                ),
-                                                child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.start,
-                                                  crossAxisAlignment: CrossAxisAlignment.center,
-                                                  children: [
-                                                    Expanded(
-                                                      child: Padding(
-                                                        padding: const EdgeInsets.only(left: 8.0,right: 8.0),
-                                                        child: ValueListenableBuilder<int>(
-                                                            valueListenable: _columnValue,
-                                                            builder: (context,columnValue,child) {
-                                                              return Container(
-                                                                  height: 10,
-                                                                  decoration: BoxDecoration(
-                                                                    color: Theme.of(context).dividerColor,
-                                                                    borderRadius: BorderRadius.circular(4),
-                                                                  )
-                                                              );
-                                                            }
-                                                        ),
-                                                      ),
                                                     ),
-                                                    Container(
-                                                        width: 25,
+                                                  ),
+                                                ),
+                                                SizedBox(width: 10),
+                                                Container(
+                                                  width: 61,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 28),
+                                                Container(
+                                                  width: 78,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 14.0,),
+                                                Container(
+                                                  width: 9,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 5),
+                                                Container(
+                                                  width: 26,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 14),
+                                                Container(
+                                                  width: 9,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 5),
+                                                Container(
+                                                  width: 35,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 14),
+                                                Container(
+                                                  width: 9,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 5),
+                                                Container(
+                                                  width: 44,
+                                                  height: 10,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                                SizedBox(width: 14),
+
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                ),
+                              ),
+                            ),
+                            SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Container(
+                                  decoration: BoxDecoration(
+                                    color: AppThemes.color2,
+                                  ),
+                                  child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Container(
+                                          width: MediaQuery.sizeOf(context).width,
+                                          child: SingleChildScrollView(
+                                            scrollDirection: Axis.horizontal,
+                                            child: Padding(
+                                              padding: const EdgeInsets.only(top:5.0,bottom:5,left: 25),
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.start,
+                                                crossAxisAlignment: CrossAxisAlignment.center,
+                                                children: [
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top:4.0),
+                                                    child: Container(
+                                                        width: 11,
                                                         height: 10,
                                                         decoration: BoxDecoration(
-                                                          color: Theme.of(context).dividerColor,
+                                                          color: AppThemes.color4,
                                                           borderRadius: BorderRadius.circular(4),
                                                         )
                                                     ),
-                                                    SizedBox(width: 5,)
-                                                  ],
-                                                ),
-                                              ),
-                                              SizedBox(width:14),
-                                              Padding(
-                                                padding: const EdgeInsets.only(top:2.0),
-                                                child: Container(
-                                                    width: 85,
-                                                    height: 10,
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).dividerColor,
-                                                      borderRadius: BorderRadius.circular(4),
-                                                    )
-                                                ),
-                                              ),
-                                              SizedBox(width:10),
-                                              Container(
-                                                width: 172.0,
-                                                height: 25.0,
-                                                decoration: BoxDecoration(
-                                                  color: Theme.of(context).colorScheme.surface,
-                                                  border: Border.all(
-                                                    color: Theme.of(context).dividerColor,
-                                                    width: 0.5,
                                                   ),
-                                                  borderRadius: BorderRadius.circular(4),
-                                                ),
-                                                child:Center(
-                                                  child: Row(
-                                                    children: [
-                                                      SizedBox(width: 6.0,),
-                                                      Container(
-                                                        width: 85.0,
-                                                        height: 8.0,
+                                                  SizedBox(width:10),
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top:2.0),
+                                                    child: Container(
+                                                        width: 45,
+                                                        height: 10,
                                                         decoration: BoxDecoration(
-                                                          color: Theme.of(context).dividerColor,
+                                                          color: AppThemes.color4,
                                                           borderRadius: BorderRadius.circular(4),
-                                                        ),
-                                                      ),
-                                                    ],
+                                                        )
+                                                    ),
                                                   ),
-                                                ),
-                                              ),
+                                                  SizedBox(width:14),
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top:5.0),
+                                                    child: Container(
+                                                        width: 11,
+                                                        height: 10,
+                                                        decoration: BoxDecoration(
+                                                          color: AppThemes.color4,
+                                                          borderRadius: BorderRadius.circular(4),
+                                                        )
+                                                    ),
+                                                  ),
+                                                  SizedBox(width:10),
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top:2.0),
+                                                    child: Container(
+                                                        width: 45,
+                                                        height: 10,
+                                                        decoration: BoxDecoration(
+                                                          color: AppThemes.color4,
+                                                          borderRadius: BorderRadius.circular(4),
+                                                        )
+                                                    ),
+                                                  ),
+                                                  SizedBox(width:14),
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top:2.0),
+                                                    child: Container(
+                                                        width: 35,
+                                                        height: 10,
+                                                        decoration: BoxDecoration(
+                                                          color: AppThemes.color4,
+                                                          borderRadius: BorderRadius.circular(4),
+                                                        )
+                                                    ),
+                                                  ),
+                                                  SizedBox(width:10),
+                                                  Container(
+                                                    height: 25,
+                                                    width: 172,
+                                                    decoration: BoxDecoration(
+                                                      color: AppThemes.color2,
+                                                      border: Border.all(color: AppThemes.color8,),
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
+                                                    child: Row(
+                                                      mainAxisAlignment: MainAxisAlignment.start,
+                                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                                      children: [
+                                                        Expanded(
+                                                          child: Padding(
+                                                            padding: const EdgeInsets.only(left: 8.0,right: 8.0),
+                                                            child: ValueListenableBuilder<int>(
+                                                                valueListenable: _columnValue,
+                                                                builder: (context,columnValue,child) {
+                                                                  return Container(
+                                                                      height: 10,
+                                                                      decoration: BoxDecoration(
+                                                                        color: AppThemes.color4,
+                                                                        borderRadius: BorderRadius.circular(4),
+                                                                      )
+                                                                  );
+                                                                }
+                                                            ),
+                                                          ),
+                                                        ),
+                                                        Container(
+                                                            width: 25,
+                                                            height: 10,
+                                                            decoration: BoxDecoration(
+                                                              color: AppThemes.color4,
+                                                              borderRadius: BorderRadius.circular(4),
+                                                            )
+                                                        ),
+                                                        SizedBox(width: 5,)
+                                                      ],
+                                                    ),
+                                                  ),
+                                                  SizedBox(width:14),
+                                                  Padding(
+                                                    padding: const EdgeInsets.only(top:2.0),
+                                                    child: Container(
+                                                        width: 85,
+                                                        height: 10,
+                                                        decoration: BoxDecoration(
+                                                          color: AppThemes.color4,
+                                                          borderRadius: BorderRadius.circular(4),
+                                                        )
+                                                    ),
+                                                  ),
+                                                  SizedBox(width:10),
+                                                  Container(
+                                                    width: 172.0,
+                                                    height: 25.0,
+                                                    decoration: BoxDecoration(
+                                                      color: AppThemes.color2,
+                                                      border: Border.all(
+                                                        color: AppThemes.color8,
+                                                        width: 0.5,
+                                                      ),
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
+                                                    child:Center(
+                                                      child: Row(
+                                                        children: [
+                                                          SizedBox(width: 6.0,),
+                                                          Container(
+                                                            width: 85.0,
+                                                            height: 8.0,
+                                                            decoration: BoxDecoration(
+                                                              color: AppThemes.color4,
+                                                              borderRadius: BorderRadius.circular(4),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
 
-                                              SizedBox(width:14),
-                                              Container(
-                                                  width: 45,
-                                                  height: 10,
-                                                  decoration: BoxDecoration(
-                                                    color: Theme.of(context).dividerColor,
-                                                    borderRadius: BorderRadius.circular(4),
-                                                  )
-                                              ),
-                                              SizedBox(width:14),
+                                                  SizedBox(width:14),
+                                                  Container(
+                                                      width: 45,
+                                                      height: 10,
+                                                      decoration: BoxDecoration(
+                                                        color: AppThemes.color4,
+                                                        borderRadius: BorderRadius.circular(4),
+                                                      )
+                                                  ),
+                                                  SizedBox(width:14),
 
-                                            ],
+                                                ],
+                                              ),
+                                            ),
                                           ),
-                                        ),
-                                      ),
-                                    )
-                                  ]
-                              )
-                          ),
+                                        )
+                                      ]
+                                  )
+                              ),
+                            ),
+                          ],
                         ),
                       )
                     ],

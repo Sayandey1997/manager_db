@@ -290,7 +290,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                 ), // Subtitle (optional)
                 trailing: RPopupMenuButton(
                   offset: Offset(20, -60),
-                  backgroundColor: AppThemes.getDividerColor(),
+                  backgroundColor: AppThemes.color5,
                   tooltip: "",
                   clipBehavior: Clip.none,
                   children: [
@@ -305,7 +305,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                             maxLines: 1,
                             text: "Profile",
                             style: AppThemes.frontStyle12().copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: AppThemes.color9,
                             ),)
                         ],
                       ),
@@ -321,7 +321,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                             maxLines: 1,
                             text: "Members",
                             style: AppThemes.frontStyle12().copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: AppThemes.color9,
                             ),
                           ),
                         ],
@@ -338,7 +338,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                             maxLines: 1,
                             text: "Logout",
                             style: AppThemes.frontStyle12().copyWith(
-                              color: Theme.of(context).colorScheme.onPrimary,
+                              color: AppThemes.color9,
                             ),
                           ),
                         ],

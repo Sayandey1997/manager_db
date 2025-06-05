@@ -1,0 +1,10 @@
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\QUICK_DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\3CCE96F9730BD93E0D07FD93E91CBD34\INSTALL_FORCE.RULE
+setlocal
+cd .
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

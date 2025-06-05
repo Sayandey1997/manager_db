@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\CMakeFiles\eea7bf218d28b71f1cb521bb82d4a38a\flutter_windows.dll.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\CMakeFiles\fccbdfe357febdd5de3b6f54860af43b\flutter_assemble.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+    <CustomBuild Include="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\windows\flutter\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\flutter\CMakeFiles\flutter_assemble" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{F32AB958-F77D-3A62-8246-B396ED7F31AA}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

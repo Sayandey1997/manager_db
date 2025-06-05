@@ -359,7 +359,7 @@ class DynamicSearchDataSource extends DataGridSource {
                       tooltip: "",
                       constraints: BoxConstraints.tightFor(width: 160),
                       padding: EdgeInsets.zero,
-                      backgroundColor: AppThemes.getCardColor(),
+                      backgroundColor: AppThemes.color5,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4.0),
                       ),
@@ -386,18 +386,22 @@ class DynamicSearchDataSource extends DataGridSource {
                         final item = _integerOperatorMenuArray[idx];
 
                         if (item['isDivider'] == true) {
-                          return Divider(height: 1, thickness: 1, color: Theme.of(_context).dividerColor);
+                          return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                         }
 
                         if (item['isGroup'] == true) {
-                          return Padding(
+                          return Container(
+                            width: double.infinity,
                             padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                            child: Text(
-                              item['label'],
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
-                                color: Theme.of(_context).colorScheme.onPrimary,
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Text(
+                                item['label'],
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13,
+                                  color: AppThemes.color9,
+                                ),
                               ),
                             ),
                           );
@@ -412,6 +416,7 @@ class DynamicSearchDataSource extends DataGridSource {
                             builder: (context, selectedValues, _) {
                               final isSelected = selectedValues == item['label'];
                             return Container(
+                              width: double.infinity,
                               padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                               child: ScrollConfiguration(
                                 behavior: MyCustomScrollBehavior(),
@@ -428,7 +433,7 @@ class DynamicSearchDataSource extends DataGridSource {
                                           imagePath: "svg",
                                           height: 12.0,
                                           width: 12.0,
-                                          color: Theme.of(_context).colorScheme.onPrimary,
+                                          color: AppThemes.color9,
                                         )
                                             : null,
                                       ),
@@ -437,7 +442,7 @@ class DynamicSearchDataSource extends DataGridSource {
                                         item['label'],
                                         style: TextStyle(
                                           fontSize: 12,
-                                          color: Theme.of(_context).colorScheme.onPrimary,
+                                          color: AppThemes.color9,
                                         ),
                                       ),
                                     ],
@@ -520,7 +525,7 @@ class DynamicSearchDataSource extends DataGridSource {
                 tooltip: "",
                 constraints: BoxConstraints.tightFor(width: 160),
                 padding: EdgeInsets.zero,
-                backgroundColor: AppThemes.getCardColor(),
+                backgroundColor:AppThemes.color5,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(4.0),
                 ),
@@ -548,18 +553,22 @@ class DynamicSearchDataSource extends DataGridSource {
                   final item = _stringOperatorMenuArray[idx];
 
                   if (item['isDivider'] == true) {
-                    return Divider(height: 1, thickness: 1, color: Theme.of(_context).dividerColor);
+                    return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                   }
 
                   if (item['isGroup'] == true) {
-                    return Padding(
+                    return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: Text(
-                        item['label'],
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                          color: Theme.of(_context).colorScheme.onPrimary,
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Text(
+                          item['label'],
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13,
+                            color: AppThemes.color9,
+                          ),
                         ),
                       ),
                     );
@@ -573,6 +582,7 @@ class DynamicSearchDataSource extends DataGridSource {
                       builder: (context, selectedValues, _) {
                         final isSelected = selectedValues == item['label'];
                       return Container(
+                        width: double.infinity,
                         padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                         child: ScrollConfiguration(
                           behavior: MyCustomScrollBehavior(),
@@ -589,7 +599,7 @@ class DynamicSearchDataSource extends DataGridSource {
                                     imagePath: "svg",
                                     height: 12.0,
                                     width: 12.0,
-                                    color: Theme.of(_context).colorScheme.onPrimary,
+                                    color: AppThemes.color9,
                                   )
                                       : null,
                                 ),
@@ -598,7 +608,7 @@ class DynamicSearchDataSource extends DataGridSource {
                                   item['label'],
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: Theme.of(_context).colorScheme.onPrimary,
+                                    color: AppThemes.color9,
                                   ),
                                 ),
                               ],

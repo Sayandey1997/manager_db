@@ -949,11 +949,11 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 RPopupMenuButton(
                   tooltip: "",
                   elevation: 4,
-                  shadowColor: AppThemes.getCardColor(),
+                  shadowColor: AppThemes.color5,
                   constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                   //offset: Offset(0.0, 45),
                   padding: EdgeInsets.zero,
-                  backgroundColor: AppThemes.getCardColor(),
+                  backgroundColor:AppThemes.color5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4.0),
                   ),
@@ -979,18 +979,22 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final item = flattenedTypeMenuArray[idx];
 
                     if (item['isDivider'] == true) {
-                      return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                      return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                     }
 
                     if (item['isGroup'] == true) {
-                      return Padding(
+                      return Container(
+                        width: double.infinity,
                         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                        child: Text(
-                          item['label'],
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                            color: Theme.of(context).colorScheme.onPrimary,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            item['label'],
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              color: AppThemes.color9,
+                            ),
                           ),
                         ),
                       );
@@ -998,6 +1002,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                     final isSelected = item['label'] == state.editStructureModelClassList[i].columnType;
                     return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),
@@ -1014,7 +1019,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   imagePath: "svg",
                                   height: 12.0,
                                   width: 12.0,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 )
                                     : null,
                               ),
@@ -1023,7 +1028,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 item['label'],
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 ),
                               ),
                             ],
@@ -1239,7 +1244,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   tooltip: "",
                   constraints: BoxConstraints.tightFor(width: 125,),
                   padding: EdgeInsets.zero,
-                  backgroundColor: AppThemes.getCardColor(),
+                  backgroundColor: AppThemes.color5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4.0),
                   ),
@@ -1247,18 +1252,22 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final item = flattenedDefaultMenuArray[idx];
 
                     if (item['isDivider'] == true) {
-                      return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                      return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                     }
 
                     if (item['isGroup'] == true) {
-                      return Padding(
+                      return Container(
+                        width: double.infinity,
                         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                        child: Text(
-                          item['label'],
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                            color: Theme.of(context).colorScheme.onPrimary,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            item['label'],
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              color: AppThemes.color9,
+                            ),
                           ),
                         ),
                       );
@@ -1267,6 +1276,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
 
                     return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),
@@ -1283,7 +1293,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   imagePath: "svg",
                                   height: 12.0,
                                   width: 12.0,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 )
                                     : null,
                               ),
@@ -1292,7 +1302,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 item['label'],
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 ),
                               ),
                             ],
@@ -1445,7 +1455,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   tooltip: "",
                   constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                   padding: EdgeInsets.zero,
-                  backgroundColor: AppThemes.getCardColor(),
+                  backgroundColor: AppThemes.color5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4.0),
                   ),
@@ -1453,18 +1463,22 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final item = flattenedCollationMenuArray[idx];
 
                     if (item['isDivider'] == true) {
-                      return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                      return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                     }
 
                     if (item['isGroup'] == true) {
-                      return Padding(
+                      return Container(
+                        width: double.infinity,
                         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                        child: Text(
-                          item['label'],
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                            color: Theme.of(context).colorScheme.onPrimary,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            item['label'],
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              color: AppThemes.color9,
+                            ),
                           ),
                         ),
                       );
@@ -1473,6 +1487,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final isSelected = item['label'] == state.editStructureModelClassList[i].columnCollation;
 
                     return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),
@@ -1489,7 +1504,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   imagePath: "svg",
                                   height: 12.0,
                                   width: 12.0,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 )
                                     : null,
                               ),
@@ -1498,7 +1513,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 item['label'],
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 ),
                               ),
                             ],
@@ -1600,7 +1615,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   tooltip: "",
                   constraints: const BoxConstraints.tightFor(width: 125),
                   padding: EdgeInsets.zero,
-                  backgroundColor: AppThemes.getCardColor(),
+                  backgroundColor: AppThemes.color5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4.0),
                   ),
@@ -1609,18 +1624,22 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final item = flattenedAttributeMenuArray[idx];
 
                     if (item['isDivider'] == true) {
-                      return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                      return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                     }
 
                     if (item['isGroup'] == true) {
-                      return Padding(
+                      return Container(
+                        width: double.infinity,
                         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                        child: Text(
-                          item['label'],
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                            color: Theme.of(context).colorScheme.onPrimary,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            item['label'],
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              color:AppThemes.color9,
+                            ),
                           ),
                         ),
                       );
@@ -1629,6 +1648,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final isSelected = item['label'] == state.editStructureModelClassList[i].columnAttributes;
 
                     return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),
@@ -1645,7 +1665,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   imagePath: "svg",
                                   height: 12.0,
                                   width: 12.0,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 )
                                     : null,
                               ),
@@ -1654,7 +1674,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 item['label'],
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 ),
                               ),
                             ],
@@ -1903,7 +1923,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   tooltip: "",
                   constraints: const BoxConstraints.tightFor(width: 125),
                   padding: EdgeInsets.zero,
-                  backgroundColor: AppThemes.getCardColor(),
+                  backgroundColor: AppThemes.color5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4.0),
                   ),
@@ -1911,18 +1931,22 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final item = flattenedVirtualityMenuArray[idx];
 
                     if (item['isDivider'] == true) {
-                      return Divider(height: 1, thickness: 1, color: Theme.of(context).dividerColor);
+                      return Divider(height: 1, thickness: 1, color: AppThemes.color5);
                     }
 
                     if (item['isGroup'] == true) {
-                      return Padding(
+                      return Container(
+                        width: double.infinity,
                         padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                        child: Text(
-                          item['label'],
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 13,
-                            color: Theme.of(context).colorScheme.onPrimary,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Text(
+                            item['label'],
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13,
+                              color: AppThemes.color9,
+                            ),
                           ),
                         ),
                       );
@@ -1931,6 +1955,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final isSelected = item['label'] == state.editStructureModelClassList[i].columnVirtuality;
 
                     return Container(
+                      width: double.infinity,
                       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),
@@ -1947,7 +1972,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   imagePath: "svg",
                                   height: 12.0,
                                   width: 12.0,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 )
                                     : null,
                               ),
@@ -1956,7 +1981,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 item['label'],
                                 style: TextStyle(
                                   fontSize: 12,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  color: AppThemes.color9,
                                 ),
                               ),
                             ],

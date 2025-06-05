@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
@@ -136,42 +137,48 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                   padding: const EdgeInsets.only(top:18.0,right: 18.0),
                   child: Align(
                     alignment: Alignment.topRight,
-                    child: InkWell(
-                        splashColor: ColorConstants.transparent,
-                        hoverColor: ColorConstants.transparent,
-                        onTap: (){
-                          _selectionMax.value = !_selectionMax.value;
-                          widget.onMaxTapped!(_selectionMax.value);
-                        },
-                        child: selectionMax?
-                        RContainer(
-                          bgColor: Theme.of(context).dividerColor,
-                          borderRadius: 4.0,
-                          paddingLeft: 7,
-                          paddingRight: 7,
-                          paddingBottom: 7,
-                          paddingTop: 7,
-                          child: RSVGIcon(
-                            imageName: "min_icon",
-                            imagePath: "svg",
-                            height: 14.0,
-                            width: 14.0,
-                          ),
-                        ):
-                        RContainer(
-                          bgColor: Theme.of(context).dividerColor,
-                          borderRadius: 4.0,
-                          paddingLeft: 7,
-                          paddingRight: 7,
-                          paddingBottom: 7,
-                          paddingTop: 7,
-                          child: RSVGIcon(
-                            imageName: "max_icons",
-                            imagePath: "svg",
-                            height: 14.0,
-                            width: 14.0,
-                          ),
-                        )
+                    child: HoverBuilder(
+                      builder: (isHovered) {
+                        return InkWell(
+                            splashColor: ColorConstants.transparent,
+                            hoverColor: ColorConstants.transparent,
+                            onTap: (){
+                              _selectionMax.value = !_selectionMax.value;
+                              widget.onMaxTapped!(_selectionMax.value);
+                            },
+                            child: selectionMax?
+                            RContainer(
+                              bgColor: isHovered?AppThemes.color7:AppThemes.color4,
+                              borderRadius: 4.0,
+                              paddingLeft: 7,
+                              paddingRight: 7,
+                              paddingBottom: 7,
+                              paddingTop: 7,
+                              child: RSVGIcon(
+                                imageName: "min_icon",
+                                imagePath: "svg",
+                                height: 14.0,
+                                width: 14.0,
+                                color: AppThemes.color8,
+                              ),
+                            ):
+                            RContainer(
+                              bgColor: isHovered?AppThemes.color7:AppThemes.color4,
+                              borderRadius: 4.0,
+                              paddingLeft: 7,
+                              paddingRight: 7,
+                              paddingBottom: 7,
+                              paddingTop: 7,
+                              child: RSVGIcon(
+                                imageName: "max_icons",
+                                imagePath: "svg",
+                                height: 14.0,
+                                width: 14.0,
+                                color: AppThemes.color8,
+                              ),
+                            )
+                        );
+                      }
                     ),
                   ),
                 );

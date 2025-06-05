@@ -125,7 +125,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                       Expanded(
                         child: RContainer(
                           height: MediaQuery.of(context).size.height,
-                          bgColor: Theme.of(context).scaffoldBackgroundColor,
+                          bgColor: AppThemes.canvasBg,
                           child: Column(
                             children: [
                               const SizedBox(
@@ -135,7 +135,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
                                 child: Container(
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).colorScheme.surface,
+                                    color: AppThemes.color2,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   padding: const EdgeInsets.symmetric(vertical: 4.0),
@@ -148,7 +148,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           imagePath: "svg",
                                           height: 16.0,
                                           width: 16.0,
-                                          color: Theme.of(context).colorScheme.onPrimary,
+                                          color: AppThemes.color9,
                                         ),
                                       ),
                                       Expanded(
@@ -156,7 +156,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           child: RText(
                                             text: "Schema",
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                              color: Theme.of(context).colorScheme.onPrimary,
+                                              color: AppThemes.color9,
                                               fontWeight: FontWeight.w500,
                                               fontSize: 14,
                                             ),
@@ -173,7 +173,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             builder: (context,currentValue,_) {
                                               return Icon(
                                                 currentValue ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                                color: Theme.of(context).colorScheme.onPrimary,
+                                                color: AppThemes.color9,
                                                 size: 24.0, // Custom arrow size
                                               );
                                             }
@@ -221,13 +221,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         svgIconLeft: RSVGIcon(
                                                           imageName: "plus",
                                                           imagePath: "svg",
-                                                          color: AppThemes.commonAddTableTextColor,
+                                                          color: Theme.of(context).colorScheme.primaryFixed,
                                                           height: 22,
                                                           width: 22,
                                                         ),
                                                         textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                           fontWeight: FontWeight.w700,
-                                                          color: AppThemes.commonAddTableTextColor,
+                                                          color: Theme.of(context).colorScheme.primaryFixed,
                                                         ),
                                                         onPressed: () {
                                                           widget.onCreateDatabase!(true,"create");
@@ -264,7 +264,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         width: 14.0,
                                                                         height: 14.0,
                                                                         decoration: BoxDecoration(
-                                                                          color: Theme.of(context).colorScheme.surface,
+                                                                          color: AppThemes.color5,
                                                                           borderRadius: BorderRadius.circular(4),
                                                                         ),
                                                                         child:Center(
@@ -272,7 +272,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                             width: 9.0,
                                                                             height: 8.0,
                                                                             decoration: BoxDecoration(
-                                                                              color: Theme.of(context).dividerColor,
+                                                                              color: AppThemes.color4,
                                                                               borderRadius: BorderRadius.circular(4),
                                                                             ),
                                                                           ),
@@ -283,7 +283,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         width: 9,
                                                                         height: 10,
                                                                         decoration: BoxDecoration(
-                                                                          color: Theme.of(context).dividerColor,
+                                                                          color: AppThemes.color4,
                                                                           borderRadius: BorderRadius.circular(4),
                                                                         ),
                                                                       ),
@@ -293,7 +293,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         child: Container(
                                                                           height: 10.0,
                                                                           decoration: BoxDecoration(
-                                                                            color: Theme.of(context).dividerColor,
+                                                                            color: AppThemes.color4,
                                                                             borderRadius: BorderRadius.circular(4),
                                                                           ),
                                                                         ),
@@ -303,7 +303,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         width: 9,
                                                                         height: 10,
                                                                         decoration: BoxDecoration(
-                                                                          color: Theme.of(context).dividerColor,
+                                                                          color: AppThemes.color4,
                                                                           borderRadius: BorderRadius.circular(4),
                                                                         ),
                                                                       ),
@@ -357,7 +357,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                           height: 18,
                                                                                           width: 18,
                                                                                           decoration: BoxDecoration(
-                                                                                            color: Theme.of(context).colorScheme.surface,
+                                                                                            color: AppThemes.color5,
                                                                                             borderRadius: BorderRadius.circular(4.0),
                                                                                           ),
                                                                                           child: Padding(
@@ -365,7 +365,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             child: RSVGIcon(
                                                                                               imageName: "minus",
                                                                                               imagePath: "svg",
-                                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                                              color: AppThemes.color9,
                                                                                               height: 14,
                                                                                               width: 14,
                                                                                             ),
@@ -386,7 +386,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                           height: 18,
                                                                                           width: 18,
                                                                                           decoration: BoxDecoration(
-                                                                                            color: Theme.of(context).colorScheme.surface,
+                                                                                            color: AppThemes.color5,
                                                                                             borderRadius: BorderRadius.circular(4.0),
                                                                                           ),
                                                                                           child: Padding(
@@ -394,7 +394,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             child: RSVGIcon(
                                                                                               imageName: "plus_icon",
                                                                                               imagePath: "svg",
-                                                                                              color: Theme.of(context).colorScheme.onPrimary,
+                                                                                              color: AppThemes.color9,
                                                                                               height: 14,
                                                                                               width: 14,
                                                                                             ),
@@ -409,7 +409,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                         imagePath: "svg",
                                                                                         height: 26.0,
                                                                                         width: 26.0,
-                                                                                        color: AppThemes.commonExpansionTileTextColor, // Custom icon color
+                                                                                        color: AppThemes.color8, // Custom icon color
                                                                                       ),
                                                                                       const SizedBox(
                                                                                         width: 6,
@@ -418,7 +418,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                         child: RText(
                                                                                           text: "${filteredDatabases[dbIndex].database}",
                                                                                           style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                                            color: AppThemes.commonExpansionTileTextColor, // Custom text color
+                                                                                            color: AppThemes.color8, // Custom text color
                                                                                             fontWeight: FontWeight.w500,
                                                                                             fontSize: 14,
                                                                                           ),
@@ -439,13 +439,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                           svgIconLeft: RSVGIcon(
                                                                                             imageName: "plus",
                                                                                             imagePath: "svg",
-                                                                                            color: AppThemes.commonAddTableTextColor,
+                                                                                            color: Theme.of(context).colorScheme.primaryFixed,
                                                                                             height: 22,
                                                                                             width: 22,
                                                                                           ),
                                                                                           textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                                                             fontWeight: FontWeight.w700,
-                                                                                            color: AppThemes.commonAddTableTextColor,
+                                                                                            color: Theme.of(context).colorScheme.primaryFixed,
                                                                                           ),
                                                                                           onPressed: () {
                                                                                             widget.onCreateTable!(true,null,"create", filteredDatabases[dbIndex].database!,filteredDatabases[dbIndex].id!);
@@ -467,7 +467,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                           child: RSVGIcon(
                                                                                             imageName: "plus",
                                                                                             imagePath: "svg",
-                                                                                            color: AppThemes.commonAddTableTextColor,
+                                                                                            color: Theme.of(context).colorScheme.primaryFixed,
                                                                                             height: 20,
                                                                                             width: 20,
                                                                                           )
@@ -569,14 +569,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             widget.onLeftPanelWidthChanged!(leftPanelWidth.value);
                           },
                           child: RContainer(
-                            width:3,
+                            width:1,
                             height: MediaQuery.of(context).size.height,
                             bgColor: Theme.of(context).scaffoldBackgroundColor,
                             decoration: BoxDecoration(
                               border: Border(
                                 right: BorderSide(
-                                  color: Theme.of(context).dividerColor,
-                                  width: 1.0,
+                                  color: AppThemes.color6,
+                                  width: 1,
                                 ),
                               ),
                             ),
@@ -626,7 +626,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             width: 9,
                             height: 10,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).dividerColor,
+                              color: AppThemes.color5,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
@@ -636,7 +636,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             child: Container(
                               height: 10.0,
                               decoration: BoxDecoration(
-                                color: Theme.of(context).dividerColor,
+                                color: AppThemes.color4,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                             ),
@@ -649,7 +649,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 width: 9,
                                 height: 10,
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).dividerColor,
+                                  color: AppThemes.color4,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                               ),
@@ -658,7 +658,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 width: 9,
                                 height: 10,
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).dividerColor,
+                                  color: AppThemes.color4,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                               ),
@@ -720,7 +720,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 child: Container(
                                   decoration: BoxDecoration(
                                     color: isHovered || selectedTableId == table.id
-                                        ? Theme.of(context).colorScheme.surface
+                                        ? AppThemes.color2
                                         : ColorConstants.transparent,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
@@ -732,8 +732,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         imagePath: "svg",
                                         height: 26.0,
                                         width: 26.0,
-                                        color:
-                                        AppThemes.commonExpansionTileTextColor,
+                                        color: AppThemes.color8,
                                       ),
                                       const SizedBox(width: 6),
                                       Expanded(
@@ -748,6 +747,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   Constants.tableId = table.id ?? "";
                                                   widget.onTileTapped!(true);
                                                   editQueryStatus.value=false;
+                                                  Constants.querySectionHeight = ValueNotifier<double>(200);
                                                   CustomNavigationHelper.router.go(
                                                     Uri(
                                                       path: '/connection/${Constants.connectionSlug}/browser',
@@ -795,7 +795,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 child: RText(
                                                   text: table.table_name ?? "",
                                                   style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                    color: AppThemes.commonExpansionTileTextColor,
+                                                    color: AppThemes.color8,
                                                     fontWeight: FontWeight.w500,
                                                     fontSize: 14,
                                                   ),
@@ -840,7 +840,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               },
                                               child: Icon(
                                                 isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                                color: AppThemes.commonExpansionTileTextColor,
+                                                color: AppThemes.color8,
                                                 size: 24.0,
                                               ),
                                             ),
@@ -850,13 +850,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               constraints: BoxConstraints.tightFor(width: 159),
                                               offset: Offset(10, 0),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.getCardColor(),
+                                              backgroundColor: AppThemes.color5,
                                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.0),),
                                               onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {}),
                                               children: List.generate(
                                                   tableMenuArray.length,
                                                       (index) {
                                                     return Container(
+                                                      width: double.infinity,
                                                       padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                       child: ScrollConfiguration(
                                                         behavior: MyCustomScrollBehavior(),
@@ -868,7 +869,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               const SizedBox(width: 8.0),*/
                                                               Text(
                                                                 tableMenuArray[index],
-                                                                style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onPrimary,),
+                                                                style: TextStyle(fontSize: 12, color: AppThemes.color9,),
                                                               ),
                                                             ],
                                                           ),
@@ -885,7 +886,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     imagePath: "svg",
                                                     height: 14.0,
                                                     width: 5.0,
-                                                    color: AppThemes.commonExpansionTileTextColor,
+                                                    color: AppThemes.color8,
                                                   ),
                                                 ),
                                               ),
@@ -1040,7 +1041,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               },
             ),
           );
-        } else if (states.columnListMap != null && states.columnListMap.isNotEmpty) {
+        }
+        else if (states.columnListMap != null && states.columnListMap.isNotEmpty) {
           return ListView.builder(
             padding: EdgeInsets.zero,
             shrinkWrap: true,
@@ -1082,7 +1084,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               child: Container(
                                 decoration: BoxDecoration(
                                   color: isHovered || isSelected
-                                      ? Theme.of(context).colorScheme.surface
+                                      ? AppThemes.color2
                                       : ColorConstants.transparent,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
@@ -1094,7 +1096,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       imagePath: "svg",
                                       height: 25.0,
                                       width: 25.0,
-                                      color: AppThemes.commonExpansionTileTextColor,
+                                      color: AppThemes.color8,
                                     ),
                                     const SizedBox(width: 10),
                                     Expanded(
@@ -1102,7 +1104,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         text:
                                         "${column.name} (${column.type ?? "type"})",
                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                          color: AppThemes.commonExpansionTileTextColor,
+                                          color: AppThemes.color8,
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                         ),
@@ -1118,14 +1120,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             imagePath: "svg",
                                             height: 24.0,
                                             width: 24.0,
-                                            color: AppThemes.commonExpansionTileTextColor,
+                                            color: AppThemes.color8,
                                           ),
                                           RSVGIcon(
                                             imageName: "star",
                                             imagePath: "svg",
                                             height: 21.0,
                                             width: 21.0,
-                                            color: AppThemes.commonExpansionTileTextColor,
+                                            color: AppThemes.color8,
                                           ),
                                           const SizedBox(width: 5.0),
                                           RSVGIcon(
@@ -1133,7 +1135,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             imagePath: "svg",
                                             height: 14.0,
                                             width: 14.0,
-                                            color: AppThemes.commonExpansionTileTextColor,
+                                            color: AppThemes.color8,
                                           ),
                                           const SizedBox(width: 8.0),
                                           RPopupMenuButton(
@@ -1141,7 +1143,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             constraints: const BoxConstraints.tightFor(width: 159),
                                             offset: const Offset(10, 0),
                                             padding: EdgeInsets.zero,
-                                            backgroundColor: AppThemes.getCardColor(),
+                                            backgroundColor: AppThemes.color5,
                                             shape: RoundedRectangleBorder(
                                               borderRadius: BorderRadius.circular(4.0),
                                             ),
@@ -1209,6 +1211,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             }),
                                             children: List.generate(columnMenuArray.length, (menuIndex) {
                                               return Container(
+                                                width: double.infinity,
                                                 padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                 child: ScrollConfiguration(
                                                   behavior: MyCustomScrollBehavior(),
@@ -1216,16 +1219,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     scrollDirection: Axis.horizontal,
                                                     child: Row(
                                                       children: [
-                                                        /*Container(
-                                                          height: 12.0,
-                                                          width: 12.0,
-                                                        ),
-                                                        const SizedBox(width: 8.0),*/
                                                         Text(
                                                           columnMenuArray[menuIndex],
                                                           style: TextStyle(
                                                             fontSize: 12,
-                                                            color: Theme.of(context).colorScheme.onPrimary,
+                                                            color: AppThemes.color9,
                                                           ),
                                                         ),
                                                       ],
@@ -1243,7 +1241,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   imagePath: "svg",
                                                   height: 14.0,
                                                   width: 8.0,
-                                                  color: AppThemes.commonExpansionTileTextColor,
+                                                  color: AppThemes.color8,
                                                 ),
                                               ),
                                             ),
