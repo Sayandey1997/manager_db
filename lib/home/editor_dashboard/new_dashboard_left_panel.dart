@@ -264,7 +264,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         width: 14.0,
                                                                         height: 14.0,
                                                                         decoration: BoxDecoration(
-                                                                          color: Theme.of(context).colorScheme.surface,
+                                                                          color: AppThemes.color5,
                                                                           borderRadius: BorderRadius.circular(4),
                                                                         ),
                                                                         child:Center(
@@ -272,7 +272,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                             width: 9.0,
                                                                             height: 8.0,
                                                                             decoration: BoxDecoration(
-                                                                              color: Theme.of(context).dividerColor,
+                                                                              color: AppThemes.color4,
                                                                               borderRadius: BorderRadius.circular(4),
                                                                             ),
                                                                           ),
@@ -283,7 +283,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         width: 9,
                                                                         height: 10,
                                                                         decoration: BoxDecoration(
-                                                                          color: Theme.of(context).dividerColor,
+                                                                          color: AppThemes.color4,
                                                                           borderRadius: BorderRadius.circular(4),
                                                                         ),
                                                                       ),
@@ -293,7 +293,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         child: Container(
                                                                           height: 10.0,
                                                                           decoration: BoxDecoration(
-                                                                            color: Theme.of(context).dividerColor,
+                                                                            color: AppThemes.color4,
                                                                             borderRadius: BorderRadius.circular(4),
                                                                           ),
                                                                         ),
@@ -303,7 +303,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         width: 9,
                                                                         height: 10,
                                                                         decoration: BoxDecoration(
-                                                                          color: Theme.of(context).dividerColor,
+                                                                          color: AppThemes.color4,
                                                                           borderRadius: BorderRadius.circular(4),
                                                                         ),
                                                                       ),
@@ -626,7 +626,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             width: 9,
                             height: 10,
                             decoration: BoxDecoration(
-                              color: Theme.of(context).dividerColor,
+                              color: AppThemes.color5,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
@@ -636,7 +636,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                             child: Container(
                               height: 10.0,
                               decoration: BoxDecoration(
-                                color: Theme.of(context).dividerColor,
+                                color: AppThemes.color4,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                             ),
@@ -649,7 +649,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 width: 9,
                                 height: 10,
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).dividerColor,
+                                  color: AppThemes.color4,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                               ),
@@ -658,7 +658,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 width: 9,
                                 height: 10,
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).dividerColor,
+                                  color: AppThemes.color4,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                               ),

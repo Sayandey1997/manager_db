@@ -7,51 +7,53 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 
 class CommonToolTip extends StatelessWidget {
   final String text;
-
   final JustTheController controller;
   final Widget? child;
   final double maxWidth;
   final TextStyle? textStyle;
+  final Color? backgroundColor;
+  final AxisDirection preferredDirection;
+  final BorderRadiusGeometry borderRadius;
 
-  const CommonToolTip(
-      {super.key,
-      required this.controller,
-      required this.text,
-      this.child,
-      this.textStyle,
-      this.maxWidth = 250});
+  /// Dynamic shadow options
+  final double elevation;
+  final List<BoxShadow>? boxShadow;
+
+  const CommonToolTip({
+    super.key,
+    required this.controller,
+    required this.text,
+    this.backgroundColor,
+    this.child,
+    this.textStyle,
+    this.maxWidth = 250,
+    this.preferredDirection = AxisDirection.down,
+    this.borderRadius = const BorderRadius.all(Radius.circular(4.0)),
+    this.elevation = 4.0,
+    this.boxShadow,
+  });
 
   @override
   Widget build(BuildContext context) {
     return JustTheTooltip(
       key: key,
-      onShow: () {
-        // print('onShow');
-      },
-      onDismiss: () {
-        // print('onDismiss');
-      },
-      backgroundColor:Theme.of(context).scaffoldBackgroundColor,
       controller: controller,
+      backgroundColor: backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
       tailLength: 10.0,
       tailBaseWidth: 20.0,
+      elevation: elevation,
       isModal: false,
-      preferredDirection: AxisDirection.down,
-      margin: EdgeInsets.all(16.0),
-      borderRadius: BorderRadius.circular(3.0),
+      preferredDirection: preferredDirection,
+      margin: const EdgeInsets.all(16.0),
+      borderRadius: borderRadius,
       offset: 0,
+      onShow: () {},
+      onDismiss: () {},
       content: Container(
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(3.0),
-          color: Theme.of(context).scaffoldBackgroundColor,
-          boxShadow: [
-            BoxShadow(
-              color: Theme.of(context).colorScheme.shadow,//Colors.black.withOpacity(0.5),
-              spreadRadius: 0,
-              blurRadius: 10,
-              offset: Offset(0, 4), // changes position of shadow
-            )
-          ]
+          borderRadius: borderRadius,
+          color: backgroundColor ?? Theme.of(context).scaffoldBackgroundColor,
+          boxShadow: boxShadow ?? [],
         ),
         child: Padding(
           padding: const EdgeInsets.all(8.0),
@@ -64,16 +66,16 @@ class CommonToolTip extends StatelessWidget {
                       .textTheme
                       .bodyMedium
                       ?.copyWith(fontWeight: FontWeight.w400),
-
-              // style: getFontStyle(TextStyleTypography.fontFamily, FontStyle.normal, FontWeight.w400, 12.0, Theme.of(context).colorScheme.onPrimary),
               textDirection: TextDirection.ltr,
               textAlign: TextAlign.center,
-              //overflow: TextOverflow.ellipsis,
             ),
           ),
         ),
       ),
-      child: child ?? Container(),
+      child: child ?? const SizedBox.shrink(),
     );
   }
 }
+
+
+

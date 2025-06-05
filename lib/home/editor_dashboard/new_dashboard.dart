@@ -1676,7 +1676,7 @@ class _NewDashboardState extends State<NewDashboard>
     return DefaultTabController(
       length: tabController!.length,
       child: RTab(
-        labelPadding: const EdgeInsets.only(left: 16.0, right: 0.0),
+        labelPadding: const EdgeInsets.only(left: 16.0, right: 38.0),
         listTabs: getTemplateTabsTitle(),
         tabController: tabController,
         scrollable: true,

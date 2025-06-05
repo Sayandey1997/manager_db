@@ -12,6 +12,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit, browserOperationType;
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
@@ -27,6 +28,7 @@ import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
@@ -78,6 +80,14 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   List<int> limitList = [25, 50, 100, 250, 500];
 
   bool isManuallyResized = false;
+  // Controller to manage tooltips
+  final Map<String, JustTheController> _tooltipControllers = {};
+  JustTheController? _tooltipController;
+  // Method to get or create a tooltip controller for a given index
+  JustTheController _getTooltipController(String index) {
+    return _tooltipControllers.putIfAbsent(index, () => JustTheController());
+  }
+  String deleteTooltipText="Delete";
 
   // Calculate the number of lines in the code
   int _calculateLines() {
@@ -239,7 +249,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       decoration: BoxDecoration(
                                         color: AppThemes.color2,
                                         border: Border(
-                                          right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                                          right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
 
                                         ),
                                       ),
@@ -251,7 +261,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                           imagePath: "svg",
                                           width: 17,
                                           height: 17,
-                                          color: Theme.of(context).colorScheme.onPrimary,
+                                          color: AppThemes.color9
                                         ),
                                       ),
                                     ),
@@ -262,7 +272,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       decoration: BoxDecoration(
                                         color: AppThemes.color2,
                                         border: Border(
-                                          right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                                          right: BorderSide( color: AppThemes.color5, width: .2), // Vertical divider color
 
                                         ),
                                       ),
@@ -272,8 +282,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                         child: RText(
                                             text: name,
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).secondaryHeaderColor,
+                                              fontWeight: FontWeight.w500,
+                                              fontSize: 13,
+                                              color: AppThemes.color9
                                             ),
                                             overflow: TextOverflow.ellipsis
                                         ),
@@ -299,7 +310,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                   valueListenable: Constants.querySectionHeight,
                                                   builder: (context,querySectionHeights,child) {
                                                     return Container(
-                                                      height: _editQueryStatus?165+querySectionHeights: querySectionHeights-75,
+                                                      height: _editQueryStatus?165+querySectionHeights: querySectionHeights-83,
                                                       child: Column(
                                                         mainAxisAlignment: MainAxisAlignment.start,
                                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -732,7 +743,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          /*SizedBox(width: 5,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return RContainerButton(
@@ -752,7 +763,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                 },
                                                                                               );
                                                                                             }
-                                                                                          ),
+                                                                                          ),*/
                                                                                           SizedBox(width: 5,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
@@ -761,26 +772,66 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                   QueryConstants.queryController.text="";
                                                                                                   // _validateQuery(QueryConstants.queryController.text);
                                                                                                 },
-                                                                                                child: Container(
-                                                                                                  height:30,
-                                                                                                  width: 32,
-                                                                                                  padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
-                                                                                                  decoration: BoxDecoration(
-                                                                                                    color: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                    borderRadius: BorderRadius.circular(4),
+                                                                                                onHover: (isHovered) {
+                                                                                                  WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                                                                    final controller = _getTooltipController("tooltip_length_delete");
+
+                                                                                                    try {
+                                                                                                      if (isHovered) {
+                                                                                                        if (_tooltipController != null && _tooltipController != controller) {
+                                                                                                          try {
+                                                                                                            _tooltipController?.hideTooltip();
+                                                                                                          } catch (_) {
+                                                                                                            // Ignore if previous tooltip wasn't ready
+                                                                                                          }
+                                                                                                        }
+                                                                                                        controller.showTooltip();
+                                                                                                        _tooltipController = controller;
+                                                                                                      } else {
+                                                                                                        controller.hideTooltip();
+                                                                                                        if (_tooltipController == controller) {
+                                                                                                          _tooltipController = null;
+                                                                                                        }
+                                                                                                      }
+                                                                                                    } catch (e) {
+                                                                                                      // Tooltip hasn't been attached yet — ignore
+                                                                                                    }
+                                                                                                  });
+                                                                                                },
+                                                                                                child: CommonToolTip(
+                                                                                                  key: ValueKey('tooltip_length_delete'),
+                                                                                                  controller: _getTooltipController("tooltip_length_delete"),
+                                                                                                  backgroundColor: AppThemes.color4,
+                                                                                                  text: deleteTooltipText,
+                                                                                                  preferredDirection: AxisDirection.up,
+                                                                                                  borderRadius: BorderRadius.circular(10),
+                                                                                                  elevation: 0.0,
+                                                                                                  boxShadow: [],
+                                                                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                                                                    fontWeight: FontWeight.w400,
+                                                                                                    color: AppThemes.color9,
                                                                                                   ),
-                                                                                                  child: RSVGIcon(
-                                                                                                    imageName: "deletes",
-                                                                                                    imagePath: "svg",
-                                                                                                    height: 14.0,
-                                                                                                    width: 12.0,
-                                                                                                    color: AppThemes.color9, // Custom icon color
+                                                                                                  child: Container(
+                                                                                                    height:30,
+                                                                                                    width: 32,
+                                                                                                    padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
+                                                                                                    decoration: BoxDecoration(
+                                                                                                      color: isHover? AppThemes.color7 : AppThemes.color5,
+                                                                                                      borderRadius: BorderRadius.circular(4),
+                                                                                                    ),
+                                                                                                    child: RSVGIcon(
+                                                                                                      imageName: "deletes",
+                                                                                                      imagePath: "svg",
+                                                                                                      height: 14.0,
+                                                                                                      width: 12.0,
+                                                                                                      color: isHover? AppThemes.redHoverColor : AppThemes.color9, // Custom icon color
+                                                                                                    ),
                                                                                                   ),
                                                                                                 ),
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          /*SizedBox(width: 5,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return Container(
@@ -800,7 +851,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                 ),
                                                                                               );
                                                                                             }
-                                                                                          ),
+                                                                                          ),*/
                                                                                           SizedBox(width: 5,),
                                                                                           BlocBuilder<HomeBloc, HomeState>(
                                                                                               buildWhen: (previous, current) =>
@@ -1023,7 +1074,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Container(
-                                                    height: _bottomPanelHeight-88,
+                                                    height: _bottomPanelHeight-95,
                                                     width: MediaQuery.of(context).size.width,
                                                     decoration: BoxDecoration(
                                                       color: AppThemes.color2,
@@ -1061,7 +1112,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                       imagePath: "svg",
                                                       width: 245,
                                                       height: 150,
-                                                      color: Theme.of(context).colorScheme.onPrimary,
+                                                      color: AppThemes.color8
                                                     ),
                                                     const SizedBox(height: 20),
                                                     RText(
@@ -1069,7 +1120,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                       style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                         fontWeight: FontWeight.w400,
                                                         fontSize: 14,
-                                                        color: AppThemes.commonExpansionTileTextColor,
+                                                        color: AppThemes.color8
                                                       ),
                                                     ),
                                                   ],
@@ -1127,7 +1178,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                         labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                           fontWeight: FontWeight.w500,
                                                                           fontSize: 13,
-                                                                          color: Theme.of(context).colorScheme.onPrimary,
+                                                                          color: AppThemes.color9
                                                                         ),
                                                                         labelSpacing: 10,
                                                                       ),
@@ -1143,7 +1194,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           text: "with selected",
                                                           style: TextStyleTypography.typoNormalStyle12.copyWith(
                                                               fontWeight: FontWeight.w400,
-                                                              color: Theme.of(context).secondaryHeaderColor
+                                                              color: AppThemes.color8
                                                           ),),
                                                         SizedBox(width: 14.0,),
                                                         Padding(
@@ -1214,14 +1265,14 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   imagePath: "svg",
                                                                   width: 12,
                                                                   height: 12,
-                                                                  color: Theme.of(context).colorScheme.onPrimary,
+                                                                  color: AppThemes.color9
                                                                 ),
                                                                 SizedBox(width:5),
                                                                 RText(text: "Edit",
                                                                   style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                       fontWeight: FontWeight.w500,
                                                                       fontSize: 13,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                      color: AppThemes.color9
                                                                   ),
                                                                 ),
                                                               ],
@@ -1296,14 +1347,14 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     imagePath: "svg",
                                                                     width: 12,
                                                                     height: 12,
-                                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                                    color: AppThemes.color9
                                                                 ),
                                                                 SizedBox(width:5),
                                                                 RText(text: "copy",
                                                                   style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                       fontWeight: FontWeight.w500,
                                                                       fontSize: 13,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                      color: AppThemes.color9
                                                                   ),
                                                                 ),
                                                               ],
@@ -1430,14 +1481,14 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     imagePath: "svg",
                                                                     width: 12,
                                                                     height: 12,
-                                                                    color: Theme.of(context).colorScheme.onPrimary
+                                                                    color: AppThemes.color9
                                                                 ),
                                                                 SizedBox(width:5),
                                                                 RText(text: "Delete",
                                                                   style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                       fontWeight: FontWeight.w500,
                                                                       fontSize: 13,
-                                                                      color: Theme.of(context).colorScheme.onPrimary
+                                                                      color: AppThemes.color9
                                                                   ),
                                                                 ),
                                                               ],
@@ -1456,7 +1507,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                 imagePath: "svg",
                                                                 width: 12,
                                                                 height: 12,
-                                                                color: Theme.of(context).colorScheme.onPrimary
+                                                                color: AppThemes.color9
                                                             ),
                                                           ),
                                                         ),
@@ -1467,7 +1518,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                 fontWeight: FontWeight.w500,
                                                                 fontSize: 13,
-                                                                color: Theme.of(context).colorScheme.onPrimary
+                                                                color: AppThemes.color9
                                                             ),
                                                           ),
                                                         ),
@@ -1489,7 +1540,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               child: SingleChildScrollView(
                                                   scrollDirection: Axis.horizontal,
                                                   child: Padding(
-                                                    padding: const EdgeInsets.only(top:7.0,bottom:7,left: 25),
+                                                    padding: const EdgeInsets.only(top:11.0,bottom:11,left: 25),
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.start,
                                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1882,7 +1933,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                 fontWeight: FontWeight.w500,
                                                                 fontSize: 13,
-                                                                color: Theme.of(context).colorScheme.onPrimary
+                                                                color: AppThemes.color9
                                                             ),
                                                           ),
                                                         ),

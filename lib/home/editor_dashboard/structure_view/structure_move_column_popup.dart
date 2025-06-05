@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
@@ -53,7 +54,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
     return RContainer(
         height: 611,
         width: 551,
-        bgColor: AppThemes.getCardColor(),
+        bgColor: AppThemes.color5,
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -68,7 +69,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                     style: TextStyleTypography.typoNormalStyle14.copyWith(
                       fontWeight: FontWeight.w600,
                       fontSize: 24,
-                      color: Theme.of(context).colorScheme.onPrimary,
+                      color: AppThemes.color9,
                     ),
                   ),
                   Spacer(),
@@ -83,7 +84,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                         imagePath: "svg",
                         width: 14,
                         height: 14,
-                        color: Theme.of(context).colorScheme.onPrimary,
+                        color: AppThemes.color9,
                       ),
                     ),
                   ),
@@ -97,7 +98,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                   style: TextStyleTypography.typoNormalStyle14.copyWith(
                       fontWeight: FontWeight.w400,
                       fontSize: 16,
-                      color: Theme.of(context).secondaryHeaderColor
+                    color: AppThemes.color8,
                   ),
                 ),
               ),
@@ -132,9 +133,9 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                               padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                               height: 44,
                               decoration: BoxDecoration(
-                                color: Theme.of(context).scaffoldBackgroundColor,
+                                color: AppThemes.color2,
                                 border: Border.all(
-                                  color: Theme.of(context).dividerColor,
+                                  color: AppThemes.color4,
                                 ),
                                 borderRadius: BorderRadius.circular(4),
                               ),
@@ -146,7 +147,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                       style: TextStyleTypography.typoNormalStyle14.copyWith(
                                           fontWeight: FontWeight.w400,
                                           fontSize: 12,
-                                          color: Theme.of(context).secondaryHeaderColor
+                                        color: AppThemes.color8,
                                       ),
                                     )
                                   ),
@@ -157,7 +158,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                       imagePath: "svg",
                                       width: 10,
                                       height: 14,
-                                      color: Theme.of(context).secondaryHeaderColor
+                                      color: AppThemes.color8,
                                     ),
                                   ),
                                 ],
@@ -199,60 +200,64 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                           buildWhen: (previous, current) => previous.isStructurePreviewLoadingMap[Constants.tableId] != current.isStructurePreviewLoadingMap[Constants.tableId],
                             builder: (context, state) {
                               final isLoading = state.isStructurePreviewLoadingMap[Constants.tableId] ?? false;
-                            return RContainerButton(
-                              isLoading: isLoading,
-                              loadingWidget: const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
-                                ),
-                              ),
-                              innerPadding: EdgeInsets.only(left: 10,right: 10),
-                              text: "Preview SQL",
-                              height: 30,
-                              width: 112,
-                              decoration: BoxDecoration(
-                                color: ColorConstants.transparent,
-                                border: Border.all(
-                                  color: Theme.of(context).secondaryHeaderColor, // Border color
-                                  width: 1, // Border width
-                                ),
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              borderRadius: 4.0,
-                              isIconSvg: false,
-                              svgIconLeft: Padding(
-                                padding: const EdgeInsets.only(left:5.0),
-                                child: RSVGIcon(
-                                  imageName: "contact_plus",
-                                  imagePath: "svg",
-                                  color:Theme.of(context).colorScheme.onPrimary,
-                                  height: 15,
-                                  width: 15,
-                                ),
-                              ),
-                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                  fontWeight: FontWeight.w400,
-                                  color: Theme.of(context).colorScheme.onPrimary
-                              ),
-                              onPressed: () {
-                                var items = itemsNotifier.value;
-                                List<Map<String, String>> columnOrders = [];
-                                for (var item in items) {
-                                  columnOrders.add({"column_name": item});
-                                }
-                                homeBloc.add(StructureMoveColumnPreviewEvent(params: {
-                                  "inputData": {
-                                    "db_name": Constants.dbName,
-                                    "table_name": Constants.tableName,
-                                    "table_id": Constants.tableId,
-                                    "action_type": "query",
-                                    "column_orders": columnOrders
-                                  }
-                                }));
-                              },
+                            return HoverBuilder(
+                              builder: (isHovered) {
+                                return RContainerButton(
+                                  isLoading: isLoading,
+                                  loadingWidget: const SizedBox(
+                                    height: 20,
+                                    width: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                    ),
+                                  ),
+                                  innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                  text: "Preview SQL",
+                                  height: 30,
+                                  width: 112,
+                                  decoration: BoxDecoration(
+                                    color: ColorConstants.transparent,
+                                    border: Border.all(
+                                      color: isHovered? AppThemes.color9 : AppThemes.color8,
+                                      width: 1, // Border width
+                                    ),
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  borderRadius: 4.0,
+                                  isIconSvg: false,
+                                  svgIconLeft: Padding(
+                                    padding: const EdgeInsets.only(left:5.0),
+                                    child: RSVGIcon(
+                                      imageName: "contact_plus",
+                                      imagePath: "svg",
+                                      color: AppThemes.color8,
+                                      height: 15,
+                                      width: 15,
+                                    ),
+                                  ),
+                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                      fontWeight: FontWeight.w400,
+                                    color: isHovered? AppThemes.color9:AppThemes.color8,
+                                  ),
+                                  onPressed: () {
+                                    var items = itemsNotifier.value;
+                                    List<Map<String, String>> columnOrders = [];
+                                    for (var item in items) {
+                                      columnOrders.add({"column_name": item});
+                                    }
+                                    homeBloc.add(StructureMoveColumnPreviewEvent(params: {
+                                      "inputData": {
+                                        "db_name": Constants.dbName,
+                                        "table_name": Constants.tableName,
+                                        "table_id": Constants.tableId,
+                                        "action_type": "query",
+                                        "column_orders": columnOrders
+                                      }
+                                    }));
+                                  },
+                                );
+                              }
                             );
                           }
                         ),
@@ -270,53 +275,57 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                         child: BlocBuilder<HomeBloc, HomeState>(
                             builder: (context, state) {
                               final isLoading = state.isStructureLoadingMap[Constants.tableId] ?? false;
-                              return RContainerButton(
-                                isLoading: isLoading,
-                                loadingWidget: const SizedBox(
-                                  height: 20,
-                                  width: 20,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
-                                  ),
-                                ),
-                                innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                text: "Go",
-                                height: 30,
-                                width: 57,
-                                bgColor:  AppThemes.commonTableButtonColor,
-                                borderRadius: 4.0,
-                                isIconSvg: false,
-                                svgIconLeft: Padding(
-                                  padding: const EdgeInsets.only(left:5.0),
-                                  child: RSVGIcon(
-                                    imageName: "contact_plus",
-                                    imagePath: "svg",
-                                    color:Theme.of(context).colorScheme.onPrimary,
-                                    height: 15,
-                                    width: 15,
-                                  ),
-                                ),
-                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: ColorConstants.white
-                                ),
-                                onPressed: () {
-                                  var items = itemsNotifier.value;
-                                  List<Map<String, String>> columnOrders = [];
-                                  for (var item in items) {
-                                    columnOrders.add({"column_name": item});
-                                  }
-                                  homeBloc.add(StructureMoveColumnEvent(params: {
-                                    "inputData": {
-                                      "db_name": Constants.dbName,
-                                      "table_name": Constants.tableName,
-                                      "table_id": Constants.tableId,
-                                      "action_type": "execute",
-                                      "column_orders": columnOrders
-                                    }
-                                  }));
-                                },
+                              return HoverBuilder(
+                                builder: (isHovered) {
+                                  return RContainerButton(
+                                    isLoading: isLoading,
+                                    loadingWidget: const SizedBox(
+                                      height: 20,
+                                      width: 20,
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 2,
+                                        valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                      ),
+                                    ),
+                                    innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                    text: "Go",
+                                    height: 30,
+                                    width: 57,
+                                    bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                    borderRadius: 4.0,
+                                    isIconSvg: false,
+                                    svgIconLeft: Padding(
+                                      padding: const EdgeInsets.only(left:5.0),
+                                      child: RSVGIcon(
+                                        imageName: "contact_plus",
+                                        imagePath: "svg",
+                                        color: AppThemes.appBlueColor,
+                                        height: 15,
+                                        width: 15,
+                                      ),
+                                    ),
+                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                      color: AppThemes.notificationCount,
+                                    ),
+                                    onPressed: () {
+                                      var items = itemsNotifier.value;
+                                      List<Map<String, String>> columnOrders = [];
+                                      for (var item in items) {
+                                        columnOrders.add({"column_name": item});
+                                      }
+                                      homeBloc.add(StructureMoveColumnEvent(params: {
+                                        "inputData": {
+                                          "db_name": Constants.dbName,
+                                          "table_name": Constants.tableName,
+                                          "table_id": Constants.tableId,
+                                          "action_type": "execute",
+                                          "column_orders": columnOrders
+                                        }
+                                      }));
+                                    },
+                                  );
+                                }
                               );
                             }
                         ),

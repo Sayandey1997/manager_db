@@ -104,10 +104,10 @@ class _RCheckBoxState extends State<RCheckBox> {
             onEnter: (_) => setState(() => _hovered = widget.isEnable),
             onExit: (_) => setState(() => _hovered = false),
             child: InkWell(
-              splashColor: widget.isSplash && _hovered
-                  ? ColorConstants.primaryColor4
-                  : Colors.transparent,
-              borderRadius: BorderRadius.circular(10.0),
+              splashColor: ColorConstants.transparent,
+              focusColor: ColorConstants.transparent,
+              hoverColor: ColorConstants.transparent,
+              highlightColor: ColorConstants.transparent,
               onTap: widget.isEnable
                   ? () {
                 if (widget.onChanged != null) {

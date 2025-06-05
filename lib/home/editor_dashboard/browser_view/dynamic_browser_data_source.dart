@@ -7,6 +7,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
@@ -14,6 +15,7 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_da
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
@@ -299,6 +301,19 @@ class DynamicDataSource extends DataGridSource {
   List<DataGridRow> _rows = [];
   Map<DataGridRow, bool> _rowChecked = {};
 
+
+
+  // Controller to manage tooltips
+  final Map<String, JustTheController> _tooltipControllers = {};
+  JustTheController? _tooltipController;
+  // Method to get or create a tooltip controller for a given index
+  JustTheController _getTooltipController(String index) {
+    return _tooltipControllers.putIfAbsent(index, () => JustTheController());
+  }
+  String editTooltipText="Edit";
+  String copyTooltipText="Copy";
+  String deleteTooltipText="Delete";
+
   DynamicDataSource(
       List<BrowseData> data,
       BuildContext context,
@@ -344,7 +359,7 @@ class DynamicDataSource extends DataGridSource {
                   : (isHovered ? AppThemes.color7 : AppThemes.color5);
 
               if (cell.columnName == 'action') {
-                return _buildActionCell(row, isChecked, backgroundColor);
+                return _buildActionCell(row, isChecked, backgroundColor, index);
               }
 
               return Container(
@@ -371,7 +386,7 @@ class DynamicDataSource extends DataGridSource {
   }
 
 
-  Widget _buildActionCell(DataGridRow row, bool isChecked, Color backgroundColor) {
+  Widget _buildActionCell(DataGridRow row, bool isChecked, Color backgroundColor, int rowIndex) {
     return Container(
       width: 160,
       alignment: Alignment.centerLeft,
@@ -404,11 +419,11 @@ class DynamicDataSource extends DataGridSource {
               selectionTickColor: AppThemes.notificationCount,
             ),
             SizedBox(width: 14),
-            _buildEditIcon(row),
+            _buildEditIcon(row, rowIndex),
             SizedBox(width: 14),
-            _buildCopyIcon(row),
+            _buildCopyIcon(row, rowIndex),
             SizedBox(width: 14),
-            _buildDeleteIcon(row),
+            _buildDeleteIcon(row, rowIndex),
           ],
         ),
       ),
@@ -416,154 +431,302 @@ class DynamicDataSource extends DataGridSource {
   }
 
 
-  Widget _buildEditIcon(DataGridRow row) {
-    return InkWell(
-      onTap: () {
-        final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-        final homeState = homeBloc.state;
-        final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
-        if(primaryKeyList.isEmpty){
-          showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid edit features are not available. ");
-        }else{
-          browserOperationType = "edit";
-          browserEdit = true;
-          onEditTap!("edit");
-          final browseData = row.getCells().first.value as BrowseData;
-          final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
-          final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
-            column: column.name,
-            type: column.type,
-            isNull: "No",
-            value: browseData.toJson()[column.name]?.toString() ?? "",
-          )).toList();
+  Widget _buildEditIcon(DataGridRow row, int rowIndex) {
+    final ValueNotifier<bool> isHoveredNotifier = ValueNotifier(false);
+    return MouseRegion(
+      onEnter: (_) => isHoveredNotifier.value = true,
+      onExit: (_) => isHoveredNotifier.value = false,
+      child: InkWell(
+        onTap: () {
+          final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+          final homeState = homeBloc.state;
+          final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+          if(primaryKeyList.isEmpty){
+            showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid edit features are not available. ");
+          }else{
+            browserOperationType = "edit";
+            browserEdit = true;
+            onEditTap!("edit");
+            final browseData = row.getCells().first.value as BrowseData;
+            final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+            final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
+              column: column.name,
+              type: column.type,
+              isNull: "No",
+              value: browseData.toJson()[column.name]?.toString() ?? "",
+            )).toList();
 
-          BlocProvider.of<HomeBloc>(_context).add(
-            NewDashboardInsertListEvent(
-              params: [newDashboardInsertList],
-            ),
-          );
-        }
-      },
-      child: RSVGIcon(
-        imageName: "edit_icon",
-        imagePath: "svg",
-        width: 15,
-        height: 15,
-        color: AppThemes.color9,
+            BlocProvider.of<HomeBloc>(_context).add(
+              NewDashboardInsertListEvent(
+                params: [newDashboardInsertList],
+              ),
+            );
+          }
+        },
+        onHover: (isHovered) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final controller = _getTooltipController("$rowIndex 1");
+
+            try {
+              if (isHovered) {
+                if (_tooltipController != null && _tooltipController != controller) {
+                  try {
+                    _tooltipController?.hideTooltip();
+                  } catch (_) {
+                    // Ignore if previous tooltip wasn't ready
+                  }
+                }
+                controller.showTooltip();
+                _tooltipController = controller;
+              } else {
+                controller.hideTooltip();
+                if (_tooltipController == controller) {
+                  _tooltipController = null;
+                }
+              }
+            } catch (e) {
+              // Tooltip hasn't been attached yet — ignore
+            }
+          });
+        },
+        child:ValueListenableBuilder<bool>(
+            valueListenable: isHoveredNotifier,
+            builder: (_, isHovered, child) {
+            return CommonToolTip(
+              key: ValueKey('tooltip_length$rowIndex 1'),
+              controller: _getTooltipController("$rowIndex 1"),
+              backgroundColor: AppThemes.color4,
+              text: editTooltipText,
+              preferredDirection: AxisDirection.up,
+              borderRadius: BorderRadius.circular(10),
+              elevation: 0.0,
+              boxShadow: [],
+              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                fontWeight: FontWeight.w400,
+                color: AppThemes.color9,
+              ),
+              child: RSVGIcon(
+                imageName: "edit_icon",
+                imagePath: "svg",
+                width: 15,
+                height: 15,
+                color: isHovered? AppThemes.color9 : AppThemes.color9,
+              ),
+            );
+          }
+        ),
       ),
     );
   }
 
-  Widget _buildCopyIcon(DataGridRow row) {
-    return InkWell(
-      onTap: () {
-        final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-        final homeState = homeBloc.state;
-        final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
-        if(primaryKeyList.isEmpty){
-          showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid Copy features are not available. ");
-        }
-        else{
-          browserCopy = true;
-          browserOperationType = "copy";
-          onCopyTap!("copy");
-          final browseData = row.getCells().first.value as BrowseData;
-          final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+  Widget _buildCopyIcon(DataGridRow row, int rowIndex) {
+    final ValueNotifier<bool> isHoveredNotifier = ValueNotifier(false);
+    return MouseRegion(
+      onEnter: (_) => isHoveredNotifier.value = true,
+      onExit: (_) => isHoveredNotifier.value = false,
+      child: InkWell(
+        onTap: () {
+          final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+          final homeState = homeBloc.state;
+          final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+          if(primaryKeyList.isEmpty){
+            showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid Copy features are not available. ");
+          }
+          else{
+            browserCopy = true;
+            browserOperationType = "copy";
+            onCopyTap!("copy");
+            final browseData = row.getCells().first.value as BrowseData;
+            final data = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
 
-          final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
-            column: column.name,
-            type: column.type,
-            isNull: "No",
-            value: browseData.toJson()[column.name]?.toString() ?? "",
-          )).toList();
+            final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
+              column: column.name,
+              type: column.type,
+              isNull: "No",
+              value: browseData.toJson()[column.name]?.toString() ?? "",
+            )).toList();
 
-          BlocProvider.of<HomeBloc>(_context).add(
-            NewDashboardInsertListEvent(
-              params: [newDashboardInsertList],
-            ),
-          );
-        }
-      },
-      child: RSVGIcon(
-        imageName: "copy",
-        imagePath: "svg",
-        width: 9,
-        height: 17,
-        color: AppThemes.color9,
+            BlocProvider.of<HomeBloc>(_context).add(
+              NewDashboardInsertListEvent(
+                params: [newDashboardInsertList],
+              ),
+            );
+          }
+        },
+        onHover: (isHovered) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final controller = _getTooltipController("$rowIndex 2");
+
+            try {
+              if (isHovered) {
+                if (_tooltipController != null && _tooltipController != controller) {
+                  try {
+                    _tooltipController?.hideTooltip();
+                  } catch (_) {
+                    // Ignore if previous tooltip wasn't ready
+                  }
+                }
+                controller.showTooltip();
+                _tooltipController = controller;
+              } else {
+                controller.hideTooltip();
+                if (_tooltipController == controller) {
+                  _tooltipController = null;
+                }
+              }
+            } catch (e) {
+              // Tooltip hasn't been attached yet — ignore
+            }
+          });
+        },
+        child: ValueListenableBuilder<bool>(
+            valueListenable: isHoveredNotifier,
+            builder: (_, isHovered, child) {
+            return CommonToolTip(
+              key: ValueKey('tooltip_length$rowIndex 2'),
+              controller: _getTooltipController("$rowIndex 2"),
+              backgroundColor: AppThemes.color4,
+              text: copyTooltipText,
+              preferredDirection: AxisDirection.up,
+              borderRadius: BorderRadius.circular(10),
+              elevation: 0.0,
+              boxShadow: [],
+              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                fontWeight: FontWeight.w400,
+                color: AppThemes.color9,
+              ),
+              child: RSVGIcon(
+                imageName: "copy",
+                imagePath: "svg",
+                width: 9,
+                height: 17,
+                color: isHovered?AppThemes.color9:AppThemes.color9,
+              ),
+            );
+          }
+        ),
       ),
     );
   }
 
-  Widget _buildDeleteIcon(DataGridRow row) {
-    return InkWell(
-      onTap: () {
-        final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-        final homeState = homeBloc.state;
-        final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
-        if(primaryKeyList.isEmpty){
-          showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid delete features are not available. ");
-        }else{
-          showDialog(
-            context: _context,
-            builder: (BuildContext context) {
-              return BlocListener<HomeBloc, HomeState>(
-                listenWhen: (previous, current) =>
-                (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
-                listener: (context, state) {Navigator.pop(context);},
-                child: BrowserDeletePopup(
-                  onCancelTap: () {
-                    Navigator.pop(context);
-                  },
-                  onDeleteTap: () {
-                    final browseData = row.getCells().first.value as BrowseData;
-                    final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-                    final homeState = homeBloc.state;
-                    final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
-                    final columnList = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
+  Widget _buildDeleteIcon(DataGridRow row, int rowIndex) {
+    final ValueNotifier<bool> isHoveredNotifier = ValueNotifier(false);
 
-                    final newDashboardInsertList = columnList.map((col) => NewDashboardInsertDataModel(
-                      column: col.name,
-                      type: col.type,
-                      isNull: "No",
-                      value: browseData.toJson()[col.name]?.toString() ?? "",
-                    )).toList();
+    return MouseRegion(
+      onEnter: (_) => isHoveredNotifier.value = true,
+      onExit: (_) => isHoveredNotifier.value = false,
+      child: InkWell(
+        onTap: () {
+          final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+          final homeState = homeBloc.state;
+          final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+          if(primaryKeyList.isEmpty){
+            showToastMessage(ctx!, false, "Current selection does not contain a unique column. Grid delete features are not available. ");
+          }else{
+            showDialog(
+              context: _context,
+              builder: (BuildContext context) {
+                return BlocListener<HomeBloc, HomeState>(
+                  listenWhen: (previous, current) =>
+                  (previous.isBrowseLoadingMap[Constants.tableId] ?? false) && !(current.isBrowseLoadingMap[Constants.tableId] ?? false),
+                  listener: (context, state) {Navigator.pop(context);},
+                  child: BrowserDeletePopup(
+                    onCancelTap: () {
+                      Navigator.pop(context);
+                    },
+                    onDeleteTap: () {
+                      final browseData = row.getCells().first.value as BrowseData;
+                      final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                      final homeState = homeBloc.state;
+                      final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                      final columnList = List<Columns>.from(homeState.columnListMap[Constants.tableId] ?? []);
 
-                    final tableRecords = newDashboardInsertList.map((e) => e.toJson()).toList();
+                      final newDashboardInsertList = columnList.map((col) => NewDashboardInsertDataModel(
+                        column: col.name,
+                        type: col.type,
+                        isNull: "No",
+                        value: browseData.toJson()[col.name]?.toString() ?? "",
+                      )).toList();
 
-                    final primaryKeyColumn = primaryKeyList.isNotEmpty
-                        ? primaryKeyList[0].columnName
-                        : "";
-                    final processedTableRecord = {
-                      for (var rec in tableRecords)
-                        if (rec["column"] == primaryKeyColumn)
-                          rec["column"]: rec["value"]
-                    };
+                      final tableRecords = newDashboardInsertList.map((e) => e.toJson()).toList();
 
-                    homeBloc.add(BrowserDeleteEvent(params: {
-                      "inputData": {
-                        "db_name": Constants.dbName,
-                        "table_name": Constants.tableName,
-                        "table_id": Constants.tableId,
-                        "primary_key_column": primaryKeyColumn,
-                        "table_records": [processedTableRecord]
-                      }
-                    }));
-                  },
-                ),
-              );
-            },
-          );
-        }
-      },
-      child: RSVGIcon(
-        imageName: "deletes",
-        imagePath: "svg",
-        width: 15,
-        height: 15,
-        color: AppThemes.color9,
+                      final primaryKeyColumn = primaryKeyList.isNotEmpty
+                          ? primaryKeyList[0].columnName
+                          : "";
+                      final processedTableRecord = {
+                        for (var rec in tableRecords)
+                          if (rec["column"] == primaryKeyColumn)
+                            rec["column"]: rec["value"]
+                      };
+
+                      homeBloc.add(BrowserDeleteEvent(params: {
+                        "inputData": {
+                          "db_name": Constants.dbName,
+                          "table_name": Constants.tableName,
+                          "table_id": Constants.tableId,
+                          "primary_key_column": primaryKeyColumn,
+                          "table_records": [processedTableRecord]
+                        }
+                      }));
+                    },
+                  ),
+                );
+              },
+            );
+          }
+        },
+        onHover: (hover) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            final controller = _getTooltipController("$rowIndex 3");
+            try {
+              if (hover) {
+                if (_tooltipController != null && _tooltipController != controller) {
+                  try {
+                    _tooltipController?.hideTooltip();
+                  } catch (_) {}
+                }
+                controller.showTooltip();
+                _tooltipController = controller;
+              } else {
+                controller.hideTooltip();
+                if (_tooltipController == controller) {
+                  _tooltipController = null;
+                }
+              }
+            } catch (_) {}
+          });
+        },
+        child: ValueListenableBuilder<bool>(
+          valueListenable: isHoveredNotifier,
+          builder: (_, isHovered, child) {
+            return CommonToolTip(
+              key: ValueKey('tooltip_length$rowIndex 3'),
+              controller: _getTooltipController("$rowIndex 3"),
+              backgroundColor: AppThemes.color4,
+              text: deleteTooltipText,
+              preferredDirection: AxisDirection.up,
+              borderRadius: BorderRadius.circular(10),
+              elevation: 0.0,
+              boxShadow: [],
+              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                fontWeight: FontWeight.w400,
+                color: AppThemes.color9,
+              ),
+              child: RSVGIcon(
+                imageName: "deletes",
+                imagePath: "svg",
+                width: 15,
+                height: 15,
+                color: isHovered ? AppThemes.redHoverColor:AppThemes.color9,
+              ),
+            );
+          },
+        ),
       ),
     );
   }
+
+
 
   void toggleAll(bool value) {
     _rowChecked.updateAll((key, _) => value);
