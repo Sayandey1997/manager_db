@@ -52,12 +52,12 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
 
   Widget contentBox(BuildContext context) {
     return RContainer(
-        height: 611,
-        width: 551,
+        //height: 495,
+        width: 651,
         bgColor: AppThemes.color5,
         borderRadius: 4,
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(50.0),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -103,80 +103,145 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                 ),
               ),
               SizedBox(height: 28,),
-              Expanded(
-                child: ValueListenableBuilder<List<String?>>(
-                  valueListenable: itemsNotifier,
-                  builder: (context, items, _) {
-                    return ReorderableListView.builder(
-                      itemCount: items.length,
-                      onReorder: (oldIndex, newIndex) {
-                        if (newIndex > oldIndex) newIndex -= 1;
-                        final list = List<String>.from(items);
-                        final item = list.removeAt(oldIndex);
-                        list.insert(newIndex, item);
-                        itemsNotifier.value = list;
-                      },
-                      buildDefaultDragHandles: false,
-                      proxyDecorator: (child, index, animation) {
-                        // Return the child as-is without extra elevation/background
-                        return Material(
-                          color: Colors.transparent, // No background
-                          child: child,
-                        );
-                      },
-                      itemBuilder: (context, index) {
-                        final item = items[index];
-                        return Column(
-                          key: ValueKey(item),
-                          children: [
-                            Container(
-                              padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-                              height: 44,
-                              decoration: BoxDecoration(
-                                color: AppThemes.color2,
-                                border: Border.all(
-                                  color: AppThemes.color4,
+              ValueListenableBuilder<List<String?>>(
+                valueListenable: itemsNotifier,
+                builder: (context, items, _) {
+                  return items.length>20?
+                  Expanded(
+                    child: ReorderableListView.builder(
+                        itemCount: items.length,
+                        onReorder: (oldIndex, newIndex) {
+                          if (newIndex > oldIndex) newIndex -= 1;
+                          final list = List<String>.from(items);
+                          final item = list.removeAt(oldIndex);
+                          list.insert(newIndex, item);
+                          itemsNotifier.value = list;
+                        },
+                        buildDefaultDragHandles: false,
+                        proxyDecorator: (child, index, animation) {
+                          // Return the child as-is without extra elevation/background
+                          return Material(
+                            color: Colors.transparent, // No background
+                            child: child,
+                          );
+                        },
+                        itemBuilder: (context, index) {
+                          final item = items[index];
+                          return Column(
+                            key: ValueKey(item),
+                            children: [
+                              Container(
+                                padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                                height: 44,
+                                decoration: BoxDecoration(
+                                  color: AppThemes.color2,
+                                  border: Border.all(
+                                    color: AppThemes.color4,
+                                  ),
+                                  borderRadius: BorderRadius.circular(4),
                                 ),
-                                borderRadius: BorderRadius.circular(4),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                        child: RText(
+                                          text: item??"",
+                                          style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 12,
+                                            color: AppThemes.color8,
+                                          ),
+                                        )
+                                    ),
+                                    ReorderableDragStartListener(
+                                      index: index,
+                                      child: RSVGIcon(
+                                        imageName: "dragging_icon",
+                                        imagePath: "svg",
+                                        width: 10,
+                                        height: 14,
+                                        color: AppThemes.color8,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
-                              child: Row(
-                                children: [
-                                  Expanded(
+                              SizedBox(height: 10.0,)
+                            ],
+                          );
+                        },
+                      ),
+                  )
+                    :
+                  ReorderableListView.builder(
+                    itemCount: items.length,
+                    shrinkWrap: true,
+                    onReorder: (oldIndex, newIndex) {
+                      if (newIndex > oldIndex) newIndex -= 1;
+                      final list = List<String>.from(items);
+                      final item = list.removeAt(oldIndex);
+                      list.insert(newIndex, item);
+                      itemsNotifier.value = list;
+                    },
+                    buildDefaultDragHandles: false,
+                    proxyDecorator: (child, index, animation) {
+                      // Return the child as-is without extra elevation/background
+                      return Material(
+                        color: Colors.transparent, // No background
+                        child: child,
+                      );
+                    },
+                    itemBuilder: (context, index) {
+                      final item = items[index];
+                      return Column(
+                        key: ValueKey(item),
+                        children: [
+                          Container(
+                            padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                            height: 44,
+                            decoration: BoxDecoration(
+                              color: AppThemes.color2,
+                              border: Border.all(
+                                color: AppThemes.color4,
+                              ),
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
                                     child: RText(
                                       text: item??"",
                                       style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          fontSize: 12,
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 12,
                                         color: AppThemes.color8,
                                       ),
                                     )
+                                ),
+                                ReorderableDragStartListener(
+                                  index: index,
+                                  child: RSVGIcon(
+                                    imageName: "dragging_icon",
+                                    imagePath: "svg",
+                                    width: 10,
+                                    height: 14,
+                                    color: AppThemes.color8,
                                   ),
-                                  ReorderableDragStartListener(
-                                    index: index,
-                                    child: RSVGIcon(
-                                      imageName: "dragging_icon",
-                                      imagePath: "svg",
-                                      width: 10,
-                                      height: 14,
-                                      color: AppThemes.color8,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                            SizedBox(height: 10.0,)
-                          ],
-                        );
-                      },
-                    );
-                  },
-                ),
+                          ),
+                          SizedBox(height: 10.0,)
+                        ],
+                      );
+                    },
+                  );
+                },
               ),
 
               Align(
                 alignment: Alignment.topRight,
                 child: Padding(
-                  padding: const EdgeInsets.only(top:16,bottom:20.0),
+                  padding: const EdgeInsets.only(top:10,bottom:0.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.end,

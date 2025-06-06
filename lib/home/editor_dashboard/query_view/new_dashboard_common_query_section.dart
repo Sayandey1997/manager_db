@@ -7,13 +7,17 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:sqlparser/sqlparser.dart' as sql;
+
+import '../../../project_dashboard/main_boards/dashboard_project_card.dart';
 
 class NewdashboardCommonQuerySection extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
@@ -33,9 +37,17 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   double _textFieldWidth = 300;  // Default width
   ScrollController appBarController1= ScrollController();
   late HomeBloc homeBloc;
+  // Controller to manage tooltips
+  final Map<String, JustTheController> _tooltipControllers = {};
+  JustTheController? _tooltipController;
+  // Method to get or create a tooltip controller for a given index
+  JustTheController _getTooltipController(String index) {
+    return _tooltipControllers.putIfAbsent(index, () => JustTheController());
+  }
+  String deleteTooltipText="Delete";
   // Calculate the number of lines in the code
   int _calculateLines() {
-    final text = QueryConstants.queryController.text;
+    final text = QueryConstants.sqlQueryController.text;
     if (text.isEmpty) return 1;  // Always show at least one line
 
     final span = TextSpan(
@@ -56,9 +68,10 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   }
   @override
   void initState() {
+    QueryConstants.sqlQueryController.text=QueryConstants.queryController.text;
     // Update the line count on initial load
     lineCountNotifier.value = _calculateLines();
-    QueryConstants.queryController.addListener(() {
+    QueryConstants.sqlQueryController.addListener(() {
       // Update the line count whenever the text changes
       lineCountNotifier.value = _calculateLines();
     });
@@ -71,7 +84,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: AppThemes.color2,
       ),
       height: double.infinity,
       width: double.infinity,
@@ -93,7 +106,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                           _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
 
                           return Padding(
-                            padding: const EdgeInsets.only(left:25,right:0.0, top:10,),
+                            padding: const EdgeInsets.only(left:12,right:0.0, top:10,),
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.start,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,7 +115,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   children: [
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: Theme.of(context).colorScheme.surface,
+                                        color: AppThemes.color5,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Row(
@@ -110,40 +123,40 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           // Line Numbers
-                                          Container(
-                                            padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 11),
-                                            child: ValueListenableBuilder<int>(
-                                              valueListenable: lineCountNotifier,
-                                              builder: (context, lineCount, child) {
-                                                return Column(
+                                          ValueListenableBuilder<int>(
+                                            valueListenable: lineCountNotifier,
+                                            builder: (context, lineCount, child) {
+                                              return Padding(
+                                                padding:  EdgeInsets.only(left: 16.0, top: lineCount >1?12: 17, bottom: 11),
+                                                child: Column(
+                                                  mainAxisAlignment: MainAxisAlignment.center,
                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                   children: List.generate(
                                                     lineCount,
                                                         (index) => Text(
                                                       '${index + 1}',
-                                                      style: TextStyle(color: Theme.of(context).colorScheme.onPrimary, fontSize: 14, height: 2),
+                                                      style: TextStyle( color: AppThemes.color8, fontSize: 12, height: 2, fontWeight: FontWeight.w400),
                                                     ),
                                                   ),
-                                                );
-                                              },
-                                            ),
+                                                ),
+                                              );
+                                            },
                                           ),
                                           // Code Editor (TextField)
                                           Expanded(
                                             child: Padding(
-                                                padding: const EdgeInsets.only(right: 18.0, top: 3, bottom: 0),
+                                                padding: const EdgeInsets.only(right: 18.0, top: 4, bottom: 0),
                                                 child: Column(
                                                   mainAxisAlignment: MainAxisAlignment.start,
                                                   crossAxisAlignment: CrossAxisAlignment.start,
                                                   children: [
                                                     TextField(
-                                                      controller: QueryConstants.queryController,
+                                                      controller: QueryConstants.sqlQueryController,
                                                       maxLines: null,  // Allow unlimited lines
                                                       style: TextStyle(
-                                                          fontSize: 14,
-                                                          color: Theme.of(context).colorScheme.onPrimary,
+                                                          fontSize: 12,
                                                           height: 2,
-                                                          fontWeight: FontWeight.w600
+                                                          fontWeight: FontWeight.w400
                                                       ),
                                                       decoration: InputDecoration(
                                                         border: InputBorder.none,
@@ -156,7 +169,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                       onChanged: (value) {
                                                         //_validateQuery(value);
                                                       },
-                                                      cursorColor: Theme.of(context).colorScheme.onPrimary,
+                                                      cursorColor: AppThemes.color9,
                                                     ),
                                                   ],
                                                 )
@@ -184,7 +197,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           imagePath: "svg",
                                           height: 14.0,
                                           width: 12.0,
-                                          color: Theme.of(context).dividerColor, // Custom icon color
+                                          color: AppThemes.color7,
                                         ),
                                       ),
                                     ),
@@ -215,205 +228,289 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          RContainerButton(
-                                            text: "Select*",
-                                            height: 31,
-                                            width: 82,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              var text=QueryConstants.queryController.text;
-                                              QueryConstants.queryController.text=text+"Select *";
-                                            },
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "Select*",
+                                                  height: 31,
+                                                  width: 82,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.sqlQueryController.text;
+                                                    QueryConstants.sqlQueryController.text=text+"Select *";
+                                                  },
+                                                );
+                                              }
                                           ),
                                           SizedBox(width: 5,),
-                                          RContainerButton(
-                                            text: "Select",
-                                            height: 31,
-                                            width: 76,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              var text=QueryConstants.queryController.text;
-                                              QueryConstants.queryController.text=text+"Select";
-                                            },
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "Select",
+                                                  height: 31,
+                                                  width: 76,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.sqlQueryController.text;
+                                                    QueryConstants.sqlQueryController.text=text+"Select";
+                                                  },
+                                                );
+                                              }
                                           ),
                                           SizedBox(width: 5,),
-                                          RContainerButton(
-                                            text: "Insert",
-                                            height: 31,
-                                            width: 73,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              var text=QueryConstants.queryController.text;
-                                              QueryConstants.queryController.text=text+"Insert";
-                                            },
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "Insert",
+                                                  height: 31,
+                                                  width: 73,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.sqlQueryController.text;
+                                                    QueryConstants.sqlQueryController.text=text+"Insert";
+                                                  },
+                                                );
+                                              }
                                           ),
                                           SizedBox(width: 5,),
-                                          RContainerButton(
-                                            text: "Update",
-                                            height: 31,
-                                            width: 82,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              var text=QueryConstants.queryController.text;
-                                              QueryConstants.queryController.text=text+"Update";
-                                            },
-                                          ),
-                                          SizedBox(width: 5,),
-
-                                          RContainerButton(
-                                            text: "Delete",
-                                            height: 31,
-                                            width: 82,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              var text=QueryConstants.queryController.text;
-                                              QueryConstants.queryController.text=text+"Delete";
-                                            },
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "Update",
+                                                  height: 31,
+                                                  width: 82,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.sqlQueryController.text;
+                                                    QueryConstants.sqlQueryController.text=text+"Update";
+                                                  },
+                                                );
+                                              }
                                           ),
                                           SizedBox(width: 5,),
 
-                                          RContainerButton(
-                                            text: "Where",
-                                            height: 31,
-                                            width: 70,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              _insertText("Where");
-                                            },
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "Delete",
+                                                  height: 31,
+                                                  width: 82,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    var text=QueryConstants.sqlQueryController.text;
+                                                    QueryConstants.sqlQueryController.text=text+"Delete";
+                                                  },
+                                                );
+                                              }
                                           ),
                                           SizedBox(width: 5,),
-                                          RContainerButton(
-                                            text: "From",
-                                            height: 31,
-                                            width: 70,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              _insertText("From");
-                                            },
-                                          ),
-                                          SizedBox(width: 5,),
-                                          RContainerButton(
-                                            text: "Table",
-                                            height: 31,
-                                            width: 70,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
-                                              _insertText("${Constants.tableName}");
-                                            },
-                                          ),
-                                          SizedBox(width: 5,),
-                                          RContainerButton(
-                                            text: "Get auto-saved query",
-                                            height: 31,
-                                            width: 165,
-                                            bgColor: Theme.of(context).colorScheme.surface,
-                                            color: Theme.of(context).colorScheme.surface,
-                                            borderRadius: 4.0,
-                                            isIconSvg: false,
-                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                              fontWeight: FontWeight.w400,
-                                              color: Theme.of(context).colorScheme.onPrimary,
-                                            ),
-                                            onPressed: () {
 
-                                            },
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "Where",
+                                                  height: 31,
+                                                  width: 70,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    _insertText("Where");
+                                                  },
+                                                );
+                                              }
                                           ),
                                           SizedBox(width: 5,),
-                                          GestureDetector(
-                                            onTap:(){
-                                              QueryConstants.queryController.text="";
-                                              //_validateQuery(QueryConstants.queryController.text);
-                                            },
-                                            child: Container(
-                                              height:30,
-                                              width: 32,
-                                              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
-                                              decoration: BoxDecoration(
-                                                color: Theme.of(context).colorScheme.surface,
-                                                borderRadius: BorderRadius.circular(4),
-                                              ),
-                                              child: RSVGIcon(
-                                                imageName: "deletes",
-                                                imagePath: "svg",
-                                                height: 14.0,
-                                                width: 12.0,
-                                                color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
-                                              ),
-                                            ),
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "From",
+                                                  height: 31,
+                                                  width: 70,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    _insertText("From");
+                                                  },
+                                                );
+                                              }
                                           ),
                                           SizedBox(width: 5,),
-                                          Container(
-                                            height:30,
-                                            width: 32,
-                                            padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-                                            decoration: BoxDecoration(
-                                              color: Theme.of(context).colorScheme.surface,
-                                              borderRadius: BorderRadius.circular(4),
-                                            ),
-                                            child: RSVGIcon(
-                                              imageName: "clear",
-                                              imagePath: "svg",
-                                              height: 14.0,
-                                              width: 12.0,
-                                              color: Theme.of(context).colorScheme.onPrimary, // Custom icon color
-                                            ),
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return RContainerButton(
+                                                  text: "Table",
+                                                  height: 31,
+                                                  width: 70,
+                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                  color: AppThemes.color5,
+                                                  borderRadius: 4.0,
+                                                  isIconSvg: false,
+                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                  onPressed: () {
+                                                    _insertText("${Constants.tableName}");
+                                                  },
+                                                );
+                                              }
                                           ),
+                                          /*SizedBox(width: 5,),
+                                                                                          HoverBuilder(
+                                                                                              builder: (isHover) {
+                                                                                              return RContainerButton(
+                                                                                                text: "Get auto-saved query",
+                                                                                                height: 31,
+                                                                                                width: 165,
+                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
+                                                                                                color: AppThemes.color5,
+                                                                                                borderRadius: 4.0,
+                                                                                                isIconSvg: false,
+                                                                                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                                                                  fontWeight: FontWeight.w400,
+                                                                                                  color: AppThemes.color9,
+                                                                                                ),
+                                                                                                onPressed: () {
+
+                                                                                                },
+                                                                                              );
+                                                                                            }
+                                                                                          ),*/
+                                          SizedBox(width: 5,),
+                                          HoverBuilder(
+                                              builder: (isHover) {
+                                                return InkWell(
+                                                  onTap:(){
+                                                    QueryConstants.sqlQueryController.text="";
+                                                    // _validateQuery(QueryConstants.sqlQueryController.text);
+                                                  },
+                                                  onHover: (isHovered) {
+                                                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                      final controller = _getTooltipController("tooltip_length_delete");
+
+                                                      try {
+                                                        if (isHovered) {
+                                                          if (_tooltipController != null && _tooltipController != controller) {
+                                                            try {
+                                                              _tooltipController?.hideTooltip();
+                                                            } catch (_) {
+                                                              // Ignore if previous tooltip wasn't ready
+                                                            }
+                                                          }
+                                                          controller.showTooltip();
+                                                          _tooltipController = controller;
+                                                        } else {
+                                                          controller.hideTooltip();
+                                                          if (_tooltipController == controller) {
+                                                            _tooltipController = null;
+                                                          }
+                                                        }
+                                                      } catch (e) {
+                                                        // Tooltip hasn't been attached yet — ignore
+                                                      }
+                                                    });
+                                                  },
+                                                  child: CommonToolTip(
+                                                    key: ValueKey('tooltip_length_delete'),
+                                                    controller: _getTooltipController("tooltip_length_delete"),
+                                                    backgroundColor: AppThemes.color4,
+                                                    text: deleteTooltipText,
+                                                    preferredDirection: AxisDirection.up,
+                                                    borderRadius: BorderRadius.circular(10),
+                                                    elevation: 0.0,
+                                                    boxShadow: [],
+                                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppThemes.color9,
+                                                    ),
+                                                    child: Container(
+                                                      height:30,
+                                                      width: 32,
+                                                      padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
+                                                      decoration: BoxDecoration(
+                                                        color: isHover? AppThemes.color7 : AppThemes.color5,
+                                                        borderRadius: BorderRadius.circular(4),
+                                                      ),
+                                                      child: RSVGIcon(
+                                                        imageName: "deletes",
+                                                        imagePath: "svg",
+                                                        height: 14.0,
+                                                        width: 12.0,
+                                                        color: isHover? AppThemes.redHoverColor : AppThemes.color9, // Custom icon color
+                                                      ),
+                                                    ),
+                                                  ),
+                                                );
+                                              }
+                                          ),
+                                          SizedBox(width: 5,),
+                                            /*HoverBuilder(
+                                                builder: (isHover) {
+                                                  return Container(
+                                                    height:30,
+                                                    width: 32,
+                                                    padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                                                    decoration: BoxDecoration(
+                                                      color: isHover? AppThemes.color7 : AppThemes.color5,
+                                                      borderRadius: BorderRadius.circular(4),
+                                                    ),
+                                                    child: RSVGIcon(
+                                                      imageName: "clear",
+                                                      imagePath: "svg",
+                                                      height: 14.0,
+                                                      width: 12.0,
+                                                      color: AppThemes.color9, // Custom icon color
+                                                    ),
+                                                  );
+                                                }
+                                            ),*/
                                           SizedBox(width: 5,),
                                           BlocListener<HomeBloc, HomeState>(
                                             listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
@@ -436,7 +533,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                       width: 57,
                                                       alignment: Alignment.center,
                                                       decoration: BoxDecoration(
-                                                        color: ColorConstants.information0,
+                                                        color: AppThemes.appBlueColor,
                                                         borderRadius: BorderRadius.circular(4),
                                                       ),
                                                       child: SizedBox(
@@ -444,57 +541,61 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                         width: 20,
                                                         child: CircularProgressIndicator(
                                                           strokeWidth: 2,
-                                                          valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                          valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCount,),
                                                         ),
                                                       )
                                                   ):
-                                                  RContainerButton(
-                                                    innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                                    text: "Go",
-                                                    height: 30,
-                                                    width: 57,
-                                                    bgColor:  AppThemes.commonTableButtonColor,
-                                                    borderRadius: 4.0,
-                                                    isIconSvg: false,
-                                                    svgIconLeft: Padding(
-                                                      padding: const EdgeInsets.only(left:5.0),
-                                                      child: RSVGIcon(
-                                                        imageName: "contact_plus",
-                                                        imagePath: "svg",
-                                                        color:Theme.of(context).colorScheme.onPrimary,
-                                                        height: 15,
-                                                        width: 15,
-                                                      ),
-                                                    ),
-                                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                        fontWeight: FontWeight.w400,
-                                                        color: ColorConstants.white
-                                                    ),
-                                                    onPressed: () {
-                                                      //_validateQuery(QueryConstants.queryController.text);
-                                                      homeBloc.add(
-                                                        SQLDataEvent(params: {
-                                                          "inputData": {
-                                                            "db_name": Constants.dbName,
-                                                            "table_name": Constants.tableName,
-                                                            "table_id": Constants.tableId,
-                                                            "limit": "25",
-                                                            "page": "1",
-                                                            "custom_query": QueryConstants.queryController.text,
-                                                          }
-                                                        }),
+                                                  HoverBuilder(
+                                                    builder: (isHovered) {
+                                                      return RContainerButton(
+                                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                        text: "Go",
+                                                        height: 30,
+                                                        width: 57,
+                                                        bgColor: isHovered? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                                        borderRadius: 4.0,
+                                                        isIconSvg: false,
+                                                        svgIconLeft: Padding(
+                                                          padding: const EdgeInsets.only(left:5.0),
+                                                          child: RSVGIcon(
+                                                            imageName: "contact_plus",
+                                                            imagePath: "svg",
+                                                            color: AppThemes.notificationCount,
+                                                            height: 15,
+                                                            width: 15,
+                                                          ),
+                                                        ),
+                                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                            fontWeight: FontWeight.w400,
+                                                          color: AppThemes.notificationCount,
+                                                        ),
+                                                        onPressed: () {
+                                                          //_validateQuery(QueryConstants.sqlQueryController.text);
+                                                          homeBloc.add(
+                                                            SQLDataEvent(params: {
+                                                              "inputData": {
+                                                                "db_name": Constants.dbName,
+                                                                "table_name": Constants.tableName,
+                                                                "table_id": Constants.tableId,
+                                                                "limit": "25",
+                                                                "page": "1",
+                                                                "custom_query": QueryConstants.sqlQueryController.text,
+                                                              }
+                                                            }),
+                                                          );
+                                                        },
                                                       );
-                                                    },
+                                                    }
                                                   );
                                                 }
                                             ),
                                           ),
-
                                         ],
                                       ),
                                     ),
                                   ),
                                 )
+
                               ],
                             ),
                           );
@@ -508,7 +609,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                         child: Row(
                           children: [
                             Padding(
-                              padding: const EdgeInsets.only(left:18.0, right:25, top: 10),
+                              padding: const EdgeInsets.only(left:18.0, right:12, top: 10),
                               child: Container(
                                 constraints: BoxConstraints(
                                   minHeight: 35,
@@ -594,7 +695,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
 
 
     return Padding(
-      padding: EdgeInsets.only(left:3.0, right:3.0,top: 1.0, bottom: i ==state.columnListMap[Constants.tableId]!.length-1? 0.0 : 1.0),
+      padding: EdgeInsets.only(left:3.0, right:3.0,top: 3.0, bottom: i ==state.columnListMap[Constants.tableId]!.length-1? 3.0 : 0.0),
       child: GestureDetector(
         onTap: (){
           _insertText("${state.columnListMap[Constants.tableId]![i].name}");
@@ -604,36 +705,40 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
           context.read<HomeBloc>().add(SqlColumnSelectionEvent(state.columnListMap[Constants.tableId]![i].id!, true));
 
         },
-        child: Container(
-          width: MediaQuery.sizeOf(context).width/8,
-          //width: 208,
-          decoration: BoxDecoration(
-            color: isSqlColumnSelection? Theme.of(context).hoverColor:ColorConstants.transparent,
-          ),
-          child: Align(
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(top:4.0,bottom: 4.0,left: 4.0, right: 4.0),
-              child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: RText(
-                  text: state.columnListMap[Constants.tableId]![i].name!,
-                  style: TextStyleTypography.typoNormalStyle12.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: Theme.of(context).colorScheme.onPrimary
+        child: HoverBuilder(
+            builder: (isHover) {
+            return Container(
+              width: MediaQuery.sizeOf(context).width/8,
+              //width: 208,
+              decoration: BoxDecoration(
+                color: isHover? AppThemes.color7:ColorConstants.transparent,
+              ),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Padding(
+                  padding: const EdgeInsets.only(top:4.0,bottom: 4.0,left: 4.0, right: 4.0),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: RText(
+                      text: state.columnListMap[Constants.tableId]![i].name!,
+                      style: TextStyleTypography.typoNormalStyle12.copyWith(
+                          fontWeight: FontWeight.w400,
+                          color: Theme.of(context).colorScheme.onPrimary
+                      ),
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
+            );
+          }
         ),
       ),
     );
   }
 
   void _insertText(String textToInsert) {
-    final text = QueryConstants.queryController.text;
-    final selection = QueryConstants.queryController.selection;
+    final text = QueryConstants.sqlQueryController.text;
+    final selection = QueryConstants.sqlQueryController.selection;
 
     // If there's no valid cursor position, append to the end
     final isValidSelection = selection.start >= 0 && selection.end >= 0;
@@ -644,7 +749,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
     final newText = text.replaceRange(start, end, textToInsert);
     final newSelectionIndex = start + textToInsert.length;
 
-    QueryConstants.queryController.value = TextEditingValue(
+    QueryConstants.sqlQueryController.value = TextEditingValue(
       text: newText,
       selection: TextSelection.collapsed(offset: newSelectionIndex),
     );

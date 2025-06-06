@@ -73,7 +73,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
             ),
             alignment: Alignment.centerLeft,
             child: Padding(
-              padding: const EdgeInsets.only(left: 25.0, right: 8),
+              padding: const EdgeInsets.only(left: 12.0, right: 8),
               child:  Container(
                 width: 50,
                 height: 10,
@@ -149,7 +149,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                         scrollDirection: Axis.horizontal,
                                         child: Padding(
                                           padding: const EdgeInsets.only(
-                                              left: 25, right: 25.0, top: 10),
+                                              left: 12, right: 12.0, top: 10),
                                           child: Row(
                                             mainAxisAlignment: MainAxisAlignment.start,
                                             crossAxisAlignment: CrossAxisAlignment.center,
@@ -185,7 +185,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                           ),
                                           child: Padding(
                                             padding: const EdgeInsets.only(
-                                                left: 25, right: 25.0, top: 10.0, bottom: 10.0),
+                                                left: 12, right: 12.0, top: 10.0, bottom: 10.0),
                                             child:  SingleChildScrollView(
                                               scrollDirection: Axis.horizontal,
                                               child: Row(
@@ -241,7 +241,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                         child: SingleChildScrollView(
                                           scrollDirection: Axis.horizontal,
                                           child: Padding(
-                                            padding: const EdgeInsets.only(left: 25.0, right: 25.0, top: 8.0, bottom: 8.0),
+                                            padding: const EdgeInsets.only(left: 12.0, right: 12.0, top: 8.0, bottom: 8.0),
                                             child: Row(
                                               mainAxisAlignment: MainAxisAlignment.start,
                                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -334,7 +334,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                     crossAxisAlignment: CrossAxisAlignment.center,
                                     children: [
                                       Padding(
-                                        padding: const EdgeInsets.only(top: 20.0, left: 25),
+                                        padding: const EdgeInsets.only(top: 20.0, left: 12),
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.start,
                                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -462,7 +462,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                 scrollDirection: Axis.horizontal,
                                 child: Padding(
                                   padding: const EdgeInsets.only(
-                                      top: 7.0, bottom: 7, left: 25),
+                                      top: 7.0, bottom: 7, left: 12),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -500,7 +500,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                                   padding: const EdgeInsets.only(left: 10,right: 10),
                                                   child: Container(
                                                     width: 56.0,
-                                                    height: 25.0,
+                                                    height: 12.0,
                                                     decoration: BoxDecoration(
                                                       color:AppThemes.color2,
                                                       border: Border.all(
@@ -580,7 +580,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                         padding: const EdgeInsets.only(left: 10,right: 10),
                                         child: Container(
                                           width: 56.0,
-                                          height: 25.0,
+                                          height: 12.0,
                                           decoration: BoxDecoration(
                                             color:AppThemes.color2,
                                             border: Border.all(
@@ -632,7 +632,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                       SizedBox(width: 10),
                                       Container(
                                         width: 150.0,
-                                        height: 25.0,
+                                        height: 12.0,
                                         decoration: BoxDecoration(
                                           color:AppThemes.color2,
                                           border: Border.all(
@@ -675,7 +675,7 @@ class _NewDashboardCommonBrowseShimmerState extends State<NewDashboardCommonBrow
                                       SizedBox(width: 10),
                                       Container(
                                         width: 130.0,
-                                        height: 25.0,
+                                        height: 12.0,
                                         decoration: BoxDecoration(
                                           color:AppThemes.color2,
                                           border: Border.all(

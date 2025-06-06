@@ -131,6 +131,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
 
   @override
   void dispose() {
+    QueryConstants.queryController.text="Select * From ${Constants.tableName};";
     searchController.removeListener(_filterSearchResults);  // Clean up listener
     filteredBrowseDataNotifier.dispose();
     super.dispose();
@@ -255,7 +256,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       ),
                                       alignment: Alignment.centerLeft,
                                       child: Padding(
-                                        padding: const EdgeInsets.only(left:25.0, right:8),
+                                        padding: const EdgeInsets.only(left:12.0, right:8),
                                         child: RSVGIcon(
                                           imageName: "t_icon",
                                           imagePath: "svg",
@@ -324,7 +325,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             child: SingleChildScrollView(
                                                               scrollDirection: Axis.horizontal,
                                                               child: Padding(
-                                                                padding: const EdgeInsets.only(left:25,right:25.0, top:10, bottom: 10),
+                                                                padding: const EdgeInsets.only(left:12,right:12.0, top:10, bottom: 10),
                                                                 child: Row(
                                                                   mainAxisAlignment: MainAxisAlignment.start,
                                                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,13 +368,13 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   maxLines: 1,
                                                                   readOnly:true,
                                                                   style: TextStyle(
-                                                                      fontSize: 14,
+                                                                      fontSize: 13,
                                                                       height: 2,
                                                                       fontWeight: FontWeight.w600
                                                                   ),
                                                                   decoration: InputDecoration(
                                                                     border: InputBorder.none,
-                                                                    contentPadding: EdgeInsets.only(left: 25.0, right: 25.0, top:0, bottom: 10),
+                                                                    contentPadding: EdgeInsets.only(left: 12.0, right: 12.0, top:0, bottom: 10),
                                                                     isDense: true,
                                                                   ),
                                                                 ),
@@ -394,7 +395,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                           _textFieldWidth = constraints.maxWidth;  // Dynamic width adjustment
 
                                                                           return Padding(
-                                                                            padding: const EdgeInsets.only(left:25,right:0.0, top:10,),
+                                                                            padding: const EdgeInsets.only(left:12,right:0.0, top:10,),
                                                                             child: Column(
                                                                               mainAxisAlignment: MainAxisAlignment.start,
                                                                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -411,23 +412,23 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                         crossAxisAlignment: CrossAxisAlignment.start,
                                                                                         children: [
                                                                                           // Line Numbers
-                                                                                          Container(
-                                                                                            padding: const EdgeInsets.only(left: 16.0, top: 12, bottom: 11),
-                                                                                            child: ValueListenableBuilder<int>(
-                                                                                              valueListenable: lineCountNotifier,
-                                                                                              builder: (context, lineCount, child) {
-                                                                                                return Column(
+                                                                                          ValueListenableBuilder<int>(
+                                                                                            valueListenable: lineCountNotifier,
+                                                                                            builder: (context, lineCount, child) {
+                                                                                              return Container(
+                                                                                                padding:  EdgeInsets.only(left: 16.0, top: lineCount >1?11: 16, bottom: 11),
+                                                                                                child: Column(
                                                                                                   crossAxisAlignment: CrossAxisAlignment.end,
                                                                                                   children: List.generate(
                                                                                                     lineCount,
                                                                                                         (index) => Text(
                                                                                                       '${index + 1}',
-                                                                                                      style: TextStyle(color: AppThemes.color8, fontSize: 14,fontWeight: FontWeight.w500, height: 2),
+                                                                                                      style: TextStyle(color: AppThemes.color8, fontSize: 12,fontWeight: FontWeight.w400, height: 2),
                                                                                                     ),
                                                                                                   ),
-                                                                                                );
-                                                                                              },
-                                                                                            ),
+                                                                                                ),
+                                                                                              );
+                                                                                            },
                                                                                           ),
                                                                                           // Code Editor (TextField)
                                                                                           Expanded(
@@ -442,10 +443,10 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                       maxLines: null,  // Allow unlimited lines
                                                                                                       cursorColor: AppThemes.color9,
                                                                                                       style: TextStyle(
-                                                                                                          fontSize: 14,
+                                                                                                          fontSize: 12,
                                                                                                           //color: Theme.of(context).colorScheme.onPrimary,
                                                                                                           height: 2,
-                                                                                                          fontWeight: FontWeight.w600
+                                                                                                          fontWeight: FontWeight.w400
                                                                                                       ),
                                                                                                       decoration: InputDecoration(
                                                                                                         border: InputBorder.none,
@@ -940,7 +941,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                         child: Row(
                                                                           children: [
                                                                             Padding(
-                                                                              padding: const EdgeInsets.only(left:18.0, right:25, top: 10),
+                                                                              padding: const EdgeInsets.only(left:18.0, right:12, top: 10),
                                                                               child: Container(
                                                                                 constraints: BoxConstraints(
                                                                                   minHeight: 35,
@@ -997,7 +998,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             child: SingleChildScrollView(
                                                               scrollDirection: Axis.horizontal,
                                                               child: Padding(
-                                                                padding: const EdgeInsets.only(left:25.0, right:25.0, top: 8.0, bottom: 8.0),
+                                                                padding: const EdgeInsets.only(left:12.0, right:12.0, top: 8.0, bottom: 8.0),
                                                                 child: Row(
                                                                   mainAxisAlignment: MainAxisAlignment.start,
                                                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -1149,7 +1150,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               child: SingleChildScrollView(
                                                   scrollDirection: Axis.horizontal,
                                                   child: Padding(
-                                                    padding: const EdgeInsets.only(top:13.0,bottom:13,left: 25,right: 25),
+                                                    padding: const EdgeInsets.only(top:13.0,bottom:13,left: 12,right: 12),
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.start,
                                                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -1540,7 +1541,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               child: SingleChildScrollView(
                                                   scrollDirection: Axis.horizontal,
                                                   child: Padding(
-                                                    padding: const EdgeInsets.only(top:11.0,bottom:11,left: 25),
+                                                    padding: const EdgeInsets.only(top:11.0,bottom:11,left: 12),
                                                     child: Row(
                                                       mainAxisAlignment: MainAxisAlignment.start,
                                                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1569,7 +1570,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               "table_id": Constants.tableId,
                                                                               "limit": _limitController.text,
                                                                               "page": _pageController.text,
-                                                                              "custom_query": QueryConstants.queryController.text,
+                                                                              "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
                                                                             }
                                                                           }),
                                                                         );
@@ -1600,7 +1601,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               "table_id": Constants.tableId,
                                                                               "limit": _limitController.text,
                                                                               "page": _pageController.text,
-                                                                              "custom_query": QueryConstants.queryController.text,
+                                                                              "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
                                                                             }
                                                                           }),
                                                                         );
@@ -1636,7 +1637,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                 "table_id": Constants.tableId,
                                                                                 "limit": _limitController.text,
                                                                                 "page": _pageController.text,
-                                                                                "custom_query": QueryConstants.queryController.text,
+                                                                                "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
                                                                               }
                                                                             }),
                                                                           );
@@ -1746,7 +1747,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               "table_id": Constants.tableId,
                                                                               "limit": _limitController.text,
                                                                               "page": _pageController.text,
-                                                                              "custom_query": QueryConstants.queryController.text,
+                                                                              "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
                                                                             }
                                                                           }),
                                                                         );
@@ -1777,7 +1778,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               "table_id": Constants.tableId,
                                                                               "limit": _limitController.text,
                                                                               "page": _pageController.text,
-                                                                              "custom_query": QueryConstants.queryController.text,
+                                                                              "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
                                                                             }
                                                                           }),
                                                                         );
@@ -1833,7 +1834,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       "table_id": Constants.tableId,
                                                                       "limit": _limitController.text,
                                                                       "page": _pageController.text,
-                                                                      "custom_query": QueryConstants.queryController.text,
+                                                                      "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
                                                                     }
                                                                   }),
                                                                 );
@@ -2131,7 +2132,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               "table_id": Constants.tableId,
                                                                               "limit": _limitController.text,
                                                                               "page": _pageController.text,
-                                                                              "custom_query": QueryConstants.queryController.text,
+                                                                              "custom_query": QueryConstants.queryController.text.isEmpty?"Select * From ${Constants.tableName};":QueryConstants.queryController.text,
                                                                             }
                                                                           }),
                                                                         );
@@ -2145,7 +2146,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               "table_id": Constants.tableId,
                                                                               "limit": _limitController.text,
                                                                               "page": _pageController.text,
-                                                                              "custom_query": shortIndexLists[selectedIndex].query,
+                                                                              "custom_query":
+                                                                              shortIndexLists[selectedIndex].query==null?"Select * From ${Constants.tableName};":shortIndexLists[selectedIndex].query,
                                                                             }
                                                                           }),
                                                                         );

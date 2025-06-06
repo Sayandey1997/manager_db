@@ -21,6 +21,7 @@ class RTab extends StatelessWidget {
   final Color? labelColor;
   final Decoration? indicator;
   final bool needScroll;
+  final void Function(int index)? onTabTap;
 
   const RTab(
       {super.key,
@@ -40,6 +41,7 @@ class RTab extends StatelessWidget {
         this.unselectedLabelColor,
         this.indicator,
         this.needScroll = true,
+        this.onTabTap,
       });
 
   @override
@@ -68,6 +70,10 @@ class RTab extends StatelessWidget {
             tabAlignment:tabAlignment ?? TabAlignment.fill,
             indicator: indicator,
             tabs: listTabs,
+            onTap: (index) {
+              print("TapIndex::${index}");
+              onTabTap?.call(index);
+            },
           ),
 
           if(customTabBody != null && customTabBody?.isNotEmpty == true)...[

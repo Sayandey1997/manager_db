@@ -719,6 +719,13 @@ class QueryConstants {
       highlightWordsAndChars: QueryConstants.highlightCharacters
   );
 
+  static TextEditingController browserQueryController = HighlightTextController(
+      highlightWordsAndChars: QueryConstants.highlightCharacters
+  );
+  static TextEditingController sqlQueryController = HighlightTextController(
+      highlightWordsAndChars: QueryConstants.highlightCharacters
+  );
+
   static final Set<String> clauses = {
     'select', 'insert', 'update', 'delete', 'from', 'where', 'group by', 'order by',
     'having', 'limit', 'offset', 'values', 'set', 'into', 'on', 'using', 'returning',
