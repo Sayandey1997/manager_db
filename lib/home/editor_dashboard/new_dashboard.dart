@@ -201,6 +201,7 @@ class _NewDashboardState extends State<NewDashboard>
     }
 
     print("widget.routeType:${widget.routeType} widget.index: ${widget.activeIndex}");
+
     if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="browser"){
       _isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
@@ -499,67 +500,28 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return InkWell(
-              onTap: (){
-                //activeIndex.value=TabIndexData(0,"");
-                tabController!.animateTo(0);
-
-                homeBloc.add(
-                  BrowseDataEvent(params: {
-                    "inputData": {
-                      "db_name": Constants.dbName,
-                      "table_name": Constants.tableName,
-                      "table_id": Constants.tableId,
-                      "limit": "25",
-                      "page": "1",
-                      "custom_query": QueryConstants.queryController.text,
-                    }
-                  }),
-                );
-                print("activeIndex.value.label>>::${_activeIndex.label}");
-                CustomNavigationHelper.router.go(
-                  Uri(
-                    path: '/connection/${Constants.connectionSlug}/browser',
-                    queryParameters: {
-                      'db': Constants.dbName,
-                      'table': Constants.tableName,
-                    },
-                  ).toString(),
-                  extra: {
-                    'dbName': Constants.dbName,
-                    'dbId': Constants.dbId,
-                    'tableName': Constants.tableName,
-                    'tableId': Constants.tableId,
-                    'isBottomPanel': true,
-                    'isCreateTable': false,
-                    'activeIndex': 0,
-                    'active_index_label': "",
-                  },
-                );
-              },
-              child: Row(
-                children: [
-                  RSVGIcon(
-                      imageName: "browser",
-                      imagePath: "svg",
-                      height: 14.0,
-                      width: 14.0,
-                      color: _activeIndex.index ==0
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "browser",
+                    imagePath: "svg",
+                    height: 14.0,
+                    width: 14.0,
+                    color: _activeIndex.index ==0
+                        ? AppThemes.color9
+                        : AppThemes.color8
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Browse',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: _activeIndex.index == 0
                           ? AppThemes.color9
                           : AppThemes.color8
                   ),
-                  SizedBox(width: 5.0,),
-                  RText(
-                    text: 'Browse',
-                    style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: _activeIndex.index == 0
-                            ? AppThemes.color9
-                            : AppThemes.color8
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
@@ -569,62 +531,28 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return InkWell(
-              onTap: (){
-                //activeIndex.value=TabIndexData(1,"");
-                tabController!.animateTo(1);
-                homeBloc.add(
-                  StructureListEvent(params: {
-                    "inputData": {
-                      "db_name": Constants.dbName,
-                      "table_name": Constants.tableName,
-                      "table_id": Constants.tableId,
-                    }
-                  }),
-                );
-                CustomNavigationHelper.router.go(
-                  Uri(
-                    path: '/connection/${Constants.connectionSlug}/structure',
-                    queryParameters: {
-                      'db': Constants.dbName,
-                      'table': Constants.tableName,
-                    },
-                  ).toString(),
-                  extra: {
-                    'dbName': Constants.dbName,
-                    'dbId': Constants.dbId,
-                    'tableName': Constants.tableName,
-                    'tableId': Constants.tableId,
-                    'isBottomPanel': true,
-                    'isCreateTable': false,
-                    'activeIndex': 1,
-                    'active_index_label': "",
-                  },
-                );
-              },
-              child: Row(
-                children: [
-                  RSVGIcon(
-                      imageName: "structure",
-                      imagePath: "svg",
-                      height: 13.0,
-                      width: 13.0,
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "structure",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: _activeIndex.index ==1
+                        ? AppThemes.color9
+                        : AppThemes.color8
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Structure',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
                       color: _activeIndex.index ==1
                           ? AppThemes.color9
                           : AppThemes.color8
                   ),
-                  SizedBox(width: 5.0,),
-                  RText(
-                    text: 'Structure',
-                    style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: _activeIndex.index ==1
-                            ? AppThemes.color9
-                            : AppThemes.color8
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
@@ -634,53 +562,28 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return InkWell(
-              onTap: (){
-                //activeIndex.value=TabIndexData(2,"");
-                tabController!.animateTo(2);
-                CustomNavigationHelper.router.go(
-                  Uri(
-                    path: '/connection/${Constants.connectionSlug}/sql',
-                    queryParameters: {
-                      'db': Constants.dbName,
-                      'table': Constants.tableName,
-                    },
-                  ).toString(),
-                  extra: {
-                    'dbName': Constants.dbName,
-                    'dbId': Constants.dbId,
-                    'tableName': Constants.tableName,
-                    'tableId': Constants.tableId,
-                    'isBottomPanel': true,
-                    'isCreateTable': false,
-                    'activeIndex': 2,
-                    'active_index_label': "",
-                  },
-                );
-              },
-              child: Row(
-                children: [
-                  RSVGIcon(
-                      imageName: "sql",
-                      imagePath: "svg",
-                      height: 13.0,
-                      width: 13.0,
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "sql",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: _activeIndex.index ==2
+                        ? AppThemes.color9
+                        : AppThemes.color8
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'SQL',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
                       color: _activeIndex.index ==2
                           ? AppThemes.color9
                           : AppThemes.color8
                   ),
-                  SizedBox(width: 5.0,),
-                  RText(
-                    text: 'SQL',
-                    style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: _activeIndex.index ==2
-                            ? AppThemes.color9
-                            : AppThemes.color8
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
@@ -690,91 +593,28 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return InkWell(
-              onTap: (){
-                //activeIndex.value=TabIndexData(3,"");
-                tabController!.animateTo(3);
-               /* homeBloc.add(
-                BrowseDataEvent(params: {
-                  "inputData": {
-                    "db_name": Constants.dbName,
-                    "table_name": Constants.tableName,
-                    "table_id": Constants.tableId,
-                    "limit": "25",
-                    "page": "1",
-                    "custom_query": QueryConstants.queryController.text,
-                  }
-                }),
-                );
-                var homeState = homeBloc.state;
-                List<Columns> data=[];
-
-                data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
-                List<List<NewDashboardSearchDataModel>> newDashboardAllSearchList=[];
-                List<NewDashboardSearchDataModel> newDashboardSearchList=[];
-                for(int i=0; i<data.length; i++){
-                  NewDashboardSearchDataModel  newDashboardSearchDataModel=
-                  NewDashboardSearchDataModel(column: data[i].name, type: data[i].type, collation: data[i].collation, operator:"",value:"");
-                  newDashboardSearchList.add(newDashboardSearchDataModel);
-                }
-                newDashboardAllSearchList.add(newDashboardSearchList);
-                BlocProvider.of<HomeBloc>(context).add(NewDashboardSearchListEvent(params: newDashboardAllSearchList));*/
-
-                homeBloc.add(
-                  BrowseSearchDataEvent(params: {
-                    "inputData": {
-                      "db_name": Constants.dbName,
-                      "table_name": Constants.tableName,
-                      "table_id": Constants.tableId,
-                      "limit": "25",
-                      "page": "1",
-                      "custom_query": "Select * From ${Constants.tableName};",
-                    }
-                  }),
-                );
-                  CustomNavigationHelper.router.go(
-                    Uri(
-                      path: '/connection/${Constants.connectionSlug}/search',
-                      queryParameters: {
-                        'db': Constants.dbName,
-                        'table': Constants.tableName,
-                      },
-                    ).toString(),
-                    extra: {
-                      'dbName': Constants.dbName,
-                      'dbId': Constants.dbId,
-                      'tableName': Constants.tableName,
-                      'tableId': Constants.tableId,
-                      'isBottomPanel': true,
-                      'isCreateTable': false,
-                      'activeIndex': 3,
-                      'active_index_label': "",
-                    },
-                  );
-              },
-              child: Row(
-                children: [
-                  RSVGIcon(
-                      imageName: "search2",
-                      imagePath: "svg",
-                      height: 13.0,
-                      width: 13.0,
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "search2",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: _activeIndex.index ==3
+                        ? AppThemes.color9
+                        : AppThemes.color8
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Search',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
                       color: _activeIndex.index ==3
                           ? AppThemes.color9
                           : AppThemes.color8
                   ),
-                  SizedBox(width: 5.0,),
-                  RText(
-                    text: 'Search',
-                    style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: _activeIndex.index ==3
-                            ? AppThemes.color9
-                            : AppThemes.color8
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
@@ -784,118 +624,28 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return InkWell(
-              onTap: (){
-                //activeIndex.value=TabIndexData(4,"");
-                tabController!.animateTo(4);
-                /*homeBloc.add(
-                  BrowseDataEvent(params: {
-                    "inputData": {
-                      "db_name": Constants.dbName,
-                      "table_name": Constants.tableName,
-                      "table_id": Constants.tableId,
-                      "limit": "25",
-                      "page": "1",
-                      "custom_query": QueryConstants.queryController.text,
-                    }
-                  }),
-                );
-                var homeState = homeBloc.state;
-                List<Columns> data=[];
-
-
-                if(structureModify==false){
-                  data = List<Columns>.from(homeState.columnListMap[Constants.tableId]??[]);
-                  if(browserEdit==false && browserCopy==false && structureModify==false){
-                    browserOperationType="insert";
-
-                    List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
-                    List<NewDashboardInsertDataModel> newDashboardInsertList=[];
-                    for(int i=0; i<data.length; i++){
-                      NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
-                      newDashboardInsertList.add(newDashboardInsertDataModel);
-                    }
-                    newDashboardAllInsertList.add(newDashboardInsertList);
-                    BlocProvider.of<HomeBloc>(context)
-                        .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
-                  }
-                }
-                else{
-                  structureModify=false;
-                  data = List<Columns>.from(homeState.structureListMap[Constants.tableId]??[]);
-                  if(browserEdit==false && browserCopy==false && structureModify==false){
-                    browserOperationType="insert";
-
-                    List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList=[];
-                    List<NewDashboardInsertDataModel> newDashboardInsertList=[];
-                    for(int i=0; i<data.length; i++){
-                      NewDashboardInsertDataModel  newDashboardInsertDataModel=
-                      NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
-                      newDashboardInsertList.add(newDashboardInsertDataModel);
-                    }
-                    newDashboardAllInsertList.add(newDashboardInsertList);
-                    BlocProvider.of<HomeBloc>(context)
-                        .add(NewDashboardInsertListEvent(params: newDashboardAllInsertList));
-                  }
-                }
-*/
-
-                homeBloc.add(
-                  NewDashboardColumnInsertListEvent(params: {
-                    "inputData": {
-                      "db_name": Constants.dbName,
-                      "table_name": Constants.tableName,
-                      "table_id": Constants.tableId,
-                      "limit": "25",
-                      "page": "1",
-                      "custom_query": "Select * From ${Constants.tableName};",
-                    }
-                  }),
-                );
-                CustomNavigationHelper.router.go(
-                  Uri(
-                    path: '/connection/${Constants.connectionSlug}/insert',
-                    queryParameters: {
-                      'db': Constants.dbName,
-                      'table': Constants.tableName,
-                    },
-                  ).toString(),
-                  extra: {
-                    'dbName': Constants.dbName,
-                    'dbId': Constants.dbId,
-                    'tableName': Constants.tableName,
-                    'tableId': Constants.tableId,
-                    'isBottomPanel': true,
-                    'isCreateTable': false,
-                    'activeIndex': 4,
-                    'active_index_label': "",
-                  },
-                );
-              },
-              child: Row(
-                children: [
-                  RSVGIcon(
-                      imageName: "insert",
-                      imagePath: "svg",
-                      height: 13.0,
-                      width: 13.0,
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "insert",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: _activeIndex.index ==4
+                        ? AppThemes.color9
+                        : AppThemes.color8
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Insert',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
                       color: _activeIndex.index ==4
                           ? AppThemes.color9
                           : AppThemes.color8
                   ),
-                  SizedBox(width: 5.0,),
-                  RText(
-                    text: 'Insert',
-                    style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: _activeIndex.index ==4
-                            ? AppThemes.color9
-                            : AppThemes.color8
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
@@ -905,53 +655,28 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return InkWell(
-              onTap: (){
-                //activeIndex.value=TabIndexData(5,"");
-                tabController!.animateTo(5);
-                CustomNavigationHelper.router.go(
-                  Uri(
-                    path: '/connection/${Constants.connectionSlug}/export',
-                    queryParameters: {
-                      'db': Constants.dbName,
-                      'table': Constants.tableName,
-                    },
-                  ).toString(),
-                  extra: {
-                    'dbName': Constants.dbName,
-                    'dbId': Constants.dbId,
-                    'tableName': Constants.tableName,
-                    'tableId': Constants.tableId,
-                    'isBottomPanel': true,
-                    'isCreateTable': false,
-                    'activeIndex': 5,
-                    'active_index_label': "",
-                  },
-                );
-              },
-              child: Row(
-                children: [
-                  RSVGIcon(
-                      imageName: "export",
-                      imagePath: "svg",
-                      height: 13.0,
-                      width: 13.0,
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "export",
+                    imagePath: "svg",
+                    height: 13.0,
+                    width: 13.0,
+                    color: _activeIndex.index ==5
+                        ? AppThemes.color9
+                        : AppThemes.color8
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Export',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
                       color: _activeIndex.index ==5
                           ? AppThemes.color9
                           : AppThemes.color8
                   ),
-                  SizedBox(width: 5.0,),
-                  RText(
-                    text: 'Export',
-                    style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: _activeIndex.index ==5
-                            ? AppThemes.color9
-                            : AppThemes.color8
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
@@ -961,53 +686,28 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return InkWell(
-              onTap: (){
-                //activeIndex.value=TabIndexData(6,"");
-                tabController!.animateTo(6);
-                CustomNavigationHelper.router.go(
-                  Uri(
-                    path: '/connection/${Constants.connectionSlug}/import',
-                    queryParameters: {
-                      'db': Constants.dbName,
-                      'table': Constants.tableName,
-                    },
-                  ).toString(),
-                  extra: {
-                    'dbName': Constants.dbName,
-                    'dbId': Constants.dbId,
-                    'tableName': Constants.tableName,
-                    'tableId': Constants.tableId,
-                    'isBottomPanel': true,
-                    'isCreateTable': false,
-                    'activeIndex': 6,
-                    'active_index_label': "",
-                  },
-                );
-              },
-              child: Row(
-                children: [
-                  RSVGIcon(
-                      imageName: "import",
-                      imagePath: "svg",
-                      height: 14.0,
-                      width: 14.0,
+            return Row(
+              children: [
+                RSVGIcon(
+                    imageName: "import",
+                    imagePath: "svg",
+                    height: 14.0,
+                    width: 14.0,
+                    color: _activeIndex.index ==6
+                        ? AppThemes.color9
+                        : AppThemes.color8
+                ),
+                SizedBox(width: 5.0,),
+                RText(
+                  text: 'Import',
+                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                      fontWeight: FontWeight.w600,
                       color: _activeIndex.index ==6
                           ? AppThemes.color9
                           : AppThemes.color8
                   ),
-                  SizedBox(width: 5.0,),
-                  RText(
-                    text: 'Import',
-                    style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                        fontWeight: FontWeight.w600,
-                        color: _activeIndex.index ==6
-                            ? AppThemes.color9
-                            : AppThemes.color8
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             );
           },
         ),
@@ -1449,6 +1149,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         onTileTapped: (isBottomPanel) {
                                           _isBottomPanel.value = isBottomPanel;
                                           _isCreateTable.value = false;
+
                                         },
                                         searchController: _searchController,
 
@@ -1676,15 +1377,218 @@ class _NewDashboardState extends State<NewDashboard>
     return DefaultTabController(
       length: tabController!.length,
       child: RTab(
-        labelPadding: const EdgeInsets.only(left: 16.0, right: 38.0),
+        labelPadding: EdgeInsets.only(right: tabController!.length == 6 ? 12.0 : 53.0),
+        padding: const EdgeInsets.only(left: 12.0),
         listTabs: getTemplateTabsTitle(),
         tabController: tabController,
         scrollable: true,
         tabAlignment: TabAlignment.start,
         indicator: UnderlineTabIndicator(
           // Thin blue underline
-          borderSide: BorderSide(width: 2.0, color: AppThemes.appBlueColor,),
+          borderSide: BorderSide(width: 3.0, color: AppThemes.appBlueColor,),
         ),
+        onTabTap: (index) {
+          if(index==0){
+            tabController!.animateTo(0);
+
+            homeBloc.add(
+              BrowseDataEvent(params: {
+                "inputData": {
+                  "db_name": Constants.dbName,
+                  "table_name": Constants.tableName,
+                  "table_id": Constants.tableId,
+                  "limit": "25",
+                  "page": "1",
+                  "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
+                }
+              }),
+            );
+            CustomNavigationHelper.router.go(
+              Uri(
+                path: '/connection/${Constants.connectionSlug}/browser',
+                queryParameters: {
+                  'db': Constants.dbName,
+                  'table': Constants.tableName,
+                },
+              ).toString(),
+              extra: {
+                'dbName': Constants.dbName,
+                'dbId': Constants.dbId,
+                'tableName': Constants.tableName,
+                'tableId': Constants.tableId,
+                'isBottomPanel': true,
+                'isCreateTable': false,
+                'activeIndex': 0,
+                'active_index_label': "",
+              },
+            );
+          }
+          else if(index==1){
+            tabController!.animateTo(1);
+            homeBloc.add(
+              StructureListEvent(params: {
+                "inputData": {
+                  "db_name": Constants.dbName,
+                  "table_name": Constants.tableName,
+                  "table_id": Constants.tableId,
+                }
+              }),
+            );
+            CustomNavigationHelper.router.go(
+              Uri(
+                path: '/connection/${Constants.connectionSlug}/structure',
+                queryParameters: {
+                  'db': Constants.dbName,
+                  'table': Constants.tableName,
+                },
+              ).toString(),
+              extra: {
+                'dbName': Constants.dbName,
+                'dbId': Constants.dbId,
+                'tableName': Constants.tableName,
+                'tableId': Constants.tableId,
+                'isBottomPanel': true,
+                'isCreateTable': false,
+                'activeIndex': 1,
+                'active_index_label': "",
+              },
+            );
+          }
+          else if(index==2){
+            tabController!.animateTo(2);
+            CustomNavigationHelper.router.go(
+              Uri(
+                path: '/connection/${Constants.connectionSlug}/sql',
+                queryParameters: {
+                  'db': Constants.dbName,
+                  'table': Constants.tableName,
+                },
+              ).toString(),
+              extra: {
+                'dbName': Constants.dbName,
+                'dbId': Constants.dbId,
+                'tableName': Constants.tableName,
+                'tableId': Constants.tableId,
+                'isBottomPanel': true,
+                'isCreateTable': false,
+                'activeIndex': 2,
+                'active_index_label': "",
+              },
+            );
+          }
+          else if(index==3){
+            tabController!.animateTo(3);
+            homeBloc.add(
+              BrowseSearchDataEvent(params: {
+                "inputData": {
+                  "db_name": Constants.dbName,
+                  "table_name": Constants.tableName,
+                  "table_id": Constants.tableId,
+                  "limit": "25",
+                  "page": "1",
+                  "custom_query": "Select * From ${Constants.tableName};",
+                }
+              }),
+            );
+            CustomNavigationHelper.router.go(
+              Uri(
+                path: '/connection/${Constants.connectionSlug}/search',
+                queryParameters: {
+                  'db': Constants.dbName,
+                  'table': Constants.tableName,
+                },
+              ).toString(),
+              extra: {
+                'dbName': Constants.dbName,
+                'dbId': Constants.dbId,
+                'tableName': Constants.tableName,
+                'tableId': Constants.tableId,
+                'isBottomPanel': true,
+                'isCreateTable': false,
+                'activeIndex': 3,
+                'active_index_label': "",
+              },
+            );
+          }
+          else if(index==4){
+            tabController!.animateTo(4);
+            homeBloc.add(
+              NewDashboardColumnInsertListEvent(params: {
+                "inputData": {
+                  "db_name": Constants.dbName,
+                  "table_name": Constants.tableName,
+                  "table_id": Constants.tableId,
+                  "limit": "25",
+                  "page": "1",
+                  "custom_query": "Select * From ${Constants.tableName};",
+                }
+              }),
+            );
+            CustomNavigationHelper.router.go(
+              Uri(
+                path: '/connection/${Constants.connectionSlug}/insert',
+                queryParameters: {
+                  'db': Constants.dbName,
+                  'table': Constants.tableName,
+                },
+              ).toString(),
+              extra: {
+                'dbName': Constants.dbName,
+                'dbId': Constants.dbId,
+                'tableName': Constants.tableName,
+                'tableId': Constants.tableId,
+                'isBottomPanel': true,
+                'isCreateTable': false,
+                'activeIndex': 4,
+                'active_index_label': "",
+              },
+            );
+          }
+          else if(index==5){
+            tabController!.animateTo(5);
+            CustomNavigationHelper.router.go(
+              Uri(
+                path: '/connection/${Constants.connectionSlug}/export',
+                queryParameters: {
+                  'db': Constants.dbName,
+                  'table': Constants.tableName,
+                },
+              ).toString(),
+              extra: {
+                'dbName': Constants.dbName,
+                'dbId': Constants.dbId,
+                'tableName': Constants.tableName,
+                'tableId': Constants.tableId,
+                'isBottomPanel': true,
+                'isCreateTable': false,
+                'activeIndex': 5,
+                'active_index_label': "",
+              },
+            );
+          }
+          else if(index==6){
+            tabController!.animateTo(6);
+            CustomNavigationHelper.router.go(
+              Uri(
+                path: '/connection/${Constants.connectionSlug}/import',
+                queryParameters: {
+                  'db': Constants.dbName,
+                  'table': Constants.tableName,
+                },
+              ).toString(),
+              extra: {
+                'dbName': Constants.dbName,
+                'dbId': Constants.dbId,
+                'tableName': Constants.tableName,
+                'tableId': Constants.tableId,
+                'isBottomPanel': true,
+                'isCreateTable': false,
+                'activeIndex': 6,
+                'active_index_label': "",
+              },
+            );
+          }
+        }
       ),
     );
   }
@@ -1729,7 +1633,7 @@ class _NewDashboardState extends State<NewDashboard>
                         "table_id": Constants.tableId,
                         "limit": "25",
                         "page": "1",
-                        "custom_query": query,
+                        "custom_query": query.isEmpty ? "Select * From ${Constants.tableName};" : query,
                       }
                     }),
                   );

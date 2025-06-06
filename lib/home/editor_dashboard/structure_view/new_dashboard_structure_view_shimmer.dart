@@ -86,7 +86,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
             ),
             alignment: Alignment.centerLeft,
             child: Padding(
-              padding: const EdgeInsets.only(left:25.0, right:8),
+              padding: const EdgeInsets.only(left:12.0, right:8),
               child: Container(
                 width: 40,
                 height: 10,
@@ -209,7 +209,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                                 SingleChildScrollView(
                                   scrollDirection: Axis.horizontal,
                                   child: Padding(
-                                    padding: const EdgeInsets.only(left: 25.0,top: 15,bottom: 15),
+                                    padding: const EdgeInsets.only(left: 12.0,top: 15,bottom: 15),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -304,7 +304,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           Padding(
-                                            padding: const EdgeInsets.only(top: 20.0, left: 25),
+                                            padding: const EdgeInsets.only(top: 20.0, left: 12),
                                             child: Row(
                                               mainAxisAlignment: MainAxisAlignment.start,
                                               crossAxisAlignment: CrossAxisAlignment.center,
@@ -418,7 +418,7 @@ class _NewDashboardStructureViewShimmerState extends State<NewDashboardStructure
                                           child: SingleChildScrollView(
                                             scrollDirection: Axis.horizontal,
                                             child: Padding(
-                                              padding: const EdgeInsets.only(top:5.0,bottom:5,left: 25),
+                                              padding: const EdgeInsets.only(top:5.0,bottom:5,left: 12),
                                               child: Row(
                                                 mainAxisAlignment: MainAxisAlignment.start,
                                                 crossAxisAlignment: CrossAxisAlignment.center,

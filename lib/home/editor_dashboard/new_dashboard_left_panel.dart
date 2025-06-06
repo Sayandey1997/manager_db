@@ -748,6 +748,24 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   widget.onTileTapped!(true);
                                                   editQueryStatus.value=false;
                                                   Constants.querySectionHeight = ValueNotifier<double>(200);
+
+                                                  homeBloc!.add(
+                                                    BrowseDataEvent(params: {
+                                                      "inputData": {
+                                                        "db_name": Constants.dbName,
+                                                        "table_name":
+                                                        table.table_name,
+                                                        "table_id": table.id,
+                                                        "limit": "25",
+                                                        "page": "1",
+                                                        "custom_query":
+                                                        "Select * From ${table.table_name};",
+                                                      }
+                                                    }),
+                                                  );
+                                                  QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+                                                  context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
+
                                                   CustomNavigationHelper.router.go(
                                                     Uri(
                                                       path: '/connection/${Constants.connectionSlug}/browser',
@@ -775,22 +793,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     }
                                                   }));*/
 
-                                                  homeBloc!.add(
-                                                    BrowseDataEvent(params: {
-                                                      "inputData": {
-                                                        "db_name": Constants.dbName,
-                                                        "table_name":
-                                                        table.table_name,
-                                                        "table_id": table.id,
-                                                        "limit": "25",
-                                                        "page": "1",
-                                                        "custom_query":
-                                                        "Select * From ${table.table_name};",
-                                                      }
-                                                    }),
-                                                  );
-                                                  QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
-                                                  context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
+
                                                 },
                                                 child: RText(
                                                   text: table.table_name ?? "",

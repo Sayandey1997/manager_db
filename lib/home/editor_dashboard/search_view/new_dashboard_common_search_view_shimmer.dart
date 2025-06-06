@@ -75,64 +75,13 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardCommonSearch
 
     if (data.isNotEmpty) {
       columns =[
-        GridColumn(
-          columnWidthMode: ColumnWidthMode.fitByColumnName,
-          columnName: 'Checkbox',
-          label: Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
-
-              ),
-            ),
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(left:25.0, right:8),
-              child: Container(
-                width: 40,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-          ),
-        ),
-        GridColumn(
-          columnWidthMode: ColumnWidthMode.fitByColumnName,
-          columnName: 'Hash',
-          label: Container(
-            width: 50,
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
-
-              ),
-            ),
-            alignment: Alignment.centerLeft,
-            child: Padding(
-                padding: const EdgeInsets.only(left:8.0, right:8),
-                child: Container(
-                  width: 70,
-                  height: 10,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                )
-            ),
-          ),
-        ),
         ...columnNames.map((name) =>  GridColumn(
           columnName: name,
           label: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color:AppThemes.color8, width: .2), // Vertical divider color
 
               ),
             ),
@@ -143,39 +92,13 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardCommonSearch
                   width: 70,
                   height: 10,
                   decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor,
+                    color: AppThemes.color4,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 )
             ),
           ),
         )),
-        GridColumn(
-          columnWidthMode: ColumnWidthMode.fitByColumnName,
-          columnName: 'Action',
-          label: Container(
-            width: 150,
-            decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
-              border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
-
-              ),
-            ),
-            alignment: Alignment.centerLeft,
-            child: Padding(
-              padding: const EdgeInsets.only(left:8.0, right:8),
-              child: Container(
-                width: 70,
-                height: 10,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-            ),
-          ),
-        ),
       ];
     }
 
@@ -187,7 +110,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardCommonSearch
         enabled: true,
         child: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
             ),
             height: double.infinity,
             width: double.infinity,
@@ -196,64 +119,60 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardCommonSearch
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Expanded(
-                  child: Stack(
-                    children: [
-                      ScrollConfiguration(
-                        behavior: MyCustomScrollBehavior(),
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Container(
-                            width: MediaQuery.sizeOf(context).width,
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(
-                                  child: Container(
-                                    width: MediaQuery.sizeOf(context).width,
-                                    child: SingleChildScrollView(
-                                      scrollDirection: Axis.horizontal,
-                                      child: SingleChildScrollView(
-                                          scrollDirection: Axis.vertical,
-                                          child: ConstrainedBox(
-                                            constraints: BoxConstraints(
-                                              maxHeight: MediaQuery.sizeOf(context).height,
-                                            ),
-                                            child: Column(
-                                              mainAxisAlignment: MainAxisAlignment.start,
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              children: [
-                                                Expanded( // <--- Here is the new Expanded widget
-                                                  child: Container(
-                                                    width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
-                                                    decoration: BoxDecoration(
-                                                      color: Theme.of(context).scaffoldBackgroundColor,
-                                                    ),
-                                                    child: SfDataGrid(
-                                                      source: dataSource,
-                                                      columns: columns,
-                                                      columnWidthMode: ColumnWidthMode.auto,
-                                                      gridLinesVisibility: GridLinesVisibility.none,
-                                                      headerGridLinesVisibility: GridLinesVisibility.none,
-                                                      rowHeight: 30,
-                                                      headerRowHeight: 30,
-                                                    ),
-                                                  ),
+                  child: ScrollConfiguration(
+                    behavior: MyCustomScrollBehavior(),
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Container(
+                        width: MediaQuery.sizeOf(context).width,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Container(
+                                width: MediaQuery.sizeOf(context).width,
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.horizontal,
+                                  child: SingleChildScrollView(
+                                      scrollDirection: Axis.vertical,
+                                      child: ConstrainedBox(
+                                        constraints: BoxConstraints(
+                                          maxHeight: MediaQuery.sizeOf(context).height,
+                                        ),
+                                        child: Column(
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Expanded( // <--- Here is the new Expanded widget
+                                              child: Container(
+                                                width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
+                                                decoration: BoxDecoration(
+                                                  color: AppThemes.color2,
                                                 ),
-                                              ],
+                                                child: SfDataGrid(
+                                                  source: dataSource,
+                                                  columns: columns,
+                                                  columnWidthMode: ColumnWidthMode.auto,
+                                                  gridLinesVisibility: GridLinesVisibility.none,
+                                                  headerGridLinesVisibility: GridLinesVisibility.none,
+                                                  rowHeight: 30,
+                                                  headerRowHeight: 30,
+                                                ),
+                                              ),
                                             ),
-                                          )
-                                      ),
-                                    ),
+                                          ],
+                                        ),
+                                      )
                                   ),
-                                )
+                                ),
+                              ),
+                            )
 
-                              ],
-                            ),
-                          ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ],

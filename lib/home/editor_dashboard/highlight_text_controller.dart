@@ -156,6 +156,7 @@ if (!matched) {
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/theme/data.dart';
 
 class HighlightTextController extends TextEditingController {
   final Map<String, Color> highlightWordsAndChars;
@@ -165,7 +166,7 @@ class HighlightTextController extends TextEditingController {
   @override
   TextSpan buildTextSpan({required BuildContext context, TextStyle? style, required bool withComposing}) {
     String text = this.text;
-    final defaultStyle = style ??  TextStyle(color: Theme.of(context).colorScheme.onPrimary);
+    final defaultStyle = style ??  TextStyle(color: AppThemes.color9,fontSize: 12, fontWeight: FontWeight.w400);
 
     // Define regex patterns
     final numberRegex = RegExp(r'\b\d+(\.\d+)?\b|\b\.\d+\b');
@@ -190,8 +191,8 @@ class HighlightTextController extends TextEditingController {
     for (final match in wordWithDotRegex.allMatches(text)) {
       final dotIndex = text.indexOf('.', match.start);
       if (dotIndex != -1) {
-        matches.add(_MatchInfo(match.start, dotIndex, Theme.of(context).colorScheme.onPrimary));
-        matches.add(_MatchInfo(dotIndex, dotIndex + 1, defaultStyle.color ?? Theme.of(context).colorScheme.onPrimary));
+        matches.add(_MatchInfo(match.start, dotIndex,AppThemes.color9));
+        matches.add(_MatchInfo(dotIndex, dotIndex + 1, defaultStyle.color ?? AppThemes.color9));
         matches.add(_MatchInfo(dotIndex + 1, match.end, QueryColorConstants.color5297E8));
       }
     }

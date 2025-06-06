@@ -26,6 +26,7 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
 
+import '../../../project_dashboard/main_boards/dashboard_project_card.dart';
 import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 class NewDashboardCommonSearchView extends StatefulWidget implements PreferredSizeWidget {
@@ -40,7 +41,7 @@ class NewDashboardCommonSearchView extends StatefulWidget implements PreferredSi
   Size get preferredSize => const Size.fromHeight(74);
 }
 
-class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchView> with AutomaticKeepAliveClientMixin {
+class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchView>{
   late HomeBloc homeBloc;
   final Map<int, Map<int, TextEditingController>> controllersPerTable = {};
   final Map<int, Map<int, TextEditingController>> controllersOperatorPerTable = {};
@@ -51,8 +52,6 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
   Map<String, List<String>> stringOperatorMenu = {};
   List<Map<String, dynamic>> stringOperatorMenuArray = [];
 
-  @override
-  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -61,20 +60,21 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
   }
   @override
   void dispose() {
+    super.dispose();
     controllersPerTable.forEach((tableIndex, controllers) {
       controllers.forEach((key, controller) => controller.dispose());
     });
     controllersOperatorPerTable.forEach((tableIndex, controllers) {
       controllers.forEach((key, controller) => controller.dispose());
     });
-    super.dispose();
+
   }
   @override
   Widget build(BuildContext context) {
-    super.build(context);
+
     return Scaffold(
       body: Container(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: AppThemes.color2,
         height: double.infinity,
         width: double.infinity,
         child: BlocConsumer<ConnectivityBloc, ConnectivityState>(
@@ -229,25 +229,41 @@ class _InsertDataGridItem extends StatelessWidget {
   }) : super(key: key);
 
   List<GridColumn> _buildColumns(List<String> columnNames, BuildContext context) {
-    return columnNames
-        .map((name) => GridColumn(
-      columnName: name,
-      label: Container(
-        color: Theme.of(context).scaffoldBackgroundColor,
-        alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 8.0),
-        child: RText(
-          text: name.capitalizeFirstCharOnly(),
-          style: TextStyleTypography.typoNormalStyle14.copyWith(
-            fontWeight: FontWeight.w400,
-            color: Theme.of(context).secondaryHeaderColor,
+    return List.generate(columnNames.length, (index) {
+      final name = columnNames[index];
+      final isPreviousLast = index >= columnNames.length - 2;
+      final isLast = index >= columnNames.length - 1;
+
+      return GridColumn(
+        columnName: name,
+        width: isPreviousLast ? 175 : isLast ? 213 : double.nan,
+        columnWidthMode: isPreviousLast || isLast ? ColumnWidthMode.none : ColumnWidthMode.fill,
+        label: Container(
+          decoration: BoxDecoration(
+            color: AppThemes.color2,
+            border: Border(
+              right: BorderSide(
+                color: AppThemes.color5,
+                width: 1,
+              ),
+            ),
           ),
-          overflow: TextOverflow.ellipsis,
+          alignment: Alignment.centerLeft,
+          padding: const EdgeInsets.only(left: 12.0, right: 8.0),
+          child: RText(
+            text: name.capitalizeFirstCharOnly(),
+            style: TextStyleTypography.typoNormalStyle14.copyWith(
+              fontWeight: FontWeight.w500,
+              fontSize: 13,
+              color: AppThemes.color9,
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
         ),
-      ),
-    ))
-        .toList();
+      );
+    });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -271,12 +287,15 @@ class _InsertDataGridItem extends StatelessWidget {
           gridLinesVisibility: GridLinesVisibility.none,
           headerGridLinesVisibility: GridLinesVisibility.none,
           columnWidthMode: ColumnWidthMode.fill,
-          headerRowHeight: 35,
+          headerRowHeight: 53,
           onQueryRowHeight: (details) {
-            return dataSource.getRowHeight(details.rowIndex);
+            return details.rowIndex == 0
+                ? 53.0
+                :
+              dataSource.getRowHeight(details.rowIndex);
           },
         ),
-        const SizedBox(height: 5),
+        const SizedBox(height: 17),
         BlocListener<HomeBloc, HomeState>(
           listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
           listener: (context, state) {
@@ -303,7 +322,7 @@ class _InsertDataGridItem extends StatelessWidget {
                         width: 57,
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
-                          color: ColorConstants.information0,
+                          color: AppThemes.appBlueColor,
                           borderRadius: BorderRadius.circular(4),
                         ),
                         child: SizedBox(
@@ -311,61 +330,65 @@ class _InsertDataGridItem extends StatelessWidget {
                           width: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                            valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCount,),
                           ),
                         )
                     ):
-                    RContainerButton(
-                      innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-                      text: "Go",
-                      height: 30,
-                      width: 57,
-                      bgColor: AppThemes.commonTableButtonColor,
-                      borderRadius: 4.0,
-                      isIconSvg: false,
-                      svgIconLeft: const Padding(
-                        padding: EdgeInsets.only(left: 5.0),
-                        child: RSVGIcon(
-                          imageName: "contact_plus",
-                          imagePath: "svg",
-                          height: 15,
-                          width: 15,
-                        ),
-                      ),
-                      textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                        fontWeight: FontWeight.w400,
-                        color: ColorConstants.white,
-                      ),
-                      onPressed: () {
-                        final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-                        final homeState = homeBloc.state;
+                    HoverBuilder(
+                      builder: (isHovered) {
+                        return RContainerButton(
+                          innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                          text: "Go",
+                          height: 30,
+                          width: 57,
+                          bgColor: isHovered? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                          borderRadius: 4.0,
+                          isIconSvg: false,
+                          svgIconLeft: const Padding(
+                            padding: EdgeInsets.only(left: 5.0),
+                            child: RSVGIcon(
+                              imageName: "contact_plus",
+                              imagePath: "svg",
+                              height: 15,
+                              width: 15,
+                            ),
+                          ),
+                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: AppThemes.color9,
+                          ),
+                          onPressed: () {
+                            final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                            final homeState = homeBloc.state;
 
-                        final newDashboardSearchModelLists = List<List<NewDashboardSearchDataModel>>.from(
-                          homeState.newDashboardSearchModelList ?? [],
+                            final newDashboardSearchModelLists = List<List<NewDashboardSearchDataModel>>.from(
+                              homeState.newDashboardSearchModelList ?? [],
+                            );
+                            List<Map<String, dynamic>> tableRecords = [];
+                            if (newDashboardSearchModelLists.isNotEmpty && index < newDashboardSearchModelLists.length) {
+                              tableRecords = newDashboardSearchModelLists[index].map((e) => e.toJson()).toList();
+
+                              for (int i = 0; i < tableRecords.length && i < controllerOperator.length; i++) {
+                                tableRecords[i]['operator'] = controllerOperator[i]?.text ?? '';
+                                tableRecords[i]['value'] = controllers[i]?.text ?? '';
+                              }
+                            }
+                            print("processedTableRecord::${tableRecords}");
+
+
+                            homeBloc.add(SearchDataEvent(params: {
+                              "inputData": {
+                                "db_name": Constants.dbName,
+                                "table_name": Constants.tableName,
+                                "table_id": Constants.tableId,
+                                "conditions": tableRecords,
+                                "page": 1,
+                                "limit": 25
+                              }
+                            }));
+                          },
                         );
-                        List<Map<String, dynamic>> tableRecords = [];
-                        if (newDashboardSearchModelLists.isNotEmpty && index < newDashboardSearchModelLists.length) {
-                          tableRecords = newDashboardSearchModelLists[index].map((e) => e.toJson()).toList();
-
-                          for (int i = 0; i < tableRecords.length && i < controllerOperator.length; i++) {
-                            tableRecords[i]['operator'] = controllerOperator[i]?.text ?? '';
-                            tableRecords[i]['value'] = controllers[i]?.text ?? '';
-                          }
-                        }
-                        print("processedTableRecord::${tableRecords}");
-
-
-                        homeBloc.add(SearchDataEvent(params: {
-                          "inputData": {
-                            "db_name": Constants.dbName,
-                            "table_name": Constants.tableName,
-                            "table_id": Constants.tableId,
-                            "conditions": tableRecords,
-                            "page": 1,
-                            "limit": 25
-                          }
-                        }));
-                      },
+                      }
                     ),
                   ),
                 );
@@ -396,7 +419,7 @@ class _NoDataFoundView extends StatelessWidget {
                 imagePath: "svg",
                 width: 245,
                 height: 150,
-                color: Theme.of(context).colorScheme.onPrimary,
+                color: AppThemes.color8,
               ),
               const SizedBox(height: 20),
               RText(
@@ -404,7 +427,7 @@ class _NoDataFoundView extends StatelessWidget {
                 style: TextStyleTypography.typoNormalStyle14.copyWith(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: AppThemes.commonExpansionTileTextColor,
+                  color: AppThemes.color8,
                 ),
               ),
             ],

@@ -179,7 +179,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                 ),
                                 alignment: Alignment.centerLeft,
                                 child: Padding(
-                                  padding: const EdgeInsets.only(left:25.0, right:8),
+                                  padding: const EdgeInsets.only(left:12.0, right:8),
                                   child: SizedBox(width: 14),
                                 ),
                               )
@@ -288,7 +288,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                     child: SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: Padding(
-                                        padding: const EdgeInsets.only(left: 25.0,top: 15,bottom: 15),
+                                        padding: const EdgeInsets.only(left: 12.0,top: 15,bottom: 15),
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.start,
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -410,7 +410,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                     child:SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: Padding(
-                                        padding: const EdgeInsets.only(left: 25, right: 12.2, top: 12.2, bottom: 12.2),
+                                        padding: const EdgeInsets.only(left: 12, right: 12.2, top: 12.2, bottom: 12.2),
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.start,
                                           crossAxisAlignment: CrossAxisAlignment.center,
@@ -718,7 +718,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                     child: SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: Padding(
-                                        padding: const EdgeInsets.only(top:11.0,bottom:11,left: 25),
+                                        padding: const EdgeInsets.only(top:11.0,bottom:11,left: 12),
                                         child: Row(
                                           mainAxisAlignment: MainAxisAlignment.start,
                                           crossAxisAlignment: CrossAxisAlignment.center,
