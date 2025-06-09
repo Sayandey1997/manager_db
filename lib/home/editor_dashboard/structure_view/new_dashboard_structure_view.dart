@@ -434,7 +434,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                             border: true,
                                                             selectionColor: AppThemes.appBlueColor,
                                                             unSelectionBorderColor: AppThemes.color8,
-                                                            selectionTickColor: AppThemes.notificationCount,
+                                                            selectionTickColor: AppThemes.notificationCountColor,
                                                             label: "Check all",
                                                             labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(
                                                               fontWeight: FontWeight.w400,
@@ -1044,14 +1044,14 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                     child: RSVGIcon(
                                                       imageName: "contact_plus",
                                                       imagePath: "svg",
-                                                      color: AppThemes.notificationCount,
+                                                      color: AppThemes.notificationCountColor,
                                                       height: 15,
                                                       width: 15,
                                                     ),
                                                   ),
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                       fontWeight: FontWeight.w400,
-                                                      color: AppThemes.notificationCount
+                                                      color: AppThemes.notificationCountColor
                                                   ),
                                                   onPressed: () {
                                                     int numberOfColumn = _columnValue.value;

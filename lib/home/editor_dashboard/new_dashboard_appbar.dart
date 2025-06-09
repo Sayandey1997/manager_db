@@ -59,7 +59,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
     double dynamicWidth = (items.length > maxItemsToShow ? maxItemsToShow : items.length) * itemWidth;
     return Material(
       elevation: 8,
-      shadowColor: AppThemes.canvasBg,
+      //shadowColor: AppThemes.canvasBg,
       color: AppThemes.canvasBg,
       child: Row(
         mainAxisAlignment: MainAxisAlignment.start,
@@ -213,7 +213,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                                       child: RText(
                                         text: '2',
                                         style: Theme.of(context).textTheme.bodySmall,
-                                        color: AppThemes.notificationCount,
+                                        color: AppThemes.notificationCountColor,
                                       ),
                                     ),
                                   )

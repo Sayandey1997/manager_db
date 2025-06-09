@@ -416,7 +416,7 @@ class DynamicDataSource extends DataGridSource {
               border: true,
               selectionColor: AppThemes.appBlueColor,
               unSelectionBorderColor: AppThemes.color8,
-              selectionTickColor: AppThemes.notificationCount,
+              selectionTickColor: AppThemes.notificationCountColor,
             ),
             SizedBox(width: 14),
             _buildEditIcon(row, rowIndex),

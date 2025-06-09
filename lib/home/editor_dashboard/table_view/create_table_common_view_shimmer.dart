@@ -46,7 +46,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
       enabled: true,
       child: Container(
         decoration: BoxDecoration(
-          color: Theme.of(context).scaffoldBackgroundColor,
+          color: AppThemes.color2,
         ),
         height: double.infinity,
         child: Column(
@@ -80,16 +80,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                           width: 70,
                                           height: 10,
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context).dividerColor,
+                                            color: AppThemes.color4,
                                             borderRadius: BorderRadius.circular(4),
                                           ),
                                         ),
                                         const SizedBox(width: 10),
                                         Container(
                                           width: 271,
-                                          height: 30,
+                                          height: 25,
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context).dividerColor,
+                                            color: AppThemes.color4,
                                             borderRadius: BorderRadius.circular(4),
                                           ),
                                         ),
@@ -98,16 +98,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                           width: 30,
                                           height: 10,
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context).dividerColor,
+                                            color: AppThemes.color4,
                                             borderRadius: BorderRadius.circular(4),
                                           ),
                                         ),
                                         const SizedBox(width: 10),
                                         Container(
-                                          height: 30,
+                                          height: 25,
                                           width: 83,
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context).dividerColor,
+                                            color: AppThemes.color4,
                                             borderRadius: BorderRadius.circular(4),
                                           ),
                                           child: Row(
@@ -121,17 +121,17 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                     width: 9,
                                                     height: 10,
                                                     decoration: BoxDecoration(
-                                                      color: Theme.of(context).dividerColor,
+                                                      color: AppThemes.color4,
                                                       borderRadius: BorderRadius.circular(4),
                                                     ),
                                                   ),
                                                 ),
                                               ),
                                               Container(
-                                                height: 30,
+                                                height: 25,
                                                 width: 17,
                                                 decoration: BoxDecoration(
-                                                  color: Theme.of(context).colorScheme.surface,
+                                                  color: AppThemes.color2,
                                                   borderRadius: const BorderRadius.only(
                                                     topRight: Radius.circular(4),
                                                     bottomRight: Radius.circular(4),
@@ -146,16 +146,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                           width: 60,
                                           height: 10,
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context).dividerColor,
+                                            color: AppThemes.color4,
                                             borderRadius: BorderRadius.circular(4),
                                           ),
                                         ),
                                         const SizedBox(width: 15),
                                         Container(
                                           width: 57,
-                                          height: 30,
+                                          height: 25,
                                           decoration: BoxDecoration(
-                                            color: Theme.of(context).dividerColor,
+                                            color: AppThemes.color4,
                                             borderRadius: BorderRadius.circular(4),
                                           ),
                                         ),
@@ -171,7 +171,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                           ),
                           Container(
                             width: MediaQuery.sizeOf(context).width,
-                            color: Theme.of(context).colorScheme.onSurface,
+                            color: AppThemes.color5,
                             child: Padding(
                               padding: const EdgeInsets.only(left:17.0,right:17.0, top:15.0, bottom: 15.0),
                               child: ScrollConfiguration(
@@ -192,7 +192,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                 width: 100,
                                                 height: 10,
                                                 decoration: BoxDecoration(
-                                                  color: Theme.of(context).dividerColor,
+                                                  color: AppThemes.color4,
                                                   borderRadius: BorderRadius.circular(4),
                                                 ),
                                               ),
@@ -201,7 +201,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                 width: 351,
                                                 height: 38,
                                                 decoration: BoxDecoration(
-                                                  color: Theme.of(context).dividerColor,
+                                                  color: AppThemes.color4,
                                                   borderRadius: BorderRadius.circular(4),
                                                 ),
                                               ),
@@ -218,7 +218,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                             width: 80,
                                             height: 10,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                           ),
@@ -227,7 +227,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                             height: 38,
                                             width: 351,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                             child: Row(
@@ -241,7 +241,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                       width: 9,
                                                       height: 10,
                                                       decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
+                                                        color: AppThemes.color4,
                                                         borderRadius: BorderRadius.circular(4),
                                                       ),
                                                     ),
@@ -253,7 +253,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                     height: 10,
                                                     width: 10,
                                                     decoration: BoxDecoration(
-                                                      color: Theme.of(context).colorScheme.surface,
+                                                      color: AppThemes.color5,
                                                       borderRadius: BorderRadius.circular(4),
                                                     ),
                                                   ),
@@ -276,7 +276,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                 width: 100,
                                                 height: 10,
                                                 decoration: BoxDecoration(
-                                                  color: Theme.of(context).dividerColor,
+                                                  color: AppThemes.color4,
                                                   borderRadius: BorderRadius.circular(4),
                                                 ),
                                               ),
@@ -285,7 +285,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                 width: 10,
                                                 height: 10,
                                                 decoration: BoxDecoration(
-                                                  color: Theme.of(context).dividerColor,
+                                                  color: AppThemes.color4,
                                                   borderRadius: BorderRadius.circular(4),
                                                 ),
                                               ),
@@ -296,7 +296,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                             width: 159,
                                             height: 38,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                           ),
@@ -316,7 +316,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                   width: 100,
                                   height: 10,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).dividerColor,
+                                    color: AppThemes.color4,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                 ),
@@ -325,7 +325,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                   width: 10,
                                   height: 10,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).dividerColor,
+                                    color: AppThemes.color4,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                 ),
@@ -334,7 +334,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                           ),
                           Container(
                             width: MediaQuery.sizeOf(context).width,
-                            color: Theme.of(context).colorScheme.onSurface,
+                            color: AppThemes.color5,
                             child: Padding(
                               padding: const EdgeInsets.only(left:17.0,right:17.0, top:15.0, bottom: 15.0),
                               child: ScrollConfiguration(
@@ -353,16 +353,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                             width: 100,
                                             height: 10,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                           ),
                                           const SizedBox(width: 9),
                                           Container(
-                                            height: 30,
+                                            height: 25,
                                             width: 228,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                             child: Row(
@@ -376,7 +376,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                       width: 9,
                                                       height: 10,
                                                       decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
+                                                        color: AppThemes.color4,
                                                         borderRadius: BorderRadius.circular(4),
                                                       ),
                                                     ),
@@ -388,7 +388,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                     height: 10,
                                                     width: 10,
                                                     decoration: BoxDecoration(
-                                                      color: Theme.of(context).colorScheme.surface,
+                                                      color: AppThemes.color2,
                                                       borderRadius: BorderRadius.circular(4),
                                                     ),
                                                   ),
@@ -402,15 +402,15 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
                                               fontSize: 14,
-                                              color: Theme.of(context).secondaryHeaderColor,
+                                              color: AppThemes.color4,
                                             ),
                                           ),
                                           const SizedBox(width: 9),
                                           Container(
                                             width: 210,
-                                            height: 30,
+                                            height: 25,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                           ),
@@ -420,7 +420,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                             style: TextStyleTypography.typoNormalStyle14.copyWith(
                                               fontWeight: FontWeight.w400,
                                               fontSize: 14,
-                                              color: Theme.of(context).secondaryHeaderColor,
+                                              color: AppThemes.color4,
                                             ),
                                           ),
                                           const SizedBox(width: 9),
@@ -435,16 +435,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                             width: 30,
                                             height: 10,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                           ),
                                           const SizedBox(width: 10),
                                           Container(
-                                            height: 30,
+                                            height: 25,
                                             width: 83,
                                             decoration: BoxDecoration(
-                                              color: Theme.of(context).dividerColor,
+                                              color: AppThemes.color4,
                                               borderRadius: BorderRadius.circular(4),
                                             ),
                                             child: Row(
@@ -458,17 +458,17 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                                       width: 9,
                                                       height: 10,
                                                       decoration: BoxDecoration(
-                                                        color: Theme.of(context).dividerColor,
+                                                        color: AppThemes.color4,
                                                         borderRadius: BorderRadius.circular(4),
                                                       ),
                                                     ),
                                                   ),
                                                 ),
                                                 Container(
-                                                  height: 30,
+                                                  height: 25,
                                                   width: 17,
                                                   decoration: BoxDecoration(
-                                                    color: Theme.of(context).colorScheme.surface,
+                                                    color: AppThemes.color4,
                                                     borderRadius: const BorderRadius.only(
                                                       topRight: Radius.circular(4),
                                                       bottomRight: Radius.circular(4),
@@ -494,19 +494,19 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 Container(
-                                  height: 30,
+                                  height: 25,
                                   width: 112,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).dividerColor,
+                                    color: AppThemes.color4,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                 ),
                                 SizedBox(width: 5,),
                                 Container(
-                                  height: 30,
+                                  height: 25,
                                   width: 112,
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).dividerColor,
+                                    color: AppThemes.color4,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                 ),
@@ -542,16 +542,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
                 width: 125,
-                height: 40,
+                height: 38,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -566,16 +566,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -589,7 +589,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -601,7 +601,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color5,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -623,7 +623,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                     width: 50,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -632,7 +632,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                     width: 10,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -641,9 +641,9 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               const SizedBox(height: 10),
               Container(
                 width: 125,
-                height: 40,
+                height: 38,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -660,7 +660,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                     width: 50,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -669,7 +669,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                     width: 10,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -677,10 +677,10 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 125,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -694,7 +694,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -706,7 +706,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color5,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -725,16 +725,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -748,7 +748,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -760,7 +760,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color5,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -780,16 +780,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -803,7 +803,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -815,7 +815,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color5,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -835,7 +835,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -844,7 +844,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 height: 20,
                 width: 20,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -860,16 +860,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -883,7 +883,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -895,7 +895,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color5,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -915,7 +915,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -924,7 +924,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 height: 20,
                 width: 20,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -940,16 +940,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
                 width: 349,
-                height: 40,
+                height: 38,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -964,16 +964,16 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Padding(
@@ -982,7 +982,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                     height: 10,
                     width: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -1006,7 +1006,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 10,
                 decoration: BoxDecoration(
                   color: Theme.of(context).dividerColor,
@@ -1031,7 +1031,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 20,
                 decoration: BoxDecoration(
                   color: Theme.of(context).dividerColor,
@@ -1056,7 +1056,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 218,
                 decoration: BoxDecoration(
                   color: Theme.of(context).dividerColor,
@@ -1112,7 +1112,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               const SizedBox(height: 10),
               Container(
                 width: 282,
-                height: 40,
+                height: 38,
                 decoration: BoxDecoration(
                   color: Theme.of(context).dividerColor,
                   borderRadius: BorderRadius.circular(4),
@@ -1135,7 +1135,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 38,
                 width: 135,
                 decoration: BoxDecoration(
                   color: Theme.of(context).dividerColor,
@@ -1191,7 +1191,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
               const SizedBox(height: 10),
               Container(
                 width: 216,
-                height: 40,
+                height: 38,
                 decoration: BoxDecoration(
                   color: Theme.of(context).dividerColor,
                   borderRadius: BorderRadius.circular(4),

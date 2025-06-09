@@ -192,6 +192,7 @@ class _NewDashboardState extends State<NewDashboard>
 
       TableModelClass tableModelClass = TableModelClass(
           tableName: "",
+          tableComments: "",
           numberOfColumn: numberOfColumn.toString(),
           bg_color: "",
           tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
@@ -789,7 +790,7 @@ class _NewDashboardState extends State<NewDashboard>
 
     editQueryStatus.value=false;
     Constants.querySectionHeight = ValueNotifier<double>(200);
-    if(tabController.index==1 && activeIndex.value.label=="browserEdit"){
+    /*if(tabController.index==1 && activeIndex.value.label=="browserEdit"){
       homeBloc.add(
         StructureListEvent(params: {
           "inputData": {
@@ -821,7 +822,7 @@ class _NewDashboardState extends State<NewDashboard>
           }
         }),
       );
-    }
+    }*/
   }
 
 
@@ -994,6 +995,7 @@ class _NewDashboardState extends State<NewDashboard>
 
                                           TableModelClass tableModelClass = TableModelClass(
                                               tableName: "",
+                                              tableComments: "",
                                               numberOfColumn: numberOfColumn.toString(),
                                               bg_color: "",
                                               tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
@@ -1149,6 +1151,29 @@ class _NewDashboardState extends State<NewDashboard>
                                         onTileTapped: (isBottomPanel) {
                                           _isBottomPanel.value = isBottomPanel;
                                           _isCreateTable.value = false;
+                                          activeIndex.value = TabIndexData(0,"leftPanel");
+                                          tabController!.animateTo(0);
+                                          Future.delayed(const Duration(milliseconds: 500), () {
+                                            CustomNavigationHelper.router.go(
+                                              Uri(
+                                                path: '/connection/${Constants.connectionSlug}/browser',
+                                                queryParameters: {
+                                                  'db': Constants.dbName,
+                                                  'table': Constants.tableName,
+                                                },
+                                              ).toString(),
+                                              extra: {
+                                                'dbName': Constants.dbName,
+                                                'dbId': Constants.dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': 0,
+                                                'active_index_label': "leftPanel",
+                                              },
+                                            );
+                                          });
 
                                         },
                                         searchController: _searchController,
@@ -1425,6 +1450,8 @@ class _NewDashboardState extends State<NewDashboard>
           }
           else if(index==1){
             tabController!.animateTo(1);
+            //activeIndex.value = TabIndexData(1, "");
+
             homeBloc.add(
               StructureListEvent(params: {
                 "inputData": {
@@ -1434,6 +1461,7 @@ class _NewDashboardState extends State<NewDashboard>
                 }
               }),
             );
+            
             CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/structure',

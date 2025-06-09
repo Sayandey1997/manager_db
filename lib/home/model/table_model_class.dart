@@ -4,15 +4,18 @@ import 'package:quick_diagram/home/model/column_model_class.dart';
 
 class TableModelClass extends Equatable {
   final String tableName;
+  final String tableComments;
   final String tableId;
   final String numberOfColumn;
   final String bg_color;
   final List<ColumnModelClass> columnModelClass;
 
-  TableModelClass({required this.tableName,required this.tableId, required this.numberOfColumn, required this.columnModelClass,required this.bg_color});
+  TableModelClass({required this.tableName,required this.tableId, required this.numberOfColumn, required this.columnModelClass,required this.bg_color,
+      required this.tableComments});
 
   TableModelClass copyWith({
     String? tableName,
+    String? tableComments,
     String? tableId,
     String? numberOfColumn,
     String? bg_color,
@@ -20,6 +23,7 @@ class TableModelClass extends Equatable {
   }) {
     return TableModelClass(
       tableName: tableName ?? this.tableName,
+      tableComments: tableComments ?? this.tableComments,
       tableId: tableId ?? this.tableId,
       numberOfColumn: numberOfColumn?? this.numberOfColumn,
       bg_color: bg_color ?? this.bg_color,
@@ -28,5 +32,5 @@ class TableModelClass extends Equatable {
   }
 
   @override
-  List<Object?> get props => [tableName,tableId,numberOfColumn,bg_color,columnModelClass];
+  List<Object?> get props => [tableName,tableComments,tableId,numberOfColumn,bg_color,columnModelClass];
 }

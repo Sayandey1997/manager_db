@@ -371,7 +371,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                     ),
                                     textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                         fontWeight: FontWeight.w400,
-                                      color: AppThemes.notificationCount,
+                                      color: AppThemes.notificationCountColor,
                                     ),
                                     onPressed: () {
                                       var items = itemsNotifier.value;

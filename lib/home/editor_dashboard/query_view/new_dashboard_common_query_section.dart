@@ -541,7 +541,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                         width: 20,
                                                         child: CircularProgressIndicator(
                                                           strokeWidth: 2,
-                                                          valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCount,),
+                                                          valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
                                                         ),
                                                       )
                                                   ):
@@ -560,14 +560,14 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                           child: RSVGIcon(
                                                             imageName: "contact_plus",
                                                             imagePath: "svg",
-                                                            color: AppThemes.notificationCount,
+                                                            color: AppThemes.notificationCountColor,
                                                             height: 15,
                                                             width: 15,
                                                           ),
                                                         ),
                                                         textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                             fontWeight: FontWeight.w400,
-                                                          color: AppThemes.notificationCount,
+                                                          color: AppThemes.notificationCountColor,
                                                         ),
                                                         onPressed: () {
                                                           //_validateQuery(QueryConstants.sqlQueryController.text);

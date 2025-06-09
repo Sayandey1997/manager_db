@@ -330,7 +330,7 @@ class _InsertDataGridItem extends StatelessWidget {
                           width: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCount,),
+                            valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
                           ),
                         )
                     ):

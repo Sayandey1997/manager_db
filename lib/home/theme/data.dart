@@ -39,7 +39,7 @@ class AppThemes {
   static const Color lightGreenColor = Color(0xFF8FC147);
   static const Color infoShade2 = Color(0xFF66B8E3);
   static const Color profileShade = Color(0xFF9747FF);
-  static const Color notificationCount = Color(0xFFFFFFFF);
+  static const Color notificationCountColor = Color(0xFFFFFFFF);
 
   /// hover color
   static const Color blueHoverColor = Color(0xFF2F8AEE);

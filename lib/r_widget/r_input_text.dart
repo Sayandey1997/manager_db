@@ -95,6 +95,7 @@ class CardMonthInputFormatter extends TextInputFormatter {
 
 class RInputText extends StatefulWidget {
   final TextEditingController? controller;
+  final bool isDense;
   final bool autofocus;
   final String? hintTextString;
   final TextStyle? hintStyle;
@@ -222,6 +223,7 @@ class RInputText extends StatefulWidget {
     this.controller,
     this.customize,
     this.autofocus = QInputTextConstant.autofocus,
+    this.isDense=QInputTextConstant.isDense,
     this.bgColor,
     this.hintTextString,
     this.hintStyle,
@@ -863,6 +865,7 @@ class _RInputTextState extends State<RInputText> {
       helperStyle: widget.helperStyle,
       errorStyle: getErrorTextStyle(),
       alignLabelWithHint: true,
+      isDense: widget.isDense
     );
   }
 
