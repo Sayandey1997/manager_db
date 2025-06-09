@@ -119,7 +119,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<BrowserDeletePopup> {
                                     width: 20,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCount),
+                                      valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor),
                                     ),
                                   ),
                                   innerPadding: EdgeInsets.only(left: 10,right: 10),
@@ -137,7 +137,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<BrowserDeletePopup> {
                                   borderRadius: 4.0,
                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                     fontWeight: FontWeight.w400,
-                                    color: AppThemes.notificationCount,
+                                    color: AppThemes.notificationCountColor,
                                   ),
                                   onPressed: isLoading ? null : widget.onDeleteTap,
                                 );

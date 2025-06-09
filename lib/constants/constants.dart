@@ -999,6 +999,7 @@ class QCheckBoxConstant {
 
 
 class QInputTextConstant {
+  static const bool isDense = false;
   static const bool autofocus = false;
   static const String passwordValidationType = 'min';
   static const String numberValidationType = 'max';

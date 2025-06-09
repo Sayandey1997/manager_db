@@ -102,8 +102,9 @@ class DynamicSearchDataSource extends DataGridSource {
                   controller: controller,
                   maxLines: 1,
                   isEndContainerShow: true,
+                  isDense: true,
                   height: 24,
-                  contentPadding: const EdgeInsets.only(left: 8, top: 10, right: 8, bottom: 10),
+                  contentPadding: const EdgeInsets.only(left: 8, top: 6, right: 8, bottom: 6),
                   enabled: true,
                   cursorColor: AppThemes.color8,
                   fontSize: 12,
@@ -120,7 +121,7 @@ class DynamicSearchDataSource extends DataGridSource {
                   borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
                   focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                   borderType: BorderType.Default,
-                  maxLength:500,
+                  //maxLength:500,
                   isDropDownShow: false,
                   inputTextSuffixShow: false,
                   onEditingComplete: () {},
@@ -148,7 +149,7 @@ class DynamicSearchDataSource extends DataGridSource {
                         maxLines: 1,
                         isEndContainerShow: true,
                         height: 24,
-                        contentPadding: const EdgeInsets.only(left: 8, top: 10, right: 8, bottom: 10),
+                        contentPadding: const EdgeInsets.only(left: 8, top: 6, right: 8, bottom: 6),
                         enabled: true,
                         cursorColor: AppThemes.color8,
                         fontSize: 12,
@@ -204,7 +205,7 @@ class DynamicSearchDataSource extends DataGridSource {
                           maxLines: 1,
                           isEndContainerShow: true,
                           height: 24,
-                          contentPadding: const EdgeInsets.only(left: 8, top: 10, right: 8, bottom: 10),
+                          contentPadding: const EdgeInsets.only(left: 8, top: 6, right: 8, bottom: 6),
                           enabled: true,
                           cursorColor: AppThemes.color8,
                           fontSize: 12,
@@ -247,7 +248,7 @@ class DynamicSearchDataSource extends DataGridSource {
                   maxLines: 1,
                   isEndContainerShow: true,
                   height: 24,
-                  contentPadding: const EdgeInsets.only(left: 8, top: 10, right: 8, bottom: 10),
+                  contentPadding: const EdgeInsets.only(left: 8, top: 6, right: 8, bottom: 6),
                   enabled: true,
                   cursorColor: AppThemes.color8,
                   fontSize: 12,
@@ -264,7 +265,6 @@ class DynamicSearchDataSource extends DataGridSource {
                   focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                   borderType: BorderType.Default,
                   fontWeight: FontWeight.w400,
-                  maxLength:500,
                   isDropDownShow: false,
                   inputTextSuffixShow: false,
                   onEditingComplete: () {},
@@ -358,11 +358,16 @@ class DynamicSearchDataSource extends DataGridSource {
 
               if (isSecondLast) {
                 if (secondLastValue.toLowerCase().contains('int')) {
-                  controllerOperator.text="=";
+                  /*controllerOperator.text="=";
                   if (!selectedValuesNotifier.containsKey(rowIndex)) {
                     selectedValuesNotifier[rowIndex] = ValueNotifier<String>('');
                   }
-                  selectedValuesNotifier[rowIndex]!.value = "=";
+                  selectedValuesNotifier[rowIndex]!.value = "=";*/
+                  if (controllerOperator.text.isEmpty) {
+                    controllerOperator.text = "=";
+                  }
+
+                  selectedValuesNotifier.putIfAbsent(rowIndex, () => ValueNotifier<String>("="));
                   return Container(
                     alignment: Alignment.centerLeft,
                     decoration: BoxDecoration(
@@ -375,7 +380,7 @@ class DynamicSearchDataSource extends DataGridSource {
                       ),
                     ),
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 10.0, bottom: 10.0),
+                      padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 6.0, bottom: 6.0),
                       child: RPopupMenuButton(
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 160),
@@ -475,65 +480,71 @@ class DynamicSearchDataSource extends DataGridSource {
                           );
                         }),
                         child: HoverBuilder(
-                            builder: (isHovered) {
-                              return IgnorePointer(
-                                ignoring: true,
-                                child: RInputText(
-                                  controller: controllerOperator,
-                                  readOnly: true,
-                                  maxLines: 100,
-                                  labelText: '',
-                                  isEndContainerShow: true,
-                                  height: 24,
-                                  width: 155,
-                                  isValidationRequired: false,
-                                  borderWidth: 1,
-                                  textColor: AppThemes.color8,
-                                  bgColor: ColorConstants.transparent,
-                                  isSetting: true,
-                                  textFieldDecorationFilled: true,
-                                  hintTextColor: AppThemes.color8,
-                                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
-                                  focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
-                                  borderType: BorderType.Default,
-                                  fontWeight: FontWeight.w400,
-                                  contentPadding: const EdgeInsets.all(8),
-                                  enabled: true,
-                                  fontSize: 12,
-                                  verticalGap: 14,
-                                  cornerRadius: 4,
-                                  hintTextString: "",
-                                  inputType: InputType.Text,
-                                  isDropDownShow: false,
-                                  inputTextSuffixShow: false,
-                                  suffixIcon: Padding(
-                                    padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                    child: InkWell(
-                                      onTap: () {},
-                                      child: RSVGIcon(
-                                        imageName: "arrow_down",
-                                        imagePath: "svg",
-                                        height: 16.0,
-                                        width: 16.0,
-                                        color: AppThemes.color9,
-                                      ),
+                          builder: (isHovered) {
+                            return IgnorePointer(
+                              ignoring: true,
+                              child: RInputText(
+                                controller: controllerOperator,
+                                readOnly: true,
+                                isDense: true,
+                                maxLines: 1,
+                                labelText: '',
+                                isEndContainerShow: true,
+                                height: 24,
+                                width: 155,
+                                isValidationRequired: false,
+                                borderWidth: 1,
+                                textColor: AppThemes.color8,
+                                bgColor: ColorConstants.transparent,
+                                isSetting: true,
+                                textFieldDecorationFilled: true,
+                                hintTextColor: AppThemes.color8,
+                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                                focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                borderType: BorderType.Default,
+                                fontWeight: FontWeight.w400,
+                                contentPadding: const EdgeInsets.only(left: 8, top: 6, right: 8, bottom: 6),
+                                enabled: true,
+                                fontSize: 12,
+                                verticalGap: 14,
+                                cornerRadius: 4,
+                                hintTextString: "",
+                                inputType: InputType.Text,
+                                isDropDownShow: false,
+                                inputTextSuffixShow: false,
+                                suffixIcon: Padding(
+                                  padding: EdgeInsets.only(left: 14.0, right: 8.0),
+                                  child: InkWell(
+                                    onTap: () {},
+                                    child: RSVGIcon(
+                                      imageName: "arrow_down",
+                                      imagePath: "svg",
+                                      height: 16.0,
+                                      width: 16.0,
+                                      color: AppThemes.color9,
                                     ),
                                   ),
-                                  onChange: (val) {},
-                                  onTab: () {},
                                 ),
-                              );
-                            }
-                        ),
+                                onChange: (val) {},
+                                onTab: () {},
+                              ),
+                            );
+                          }
+                        )
                       ),
                     ),
                   );
                 }
-                controllerOperator.text="LIKE";
+              /*  controllerOperator.text="LIKE";
                 if (!selectedValuesNotifier.containsKey(rowIndex)) {
                   selectedValuesNotifier[rowIndex] = ValueNotifier<String>('');
                 }
-                selectedValuesNotifier[rowIndex]!.value = "LIKE";
+                selectedValuesNotifier[rowIndex]!.value = "LIKE";*/
+
+                if (controllerOperator.text.isEmpty) {
+                  controllerOperator.text = "LIKE";
+                }
+                selectedValuesNotifier.putIfAbsent(rowIndex, () => ValueNotifier<String>("LIKE"));
                 return Container(
                   alignment: Alignment.centerLeft,
                   decoration: BoxDecoration(
@@ -546,7 +557,7 @@ class DynamicSearchDataSource extends DataGridSource {
                     ),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 10.0, bottom: 10.0),
+                    padding: const EdgeInsets.only(left: 8.0, right: 8.0, top: 6.0, bottom: 6.0),
                     child: RPopupMenuButton(
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 160),
@@ -646,55 +657,56 @@ class DynamicSearchDataSource extends DataGridSource {
                           );
                         }),
                         child: HoverBuilder(
-                            builder: (isHovered) {
-                              return IgnorePointer(
-                                ignoring: true,
-                                child: RInputText(
-                                  controller: controllerOperator,
-                                  readOnly: true,
-                                  maxLines: 100,
-                                  labelText: '',
-                                  isEndContainerShow: true,
-                                  height: 24,
-                                  width: 155,
-                                  isValidationRequired: false,
-                                  borderWidth: 1,
-                                  textColor: AppThemes.color8,
-                                  bgColor: ColorConstants.transparent,
-                                  isSetting: true,
-                                  textFieldDecorationFilled: true,
-                                  hintTextColor: AppThemes.color8,
-                                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
-                                  focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
-                                  borderType: BorderType.Default,
-                                  fontWeight: FontWeight.w400,
-                                  contentPadding: const EdgeInsets.all(8),
-                                  enabled: true,
-                                  fontSize: 12,
-                                  verticalGap: 14,
-                                  cornerRadius: 4,
-                                  hintTextString: "",
-                                  inputType: InputType.Text,
-                                  isDropDownShow: false,
-                                  inputTextSuffixShow: false,
-                                  suffixIcon: Padding(
-                                    padding: EdgeInsets.only(left: 14.0, right: 8.0),
-                                    child: InkWell(
-                                      onTap: () {},
-                                      child: RSVGIcon(
-                                        imageName: "arrow_down",
-                                        imagePath: "svg",
-                                        height: 16.0,
-                                        width: 16.0,
-                                        color: AppThemes.color9,
-                                      ),
+                          builder: (isHovered) {
+                            return IgnorePointer(
+                              ignoring: true,
+                              child: RInputText(
+                                controller: controllerOperator,
+                                readOnly: true,
+                                isDense: true,
+                                maxLines: 1,
+                                labelText: '',
+                                isEndContainerShow: true,
+                                height: 24,
+                                width: 155,
+                                isValidationRequired: false,
+                                borderWidth: 1,
+                                textColor: AppThemes.color8,
+                                bgColor: ColorConstants.transparent,
+                                isSetting: true,
+                                textFieldDecorationFilled: true,
+                                hintTextColor: AppThemes.color8,
+                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                                focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                borderType: BorderType.Default,
+                                fontWeight: FontWeight.w400,
+                                contentPadding: const EdgeInsets.only(left: 8, top: 6, right: 8, bottom: 6),
+                                enabled: true,
+                                fontSize: 12,
+                                verticalGap: 14,
+                                cornerRadius: 4,
+                                hintTextString: "",
+                                inputType: InputType.Text,
+                                isDropDownShow: false,
+                                inputTextSuffixShow: false,
+                                suffixIcon: Padding(
+                                  padding: EdgeInsets.only(left: 14.0, right: 8.0),
+                                  child: InkWell(
+                                    onTap: () {},
+                                    child: RSVGIcon(
+                                      imageName: "arrow_down",
+                                      imagePath: "svg",
+                                      height: 16.0,
+                                      width: 16.0,
+                                      color: AppThemes.color9,
                                     ),
                                   ),
-                                  onChange: (val) {},
-                                  onTab: () {},
                                 ),
-                              );
-                            }
+                                onChange: (val) {},
+                                onTab: () {},
+                              ),
+                            );
+                          }
                         )
                     ),
                   ),

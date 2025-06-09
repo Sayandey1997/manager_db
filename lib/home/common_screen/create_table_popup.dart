@@ -393,6 +393,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
 
                         TableModelClass tableModelClass = TableModelClass(
                             tableName: tableName!,
+                            tableComments: "",
                             numberOfColumn: numberOfColumn!,
                             bg_color: "",
                             tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
@@ -476,6 +477,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         if(widget.node!=null){
                           TableModelClass tableModelClass = TableModelClass(
                               tableName: tableName!,
+                              tableComments: "",
                               numberOfColumn: numberOfColumn!,
                               bg_color: "",
                               tableId: widget.node!.tableId,
@@ -501,6 +503,7 @@ class _SelectPopupWidgetState extends State<CreateTablePopup> {
                         if(widget.node!=null){
                           TableModelClass tableModelClass = TableModelClass(
                               tableName: tableName!,
+                              tableComments: "",
                               numberOfColumn: widget.node!.numberOfColumn,
                               bg_color: "",
                               tableId: widget.node!.tableId,

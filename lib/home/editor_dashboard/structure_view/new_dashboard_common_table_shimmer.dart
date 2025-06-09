@@ -75,7 +75,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                       height: 30,
                       width: 112,
                       decoration: BoxDecoration(
-                        color: Theme.of(context).dividerColor,
+                        color: AppThemes.color4,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
@@ -114,7 +114,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -123,7 +123,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 125,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -138,7 +138,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -147,7 +147,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -161,7 +161,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -173,7 +173,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color4,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -195,7 +195,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     width: 50,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -204,7 +204,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     width: 10,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -215,7 +215,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 125,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -232,7 +232,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     width: 50,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -252,7 +252,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 125,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -266,7 +266,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -278,7 +278,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color4,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -297,7 +297,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -306,7 +306,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -320,7 +320,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -332,7 +332,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color4,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -352,7 +352,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -361,7 +361,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 120,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -375,7 +375,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                           width: 9,
                           height: 10,
                           decoration: BoxDecoration(
-                            color: Theme.of(context).dividerColor,
+                            color: AppThemes.color4,
                             borderRadius: BorderRadius.circular(4),
                           ),
                         ),
@@ -387,7 +387,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).colorScheme.surface,
+                          color: AppThemes.color4,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -407,16 +407,16 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 18),
               Container(
                 height: 20,
                 width: 20,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -432,16 +432,16 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 18),
               Container(
                 height: 20,
                 width: 20,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -457,7 +457,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 50,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -466,7 +466,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 349,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -481,7 +481,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -490,7 +490,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Padding(
@@ -499,7 +499,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     height: 10,
                     width: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -517,7 +517,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -526,7 +526,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                 color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -542,7 +542,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 20,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -551,7 +551,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 20,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                 color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               )
@@ -567,7 +567,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 100,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -576,7 +576,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 218,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                 color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -589,7 +589,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).dividerColor,
+                          color: AppThemes.color4,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -611,7 +611,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     width: 200,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -620,7 +620,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     width: 10,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                     color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -631,7 +631,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 282,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -646,7 +646,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 120,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -655,7 +655,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 height: 40,
                 width: 135,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(
@@ -668,7 +668,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                         height: 10,
                         width: 10,
                         decoration: BoxDecoration(
-                          color: Theme.of(context).dividerColor,
+                          color: AppThemes.color4,
                           borderRadius: BorderRadius.circular(4),
                         ),
                       ),
@@ -690,7 +690,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     width: 180,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -699,7 +699,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                     width: 10,
                     height: 10,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).dividerColor,
+                      color: AppThemes.color4,
                       borderRadius: BorderRadius.circular(4),
                     ),
                   ),
@@ -710,7 +710,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                 width: 216,
                 height: 40,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),

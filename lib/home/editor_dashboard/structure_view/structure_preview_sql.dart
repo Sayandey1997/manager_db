@@ -129,14 +129,14 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                               child: RSVGIcon(
                                 imageName: "contact_plus",
                                 imagePath: "svg",
-                                color: AppThemes.notificationCount,
+                                color: AppThemes.notificationCountColor,
                                 height: 15,
                                 width: 15,
                               ),
                             ),
                             textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                               fontWeight: FontWeight.w400,
-                              color: AppThemes.notificationCount,
+                              color: AppThemes.notificationCountColor,
                             ),
                             onPressed: () {
                               Navigator.pop(context);

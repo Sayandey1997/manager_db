@@ -766,25 +766,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
                                                   context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
 
-                                                  CustomNavigationHelper.router.go(
-                                                    Uri(
-                                                      path: '/connection/${Constants.connectionSlug}/browser',
-                                                      queryParameters: {
-                                                        'db': Constants.dbName,
-                                                        'table': Constants.tableName,
-                                                      },
-                                                    ).toString(),
-                                                    extra: {
-                                                      'dbName': Constants.dbName,
-                                                      'dbId': Constants.dbId,
-                                                      'tableName': Constants.tableName,
-                                                      'tableId': Constants.tableId,
-                                                      'isBottomPanel': true,
-                                                      'isCreateTable': false,
-                                                      'activeIndex': 0,
-                                                      'active_index_label': "leftPanel",
-                                                    },
-                                                  );
+
                                                   /* homeBloc!.add(ColumnsListEvent(params: {
                                                     "inputData": {
                                                       "db_name": Constants.dbName,

@@ -117,7 +117,7 @@ class DynamicStructureDataSource extends DataGridSource {
                           border: true,
                           selectionColor: AppThemes.appBlueColor,
                           unSelectionBorderColor: AppThemes.color8,
-                          selectionTickColor: AppThemes.notificationCount,
+                          selectionTickColor: AppThemes.notificationCountColor,
                         ),
                       ],
                     )

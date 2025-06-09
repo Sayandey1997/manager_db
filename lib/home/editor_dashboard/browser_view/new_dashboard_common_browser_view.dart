@@ -874,7 +874,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                       width: 20,
                                                                                                       child: CircularProgressIndicator(
                                                                                                         strokeWidth: 2,
-                                                                                                        valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCount),
+                                                                                                        valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor),
                                                                                                       ),
                                                                                                     )
                                                                                                 ):
@@ -893,14 +893,14 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                         child: RSVGIcon(
                                                                                                           imageName: "contact_plus",
                                                                                                           imagePath: "svg",
-                                                                                                          color:AppThemes.notificationCount,
+                                                                                                          color:AppThemes.notificationCountColor,
                                                                                                           height: 15,
                                                                                                           width: 15,
                                                                                                         ),
                                                                                                       ),
                                                                                                       textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                                                                           fontWeight: FontWeight.w400,
-                                                                                                          color: AppThemes.notificationCount
+                                                                                                          color: AppThemes.notificationCountColor
                                                                                                       ),
                                                                                                       onPressed: () {
                                                                                                         //_validateQuery(QueryConstants.queryController.text);
@@ -1174,7 +1174,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                         border: true,
                                                                         selectionColor: AppThemes.appBlueColor,
                                                                         unSelectionBorderColor: AppThemes.color8,
-                                                                        selectionTickColor: AppThemes.notificationCount,
+                                                                        selectionTickColor: AppThemes.notificationCountColor,
                                                                         label: "Check all",
                                                                         labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                           fontWeight: FontWeight.w500,
