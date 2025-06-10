@@ -94,6 +94,7 @@ class Constants {
   static String columnName = 'columnName';
   static String columnId = 'columnId';
   static String columnItem = '';
+  static String totalRows = '';
 
 
   static Map<String, dynamic> workspaceConnection = {

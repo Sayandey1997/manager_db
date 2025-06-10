@@ -442,7 +442,19 @@ class _NewDashboardState extends State<NewDashboard>
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
-
+      homeBloc.add(
+        BrowseDataEvent(params: {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+            "limit": "25",
+            "page": "1",
+            "custom_query":
+            "Select * From ${Constants.tableName};",
+          }
+        }),
+      );
       homeBloc.add(TablesListEvent(params: {
         "inputData": {
           "db_name": Constants.dbName,
@@ -1393,9 +1405,9 @@ class _NewDashboardState extends State<NewDashboard>
 
   @override
   void dispose() {
-    super.dispose();
     tabController?.dispose();
     tableTabController?.dispose();
+    super.dispose();
   }
 
   Widget _customTabView(BuildContext context) {
