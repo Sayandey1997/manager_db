@@ -121,7 +121,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               const SizedBox(height: 10),
               Container(
                 width: 125,
-                height: 40,
+                height: 25,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
@@ -144,7 +144,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 120,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
@@ -213,7 +213,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               const SizedBox(height: 10),
               Container(
                 width: 125,
-                height: 40,
+                height: 25,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
@@ -249,7 +249,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 125,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
@@ -303,7 +303,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 120,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
@@ -358,7 +358,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 120,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
@@ -411,7 +411,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               Container(
                 height: 20,
                 width: 20,
@@ -436,7 +436,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
-              const SizedBox(height: 18),
+              const SizedBox(height: 12),
               Container(
                 height: 20,
                 width: 20,
@@ -464,7 +464,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               const SizedBox(height: 10),
               Container(
                 width: 349,
-                height: 40,
+                height: 25,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
@@ -487,7 +487,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 10,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
@@ -523,7 +523,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 10,
                 decoration: BoxDecoration(
                  color: AppThemes.color4,
@@ -548,7 +548,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 20,
                 decoration: BoxDecoration(
                  color: AppThemes.color4,
@@ -573,7 +573,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 218,
                 decoration: BoxDecoration(
                  color: AppThemes.color4,
@@ -629,7 +629,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               const SizedBox(height: 10),
               Container(
                 width: 282,
-                height: 40,
+                height: 25,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
@@ -652,7 +652,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               ),
               const SizedBox(height: 10),
               Container(
-                height: 40,
+                height: 25,
                 width: 135,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
@@ -708,7 +708,7 @@ class _NewDashboardCommonTableShimmerState extends State<NewDashboardCommonTable
               const SizedBox(height: 10),
               Container(
                 width: 216,
-                height: 40,
+                height: 25,
                 decoration: BoxDecoration(
                   color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),

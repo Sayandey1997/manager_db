@@ -58,7 +58,7 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
         bgColor: AppThemes.color5,
         borderRadius: 4,
         child: Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.all(35.0),
           child: Column(mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.start,

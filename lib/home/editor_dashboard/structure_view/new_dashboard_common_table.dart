@@ -407,7 +407,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       Align(
                         alignment: Alignment.topRight,
                         child: Padding(
-                          padding: const EdgeInsets.only(left: 10,top:10,bottom:20.0),
+                          padding: const EdgeInsets.only(left: 10,top:3,bottom:20.0),
                           child:  SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Row(
@@ -897,7 +897,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                             controller: TextEditingController(text: state.editStructureModelClassList[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnName.length)),
                             maxLines: 1,
                             isEndContainerShow: true,
-                            height: isErrorShown?58:38,
+                            height: isErrorShown?45:25,
                             width: 120,
                             contentPadding: const EdgeInsets.only(
                                 left: 10.0,
@@ -1063,16 +1063,16 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         ignoring: true,
                         child: RInputText(
                           readOnly: true,
-                          maxLines: 100,
+                          maxLines: 1,
                           controller: TextEditingController(
                             text: state.editStructureModelClassList[i].columnType,
                           ),
                           labelText: '',
                           isEndContainerShow: true,
-                          height: 38,
+                          height: 25,
                           width: 120,
                           contentPadding: const EdgeInsets.only(
-                              left: 10.0, top: 4.0, right: 4, bottom: 4),
+                              left: 10.0, top: 4.0, right: 0, bottom: 4),
                           enabled: true,
                           cursorColor: AppThemes.color9,
                           textColor: AppThemes.color9,
@@ -1095,7 +1095,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           inputTextSuffixShow: false,
                           suffixBoxContraints: const BoxConstraints(minWidth: 20, minHeight: 30),
                           suffixIcon: Padding(
-                            padding: EdgeInsets.only(left: 14.0, right: 10.0),
+                            padding: EdgeInsets.only(left: 0.0, right: 10.0),
                             child: InkWell(
                               onTap: () {
                                 // Tap is blocked by IgnorePointer
@@ -1190,7 +1190,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       maxLines: 1,
                       controller:TextEditingController(text: state.editStructureModelClassList[i].columnLength)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnLength.length)),
                       isEndContainerShow: true,
-                      height: 38,
+                      height: 25,
                       width: 120,
 
                       enabled: true,
@@ -1250,7 +1250,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top:3.0,left: 7.0),
+                      padding: const EdgeInsets.only(top:0.0,left: 7.0),
                       child: InkWell(
                         onHover: (hovered) {
                           if (hovered) {
@@ -1390,7 +1390,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         ignoring: true,
                         child: RInputText(
                           readOnly: true,
-                          maxLines: 100,
+                          maxLines: 1,
                           controller: TextEditingController(
                               text: state.editStructureModelClassList[i].columnDefault)..selection = TextSelection.fromPosition(
                             TextPosition(
@@ -1399,7 +1399,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           ),
                           labelText: '',
                           isEndContainerShow: true,
-                          height: 38,
+                          height: 25,
                           width: 120,
                           isValidationRequired: false,
 
@@ -1413,7 +1413,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                           borderType: BorderType.Default,
-                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 4, bottom: 4),
+                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 0, bottom: 4),
                           fontSize: 12,
                           verticalGap: 14,
                           cornerRadius: 4,
@@ -1423,8 +1423,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           inputType: InputType.Text,
                           isDropDownShow: false,
                           inputTextSuffixShow: false,
+                          suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
                           suffixIcon: Padding(
-                            padding: EdgeInsets.only(left: 14.0, right: 10.0),
+                            padding: EdgeInsets.only(left: 0.0, right: 10.0),
                             child: InkWell(
                               onTap: () {},
                               child: RSVGIcon(
@@ -1456,7 +1457,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       ),
                       maxLines: 1,
                       isEndContainerShow: true,
-                      height: 38,
+                      height: 25,
                       width: 120,
                       contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 10.0, bottom: 4.0),
                       enabled: true,
@@ -1613,13 +1614,13 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         ignoring: true,
                         child: RInputText(
                           readOnly: true,
-                          maxLines: 100,
+                          maxLines: 1,
                           controller: TextEditingController(
                             text: state.editStructureModelClassList[i].columnCollation=="null"?"":state.editStructureModelClassList[i].columnCollation,
                           ),
                           labelText: '',
                           isEndContainerShow: true,
-                          height: 38,
+                          height: 25,
                           width: 120,
                           enabled: true,
                           cursorColor: AppThemes.color9,
@@ -1631,7 +1632,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                           borderType: BorderType.Default,
-                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 4, bottom: 4),
+                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 0, bottom: 4),
                           isValidationRequired: false,
                           fontSize: 12,
                           verticalGap: 14,
@@ -1642,8 +1643,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           inputType: InputType.Text,
                           isDropDownShow: false,
                           inputTextSuffixShow: false,
+                          suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
                           suffixIcon: Padding(
-                            padding: const EdgeInsets.only(left: 14.0, right: 10.0),
+                            padding: const EdgeInsets.only(left: 0.0, right: 10.0),
                             child: InkWell(
                               onTap: () {},
                               child: RSVGIcon(
@@ -1782,13 +1784,13 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         ignoring: true,
                         child: RInputText(
                           readOnly: true,
-                          maxLines: 100,
+                          maxLines: 1,
                           controller: TextEditingController(
                             text: state.editStructureModelClassList[i].columnAttributes,
                           ),
                           labelText: '',
                           isEndContainerShow: true,
-                          height: 38,
+                          height: 25,
                           width: 120,
                           enabled: true,
                           cursorColor: AppThemes.color9,
@@ -1800,7 +1802,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                           borderType: BorderType.Default,
-                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 4, bottom: 4),
+                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 0, bottom: 4),
                           isValidationRequired: false,
                           fontSize: 12,
                           verticalGap: 14,
@@ -1811,8 +1813,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           inputType: InputType.Text,
                           isDropDownShow: false,
                           inputTextSuffixShow: false,
+                          suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
                           suffixIcon: Padding(
-                            padding: const EdgeInsets.only(left: 14.0, right: 8.0),
+                            padding: const EdgeInsets.only(left: 0.0, right: 8.0),
                             child: InkWell(
                               onTap: () {},
                               child: RSVGIcon(
@@ -1855,7 +1858,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 ),
                 const SizedBox(height: 9),
                 Padding(
-                  padding: const EdgeInsets.only(top:8.0),
+                  padding: const EdgeInsets.only(top:2.5),
                   child: BlocBuilder<HomeBloc,HomeState>(
                       builder: (context,state) {
                         return RCheckBox(
@@ -1904,7 +1907,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 ),
                 const SizedBox(height: 9),
                 Padding(
-                  padding: const EdgeInsets.only(top:8.0),
+                  padding: const EdgeInsets.only(top:2.5),
                   child: BlocBuilder<HomeBloc,HomeState>(
                       builder: (context,state) {
                         return RCheckBox(
@@ -1953,7 +1956,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       controller: TextEditingController(text: state.editStructureModelClassList[i].columnComment)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnComment.length)),
                       maxLines: 1,
                       isEndContainerShow: true,
-                      height: 38,
+                      height: 25,
                       width: 349,
                       enabled: true,
                       cursorColor: AppThemes.color9,
@@ -2108,13 +2111,13 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         ignoring: true,
                         child: RInputText(
                           readOnly: true,
-                          maxLines: 100,
+                          maxLines: 1,
                           controller: TextEditingController(
                             text: state.editStructureModelClassList[i].columnVirtuality,
                           ),
                           labelText: '',
                           isEndContainerShow: true,
-                          height: 38,
+                          height: 25,
                           width: 120,
                           enabled: true,
                           cursorColor: AppThemes.color9,
@@ -2126,7 +2129,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                           borderType: BorderType.Default,
-                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 4, bottom: 4),
+                          contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 0, bottom: 4),
                           isValidationRequired: false,
                           fontSize: 12,
                           verticalGap: 14,
@@ -2137,8 +2140,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           inputType: InputType.Text,
                           isDropDownShow: false,
                           inputTextSuffixShow: false,
+                          suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
                           suffixIcon: Padding(
-                            padding: const EdgeInsets.only(left: 14.0, right: 10.0),
+                            padding: const EdgeInsets.only(left: 0.0, right: 10.0),
                             child: InkWell(
                               onTap: () {},
                               child: RSVGIcon(
@@ -2168,7 +2172,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       controller: TextEditingController(text: state.editStructureModelClassList[i].columnVirtualityValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnVirtualityValue.length)),
                       maxLines: 1,
                       isEndContainerShow: true,
-                      height: 40,
+                      height: 25,
                       width: 120,
                       enabled: true,
                       cursorColor: AppThemes.color9,

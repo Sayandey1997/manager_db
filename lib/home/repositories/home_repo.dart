@@ -84,6 +84,7 @@ class HomeRepo {
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
       BrowseDataModel dataModel = BrowseDataModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        Constants.totalRows=dataModel.totalRows??"";
         return dataModel;
       } else {
         return dataModel;
