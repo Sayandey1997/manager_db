@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
@@ -21,7 +22,7 @@ class DynamicInsertDataSource extends DataGridSource {
   List<DataGridRow> _rows = [];
   int? tableIndex;
   final Map<int, double> _rowHeights = {};
-
+  final Map<int, ValueNotifier<bool>> _checkboxStates = {};
   Timer? _resizeDebounce;
   final Map<int, TextEditingController> _controllers;
 
@@ -31,7 +32,7 @@ class DynamicInsertDataSource extends DataGridSource {
       BuildContext context,
       int tableIndex,
       Map<int, TextEditingController> controllers,
-      )  : _controllers = controllers,  // <- store the same reference!
+      )  : _controllers = controllers,
         _context = context,
         tableIndex = tableIndex {
     _rows = data.map((map) {
@@ -48,6 +49,7 @@ class DynamicInsertDataSource extends DataGridSource {
 
   @override
   DataGridRowAdapter buildRow(DataGridRow row) {
+    final hoverNotifier = ValueNotifier<bool>(false);
     final cells = row.getCells();
     final rowIndex = _rows.indexOf(row);
     final headerSkipRowIndex = rowIndex+1;
@@ -68,78 +70,90 @@ class DynamicInsertDataSource extends DataGridSource {
         ? (cells[secondLastIndex].value?.toString() ?? '')
         : '';
 
-    String checkValue = _getCheckValue(rowIndex); // "YES" or "NO"
-    bool isChecked = checkValue.toUpperCase() == "YES";
+
+    _checkboxStates.putIfAbsent(rowIndex, () {
+      final checkValue = _getCheckValue(rowIndex);
+      return ValueNotifier<bool>(checkValue.toUpperCase() == "YES");
+    });
+    final checkboxNotifier = _checkboxStates[rowIndex]!;
 
 
-    Widget buildInputField({String showType = ""}) {
+    Widget buildInputField({String showType = "",required Color backgroundColor}) {
       Widget inputWidget;
 
       switch (showType) {
         case "varchar":
           inputWidget = Expanded(
-            child:  Stack(
-              children: [
-                SizedBox.expand(
-                  child: Padding(
-                    padding: const EdgeInsets.only(top:4.0, bottom: 4.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(_context).colorScheme.surface,
-                        borderRadius: BorderRadius.circular(4),
-                        border: Border.all(
-                          color: Theme.of(_context).dividerColor,
-                        ),
-                      ),
-                      padding: EdgeInsets.only(
-                        left: 8,
-                        right: 8, // Extra right padding to avoid overlapping icon
-                        top: 4,
-                        bottom: 8,
-                      ),
-                      child: TextField(
-                        controller: controller,
-                        maxLines: null,
-                        expands: true,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Theme.of(_context).colorScheme.onPrimary,
-                          height: 1.5,
-                          fontWeight: FontWeight.w500,
-                        ),
-                        decoration: InputDecoration.collapsed(hintText: ""),
-                        onChanged: (value) {
-                        },
-                        cursorColor: Theme.of(_context).colorScheme.onPrimary,
-                      ),
-                    ),
-                  )
-                ),
-                Positioned(
-                  right: 3,
-                  bottom: 6,
-                  child: GestureDetector(
-                    onVerticalDragUpdate: (details) {
-                      double newHeight =
-                      (getRowHeight(headerSkipRowIndex) + details.primaryDelta!)
-                          .clamp(50.0, MediaQuery.of(_context).size.height - 100);
-                      updateRowHeight(_rows.indexOf(row)+1, newHeight);
-                    },
-                    child: Container(
+            child:  HoverBuilder(
+                builder: (isHovered) {
+                return Stack(
+                  children: [
+                    SizedBox.expand(
                       child: Padding(
-                        padding: const EdgeInsets.only(top:8.0, left: 8.0),
-                        child: RSVGIcon(
-                          imageName: "drag_icon",
-                          imagePath: "svg",
-                          height: 16.0,
-                          width: 16.0,
-                          //color: Theme.of(_context).dividerColor,
+                        padding: const EdgeInsets.only(top:8, bottom: 8),
+                        child: Container(
+                          height: 25,
+                          decoration: BoxDecoration(
+                            color: AppThemes.color5,
+                            borderRadius: BorderRadius.circular(4),
+                            border: Border.all(
+                              color: isHovered? AppThemes.blueHoverColor : AppThemes.color8,
+                            ),
+                          ),
+                          padding: EdgeInsets.only(
+                            left: 8,
+                            right: 12, // Extra right padding to avoid overlapping icon
+                            top: 0,
+                            bottom: 0,
+                          ),
+                          child: TextField(
+                            controller: controller,
+                            maxLines: null,
+                            expands: true,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: AppThemes.color8,
+                              height: 1.5,
+                              fontWeight: FontWeight.w500,
+                            ),
+                            decoration: InputDecoration(
+                              border: InputBorder.none,
+                            ),
+                            onChanged: (value) {
+                              _checkboxStates[rowIndex]!.value = false;
+                            },
+                            cursorColor: AppThemes.color9,
+                          ),
+                        ),
+                      )
+                    ),
+                    Positioned(
+                      right: 3,
+                      bottom: 10,
+                      child: GestureDetector(
+                        onVerticalDragUpdate: (details) {
+                          double newHeight =
+                          (getRowHeight(headerSkipRowIndex) + details.primaryDelta!)
+                              .clamp(44.0, MediaQuery.of(_context).size.height - 100);
+                          updateRowHeight(_rows.indexOf(row)+1, newHeight);
+                        },
+                        child: Container(
+                          child: Padding(
+                            padding: const EdgeInsets.only(top:8.0, left: 8.0),
+                            child: RSVGIcon(
+                              imageName: "drag_icon",
+                              imagePath: "svg",
+                              height: 16.0,
+                              width: 16.0,
+                              color: isHovered? AppThemes.blueHoverColor : AppThemes.color8,
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                ),
-              ],
+                  ],
+                );
+              }
             ),
           );
           break;
@@ -147,50 +161,63 @@ class DynamicInsertDataSource extends DataGridSource {
 
         case "datetime":
           inputWidget = Expanded(
-            child: Row(
-              children: [
-                Expanded(
-                  child: RInputText(
-                    labelText: '',
-                    controller: controller,
-                    maxLines: 1,
-                    isEndContainerShow: true,
-                    height: 35,
-                    textColor: Theme.of(_context).colorScheme.onPrimary,
-                    contentPadding: const EdgeInsets.only(left: 4, top: 4, right: 4, bottom: 4),
-                    enabled: true,
-                    cursorColor: Theme.of(_context).colorScheme.onPrimary,
-                    bgColor: ColorConstants.transparent,
-                    hintTextColor: Theme.of(_context).hintColor,
-                    fontSize: 13,
-                    verticalGap: 14,
-                    cornerRadius: 4,
-                    hintTextString: "",
-                    borderWidth: 0,
-                    borderColor: Theme.of(_context).colorScheme.onPrimary,
-                    focusColor: Theme.of(_context).colorScheme.onPrimary,
-                    fontWeight: FontWeight.w500,
-                    inputType: InputType.Text,
-                    isDropDownShow: false,
-                    inputTextSuffixShow: false,
-                    onEditingComplete: () {},
-                    onValued: (val) {},
-                    onChange: (String value) async {
-                    },
-                  ),
-                ),
-                const SizedBox(width: 5),
-                InkWell(
-                  onTap: () async => await _pickDateTime(rowIndex),
-                  child: RSVGIcon(
-                    imageName: "calendar",
-                    imagePath: "svg",
-                    width: 17,
-                    height: 17,
-                    color: Theme.of(_context).colorScheme.onPrimary,
-                  ),
-                ),
-              ],
+            child: HoverBuilder(
+                builder: (isHovered) {
+                return Row(
+                  children: [
+                    Expanded(
+                      child: RInputText(
+                        labelText: '',
+                        controller: controller,
+                        maxLines: 1,
+                        isEndContainerShow: true,
+                        height: 25,
+                        contentPadding: const EdgeInsets.only(
+                            left: 10.0,
+                            top: 4.0,
+                            right: 10,
+                            bottom: 4),
+                        enabled: true,
+                        textColor: AppThemes.color8,
+                        bgColor: ColorConstants.transparent,
+                        isSetting: true,
+                        textFieldDecorationFilled: true,
+                        hintTextColor: AppThemes.color8,
+                        borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                        focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                        borderType: BorderType.Default,
+                        cursorColor: AppThemes.color9,
+                        fontSize: 12,
+                        verticalGap: 14,
+                        cornerRadius: 4,
+                        hintTextString: "",
+                        isValidationRequired: false,
+                        borderWidth: 1,
+                        fontWeight: FontWeight.w500,
+                        inputType: InputType.Text,
+                        isDropDownShow: false,
+                        inputTextSuffixShow: false,
+                        onEditingComplete: () {},
+                        onValued: (val) {},
+                        onChange: (String value) async {
+                          _checkboxStates[rowIndex]!.value = false;
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 5),
+                    InkWell(
+                      onTap: () async => await _pickDateTime(rowIndex),
+                      child: RSVGIcon(
+                        imageName: "calendar",
+                        imagePath: "svg",
+                        width: 17,
+                        height: 17,
+                        color: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                      ),
+                    ),
+                  ],
+                );
+              }
             ),
           );
           break;
@@ -199,34 +226,47 @@ class DynamicInsertDataSource extends DataGridSource {
             child: Row(
               children: [
                 Expanded(
-                  child: RInputText(
-                    labelText: '',
-                    controller: controller,
-                    maxLines: 1,
-                    isEndContainerShow: true,
-                    height: 35,
-                    textColor: Theme.of(_context).colorScheme.onPrimary,
-                    contentPadding: const EdgeInsets.only(left: 4, top: 4, right: 4, bottom: 4),
-                    enabled: true,
-                    cursorColor: Theme.of(_context).colorScheme.onPrimary,
-                    bgColor: ColorConstants.transparent,
-                    hintTextColor: Theme.of(_context).hintColor,
-                    fontSize: 13,
-                    verticalGap: 14,
-                    cornerRadius: 4,
-                    hintTextString: "",
-                    borderWidth: 0,
-                    borderColor: Theme.of(_context).colorScheme.onPrimary,
-                    focusColor: Theme.of(_context).colorScheme.onPrimary,
-                    fontWeight: FontWeight.w500,
-                    inputType: InputType.Number,
-                    isDropDownShow: false,
-                    inputTextSuffixShow: false,
-                    onEditingComplete: () {},
-                    onValued: (val) {},
-                    onChange: (String value) async {
-
-                    },
+                  child: HoverBuilder(
+                      builder: (isHovered) {
+                        return RInputText(
+                          labelText: '',
+                          controller: controller,
+                          maxLines: 1,
+                          isEndContainerShow: true,
+                          height: 25,
+                          contentPadding: const EdgeInsets.only(
+                              left: 10.0,
+                              top: 4.0,
+                              right: 10,
+                              bottom: 4),
+                          enabled: true,
+                          textColor: AppThemes.color8,
+                          bgColor: ColorConstants.transparent,
+                          isSetting: true,
+                          textFieldDecorationFilled: true,
+                          hintTextColor: AppThemes.color8,
+                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                          focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                          borderType: BorderType.Default,
+                          cursorColor: AppThemes.color9,
+                          fontSize: 12,
+                          verticalGap: 14,
+                          cornerRadius: 4,
+                          hintTextString: "",
+                          isValidationRequired: false,
+                          borderWidth: 1,
+                          fontWeight: FontWeight.w500,
+                          inputType: InputType.Number,
+                          maxLength: 10000,
+                          isDropDownShow: false,
+                          inputTextSuffixShow: false,
+                          onEditingComplete: () {},
+                          onValued: (val) {},
+                          onChange: (String value) async {
+                            _checkboxStates[rowIndex]!.value = false;
+                          },
+                        );
+                      }
                   ),
                 ),
               ],
@@ -236,41 +276,46 @@ class DynamicInsertDataSource extends DataGridSource {
 
         default:
           inputWidget = Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(top:4.0, bottom: 4.0),
-              child: Container(
-                height: 49,
-                child: RInputText(
-                  labelText: '',
-                  controller: controller,
-                  maxLines: 1,
-                  isEndContainerShow: true,
-                  height: 35,
-                  textColor: Theme.of(_context).colorScheme.onPrimary,
-                  contentPadding: const EdgeInsets.only(left: 4, top: 4, right: 4, bottom: 4),
-                  enabled: true,
-                  cursorColor: Theme.of(_context).colorScheme.onPrimary,
-                  bgColor: ColorConstants.transparent,
-                  hintTextColor: Theme.of(_context).hintColor,
-                  fontSize: 13,
-                  verticalGap: 14,
-                  cornerRadius: 4,
-                  hintTextString: "",
-                  borderWidth: 0,
-                  borderColor: Theme.of(_context).colorScheme.onPrimary,
-                  focusColor: Theme.of(_context).colorScheme.onPrimary,
-                  fontWeight: FontWeight.w500,
-                  inputType: InputType.Text,
-                  maxLength:500,
-                  isDropDownShow: false,
-                  inputTextSuffixShow: false,
-                  onEditingComplete: () {},
-                  onValued: (val) {},
-                  onChange: (String value) async {
-
-                  },
-                ),
-              ),
+            child: HoverBuilder(
+                builder: (isHovered) {
+                  return RInputText(
+                    labelText: '',
+                    controller: controller,
+                    maxLines: 1,
+                    isEndContainerShow: true,
+                    height: 25,
+                    contentPadding: const EdgeInsets.only(
+                        left: 10.0,
+                        top: 4.0,
+                        right: 10,
+                        bottom: 4),
+                    enabled: true,
+                    textColor: AppThemes.color8,
+                    bgColor: ColorConstants.transparent,
+                    isSetting: true,
+                    textFieldDecorationFilled: true,
+                    hintTextColor: AppThemes.color8,
+                    borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                    focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                    borderType: BorderType.Default,
+                    cursorColor: AppThemes.color9,
+                    fontSize: 12,
+                    verticalGap: 14,
+                    cornerRadius: 4,
+                    hintTextString: "",
+                    isValidationRequired: false,
+                    borderWidth: 1,
+                    fontWeight: FontWeight.w500,
+                    inputType: InputType.Text,
+                    isDropDownShow: false,
+                    inputTextSuffixShow: false,
+                    onEditingComplete: () {},
+                    onValued: (val) {},
+                    onChange: (String value) async {
+                      _checkboxStates[rowIndex]!.value = false;
+                    },
+                  );
+                }
             ),
           );
           break;
@@ -279,10 +324,10 @@ class DynamicInsertDataSource extends DataGridSource {
       return Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: backgroundColor,
           border: Border(
             bottom: BorderSide(
-              color: Theme.of(_context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               width: 2,
             ),
           ),
@@ -303,100 +348,124 @@ class DynamicInsertDataSource extends DataGridSource {
         final isSecondLast = index == (cells.length - 2);
         final isLastCell = index == (cells.length - 1);
 
-        if (isLastCell) {
-          if (secondLastValue.toLowerCase().contains('varchar')) {
-            return Container(
+        return MouseRegion(
+          onEnter: (_) => hoverNotifier.value = true,
+          onExit: (_) => hoverNotifier.value = false,
+          child: ValueListenableBuilder<bool>(
+            valueListenable: hoverNotifier,
+            builder: (context, isHovered, _) {
+              final cell = row.getCells()[index];
+              final backgroundColor = rowIndex % 2 == 0
+                  ? (isHovered ? AppThemes.color7 : AppThemes.color5)
+                  : (isHovered ? AppThemes.color7 : AppThemes.color5);
+
+              if (isLastCell) {
+                if (secondLastValue.toLowerCase().contains('varchar')) {
+                  return Container(
+                      alignment: Alignment.centerLeft,
+                      decoration: BoxDecoration(
+                        color: backgroundColor
+                      ),
+                      child: buildInputField(showType:"varchar",backgroundColor: backgroundColor)
+                  );
+                } else if (secondLastValue.toLowerCase().contains('datetime') ||
+                    secondLastValue.toLowerCase().contains('timestamp')|| secondLastValue.toLowerCase().contains('date')) {
+                  return Container(
+                    alignment: Alignment.centerLeft,
+                    decoration: BoxDecoration(
+                      color: backgroundColor
+                    ),
+                    child: buildInputField(showType: "datetime",backgroundColor: backgroundColor),
+                  );
+                }else if (secondLastValue.toLowerCase().contains('int') ||
+                    secondLastValue.toLowerCase().contains('tinyint')) {
+                  return Container(
+                    alignment: Alignment.centerLeft,
+                    decoration: BoxDecoration(
+                      color: backgroundColor
+                    ),
+                    child: buildInputField(showType: "int",backgroundColor: backgroundColor),
+                  );
+                }
+                else {
+                  return Container(
+                    alignment: Alignment.centerLeft,
+                    decoration: BoxDecoration(
+                      color: backgroundColor
+                    ),
+                    child: buildInputField(backgroundColor: backgroundColor),
+                  );
+                }
+              }
+              if (isSecondLast) {
+                return ValueListenableBuilder<bool>(
+                  valueListenable: checkboxNotifier,
+                  builder: (context, isChecked, _) {
+                    final backgroundColor = rowIndex % 2 == 0
+                        ? (hoverNotifier.value ? AppThemes.color7 : AppThemes.color5)
+                        : (hoverNotifier.value ? AppThemes.color7 : AppThemes.color5);
+
+                    return Container(
+                      alignment: Alignment.centerLeft,
+                      decoration: BoxDecoration(
+                        color: backgroundColor,
+                        border: Border(
+                          bottom: BorderSide(
+                            color: AppThemes.color2,
+                            width: 2,
+                          ),
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: RCheckBox(
+                          key: ValueKey('checkbox_${rowIndex}'),
+                          value: isChecked,
+                          onChanged: (value) {
+                            checkboxNotifier.value = value ?? false;
+                            _updateCheckValue(rowIndex, value == true ? "YES" : "NO");
+                          },
+                          width: 14,
+                          height: 14,
+                          border: true,
+                          selectionColor: AppThemes.appBlueColor,
+                          unSelectionBorderColor: AppThemes.color8,
+                          selectionTickColor: AppThemes.notificationCountColor,
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }
+
+              return Container(
                 alignment: Alignment.centerLeft,
                 decoration: BoxDecoration(
-                  color: Theme.of(_context).colorScheme.onSurface,
+                  color: backgroundColor,
+                  border: Border(
+                    bottom: BorderSide(
+                      color:  AppThemes.color2,
+                      width: 2,
+                    ),
+                  ),
                 ),
-                child: buildInputField(showType:"varchar")
-            );
-          } else if (secondLastValue.toLowerCase().contains('datetime') ||
-              secondLastValue.toLowerCase().contains('timestamp')) {
-            return Container(
-              alignment: Alignment.centerLeft,
-              decoration: BoxDecoration(
-                color: Theme.of(_context).colorScheme.onSurface,
-              ),
-              child: buildInputField(showType: "datetime"),
-            );
-          }else if (secondLastValue.toLowerCase().contains('int') ||
-              secondLastValue.toLowerCase().contains('tinyint')) {
-            return Container(
-              alignment: Alignment.centerLeft,
-              decoration: BoxDecoration(
-                color: Theme.of(_context).colorScheme.onSurface,
-              ),
-              child: buildInputField(showType: "int"),
-            );
-          }
-          else {
-            return Container(
-              alignment: Alignment.centerLeft,
-              decoration: BoxDecoration(
-                color: Theme.of(_context).colorScheme.onSurface,
-              ),
-              child: buildInputField(),
-            );
-          }
-        }
-
-        if (isSecondLast) {
-          return Container(
-            alignment: Alignment.centerLeft,
-            decoration: BoxDecoration(
-              color: Theme.of(_context).colorScheme.onSurface,
-              border: Border(
-                bottom: BorderSide(
-                  color: Theme.of(_context).scaffoldBackgroundColor,
-                  width: 2,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8.0),
+                  child: RText(
+                    text: (cell.value != null && cell.value.toString().trim().isNotEmpty)
+                        ? cell.value.toString()
+                        : '',
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color:  AppThemes.color8,
+                    ),
+                    maxLines: 2,    // Allow unlimited lines
+                    overflow: TextOverflow.ellipsis,
+                    // Enable wrapping
+                  ),
                 ),
-              ),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: RCheckBox(
-                value: isChecked,
-                onChanged: (value) {
-                  _updateCheckValue(rowIndex, value == true ? "YES" : "NO");
-                },
-                width: 14,
-                height: 14,
-                border: true,
-                selectionColor: Theme.of(_context).secondaryHeaderColor,
-                unSelectionBorderColor: Theme.of(_context).secondaryHeaderColor,
-                selectionTickColor: Theme.of(_context).colorScheme.onPrimary,
-              ),
-            ),
-          );
-        }
-
-        return Container(
-          alignment: Alignment.centerLeft,
-          decoration: BoxDecoration(
-            color: Theme.of(_context).colorScheme.onSurface,
-            border: Border(
-              bottom: BorderSide(
-                color: Theme.of(_context).scaffoldBackgroundColor,
-                width: 2,
-              ),
-            ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8.0),
-            child: RText(
-              text: (cell.value != null && cell.value.toString().trim().isNotEmpty)
-                  ? cell.value.toString()
-                  : '-',
-              style: TextStyleTypography.typoNormalStyle14.copyWith(
-                fontWeight: FontWeight.w400,
-                color: Theme.of(_context).secondaryHeaderColor,
-              ),
-              maxLines: 2,    // Allow unlimited lines
-              overflow: TextOverflow.ellipsis,
-                 // Enable wrapping
-            ),
+              );
+            },
           ),
         );
       }),
@@ -404,7 +473,7 @@ class DynamicInsertDataSource extends DataGridSource {
   }
 
   double getRowHeight(int rowIndex) {
-    return _rowHeights[rowIndex] ?? 49.0;
+    return _rowHeights[rowIndex] ?? 44.0;
   }
 
   void updateRowHeight(int rowIndex, double height) {
@@ -543,7 +612,7 @@ class DynamicInsertDataSource extends DataGridSource {
         );
 
         final isoString = selectedDateTime.toIso8601String();
-
+        _checkboxStates[rowIndex]!.value = false;
         _controllers[rowIndex]?.text = isoString;
         notifyListeners();
       }

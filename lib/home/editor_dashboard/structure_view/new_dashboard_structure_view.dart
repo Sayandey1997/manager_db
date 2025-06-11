@@ -906,6 +906,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                               backgroundColor: AppThemes.color5,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(4.0),
+                                                side: BorderSide(
+                                                  color: AppThemes.color4, width: 0.8,
+                                                ),
                                               ),
                                               onTap: List.generate(columnInsertionList.length, (selectedIndex) {
                                                 return () {
@@ -922,6 +925,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                   builder: (context, selectedColumnInsertionList, child) {
                                                     final isSelected = item == selectedColumnInsertionList;
                                                     return Container(
+                                                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
                                                       width: double.infinity,
                                                       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                                                       child: ScrollConfiguration(
@@ -974,7 +978,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       contentPadding: const EdgeInsets.only(left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                       enabled: true,
 
-                                                      textColor: AppThemes.color8,
+                                                      textColor: AppThemes.color9,
                                                       bgColor: AppThemes.color1,
                                                       isSetting: true,
                                                       textFieldDecorationFilled: true,
