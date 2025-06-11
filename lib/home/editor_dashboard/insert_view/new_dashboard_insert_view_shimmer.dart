@@ -79,9 +79,9 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
           columnName: 'Checkbox',
           label: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
 
               ),
             ),
@@ -92,7 +92,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
                 width: 40,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -105,9 +105,9 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
           label: Container(
             width: 50,
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
 
               ),
             ),
@@ -118,7 +118,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
                   width: 70,
                   height: 10,
                   decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor,
+                    color: AppThemes.color4,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 )
@@ -129,9 +129,9 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
           columnName: name,
           label: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
 
               ),
             ),
@@ -142,7 +142,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
                   width: 70,
                   height: 10,
                   decoration: BoxDecoration(
-                    color: Theme.of(context).dividerColor,
+                    color: AppThemes.color4,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 )
@@ -155,9 +155,9 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
           label: Container(
             width: 150,
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
               border: Border(
-                right: BorderSide(color: Theme.of(context).secondaryHeaderColor, width: .2), // Vertical divider color
+                right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
 
               ),
             ),
@@ -168,7 +168,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
                 width: 70,
                 height: 10,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).dividerColor,
+                  color: AppThemes.color4,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -186,7 +186,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
         enabled: true,
         child: Container(
             decoration: BoxDecoration(
-              color: Theme.of(context).scaffoldBackgroundColor,
+              color: AppThemes.color2,
             ),
             height: double.infinity,
             width: double.infinity,
@@ -226,7 +226,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
                                                   child: Container(
                                                     width: MediaQuery.sizeOf(context).width - leftPanelWidth.value,
                                                     decoration: BoxDecoration(
-                                                      color: Theme.of(context).scaffoldBackgroundColor,
+                                                      color: AppThemes.color2,
                                                     ),
                                                     child: SfDataGrid(
                                                       source: dataSource,
@@ -234,8 +234,8 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardInsertViewSh
                                                       columnWidthMode: ColumnWidthMode.auto,
                                                       gridLinesVisibility: GridLinesVisibility.none,
                                                       headerGridLinesVisibility: GridLinesVisibility.none,
-                                                      rowHeight: 30,
-                                                      headerRowHeight: 30,
+                                                      rowHeight: 44,
+                                                      headerRowHeight: 44,
                                                     ),
                                                   ),
                                                 ),

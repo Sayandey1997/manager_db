@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
@@ -85,7 +86,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
     super.build(context);
     return Scaffold(
       body: Container(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        color: AppThemes.color2,
         height: double.infinity,
         width: double.infinity,
         child: BlocConsumer<ConnectivityBloc, ConnectivityState>(
@@ -372,36 +373,51 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                   padding: const EdgeInsets.only(right: 8.0,top: 5.0),
                                                   child: Align(
                                                     alignment: Alignment.topRight,
-                                                    child: RContainerButton(
-                                                      innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-                                                      text: "Preview SQL",
-                                                      height: 30,
-                                                      width: 186,
-                                                      bgColor: ColorConstants.transparent,
-                                                      borderRadius: 4.0,
-                                                      decoration: BoxDecoration(
-                                                        border: Border.all(
-                                                          color: Theme.of(context).dividerColor, // border color
-                                                          width: 0.5,          // border width
-                                                        ),
-                                                        borderRadius: BorderRadius.circular(4.0), // rounded corners (optional)
-                                                      ),
-                                                      isIconSvg: false,
-                                                      svgIconLeft: const Padding(
-                                                        padding: EdgeInsets.only(left: 5.0),
-                                                        child: RSVGIcon(
-                                                          imageName: "contact_plus",
-                                                          imagePath: "svg",
-                                                          height: 15,
-                                                          width: 15,
-                                                        ),
-                                                      ),
-                                                      textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                        fontWeight: FontWeight.w400,
-                                                        color: ColorConstants.white,
-                                                      ),
-                                                      onPressed: () {},
+                                                    child: HoverBuilder(
+                                                        builder: (isHovered) {
+                                                          return RContainerButton(
+                                                            /*isLoading: isLoading,
+                                                            loadingWidget: const SizedBox(
+                                                              height: 20,
+                                                              width: 20,
+                                                              child: CircularProgressIndicator(
+                                                                strokeWidth: 2,
+                                                                valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                              ),
+                                                            ),*/
+                                                            innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                            text: "Preview SQL",
+                                                            height: 30,
+                                                            width: 186,
+                                                            decoration: BoxDecoration(
+                                                              color: ColorConstants.transparent,
+                                                              border: Border.all(
+                                                                color: isHovered? AppThemes.color9 : AppThemes.color8,
+                                                                width: 1, // Border width
+                                                              ),
+                                                              borderRadius: BorderRadius.circular(4),
+                                                            ),
+                                                            borderRadius: 4.0,
+                                                            isIconSvg: false,
+                                                            svgIconLeft: Padding(
+                                                              padding: const EdgeInsets.only(left:5.0),
+                                                              child: RSVGIcon(
+                                                                imageName: "contact_plus",
+                                                                imagePath: "svg",
+                                                                color: AppThemes.color8,
+                                                                height: 15,
+                                                                width: 15,
+                                                              ),
+                                                            ),
+                                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                              fontWeight: FontWeight.w400,
+                                                              color: isHovered? AppThemes.color9:AppThemes.color8,
+                                                            ),
+                                                            onPressed: () {
 
+                                                            },
+                                                          );
+                                                        }
                                                     ),
                                                   ),
                                                 ),
@@ -409,40 +425,44 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                   padding: const EdgeInsets.only(right: 8.0,top: 5.0),
                                                   child: Align(
                                                     alignment: Alignment.topRight,
-                                                    child: RContainerButton(
-                                                      innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-                                                      text: "Back",
-                                                      height: 30,
-                                                      width: 112,
-                                                      bgColor: ColorConstants.transparent,
-                                                      decoration: BoxDecoration(
-                                                        border: Border.all(
-                                                          color: Theme.of(context).dividerColor, // border color
-                                                          width: 0.5,          // border width
-                                                        ),
-                                                        borderRadius: BorderRadius.circular(4.0), // rounded corners (optional)
-                                                      ),
-                                                      borderRadius: 4.0,
-                                                      isIconSvg: false,
-                                                      svgIconLeft: const Padding(
-                                                        padding: EdgeInsets.only(left: 5.0),
-                                                        child: RSVGIcon(
-                                                          imageName: "contact_plus",
-                                                          imagePath: "svg",
-                                                          height: 15,
-                                                          width: 15,
-                                                        ),
-                                                      ),
-                                                      textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                        fontWeight: FontWeight.w400,
-                                                        color: ColorConstants.white,
-                                                      ),
-                                                      onPressed: () {
-                                                        if (widget.onGoTap != null) widget.onGoTap!(0);
-                                                        browserOperationType = "";
-                                                      },
-
-                                                    ),
+                                                    child: HoverBuilder(
+                                                        builder: (isHovered) {
+                                                          return RContainerButton(
+                                                            innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                            text: "Back",
+                                                            height: 30,
+                                                            width: 112,
+                                                            decoration: BoxDecoration(
+                                                              color: ColorConstants.transparent,
+                                                              border: Border.all(
+                                                                color: isHovered? AppThemes.color9 : AppThemes.color8,
+                                                                width: 1, // Border width
+                                                              ),
+                                                              borderRadius: BorderRadius.circular(4),
+                                                            ),
+                                                            borderRadius: 4.0,
+                                                            isIconSvg: false,
+                                                            svgIconLeft: Padding(
+                                                              padding: const EdgeInsets.only(left:5.0),
+                                                              child: RSVGIcon(
+                                                                imageName: "contact_plus",
+                                                                imagePath: "svg",
+                                                                color: AppThemes.color8,
+                                                                height: 15,
+                                                                width: 15,
+                                                              ),
+                                                            ),
+                                                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                              fontWeight: FontWeight.w400,
+                                                              color: isHovered? AppThemes.color9:AppThemes.color8,
+                                                            ),
+                                                            onPressed: () {
+                                                              if (widget.onGoTap != null) widget.onGoTap!(0);
+                                                              browserOperationType = "";
+                                                            },
+                                                          );
+                                                        }
+                                                    )
                                                   ),
                                                 ),
                                                 BlocListener<HomeBloc, HomeState>(
@@ -461,107 +481,111 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                           previous.browseDataMap != current.browseDataMap,
                                                       builder: (context, state) {
                                                         final isLoading = state.isBrowseLoadingMap[Constants.tableId] ?? false;
-                                                        return Padding(
-                                                          padding: const EdgeInsets.only(right: 8.0,top: 5.0),
-                                                          child: Align(
-                                                            alignment: Alignment.topRight,
-                                                            child: isLoading?
-                                                            RContainer(
-                                                                height: 30,
-                                                                width: 57,
-                                                                alignment: Alignment.center,
-                                                                decoration: BoxDecoration(
-                                                                  color: ColorConstants.information0,
-                                                                  borderRadius: BorderRadius.circular(4),
-                                                                ),
-                                                                child: SizedBox(
-                                                                  height: 20,
-                                                                  width: 20,
-                                                                  child: CircularProgressIndicator(
-                                                                    strokeWidth: 2,
-                                                                    valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                        return HoverBuilder(
+                                                          builder: (isHovered) {
+                                                            return Padding(
+                                                              padding: const EdgeInsets.only(right: 8.0,top: 5.0),
+                                                              child: Align(
+                                                                alignment: Alignment.topRight,
+                                                                child: isLoading?
+                                                                RContainer(
+                                                                    height: 30,
+                                                                    width: 57,
+                                                                    alignment: Alignment.center,
+                                                                    decoration: BoxDecoration(
+                                                                      color: isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                                                                      borderRadius: BorderRadius.circular(4),
+                                                                    ),
+                                                                    child: SizedBox(
+                                                                      height: 20,
+                                                                      width: 20,
+                                                                      child: CircularProgressIndicator(
+                                                                        strokeWidth: 2,
+                                                                        valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor),
+                                                                      ),
+                                                                    )
+                                                                ):
+                                                                RContainerButton(
+                                                                  innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                                                  text: "Go",
+                                                                  height: 30,
+                                                                  width: 57,
+                                                                  bgColor:isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                                                                  borderRadius: 4.0,
+                                                                  isIconSvg: false,
+                                                                  svgIconLeft: const Padding(
+                                                                    padding: EdgeInsets.only(left: 5.0),
+                                                                    child: RSVGIcon(
+                                                                      imageName: "contact_plus",
+                                                                      imagePath: "svg",
+                                                                      height: 15,
+                                                                      width: 15,
+                                                                    ),
                                                                   ),
-                                                                )
-                                                            ):
-                                                            RContainerButton(
-                                                              innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-                                                              text: "Go",
-                                                              height: 30,
-                                                              width: 57,
-                                                              bgColor: AppThemes.commonTableButtonColor,
-                                                              borderRadius: 4.0,
-                                                              isIconSvg: false,
-                                                              svgIconLeft: const Padding(
-                                                                padding: EdgeInsets.only(left: 5.0),
-                                                                child: RSVGIcon(
-                                                                  imageName: "contact_plus",
-                                                                  imagePath: "svg",
-                                                                  height: 15,
-                                                                  width: 15,
+                                                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                                    fontWeight: FontWeight.w400,
+                                                                    color: AppThemes.notificationCountColor
+                                                                  ),
+                                                                  onPressed: () {
+                                                                    final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                                    final homeState = homeBloc.state;
+
+                                                                    final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
+                                                                      homeState.newDashboardInsertModelList ?? [],
+                                                                    );
+
+                                                                    final tableId = Constants.tableId;
+                                                                    final dbName = Constants.dbName;
+                                                                    final tableName = Constants.tableName;
+
+                                                                    final allProcessedRecords = <Map<String, dynamic>>[];
+
+                                                                    controllersPerTable.forEach((tableIndex, controllerMap) {
+                                                                      final tableData = newDashboardInsertModelLists.length > tableIndex
+                                                                          ? newDashboardInsertModelLists[tableIndex]
+                                                                          : [];
+
+                                                                      if (tableData.isEmpty) return;
+
+                                                                      final primaryKeyList = List<PrimaryKeys>.from(
+                                                                        homeState.primaryKeyListMap[tableId] ?? [],
+                                                                      );
+
+                                                                      final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+
+                                                                      final tableRecords = tableData.map((e) => e.toJson()).toList();
+
+                                                                      final processedTableRecord = <String, dynamic>{
+                                                                        for (var i = 0; i < tableRecords.length; i++)
+                                                                          tableRecords[i]['column']: browserOperationType == "copy" || browserOperationType == "insert"
+                                                                              ? (tableRecords[i]['column'] == primaryKeyColumn ? 0 : controllerMap[i]?.text ?? '')
+                                                                              : controllerMap[i]?.text ?? '',
+                                                                      };
+
+                                                                      allProcessedRecords.add(processedTableRecord);
+                                                                    });
+
+                                                                    final primaryKeyList = List<PrimaryKeys>.from(
+                                                                      homeState.primaryKeyListMap[tableId] ?? [],
+                                                                    );
+
+                                                                    final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+                                                                    homeBloc.add(BrowserEditEvent(params: {
+                                                                      "inputData": {
+                                                                        "db_name": dbName,
+                                                                        "table_name": tableName,
+                                                                        "table_id": tableId,
+                                                                        "action_type": browserOperationType,
+                                                                        "primary_key_column": primaryKeyColumn.toString(), // you can pass null or single pk if applicable
+                                                                        "table_records": allProcessedRecords
+                                                                      }
+                                                                    }));
+
+                                                                  },
                                                                 ),
                                                               ),
-                                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                fontWeight: FontWeight.w400,
-                                                                color: ColorConstants.white,
-                                                              ),
-                                                              onPressed: () {
-                                                                final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-                                                                final homeState = homeBloc.state;
-
-                                                                final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
-                                                                  homeState.newDashboardInsertModelList ?? [],
-                                                                );
-
-                                                                final tableId = Constants.tableId;
-                                                                final dbName = Constants.dbName;
-                                                                final tableName = Constants.tableName;
-
-                                                                final allProcessedRecords = <Map<String, dynamic>>[];
-
-                                                                controllersPerTable.forEach((tableIndex, controllerMap) {
-                                                                  final tableData = newDashboardInsertModelLists.length > tableIndex
-                                                                      ? newDashboardInsertModelLists[tableIndex]
-                                                                      : [];
-
-                                                                  if (tableData.isEmpty) return;
-
-                                                                  final primaryKeyList = List<PrimaryKeys>.from(
-                                                                    homeState.primaryKeyListMap[tableId] ?? [],
-                                                                  );
-
-                                                                  final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-
-                                                                  final tableRecords = tableData.map((e) => e.toJson()).toList();
-
-                                                                  final processedTableRecord = <String, dynamic>{
-                                                                    for (var i = 0; i < tableRecords.length; i++)
-                                                                      tableRecords[i]['column']: browserOperationType == "copy" || browserOperationType == "insert"
-                                                                          ? (tableRecords[i]['column'] == primaryKeyColumn ? 0 : controllerMap[i]?.text ?? '')
-                                                                          : controllerMap[i]?.text ?? '',
-                                                                  };
-
-                                                                  allProcessedRecords.add(processedTableRecord);
-                                                                });
-
-                                                                final primaryKeyList = List<PrimaryKeys>.from(
-                                                                  homeState.primaryKeyListMap[tableId] ?? [],
-                                                                );
-
-                                                                final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-                                                                homeBloc.add(BrowserEditEvent(params: {
-                                                                  "inputData": {
-                                                                    "db_name": dbName,
-                                                                    "table_name": tableName,
-                                                                    "table_id": tableId,
-                                                                    "action_type": browserOperationType,
-                                                                    "primary_key_column": primaryKeyColumn.toString(), // you can pass null or single pk if applicable
-                                                                    "table_records": allProcessedRecords
-                                                                  }
-                                                                }));
-
-                                                              },
-                                                            ),
-                                                          ),
+                                                            );
+                                                          }
                                                         );
                                                       }
                                                   ),
@@ -623,15 +647,22 @@ class _InsertDataGridItem extends StatelessWidget {
         .map((name) => GridColumn(
       columnName: name,
       columnWidthMode: name == "null" ? ColumnWidthMode.fitByColumnName : ColumnWidthMode.fill,
+      //columnWidthMode: ColumnWidthMode.fill,
       label: Container(
-        color: Theme.of(context).scaffoldBackgroundColor,
+        decoration: BoxDecoration(
+          color: AppThemes.color2,
+          border: Border(
+            right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
+
+          ),
+        ),
         alignment: Alignment.centerLeft,
         padding: const EdgeInsets.symmetric(horizontal: 8.0),
         child: RText(
           text: name.capitalizeFirstCharOnly(),
           style: TextStyleTypography.typoNormalStyle14.copyWith(
             fontWeight: FontWeight.w400,
-            color: Theme.of(context).secondaryHeaderColor,
+            color:  AppThemes.color9,
           ),
           overflow: TextOverflow.ellipsis,
         ),
@@ -689,92 +720,100 @@ class _InsertDataGridItem extends StatelessWidget {
                 child: Align(
                   alignment: Alignment.topRight,
                   child: isLoading?
-                  RContainer(
-                    height: 30,
-                    width: 57,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      color: ColorConstants.information0,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                    child: SizedBox(
-                      height: 20,
-                      width: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
-                      ),
-                    )
+                  HoverBuilder(
+                      builder: (isHovered) {
+                        return RContainer(
+                            height: 30,
+                            width: 57,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor),
+                              ),
+                            )
+                        );
+                      }
                   ):
-                  RContainerButton(
-                    innerPadding: const EdgeInsets.symmetric(horizontal: 10),
-                    text: "Go",
-                    height: 30,
-                    width: 57,
-                    bgColor: AppThemes.commonTableButtonColor,
-                    borderRadius: 4.0,
-                    isIconSvg: false,
-                    svgIconLeft: const Padding(
-                      padding: EdgeInsets.only(left: 5.0),
-                      child: RSVGIcon(
-                        imageName: "contact_plus",
-                        imagePath: "svg",
-                        height: 15,
-                        width: 15,
-                      ),
-                    ),
-                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                      fontWeight: FontWeight.w400,
-                      color: ColorConstants.white,
-                    ),
-                    onPressed: () {
+                  HoverBuilder(
+                      builder: (isHovered) {
+                        return RContainerButton(
+                          innerPadding: const EdgeInsets.symmetric(horizontal: 10),
+                          text: "Go",
+                          height: 30,
+                          width: 57,
+                          bgColor: isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                          borderRadius: 4.0,
+                          isIconSvg: false,
+                          svgIconLeft: const Padding(
+                            padding: EdgeInsets.only(left: 5.0),
+                            child: RSVGIcon(
+                              imageName: "contact_plus",
+                              imagePath: "svg",
+                              height: 15,
+                              width: 15,
+                            ),
+                          ),
+                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: AppThemes.notificationCountColor,
+                          ),
+                          onPressed: () {
 
-                      final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-                      final homeState = homeBloc.state;
-                      final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
-                      final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
-                        homeState.newDashboardInsertModelList ?? [],
-                      );
+                            final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                            final homeState = homeBloc.state;
+                            final primaryKeyList = List<PrimaryKeys>.from(homeState.primaryKeyListMap[Constants.tableId] ?? []);
+                            final newDashboardInsertModelLists = List<List<NewDashboardInsertDataModel>>.from(
+                              homeState.newDashboardInsertModelList ?? [],
+                            );
 
-                      List<Map<String, dynamic>> tableRecords = [];
-                      if (newDashboardInsertModelLists.isNotEmpty && index < newDashboardInsertModelLists.length) {
-                        tableRecords = newDashboardInsertModelLists[index].map((e) => e.toJson()).toList();
+                            List<Map<String, dynamic>> tableRecords = [];
+                            if (newDashboardInsertModelLists.isNotEmpty && index < newDashboardInsertModelLists.length) {
+                              tableRecords = newDashboardInsertModelLists[index].map((e) => e.toJson()).toList();
+                            }
+
+                            final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+
+                            Map<String, dynamic> processedTableRecord;
+                            if (browserOperationType == "copy" || browserOperationType == "insert") {
+                              processedTableRecord = {
+                                for (var i = 0; i < tableRecords.length; i++)
+                                  tableRecords[i]['column']:
+                                  tableRecords[i]['column'] == primaryKeyColumn
+                                      ? 0
+                                      : controllers[i]?.text ?? '',
+                              };
+                            } else {
+                              processedTableRecord = {
+                                for (var i = 0; i < tableRecords.length; i++)
+                                  tableRecords[i]['column']: controllers[i]?.text ?? '',
+                              };
+                            }
+
+
+                            final processedTableRecords = [processedTableRecord];
+
+
+                            homeBloc.add(BrowserEditEvent(params: {
+                              "inputData": {
+                                "db_name": Constants.dbName,
+                                "table_name": Constants.tableName,
+                                "table_id": Constants.tableId,
+                                "action_type": browserOperationType,
+                                "primary_key_column": primaryKeyColumn,
+                                "table_records": processedTableRecords
+                              }
+                            }));
+
+                          },
+                        );
                       }
-
-                      final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-
-                      Map<String, dynamic> processedTableRecord;
-                      if (browserOperationType == "copy" || browserOperationType == "insert") {
-                        processedTableRecord = {
-                          for (var i = 0; i < tableRecords.length; i++)
-                            tableRecords[i]['column']:
-                            tableRecords[i]['column'] == primaryKeyColumn
-                                ? 0
-                                : controllers[i]?.text ?? '',
-                        };
-                      } else {
-                        processedTableRecord = {
-                          for (var i = 0; i < tableRecords.length; i++)
-                            tableRecords[i]['column']: controllers[i]?.text ?? '',
-                        };
-                      }
-
-
-                      final processedTableRecords = [processedTableRecord];
-
-
-                      homeBloc.add(BrowserEditEvent(params: {
-                        "inputData": {
-                          "db_name": Constants.dbName,
-                          "table_name": Constants.tableName,
-                          "table_id": Constants.tableId,
-                          "action_type": browserOperationType,
-                          "primary_key_column": primaryKeyColumn,
-                          "table_records": processedTableRecords
-                        }
-                      }));
-
-                    },
                   ),
                 ),
               );
@@ -805,7 +844,7 @@ class _NoDataFoundView extends StatelessWidget {
                 imagePath: "svg",
                 width: 245,
                 height: 150,
-                color: Theme.of(context).colorScheme.onPrimary,
+                color:  AppThemes.color8,
               ),
               const SizedBox(height: 20),
               RText(
@@ -813,7 +852,7 @@ class _NoDataFoundView extends StatelessWidget {
                 style: TextStyleTypography.typoNormalStyle14.copyWith(
                   fontWeight: FontWeight.w400,
                   fontSize: 14,
-                  color: AppThemes.commonExpansionTileTextColor,
+                  color:  AppThemes.color8,
                 ),
               ),
             ],

@@ -4,6 +4,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
@@ -38,9 +39,9 @@ class DynamicInsertDataShimmer extends DataGridSource {
       Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: AppThemes.color5,
           border: Border(
-            bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
+            bottom: BorderSide(color: AppThemes.color2, width: 2), // Vertical divider color
 
           ),
         ),
@@ -52,7 +53,7 @@ class DynamicInsertDataShimmer extends DataGridSource {
                   width: 11,
                   height: 10,
                   decoration: BoxDecoration(
-                    color: Theme.of(_context).dividerColor,
+                    color: AppThemes.color4,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -63,9 +64,9 @@ class DynamicInsertDataShimmer extends DataGridSource {
       Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: AppThemes.color5,
           border: Border(
-            bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
+            bottom: BorderSide(color: AppThemes.color2, width: 2), // Vertical divider color
 
           ),
         ),
@@ -75,7 +76,7 @@ class DynamicInsertDataShimmer extends DataGridSource {
             width: 29,
             height: 10,
             decoration: BoxDecoration(
-              color: Theme.of(_context).dividerColor,
+              color: AppThemes.color4,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -84,9 +85,9 @@ class DynamicInsertDataShimmer extends DataGridSource {
       ...row.getCells().sublist(2, row.getCells().length - 1).map((cell) => Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: AppThemes.color5,
           border: Border(
-            bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
+            bottom: BorderSide(color: AppThemes.color2, width: 2), // Vertical divider color
 
           ),
         ),
@@ -96,7 +97,7 @@ class DynamicInsertDataShimmer extends DataGridSource {
             width: 29,
             height: 10,
             decoration: BoxDecoration(
-              color: Theme.of(_context).dividerColor,
+              color: AppThemes.color4,
               borderRadius: BorderRadius.circular(4),
             ),
           ),
@@ -105,9 +106,9 @@ class DynamicInsertDataShimmer extends DataGridSource {
       Container(
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
-          color: Theme.of(_context).colorScheme.onSurface,
+          color: AppThemes.color5,
           border: Border(
-            bottom: BorderSide(color: Theme.of(_context).scaffoldBackgroundColor, width: 2), // Vertical divider color
+            bottom: BorderSide(color: AppThemes.color2, width: 2), // Vertical divider color
 
           ),
         ),
@@ -121,7 +122,7 @@ class DynamicInsertDataShimmer extends DataGridSource {
                   width: 11,
                   height: 10,
                   decoration: BoxDecoration(
-                    color: Theme.of(_context).dividerColor,
+                    color: AppThemes.color4,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -130,7 +131,7 @@ class DynamicInsertDataShimmer extends DataGridSource {
                   width: 11,
                   height: 10,
                   decoration: BoxDecoration(
-                    color: Theme.of(_context).dividerColor,
+                    color: AppThemes.color4,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
