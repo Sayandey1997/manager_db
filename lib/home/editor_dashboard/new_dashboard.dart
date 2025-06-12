@@ -14,7 +14,7 @@ import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
 import 'package:quick_diagram/home/common_screen/create_table_popup.dart';
-import 'package:quick_diagram/home/common_screen/schema_screen.dart';
+import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view.dart';

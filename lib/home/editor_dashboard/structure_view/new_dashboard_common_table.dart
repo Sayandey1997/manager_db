@@ -976,6 +976,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   backgroundColor:AppThemes.color5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4.0),
+                    side: BorderSide(
+                      color: AppThemes.color4, width: 0.8,
+                    ),
                   ),
                   onTap: List.generate(flattenedTypeMenuArray.length, (selectedIndex) {
                     final item = flattenedTypeMenuArray[selectedIndex];
@@ -1005,14 +1008,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     if (item['isGroup'] == true) {
                       return Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Text(
                             item['label'],
                             style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
                               color: AppThemes.color9,
                             ),
                           ),
@@ -1023,32 +1026,20 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     final isSelected = item['label'] == state.editStructureModelClassList[i].columnType;
                     return Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Row(
                             children: [
-                              SizedBox(
-                                height: 12.0,
-                                width: 12.0,
-                                child: isSelected
-                                    ? RSVGIcon(
-                                  imageName: "tick",
-                                  imagePath: "svg",
-                                  height: 12.0,
-                                  width: 12.0,
-                                  color: AppThemes.color9,
-                                )
-                                    : null,
-                              ),
-                              const SizedBox(width: 8.0),
                               Text(
                                 item['label'],
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  color: AppThemes.color9,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppThemes.color9
                                 ),
                               ),
                             ],
@@ -1361,6 +1352,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 backgroundColor: AppThemes.color5,
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(4.0),
+                                  side: BorderSide(
+                                    color: AppThemes.color4, width: 0.8,
+                                  ),
                                 ),
                                 children: List.generate(flattenedDefaultMenuArray.length, (idx) {
                                   final item = flattenedDefaultMenuArray[idx];
@@ -1372,14 +1366,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   if (item['isGroup'] == true) {
                                     return Container(
                                       width: double.infinity,
-                                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                                      padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                                       child: SingleChildScrollView(
                                         scrollDirection: Axis.horizontal,
                                         child: Text(
                                           item['label'],
                                           style: TextStyle(
-                                            fontWeight: FontWeight.bold,
-                                            fontSize: 13,
+                                            fontWeight: FontWeight.w400,
+                                            fontSize: 10,
                                             color: AppThemes.color9,
                                           ),
                                         ),
@@ -1391,32 +1385,20 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                                   return Container(
                                     width: double.infinity,
-                                    padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                    color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                    padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                                     child: ScrollConfiguration(
                                       behavior: MyCustomScrollBehavior(),
                                       child: SingleChildScrollView(
                                         scrollDirection: Axis.horizontal,
                                         child: Row(
                                           children: [
-                                            SizedBox(
-                                              height: 12.0,
-                                              width: 12.0,
-                                              child: isSelected
-                                                  ? RSVGIcon(
-                                                imageName: "tick",
-                                                imagePath: "svg",
-                                                height: 12.0,
-                                                width: 12.0,
-                                                color: AppThemes.color9,
-                                              )
-                                                  : null,
-                                            ),
-                                            const SizedBox(width: 8.0),
                                             Text(
                                               item['label'],
                                               style: TextStyle(
-                                                fontSize: 12,
-                                                color: AppThemes.color9,
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.w400,
+                                                  color: AppThemes.color9
                                               ),
                                             ),
                                           ],
@@ -1470,6 +1452,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     backgroundColor: AppThemes.color5,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4.0),
+                      side: BorderSide(
+                        color: AppThemes.color4, width: 0.8,
+                      ),
                     ),
                     children: List.generate(flattenedDefaultMenuArray.length, (idx) {
                       final item = flattenedDefaultMenuArray[idx];
@@ -1481,14 +1466,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       if (item['isGroup'] == true) {
                         return Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                          padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Text(
                               item['label'],
                               style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 130,
                                 color: AppThemes.color9,
                               ),
                             ),
@@ -1500,32 +1485,21 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                       return Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                        color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                         child: ScrollConfiguration(
                           behavior: MyCustomScrollBehavior(),
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Row(
                               children: [
-                                SizedBox(
-                                  height: 12.0,
-                                  width: 12.0,
-                                  child: isSelected
-                                      ? RSVGIcon(
-                                    imageName: "tick",
-                                    imagePath: "svg",
-                                    height: 12.0,
-                                    width: 12.0,
-                                    color: AppThemes.color9,
-                                  )
-                                      : null,
-                                ),
-                                const SizedBox(width: 8.0),
+
                                 Text(
                                   item['label'],
                                   style: TextStyle(
-                                    fontSize: 12,
-                                    color: AppThemes.color9,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppThemes.color9
                                   ),
                                 ),
                               ],
@@ -1640,6 +1614,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       backgroundColor: AppThemes.color5,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4.0),
+                        side: BorderSide(
+                          color: AppThemes.color4, width: 0.8,
+                        ),
                       ),
                       children: List.generate(flattenedCollationMenuArray.length, (idx) {
                         final item = flattenedCollationMenuArray[idx];
@@ -1651,14 +1628,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         if (item['isGroup'] == true) {
                           return Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Text(
                                 item['label'],
                                 style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 10,
                                   color: AppThemes.color9,
                                 ),
                               ),
@@ -1670,32 +1647,20 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                         return Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                          color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                          padding: const EdgeInsets.symmetric(vertical:5, horizontal: 16),
                           child: ScrollConfiguration(
                             behavior: MyCustomScrollBehavior(),
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
                                 children: [
-                                  SizedBox(
-                                    height: 12.0,
-                                    width: 12.0,
-                                    child: isSelected
-                                        ? RSVGIcon(
-                                      imageName: "tick",
-                                      imagePath: "svg",
-                                      height: 12.0,
-                                      width: 12.0,
-                                      color: AppThemes.color9,
-                                    )
-                                        : null,
-                                  ),
-                                  const SizedBox(width: 8.0),
                                   Text(
                                     item['label'],
                                     style: TextStyle(
-                                      fontSize: 12,
-                                      color: AppThemes.color9,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppThemes.color9
                                     ),
                                   ),
                                 ],
@@ -1807,8 +1772,10 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   backgroundColor: AppThemes.color5,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(4.0),
+                    side: BorderSide(
+                      color: AppThemes.color4, width: 0.8,
+                    ),
                   ),
-
                   children: List.generate(flattenedAttributeMenuArray.length, (idx) {
                     final item = flattenedAttributeMenuArray[idx];
 
@@ -1819,14 +1786,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     if (item['isGroup'] == true) {
                       return Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Text(
                             item['label'],
                             style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              fontSize: 10,
                               color:AppThemes.color9,
                             ),
                           ),
@@ -1838,32 +1805,20 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                     return Container(
                       width: double.infinity,
-                      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),
                         child: SingleChildScrollView(
                           scrollDirection: Axis.horizontal,
                           child: Row(
                             children: [
-                              SizedBox(
-                                height: 12.0,
-                                width: 12.0,
-                                child: isSelected
-                                    ? RSVGIcon(
-                                  imageName: "tick",
-                                  imagePath: "svg",
-                                  height: 12.0,
-                                  width: 12.0,
-                                  color: AppThemes.color9,
-                                )
-                                    : null,
-                              ),
-                              const SizedBox(width: 8.0),
                               Text(
                                 item['label'],
                                 style: TextStyle(
-                                  fontSize: 12,
-                                  color: AppThemes.color9,
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppThemes.color9
                                 ),
                               ),
                             ],
@@ -2193,6 +2148,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   backgroundColor: AppThemes.color5,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(4.0),
+                                    side: BorderSide(
+                                      color: AppThemes.color4, width: 0.8,
+                                    ),
                                   ),
                                   children: List.generate(flattenedVirtualityMenuArray.length, (idx) {
                                     final item = flattenedVirtualityMenuArray[idx];
@@ -2204,14 +2162,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                     if (item['isGroup'] == true) {
                                       return Container(
                                         width: double.infinity,
-                                        padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                                        padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                                         child: SingleChildScrollView(
                                           scrollDirection: Axis.horizontal,
                                           child: Text(
                                             item['label'],
                                             style: TextStyle(
-                                              fontWeight: FontWeight.bold,
-                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 10,
                                               color: AppThemes.color9,
                                             ),
                                           ),
@@ -2223,32 +2181,20 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                                     return Container(
                                       width: double.infinity,
-                                      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                                       child: ScrollConfiguration(
                                         behavior: MyCustomScrollBehavior(),
                                         child: SingleChildScrollView(
                                           scrollDirection: Axis.horizontal,
                                           child: Row(
                                             children: [
-                                              SizedBox(
-                                                height: 12.0,
-                                                width: 12.0,
-                                                child: isSelected
-                                                    ? RSVGIcon(
-                                                  imageName: "tick",
-                                                  imagePath: "svg",
-                                                  height: 12.0,
-                                                  width: 12.0,
-                                                  color: AppThemes.color9,
-                                                )
-                                                    : null,
-                                              ),
-                                              const SizedBox(width: 8.0),
                                               Text(
                                                 item['label'],
                                                 style: TextStyle(
-                                                  fontSize: 12,
-                                                  color: AppThemes.color9,
+                                                    fontSize: 10,
+                                                    fontWeight: FontWeight.w400,
+                                                    color: AppThemes.color9
                                                 ),
                                               ),
                                             ],
@@ -2302,6 +2248,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       backgroundColor: AppThemes.color5,
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(4.0),
+                        side: BorderSide(
+                          color: AppThemes.color4, width: 0.8,
+                        ),
                       ),
                       children: List.generate(flattenedVirtualityMenuArray.length, (idx) {
                         final item = flattenedVirtualityMenuArray[idx];
@@ -2313,14 +2262,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         if (item['isGroup'] == true) {
                           return Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Text(
                                 item['label'],
                                 style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 10,
                                   color: AppThemes.color9,
                                 ),
                               ),
@@ -2332,32 +2281,21 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                         return Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                          color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                           child: ScrollConfiguration(
                             behavior: MyCustomScrollBehavior(),
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
                                 children: [
-                                  SizedBox(
-                                    height: 12.0,
-                                    width: 12.0,
-                                    child: isSelected
-                                        ? RSVGIcon(
-                                      imageName: "tick",
-                                      imagePath: "svg",
-                                      height: 12.0,
-                                      width: 12.0,
-                                      color: AppThemes.color9,
-                                    )
-                                        : null,
-                                  ),
-                                  const SizedBox(width: 8.0),
+                                  const SizedBox(width: 4.0),
                                   Text(
                                     item['label'],
                                     style: TextStyle(
-                                      fontSize: 12,
-                                      color: AppThemes.color9,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppThemes.color9
                                     ),
                                   ),
                                 ],
@@ -2467,7 +2405,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 13,
-                              color: AppThemes.color9,
+                              color: AppThemes.color8,
                             ),
                           ),
                         ),
@@ -2478,6 +2416,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                     return Container(
                       width: double.infinity,
+                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
                       padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
                       child: ScrollConfiguration(
                         behavior: MyCustomScrollBehavior(),

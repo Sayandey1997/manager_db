@@ -52,7 +52,6 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
 
   Widget contentBox(BuildContext context) {
     return RContainer(
-        //height: 495,
         width: 651,
         bgColor: AppThemes.color5,
         borderRadius: 4,
@@ -107,7 +106,8 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                 valueListenable: itemsNotifier,
                 builder: (context, items, _) {
                   return items.length>20?
-                  Expanded(
+                  SizedBox(
+                    height: 500,
                     child: ReorderableListView.builder(
                         itemCount: items.length,
                         onReorder: (oldIndex, newIndex) {

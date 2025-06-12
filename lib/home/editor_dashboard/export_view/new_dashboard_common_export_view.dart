@@ -387,32 +387,19 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
 
                         return Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                           child: ScrollConfiguration(
                             behavior: MyCustomScrollBehavior(),
                             child: SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
                                 children: [
-                                  /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                                  const SizedBox(width: 8.0),
                                   Text(
                                     item,
                                     style: TextStyle(
-                                      fontSize: 12,
-                                      color: AppThemes.color9,
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w400,
+                                        color: AppThemes.color9
                                     ),
                                   ),
                                 ],
@@ -1048,32 +1035,19 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
 
                           return Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
-                                    /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                                    const SizedBox(width: 8.0),
                                     Text(
                                       item,
                                       style: TextStyle(
-                                        fontSize: 12,
-                                        color: AppThemes.color9,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppThemes.color9
                                       ),
                                     ),
                                   ],
@@ -1185,32 +1159,20 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
 
                           return Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
-                                    /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                                    const SizedBox(width: 8.0),
+
                                     Text(
                                       item,
                                       style: TextStyle(
-                                        fontSize: 12,
-                                        color: AppThemes.color9,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppThemes.color9
                                       ),
                                     ),
                                   ],
@@ -1734,32 +1696,19 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
 
                       return Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                         child: ScrollConfiguration(
                           behavior: MyCustomScrollBehavior(),
                           child: SingleChildScrollView(
                             scrollDirection: Axis.horizontal,
                             child: Row(
                               children: [
-                                /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                                const SizedBox(width: 8.0),
                                 Text(
                                   item,
                                   style: TextStyle(
-                                    fontSize: 12,
-                                    color: AppThemes.color9,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w400,
+                                      color: AppThemes.color9
                                   ),
                                 ),
                               ],
@@ -2797,32 +2746,19 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
 
               return Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                 child: ScrollConfiguration(
                   behavior: MyCustomScrollBehavior(),
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        /*SizedBox(
-                              height: 12.0,
-                              width: 12.0,
-                              child: isSelected
-                                  ? RSVGIcon(
-                                imageName: "tick",
-                                imagePath: "svg",
-                                height: 12.0,
-                                width: 12.0,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                              )
-                                  : null,
-                            ),*/
-                        const SizedBox(width: 8.0),
                         Text(
                           item,
                           style: TextStyle(
-                            fontSize: 12,
-                            color: AppThemes.color9,
+                              fontSize: 10,
+                              fontWeight: FontWeight.w400,
+                              color: AppThemes.color9
                           ),
                         ),
                       ],

@@ -291,28 +291,36 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                 trailing: RPopupMenuButton(
                   offset: Offset(20, -60),
                   backgroundColor: AppThemes.color5,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4.0),
+                    side: BorderSide(
+                      color: AppThemes.color4, width: 0.8,
+                    ),
+                  ),
                   tooltip: "",
                   clipBehavior: Clip.none,
                   children: [
                     RContainer(
-                      paddingLeft: 15.0,
+                      paddingLeft: 10.0,
                       paddingTop: 5.0,
                       paddingBottom: 5.0,
-                      paddingRight: 15.0,
+                      paddingRight: 10.0,
                       child: Row(
                         children: [
                           RText(
                             maxLines: 1,
                             text: "Profile",
                             style: AppThemes.frontStyle12().copyWith(
-                              color: AppThemes.color9,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w400,
+                                color: AppThemes.color9
                             ),)
                         ],
                       ),
                     ),
                     RContainer(
-                      paddingLeft: 15.0,
-                      paddingRight: 15.0,
+                      paddingLeft: 10.0,
+                      paddingRight: 10.0,
                       paddingTop: 5.0,
                       paddingBottom: 5.0,
                       child: Row(
@@ -321,15 +329,17 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                             maxLines: 1,
                             text: "Members",
                             style: AppThemes.frontStyle12().copyWith(
-                              color: AppThemes.color9,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w400,
+                                color: AppThemes.color9
                             ),
                           ),
                         ],
                       ),
                     ),
                     RContainer(
-                      paddingLeft: 15.0,
-                      paddingRight: 15.0,
+                      paddingLeft: 10.0,
+                      paddingRight: 10.0,
                       paddingTop: 5.0,
                       paddingBottom: 5.0,
                       child: Row(
@@ -338,7 +348,9 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                             maxLines: 1,
                             text: "Logout",
                             style: AppThemes.frontStyle12().copyWith(
-                              color: AppThemes.color9,
+                                fontSize: 10,
+                                fontWeight: FontWeight.w400,
+                                color: AppThemes.color9
                             ),
                           ),
                         ],

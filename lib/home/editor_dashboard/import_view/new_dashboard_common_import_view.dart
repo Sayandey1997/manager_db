@@ -373,32 +373,20 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                             final isSelected = item == _selectedCharacterSetsList;
                             return Container(
                               width: double.infinity,
-                              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                              color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                               child: ScrollConfiguration(
                                 behavior: MyCustomScrollBehavior(),
                                 child: SingleChildScrollView(
                                   scrollDirection: Axis.horizontal,
                                   child: Row(
                                     children: [
-                                      SizedBox(
-                                        height: 12.0,
-                                        width: 12.0,
-                                        child: isSelected
-                                            ? RSVGIcon(
-                                          imageName: "tick",
-                                          imagePath: "svg",
-                                          height: 12.0,
-                                          width: 12.0,
-                                          color: AppThemes.color9,
-                                        )
-                                            : null,
-                                      ),
-                                      const SizedBox(width: 8.0),
                                       Text(
                                         item,
                                         style: TextStyle(
-                                          fontSize: 12,
-                                          color: AppThemes.color9,
+                                            fontSize: 10,
+                                            fontWeight: FontWeight.w400,
+                                            color: AppThemes.color9
                                         ),
                                       ),
                                     ],
@@ -857,31 +845,19 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                             final isSelected = item == _selectedFormatSetsList;
                           return Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                            color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
-                                    SizedBox(
-                                      height: 12.0,
-                                      width: 12.0,
-                                      child: isSelected
-                                          ? RSVGIcon(
-                                        imageName: "tick",
-                                        imagePath: "svg",
-                                        height: 12.0,
-                                        width: 12.0,
-                                          color: AppThemes.color9
-                                      )
-                                          : null,
-                                    ),
-                                    const SizedBox(width: 8.0),
                                     Text(
                                       item,
                                       style: TextStyle(
-                                        fontSize: 12,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w400,
                                           color: AppThemes.color9
                                       ),
                                     ),
@@ -1041,32 +1017,20 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                             final isSelected = item == _selectedFormatCompatibilityList;
                           return Container(
                             width: double.infinity,
-                            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+                            color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                             child: ScrollConfiguration(
                               behavior: MyCustomScrollBehavior(),
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
-                                    SizedBox(
-                                      height: 12.0,
-                                      width: 12.0,
-                                      child: isSelected
-                                          ? RSVGIcon(
-                                        imageName: "tick",
-                                        imagePath: "svg",
-                                        height: 12.0,
-                                        width: 12.0,
-                                        color: AppThemes.color9,
-                                      )
-                                          : null,
-                                    ),
-                                    const SizedBox(width: 8.0),
                                     Text(
                                       item,
                                       style: TextStyle(
-                                        fontSize: 12,
-                                        color: AppThemes.color9,
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w400,
+                                          color: AppThemes.color9
                                       ),
                                     ),
                                   ],

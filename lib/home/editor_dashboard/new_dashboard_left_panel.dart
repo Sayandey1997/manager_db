@@ -11,7 +11,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/common_screen/schema_screen.dart';
+import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
@@ -836,14 +836,19 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               offset: Offset(10, 0),
                                               padding: EdgeInsets.zero,
                                               backgroundColor: AppThemes.color5,
-                                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4.0),),
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.circular(4.0),
+                                                side: BorderSide(
+                                                  color: AppThemes.color4, width: 0.8,
+                                                ),
+                                              ),
                                               onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {}),
                                               children: List.generate(
                                                   tableMenuArray.length,
                                                       (index) {
                                                     return Container(
                                                       width: double.infinity,
-                                                      padding: EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                                      padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                       child: ScrollConfiguration(
                                                         behavior: MyCustomScrollBehavior(),
                                                         child: SingleChildScrollView(
@@ -854,7 +859,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               const SizedBox(width: 8.0),*/
                                                               Text(
                                                                 tableMenuArray[index],
-                                                                style: TextStyle(fontSize: 12, color: AppThemes.color9,),
+                                                                style: TextStyle(
+                                                                    fontSize: 10,
+                                                                    fontWeight: FontWeight.w400,
+                                                                    color: AppThemes.color9
+                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -1131,6 +1140,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             backgroundColor: AppThemes.color5,
                                             shape: RoundedRectangleBorder(
                                               borderRadius: BorderRadius.circular(4.0),
+                                              side: BorderSide(
+                                                color: AppThemes.color4, width: 0.8,
+                                              ),
                                             ),
                                             // onTap will be handled inside each child item
                                             onTap: List.generate(columnMenuArray.length, (tapIndex) {
@@ -1197,7 +1209,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             children: List.generate(columnMenuArray.length, (menuIndex) {
                                               return Container(
                                                 width: double.infinity,
-                                                padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                 child: ScrollConfiguration(
                                                   behavior: MyCustomScrollBehavior(),
                                                   child: SingleChildScrollView(
@@ -1207,8 +1219,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                         Text(
                                                           columnMenuArray[menuIndex],
                                                           style: TextStyle(
-                                                            fontSize: 12,
-                                                            color: AppThemes.color9,
+                                                              fontSize: 10,
+                                                              fontWeight: FontWeight.w400,
+                                                              color: AppThemes.color9
                                                           ),
                                                         ),
                                                       ],
