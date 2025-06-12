@@ -343,7 +343,7 @@ class AppThemes {
     ),
     brightness: Brightness.light,
     primaryColor: primaryColorLight,
-    scaffoldBackgroundColor: backgroundColor,
+    scaffoldBackgroundColor: lightCanvasBg,
     cardColor: lightCardColor,
     highlightColor: lightHighlightColor2,
     canvasColor: lightCanvasColor,
@@ -417,6 +417,13 @@ class AppThemes {
     iconTheme: const IconThemeData(color: primaryColorDark, size: 24),
     hoverColor: Colors.transparent,
     splashColor: Colors.transparent,
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: WidgetStateProperty.all(lightColor8),
+      trackColor: WidgetStateProperty.all(lightColor8),
+      thickness: WidgetStateProperty.all(6.0),
+      radius: const Radius.circular(8),
+      trackBorderColor: WidgetStateProperty.all(Colors.transparent),
+    ),
   );
 
   // Dark Theme
@@ -466,7 +473,7 @@ class AppThemes {
     brightness: Brightness.dark,
     primaryColor: primaryColorDark,
     highlightColor: darkHighlightColor,
-    scaffoldBackgroundColor: darkBackgroundColor,
+    scaffoldBackgroundColor: darkCanvasBg,
     cardColor: darkCardColor,
     canvasColor: darkCanvasColor,
     dividerColor: darkDividerColor,
@@ -541,5 +548,12 @@ class AppThemes {
     iconTheme: const IconThemeData(color: accentColor, size: 24),
     hoverColor: Colors.transparent,
     splashColor: Colors.transparent,
+    scrollbarTheme: ScrollbarThemeData(
+      thumbColor: WidgetStateProperty.all(darkColor8),
+      trackColor: WidgetStateProperty.all(darkColor8),
+      thickness: WidgetStateProperty.all(6.0),
+      radius: const Radius.circular(8),
+      trackBorderColor: WidgetStateProperty.all(Colors.transparent),
+    ),
   );
 }

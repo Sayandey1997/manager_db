@@ -74,6 +74,10 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                 child: Row(
                   children: [
                     InkWell(
+                      splashColor: ColorConstants.transparent,
+                      focusColor: ColorConstants.transparent,
+                      hoverColor: ColorConstants.transparent,
+                      highlightColor: ColorConstants.transparent,
                       onTap: (){
                         CustomNavigationHelper.router.go(
                           CustomNavigationHelper.diagramDashboardPath,

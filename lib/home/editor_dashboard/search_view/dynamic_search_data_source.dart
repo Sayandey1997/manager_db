@@ -405,9 +405,12 @@ class DynamicSearchDataSource extends DataGridSource {
                         constraints: BoxConstraints.tightFor(width: 160),
                         padding: EdgeInsets.zero,
                         backgroundColor: AppThemes.color5,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4.0),
-                        ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(4.0),
+                            side: BorderSide(
+                              color: AppThemes.color4, width: 0.8,
+                            ),
+                          ),
                         onTap: List.generate(_integerOperatorMenuArray.length, (selectedIndex) {
                           final item = _integerOperatorMenuArray[selectedIndex];
                           if (item['isGroup'] == true || item['isDivider'] == true) {
@@ -437,14 +440,14 @@ class DynamicSearchDataSource extends DataGridSource {
                           if (item['isGroup'] == true) {
                             return Container(
                               width: double.infinity,
-                              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                              padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Text(
                                   item['label'],
                                   style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 10,
                                     color: AppThemes.color9,
                                   ),
                                 ),
@@ -462,32 +465,20 @@ class DynamicSearchDataSource extends DataGridSource {
                                 final isSelected = selectedValues == item['label'];
                                 return Container(
                                   width: double.infinity,
-                                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                  color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                                   child: ScrollConfiguration(
                                     behavior: MyCustomScrollBehavior(),
                                     child: SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: Row(
                                         children: [
-                                          SizedBox(
-                                            height: 12.0,
-                                            width: 12.0,
-                                            child: isSelected
-                                                ? RSVGIcon(
-                                              imageName: "tick",
-                                              imagePath: "svg",
-                                              height: 12.0,
-                                              width: 12.0,
-                                              color: AppThemes.color9,
-                                            )
-                                                : null,
-                                          ),
-                                          const SizedBox(width: 8.0),
                                           Text(
                                             item['label'],
                                             style: TextStyle(
-                                              fontSize: 12,
-                                              color: AppThemes.color9,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppThemes.color9
                                             ),
                                           ),
                                         ],
@@ -584,6 +575,9 @@ class DynamicSearchDataSource extends DataGridSource {
                         backgroundColor:AppThemes.color5,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
+                          side: BorderSide(
+                            color: AppThemes.color4, width: 0.8,
+                          ),
                         ),
                         onTap: List.generate(_stringOperatorMenuArray.length, (selectedIndex) {
                           final item = _stringOperatorMenuArray[selectedIndex];
@@ -615,14 +609,14 @@ class DynamicSearchDataSource extends DataGridSource {
                           if (item['isGroup'] == true) {
                             return Container(
                               width: double.infinity,
-                              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                              padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
                               child: SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Text(
                                   item['label'],
                                   style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 13,
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 10,
                                     color: AppThemes.color9,
                                   ),
                                 ),
@@ -639,32 +633,20 @@ class DynamicSearchDataSource extends DataGridSource {
                                 final isSelected = selectedValues == item['label'];
                                 return Container(
                                   width: double.infinity,
-                                  padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                  color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
                                   child: ScrollConfiguration(
                                     behavior: MyCustomScrollBehavior(),
                                     child: SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: Row(
                                         children: [
-                                          SizedBox(
-                                            height: 12.0,
-                                            width: 12.0,
-                                            child: isSelected
-                                                ? RSVGIcon(
-                                              imageName: "tick",
-                                              imagePath: "svg",
-                                              height: 12.0,
-                                              width: 12.0,
-                                              color: AppThemes.color9,
-                                            )
-                                                : null,
-                                          ),
-                                          const SizedBox(width: 8.0),
                                           Text(
                                             item['label'],
                                             style: TextStyle(
-                                              fontSize: 12,
-                                              color: AppThemes.color9,
+                                                fontSize: 10,
+                                                fontWeight: FontWeight.w400,
+                                                color: AppThemes.color9
                                             ),
                                           ),
                                         ],
@@ -803,6 +785,16 @@ class DynamicSearchDataSource extends DataGridSource {
       builder: (context, child) {
         return Theme(
           data: AppThemes.getThemeData.copyWith(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            hoverColor: Colors.transparent,
+            splashFactory: NoSplash.splashFactory,
+            timePickerTheme: TimePickerThemeData(
+              dialTextColor: AppThemes.color8, // Clock number color
+              hourMinuteTextColor: AppThemes.color8, //Text color for hour & minute
+              //hourMinuteColor: Colors.red, // Background of hour/minute
+
+            ),
             // You can modify specific properties for DatePicker here
             colorScheme: AppThemes.getThemeData.colorScheme.copyWith(
               primary: AppThemes.commonTabIndicatorColor,  // Calendar header background color
@@ -813,10 +805,21 @@ class DynamicSearchDataSource extends DataGridSource {
               backgroundColor: Theme.of(_context).scaffoldBackgroundColor,  // Background color of the dialog
             ),  // Background color of the dialog
             textTheme: TextTheme(
-              bodyMedium: TextStyle(
-                color: Theme.of(_context).secondaryHeaderColor, // Text color inside the calendar
-              ),
-
+              titleLarge: TextStyle(color: AppThemes.color8),
+              bodyMedium: TextStyle(color: AppThemes.color8),
+              labelLarge: TextStyle(color: AppThemes.color8),
+              bodySmall: TextStyle(color:  AppThemes.color8),
+              titleMedium: TextStyle(color: AppThemes.color8),
+              titleSmall: TextStyle(color: AppThemes.color8),
+              displayLarge: TextStyle(color: AppThemes.color8),
+              displayMedium: TextStyle(color: AppThemes.color8),
+              displaySmall: TextStyle(color: AppThemes.color8),
+              headlineLarge: TextStyle(color: AppThemes.color8),
+              headlineMedium: TextStyle(color: AppThemes.color8),
+              headlineSmall: TextStyle(color: AppThemes.color8),
+              bodyLarge: TextStyle(color: AppThemes.color8),
+              labelMedium: TextStyle(color: AppThemes.color8),
+              labelSmall: TextStyle(color: AppThemes.color8),
             ),
 
             inputDecorationTheme: InputDecorationTheme(
@@ -848,6 +851,15 @@ class DynamicSearchDataSource extends DataGridSource {
         builder: (context, child) {
           return Theme(
             data: AppThemes.getThemeData.copyWith(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
+              hoverColor: Colors.transparent,
+              splashFactory: NoSplash.splashFactory,
+              timePickerTheme: TimePickerThemeData(
+                dialTextColor: AppThemes.color8, // Clock number color
+                hourMinuteTextColor: AppThemes.color8, //Text color for hour & minute
+                //hourMinuteColor: Colors.red, // Background of hour/minute
+              ),
               // You can modify specific properties for DatePicker here
               colorScheme: AppThemes.getThemeData.colorScheme.copyWith(
                 primary: AppThemes.commonTabIndicatorColor,  // Calendar header background color
@@ -858,10 +870,21 @@ class DynamicSearchDataSource extends DataGridSource {
                 backgroundColor: Theme.of(_context).scaffoldBackgroundColor,  // Background color of the dialog
               ),  // Background color of the dialog
               textTheme: TextTheme(
-                bodyMedium: TextStyle(
-                  color: Theme.of(_context).secondaryHeaderColor, // Text color inside the calendar
-                ),
-
+                titleLarge: TextStyle(color: AppThemes.color8),
+                bodyMedium: TextStyle(color: AppThemes.color8),
+                labelLarge: TextStyle(color: AppThemes.color8),
+                bodySmall: TextStyle(color:  AppThemes.color8),
+                titleMedium: TextStyle(color: AppThemes.color8),
+                titleSmall: TextStyle(color: AppThemes.color8),
+                displayLarge: TextStyle(color: AppThemes.color8),
+                displayMedium: TextStyle(color: AppThemes.color8),
+                displaySmall: TextStyle(color: AppThemes.color8),
+                headlineLarge: TextStyle(color: AppThemes.color8),
+                headlineMedium: TextStyle(color: AppThemes.color8),
+                headlineSmall: TextStyle(color: AppThemes.color8),
+                bodyLarge: TextStyle(color: AppThemes.color8),
+                labelMedium: TextStyle(color: AppThemes.color8),
+                labelSmall: TextStyle(color: AppThemes.color8),
               ),
 
               inputDecorationTheme: InputDecorationTheme(

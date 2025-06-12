@@ -1622,6 +1622,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     backgroundColor: AppThemes.color5,
                                                                     shape: RoundedRectangleBorder(
                                                                       borderRadius: BorderRadius.circular(4.0),
+                                                                      side: BorderSide(
+                                                                        color: AppThemes.color4, width: 0.8,
+                                                                      ),
                                                                     ),
                                                                     onTap: List.generate(pages.length, (selectedIndex) {
                                                                       return () {
@@ -1648,7 +1651,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       return Container(
                                                                         width: double.infinity,
                                                                         alignment: Alignment.centerLeft,
-                                                                        padding: EdgeInsets.symmetric(horizontal: 8),
+                                                                        padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                                         child: ScrollConfiguration(
                                                                           behavior: MyCustomScrollBehavior(),
                                                                           child: SingleChildScrollView(
@@ -1658,8 +1661,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                 Text(
                                                                                   pages[index].toString(),
                                                                                   style: TextStyle(
-                                                                                    fontSize: 12,
-                                                                                    color: AppThemes.color9,
+                                                                                      fontSize: 10,
+                                                                                      fontWeight: FontWeight.w400,
+                                                                                      color: AppThemes.color9
                                                                                   ),
                                                                                   textAlign: TextAlign.left,
                                                                                 ),
@@ -1815,6 +1819,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           backgroundColor: AppThemes.color5,
                                                           shape: RoundedRectangleBorder(
                                                             borderRadius: BorderRadius.circular(4.0),
+                                                            side: BorderSide(
+                                                              color: AppThemes.color4, width: 0.8,
+                                                            ),
                                                           ),
                                                           onTap: List.generate(limitList.length, (selectedIndex) {
                                                             return () {
@@ -1846,7 +1853,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             return Container(
                                                               width: double.infinity,
                                                               alignment: Alignment.centerLeft,
-                                                              padding: EdgeInsets.symmetric(horizontal: 8),
+                                                              padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                               child: ScrollConfiguration(
                                                                 behavior: MyCustomScrollBehavior(),
                                                                 child: SingleChildScrollView(
@@ -1856,8 +1863,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       Text(
                                                                         limitList[index].toString(),
                                                                         style: TextStyle(
-                                                                          fontSize: 12,
-                                                                          color: AppThemes.color9,
+                                                                            fontSize: 10,
+                                                                            fontWeight: FontWeight.w400,
+                                                                            color: AppThemes.color9
                                                                         ),
                                                                         textAlign: TextAlign.left,
                                                                       )
@@ -2003,6 +2011,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   backgroundColor: AppThemes.color5,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
+                                                                    side: BorderSide(
+                                                                      color: AppThemes.color4, width: 0.8,
+                                                                    ),
                                                                   ),
                                                                   onTap: List.generate(typeMenuArray.length, (selectedIndex) {
                                                                     return () {
@@ -2011,7 +2022,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   }),
                                                                   children: List.generate(typeMenuArray.length, (index) {
                                                                     return Padding(
-                                                                      padding: const EdgeInsets.only(top:4.0, bottom: 4.0),
+                                                                      padding: const EdgeInsets.only(top:5.0, bottom: 4.0),
                                                                       child: Center(
                                                                         child: SizedBox(
                                                                           width: 20,
@@ -2118,6 +2129,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   backgroundColor: AppThemes.color5,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
+                                                                    side: BorderSide(
+                                                                      color: AppThemes.color4, width: 0.8,
+                                                                    ),
                                                                   ),
                                                                   onTap: List.generate(shortIndexLists.length, (selectedIndex) {
                                                                     return () {
@@ -2159,7 +2173,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     return Container(
                                                                       width: double.infinity,
                                                                       alignment: Alignment.centerLeft,
-                                                                      padding: EdgeInsets.symmetric(horizontal: 8),
+                                                                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                                       child: ScrollConfiguration(
                                                                         behavior: MyCustomScrollBehavior(),
                                                                         child: SingleChildScrollView(
@@ -2169,8 +2183,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               Text(
                                                                                 shortIndexLists[index].keyName.toString(),
                                                                                 style: TextStyle(
-                                                                                  fontSize: 12,
-                                                                                  color: AppThemes.color9,
+                                                                                    fontSize: 10,
+                                                                                    fontWeight: FontWeight.w400,
+                                                                                    color: AppThemes.color9
                                                                                 ),
                                                                                 textAlign: TextAlign.left,
                                                                               ),
@@ -2247,6 +2262,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   backgroundColor: AppThemes.color5,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
+                                                                    side: BorderSide(
+                                                                      color: AppThemes.color4, width: 0.8,
+                                                                    ),
                                                                   ),
                                                                   onTap: List.generate(typeMenuArray.length, (selectedIndex) {
                                                                     return () {
@@ -2257,7 +2275,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     return Container(
                                                                       width: double.infinity,
                                                                       alignment: Alignment.centerLeft,
-                                                                      padding: EdgeInsets.symmetric(horizontal: 8),
+                                                                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                                       child: ScrollConfiguration(
                                                                         behavior: MyCustomScrollBehavior(),
                                                                         child: SingleChildScrollView(
@@ -2267,8 +2285,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               Text(
                                                                                 typeMenuArray[index].toString(),
                                                                                 style: TextStyle(
-                                                                                  fontSize: 12,
-                                                                                  color: AppThemes.color9,
+                                                                                    fontSize: 10,
+                                                                                    fontWeight: FontWeight.w400,
+                                                                                    color: AppThemes.color9
                                                                                 ),
                                                                                 textAlign: TextAlign.left,
                                                                               ),
@@ -2347,6 +2366,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   backgroundColor: AppThemes.color5,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
+                                                                    side: BorderSide(
+                                                                      color: AppThemes.color4, width: 0.8,
+                                                                    ),
                                                                   ),
                                                                   onTap: List.generate(typeMenuArray.length, (selectedIndex) {
                                                                     return () {
@@ -2357,7 +2379,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     return Container(
                                                                       width: double.infinity,
                                                                       alignment: Alignment.centerLeft,
-                                                                      padding: EdgeInsets.symmetric(horizontal: 8),
+                                                                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                                       child: ScrollConfiguration(
                                                                         behavior: MyCustomScrollBehavior(),
                                                                         child: SingleChildScrollView(
@@ -2367,8 +2389,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               Text(
                                                                                 typeMenuArray[index].toString(),
                                                                                 style: TextStyle(
-                                                                                  fontSize: 12,
-                                                                                  color: AppThemes.color5,
+                                                                                    fontSize: 10,
+                                                                                    fontWeight: FontWeight.w400,
+                                                                                    color: AppThemes.color9
                                                                                 ),
                                                                                 textAlign: TextAlign.left,
                                                                               ),

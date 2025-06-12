@@ -438,58 +438,42 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Flexible(
-                          child: ScrollbarTheme(
-                            data: ScrollbarThemeData(
-                              thumbVisibility:
-                              MaterialStateProperty.all(false),
-                              trackVisibility:
-                              MaterialStateProperty.all(true),
-                              thumbColor:
-                              MaterialStateProperty.all(Colors.grey),
-                              trackColor:
-                              MaterialStateProperty.all(Colors.black),
-                              trackBorderColor: MaterialStateProperty.all(
-                                  Colors.transparent),
-                              thickness: MaterialStateProperty.all(3),
-                              radius: const Radius.circular(8),
-                            ),
-                            child: MouseRegion(
-                              cursor: SystemMouseCursors.click,
-                              child: Scrollbar(
+                          child: MouseRegion(
+                            cursor: SystemMouseCursors.click,
+                            child: Scrollbar(
+                              controller:_scrollController,
+                              child: ListView.separated(
                                 controller:_scrollController,
-                                child: ListView.separated(
-                                  controller:_scrollController,
-                                  separatorBuilder: (context, index) =>
-                                      Divider(
-                                        color: AppThemes.getDividerColor(),
-                                      ),
-                                  itemCount: workspace!.length,
-                                  itemBuilder: (context, index) {
-                                    return MouseRegion(
-                                      cursor: SystemMouseCursors.click,
-                                      child: GestureDetector(
-                                        onTap: () {
-                                          workSpaceBloc?.add(
-                                              WorkspaceUpdatesEvent(index: index));
-                                          Navigator.of(context).pop();
-                                        },
-                                        child: Container(
-                                          color: Colors.transparent,
-                                          child: Padding(
-                                            padding: const EdgeInsets.only(
-                                                right: 10.0,
-                                                top: 10,
-                                                bottom: 10),
-                                            child: WorkspaceItems(
-                                              name: workspace[index].cmsWorkspaceName ?? '',
-                                              index: index,
-                                            ),
+                                separatorBuilder: (context, index) =>
+                                    Divider(
+                                      color: AppThemes.getDividerColor(),
+                                    ),
+                                itemCount: workspace!.length,
+                                itemBuilder: (context, index) {
+                                  return MouseRegion(
+                                    cursor: SystemMouseCursors.click,
+                                    child: GestureDetector(
+                                      onTap: () {
+                                        workSpaceBloc?.add(
+                                            WorkspaceUpdatesEvent(index: index));
+                                        Navigator.of(context).pop();
+                                      },
+                                      child: Container(
+                                        color: Colors.transparent,
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(
+                                              right: 10.0,
+                                              top: 10,
+                                              bottom: 10),
+                                          child: WorkspaceItems(
+                                            name: workspace[index].cmsWorkspaceName ?? '',
+                                            index: index,
                                           ),
                                         ),
                                       ),
-                                    );
-                                  },
-                                ),
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                           ),

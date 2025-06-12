@@ -901,7 +901,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                             RPopupMenuButton(
                                               tooltip: "",
                                               constraints: BoxConstraints.tightFor(width: 177),
-                                              //offset: Offset(0.0, 45),
                                               padding: EdgeInsets.zero,
                                               backgroundColor: AppThemes.color5,
                                               shape: RoundedRectangleBorder(
@@ -925,34 +924,21 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                   builder: (context, selectedColumnInsertionList, child) {
                                                     final isSelected = item == selectedColumnInsertionList;
                                                     return Container(
-                                                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
                                                       width: double.infinity,
-                                                      padding: const EdgeInsets.symmetric(vertical: 0, horizontal: 8),
+                                                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
                                                       child: ScrollConfiguration(
                                                         behavior: MyCustomScrollBehavior(),
                                                         child: SingleChildScrollView(
                                                           scrollDirection: Axis.horizontal,
                                                           child: Row(
                                                             children: [
-                                                              SizedBox(
-                                                                height: 12.0,
-                                                                width: 12.0,
-                                                                child: isSelected
-                                                                    ? RSVGIcon(
-                                                                  imageName: "tick",
-                                                                  imagePath: "svg",
-                                                                  height: 12.0,
-                                                                  width: 12.0,
-                                                                  color: AppThemes.color9,
-                                                                )
-                                                                    : null,
-                                                              ),
-                                                              const SizedBox(width: 8.0),
                                                               Text(
                                                                 columnInsertionList[idx],
                                                                 style: TextStyle(
-                                                                  fontSize: 12,
-                                                                  color: AppThemes.color9,
+                                                                    fontSize: 10,
+                                                                    fontWeight: FontWeight.w400,
+                                                                    color: AppThemes.color9
                                                                 ),
                                                               ),
                                                             ],

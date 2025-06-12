@@ -520,6 +520,15 @@ class DynamicInsertDataSource extends DataGridSource {
       builder: (context, child) {
         return Theme(
           data: AppThemes.getThemeData.copyWith(
+            splashColor: Colors.transparent,
+            highlightColor: Colors.transparent,
+            hoverColor: Colors.transparent,
+            splashFactory: NoSplash.splashFactory,
+            timePickerTheme: TimePickerThemeData(
+              dialTextColor: AppThemes.color8, // Clock number color
+              hourMinuteTextColor: AppThemes.color8, //Text color for hour & minute
+              //hourMinuteColor: Colors.red, // Background of hour/minute
+            ),
             // You can modify specific properties for DatePicker here
             colorScheme: AppThemes.getThemeData.colorScheme.copyWith(
               primary: AppThemes.commonTabIndicatorColor,  // Calendar header background color
@@ -530,10 +539,21 @@ class DynamicInsertDataSource extends DataGridSource {
               backgroundColor: Theme.of(_context).scaffoldBackgroundColor,  // Background color of the dialog
             ),  // Background color of the dialog
             textTheme: TextTheme(
-              bodyMedium: TextStyle(
-                color: Theme.of(_context).secondaryHeaderColor, // Text color inside the calendar
-              ),
-
+              titleLarge: TextStyle(color: AppThemes.color8),
+              bodyMedium: TextStyle(color: AppThemes.color8),
+              labelLarge: TextStyle(color: AppThemes.color8),
+              bodySmall: TextStyle(color:  AppThemes.color8),
+              titleMedium: TextStyle(color: AppThemes.color8),
+              titleSmall: TextStyle(color: AppThemes.color8),
+              displayLarge: TextStyle(color: AppThemes.color8),
+              displayMedium: TextStyle(color: AppThemes.color8),
+              displaySmall: TextStyle(color: AppThemes.color8),
+              headlineLarge: TextStyle(color: AppThemes.color8),
+              headlineMedium: TextStyle(color: AppThemes.color8),
+              headlineSmall: TextStyle(color: AppThemes.color8),
+              bodyLarge: TextStyle(color: AppThemes.color8),
+              labelMedium: TextStyle(color: AppThemes.color8),
+              labelSmall: TextStyle(color: AppThemes.color8),
             ),
 
             inputDecorationTheme: InputDecorationTheme(
@@ -565,6 +585,11 @@ class DynamicInsertDataSource extends DataGridSource {
         builder: (context, child) {
           return Theme(
             data: AppThemes.getThemeData.copyWith(
+              timePickerTheme: TimePickerThemeData(
+                dialTextColor: AppThemes.color8, // <-- Clock number color
+                hourMinuteTextColor: AppThemes.color8, // <-- Text color for hour & minute
+                //hourMinuteColor: Colors.red, // <-- Background of hour/minute
+              ),
               // You can modify specific properties for DatePicker here
               colorScheme: AppThemes.getThemeData.colorScheme.copyWith(
                 primary: AppThemes.commonTabIndicatorColor,  // Calendar header background color
@@ -575,12 +600,22 @@ class DynamicInsertDataSource extends DataGridSource {
                 backgroundColor: Theme.of(_context).scaffoldBackgroundColor,  // Background color of the dialog
               ),  // Background color of the dialog
               textTheme: TextTheme(
-                bodyMedium: TextStyle(
-                  color: Theme.of(_context).secondaryHeaderColor, // Text color inside the calendar
-                ),
-
+                titleLarge: TextStyle(color: AppThemes.color8),
+                bodyMedium: TextStyle(color: AppThemes.color8),
+                labelLarge: TextStyle(color: AppThemes.color8),
+                bodySmall: TextStyle(color:  AppThemes.color8),
+                titleMedium: TextStyle(color: AppThemes.color8),
+                titleSmall: TextStyle(color: AppThemes.color8),
+                displayLarge: TextStyle(color: AppThemes.color8),
+                displayMedium: TextStyle(color: AppThemes.color8),
+                displaySmall: TextStyle(color: AppThemes.color8),
+                headlineLarge: TextStyle(color: AppThemes.color8),
+                headlineMedium: TextStyle(color: AppThemes.color8),
+                headlineSmall: TextStyle(color: AppThemes.color8),
+                bodyLarge: TextStyle(color: AppThemes.color8),
+                labelMedium: TextStyle(color: AppThemes.color8),
+                labelSmall: TextStyle(color: AppThemes.color8),
               ),
-
               inputDecorationTheme: InputDecorationTheme(
                 hintStyle: TextStyle(color: Theme.of(_context).secondaryHeaderColor),
                 labelStyle: TextStyle(color: Theme.of(_context).secondaryHeaderColor),
