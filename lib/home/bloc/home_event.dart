@@ -2,18 +2,20 @@ import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
 import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
-import 'package:quick_diagram/home/model/column_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/hover_arrow_model.dart';
-import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
-import 'package:quick_diagram/home/model/new_database_model.dart';
-import 'package:quick_diagram/home/model/new_table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/path_relationShip_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/position_dot_type_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
-import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
-import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 
 
@@ -26,7 +28,7 @@ class HomeEvent extends Equatable {
 
 
 class SelectTableEvent extends HomeEvent {
-  final TableModelClass? selectedSchemaTableModel;
+  final TableDetails? selectedSchemaTableModel;
   SelectTableEvent({this.selectedSchemaTableModel});
 
   @override
@@ -77,7 +79,7 @@ class SelectColumnEvent extends HomeEvent{
 
 class SelectBothColumnAndTable extends HomeEvent{
   final String? selectedRowId;
-  final TableModelClass? selectedSchemaTableModel;
+  final TableDetails? selectedSchemaTableModel;
   SelectBothColumnAndTable(this.selectedRowId, this.selectedSchemaTableModel);
   @override
   List<Object?> get props => [selectedRowId,selectedSchemaTableModel];
@@ -238,6 +240,19 @@ class RemoveTableColumn extends HomeEvent {
 
   @override
   List<Object?> get props => [columnId];
+}
+
+class DatabaseDetailsEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  DatabaseDetailsEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class SchemaLoadingEvent extends HomeEvent{
+  final bool? isSchemaLoading;
+  SchemaLoadingEvent(this.isSchemaLoading);
+  @override
+  List<Object?> get props => [isSchemaLoading];
 }
 
 class DatabaseListEvent extends HomeEvent{

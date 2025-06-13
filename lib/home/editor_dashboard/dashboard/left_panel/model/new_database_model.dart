@@ -36,29 +36,51 @@ class NewDatabaseModel extends Equatable {
     "msg": msg,
   };
 
+  NewDatabaseModel copyWith({
+    String? status,
+    String? msg,
+    List<Database>? data,
+  }) {
+    return NewDatabaseModel(
+      status: status ?? this.status,
+      msg: msg ?? this.msg,
+      data: data ?? this.data,
+    );
+  }
+
   @override
   List<Object?> get props => [status, data, msg];
 }
 
 class Database extends Equatable {
-  final String? database;
+  final String? dbName;
   final String? id;
 
   const Database({
-    this.database,
+    this.dbName,
     this.id,
   });
 
   factory Database.fromJson(Map<String, dynamic> json) => Database(
-    database: json["database"],
+    dbName: json["db_name"],
     id: json["id"],
   );
 
   Map<String, dynamic> toJson() => {
-    "database": database,
+    "dbName": dbName,
     "id": id,
   };
 
+  Database copyWith({
+    String? dbName,
+    String? id,
+  }) {
+    return Database(
+      dbName: dbName ?? this.dbName,
+      id: id ?? this.id,
+    );
+  }
+
   @override
-  List<Object?> get props => [database, id];
+  List<Object?> get props => [dbName, id];
 }

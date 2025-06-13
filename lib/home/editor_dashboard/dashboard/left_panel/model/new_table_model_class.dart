@@ -35,6 +35,17 @@ class NewTableModelClass extends Equatable {
         ? []
         : List<dynamic>.from(data!.map((x) => x.toJson())),
   };
+  NewTableModelClass copyWith({
+    String? status,
+    String? msg,
+    List<Tables>? data,
+  }) {
+    return NewTableModelClass(
+      status: status ?? this.status,
+      msg: msg ?? this.msg,
+      data: data ?? this.data,
+    );
+  }
 
   @override
   List<Object?> get props => [status, msg, data];
@@ -58,6 +69,16 @@ class Tables extends Equatable {
     "table_name": table_name,
     "id": id,
   };
+
+  Tables copyWith({
+    String? table_name,
+    String? id,
+  }) {
+    return Tables(
+      table_name: table_name ?? this.table_name,
+      id: id ?? this.id,
+    );
+  }
 
   @override
   List<Object?> get props => [table_name, id];

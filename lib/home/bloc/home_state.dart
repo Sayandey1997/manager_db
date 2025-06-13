@@ -3,19 +3,21 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_da
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
-import 'package:quick_diagram/home/model/column_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/hover_arrow_model.dart';
-import 'package:quick_diagram/home/model/new_column_model.dart';
-import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
-import 'package:quick_diagram/home/model/new_database_model.dart';
-import 'package:quick_diagram/home/model/new_table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/path_relationShip_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/position_dot_type_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
-import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
-import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 
 class HomeState extends Equatable {
@@ -72,10 +74,12 @@ class HomeState extends Equatable {
     this.isSearchDataLoading=false,
     this.isEditStructurePreviewErrorMap= const {},
     this.isEditStructurePreviewLoadingMap= const {},
+    this.databaseDetails,
+    this.isSchemaLoading=false
 
   });
 
-  final TableModelClass? selectedSchemaTableModel;
+  final TableDetails? selectedSchemaTableModel;
   final Map<String, bool> sqlColumnSelectionNode;
   final HoverArrowModel? hoverArrowTapModel;
   final HoverArrowModel? hoverArrowPullModel;
@@ -92,6 +96,9 @@ class HomeState extends Equatable {
   final List<TableColumnHeightWidthModel> tableColumnHeightWidth;
   final List<NodeTapModel> nodeTapNotifier;
 
+  //for schema
+  final DatabaseDetails? databaseDetails;
+  final bool? isSchemaLoading;
   //for database list
   final List<Database> databaseList;
   final bool? isDBLoading;
@@ -148,7 +155,7 @@ class HomeState extends Equatable {
 
   HomeState copyWith(
           {
-          TableModelClass? selectedSchemaTableModel,
+          TableDetails? selectedSchemaTableModel,
           Map<String, bool>? expandedNodes,
           Map<String, bool>?  sqlColumnSelectionNode,
           Map<String, bool>? hoverNodes,
@@ -168,6 +175,8 @@ class HomeState extends Equatable {
           List<TablePositionModel>? tablePositions,
           List<TableColumnHeightWidthModel>? tableColumnHeightWidth,
           List<NodeTapModel>? nodeTapNotifier,
+          DatabaseDetails? databaseDetails,
+          bool? isSchemaLoading,
           List<Database>? databaseList,
           bool? isDBLoading,
           Map<String, List<Tables>>? tableListMap,
@@ -214,18 +223,12 @@ class HomeState extends Equatable {
           hoverArrowTapModel: hoverArrowTapModel,
           hoverArrowPullModel: hoverArrowPullModel,
           pathRelationShipModel: pathRelationShipModel,
-          nodeTapModelWithRelationPath:
-              nodeTapModelWithRelationPath ?? this.nodeTapModelWithRelationPath,
-          dotPanStartNotifierState:
-              dotPanStartNotifierState ?? this.dotPanStartNotifierState,
-          dotPanEndNotifierState:
-              dotPanEndNotifierState ?? this.dotPanEndNotifierState,
-          dotPositionsNotifierState:
-              dotPositionsNotifierState ?? this.dotPositionsNotifierState,
-          selectionArrowTapModel:
-              selectionArrowTapModel ?? this.selectionArrowTapModel,
-          selectionArrowPullModel:
-              selectionArrowPullModel ?? this.selectionArrowPullModel,
+          nodeTapModelWithRelationPath: nodeTapModelWithRelationPath ?? this.nodeTapModelWithRelationPath,
+          dotPanStartNotifierState: dotPanStartNotifierState ?? this.dotPanStartNotifierState,
+          dotPanEndNotifierState: dotPanEndNotifierState ?? this.dotPanEndNotifierState,
+          dotPositionsNotifierState: dotPositionsNotifierState ?? this.dotPositionsNotifierState,
+          selectionArrowTapModel: selectionArrowTapModel ?? this.selectionArrowTapModel,
+          selectionArrowPullModel: selectionArrowPullModel ?? this.selectionArrowPullModel,
           isScalable: isScalable ?? this.isScalable,
           tableModelClassList: tableModelClassList ?? this.tableModelClassList,
           tablePositions: tablePositions ?? this.tablePositions,
@@ -262,7 +265,9 @@ class HomeState extends Equatable {
           newDashboardSearchModelList: newDashboardSearchModelList?? this.newDashboardSearchModelList,
           isSearchDataLoading: isSearchDataLoading?? this.isSearchDataLoading,
           isEditStructurePreviewErrorMap: isEditStructurePreviewErrorMap?? this.isEditStructurePreviewErrorMap,
-          isEditStructurePreviewLoadingMap: isEditStructurePreviewLoadingMap?? this.isEditStructurePreviewLoadingMap
+          isEditStructurePreviewLoadingMap: isEditStructurePreviewLoadingMap?? this.isEditStructurePreviewLoadingMap,
+          databaseDetails:databaseDetails?? this.databaseDetails,
+          isSchemaLoading: isSchemaLoading?? this.isSchemaLoading
       );
 
   @override
@@ -277,7 +282,7 @@ class HomeState extends Equatable {
     addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading,
     createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap,isStructurePreviewErrorMap,
     isStructurePreviewLoadingMap, newDashboardSearchModelList, isSearchDataLoading,isEditStructurePreviewErrorMap,
-    isEditStructurePreviewLoadingMap
+    isEditStructurePreviewLoadingMap,databaseDetails,isSchemaLoading
 
   ];
 }

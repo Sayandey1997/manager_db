@@ -12,7 +12,7 @@ String newColumnModelToJson(NewColumnModel data) =>
 class NewColumnModel extends Equatable {
   final String? status;
   final String? msg;
-  final Data? data;
+  final NewColumnData? data;
 
   const NewColumnModel({
     this.status,
@@ -23,7 +23,7 @@ class NewColumnModel extends Equatable {
   factory NewColumnModel.fromJson(Map<String, dynamic> json) => NewColumnModel(
     status: json["status"],
     msg: json["msg"],
-    data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    data: json["data"] == null ? null : NewColumnData.fromJson(json["data"]),
   );
 
   Map<String, dynamic> toJson() => {
@@ -35,7 +35,7 @@ class NewColumnModel extends Equatable {
   NewColumnModel copyWith({
     String? status,
     String? msg,
-    Data? data,
+    NewColumnData? data,
   }) {
     return NewColumnModel(
       status: status ?? this.status,
@@ -48,8 +48,8 @@ class NewColumnModel extends Equatable {
   List<Object?> get props => [status, msg, data];
 }
 
-// Data Class
-class Data extends Equatable {
+// NewColumnData Class
+class NewColumnData extends Equatable {
   final List<Columns>? columns;
   final List<Index>? indexes;
   final List<PrimaryKeys>? primaryKeys;
@@ -57,7 +57,7 @@ class Data extends Equatable {
   final List<dynamic>? triggers;
   final List<Constraint>? constraints;
 
-  const Data({
+  const NewColumnData({
     this.columns,
     this.indexes,
     this.primaryKeys,
@@ -66,7 +66,7 @@ class Data extends Equatable {
     this.constraints,
   });
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
+  factory NewColumnData.fromJson(Map<String, dynamic> json) => NewColumnData(
     columns: json["columns"] == null
         ? []
         : List<Columns>.from(json["columns"].map((x) => Columns.fromJson(x))),
@@ -96,7 +96,7 @@ class Data extends Equatable {
     "constraints": constraints?.map((x) => x.toJson()).toList(),
   };
 
-  Data copyWith({
+  NewColumnData copyWith({
     List<Columns>? columns,
     List<Index>? indexes,
     List<PrimaryKeys>? primaryKeys,
@@ -104,7 +104,7 @@ class Data extends Equatable {
     List<dynamic>? triggers,
     List<Constraint>? constraints,
   }) {
-    return Data(
+    return NewColumnData(
       columns: columns ?? this.columns,
       indexes: indexes ?? this.indexes,
       primaryKeys: primaryKeys ?? this.primaryKeys,
@@ -125,7 +125,7 @@ class Columns extends Equatable {
   final String? collation;
   final String? columnNull;
   final String? key;
-  final dynamic columnDefault;
+  final String? columnDefault;
   final String? extra;
   final String? privileges;
   final String? comment;
@@ -177,7 +177,7 @@ class Columns extends Equatable {
     String? collation,
     String? columnNull,
     String? key,
-    dynamic columnDefault,
+    String? columnDefault,
     String? extra,
     String? privileges,
     String? comment,

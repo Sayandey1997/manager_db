@@ -12,9 +12,9 @@ import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard
 import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
-import 'package:quick_diagram/home/model/column_model_class.dart';
-import 'package:quick_diagram/home/model/new_column_model.dart';
-import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';

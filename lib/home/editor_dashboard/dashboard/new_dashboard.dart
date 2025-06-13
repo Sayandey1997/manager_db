@@ -19,8 +19,8 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_c
 import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_appbar.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_bottombar.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/appbar/new_dashboard_appbar.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/bottom_panel/new_dashboard_bottombar.dart';
 
 import 'package:quick_diagram/home/editor_dashboard/export_view/new_dashboard_common_export_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart';
@@ -28,15 +28,15 @@ import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_co
 import 'package:quick_diagram/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart';
 import 'package:quick_diagram/home/editor_dashboard/search_view/new_dashboard_common_search_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_common_table.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
-import 'package:quick_diagram/home/model/column_model_class.dart';
-import 'package:quick_diagram/home/model/new_column_model.dart';
-import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
-import 'package:quick_diagram/home/model/new_table_model_class.dart';
-import 'package:quick_diagram/home/model/tab_index_data.dart';
-import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
-import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/tab_index_data.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
 import 'package:quick_diagram/home/theme/bloc/state.dart';
@@ -46,7 +46,7 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_tabbar.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
-import 'syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
+import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
 var dataBaseListInitialCall=false;
@@ -1159,6 +1159,9 @@ class _NewDashboardState extends State<NewDashboard>
                                           });
 
 
+                                        },
+                                        onDatabaseNameTapped:(isBottomPanel){
+                                          _isBottomPanel.value = isBottomPanel;
                                         },
                                         onTileTapped: (isBottomPanel) {
                                           _isBottomPanel.value = isBottomPanel;

@@ -9,7 +9,9 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/schema_screen/model/hover_dot_model.dart';
-import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
+import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 
@@ -20,9 +22,9 @@ Offset endLeftDotPosition = Offset.zero;
 Offset endRightDotPosition = Offset.zero;
 
 class SchemaCommonColumn extends StatefulWidget {
-  final TableModelClass? selectionSchemaTable;
+  final TableDetails? selectionSchemaTable;
   final int schemaIndex;
-  final List<TableModelClass>? allTable;
+  final List<TableDetails>? allTable;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
   final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex, String tableId, String columnId)? onDotPanUpdate;
   final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId,
@@ -55,7 +57,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
         builder: (context,state) {
           bool isSelected = state.selectedSchemaTableModel != null &&
               widget.selectionSchemaTable != null &&
-              state.selectedSchemaTableModel!.tableId == widget.selectionSchemaTable!.tableId;
+              state.selectedSchemaTableModel!.id == widget.selectionSchemaTable!.id;
 
           return InkWell(
             splashColor: ColorConstants.transparent,
@@ -63,8 +65,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
             hoverColor: ColorConstants.transparent,
             onTap: (){
               for(int i=0; i<widget.allTable!.length; i++){
-                if(widget.allTable![i].columnModelClass!=null){
-                  for(int j=0; j<widget.allTable![i].columnModelClass.length; j++){
+                if(widget.allTable![i].columns!=null){
+                  for(int j=0; j<widget.allTable![i].columns!.length; j++){
                     BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable("-1", widget.allTable![i]));
                   }
                 }
@@ -78,14 +80,14 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                   child: Container(
                     width: 196,
                     decoration: BoxDecoration(
-                      color: Theme.of(context).colorScheme.primary,
+                      color: AppThemes.color3,
                       border: isSelected
                           ?
                       Border.all(
-                        color: ColorConstants.information0, // Border color
+                        color: AppThemes.appBlueColor,
                         width: 2, // Border width
                       ): Border.all(
-                        color: ColorConstants.white15, // Border color
+                        color: AppThemes.color8, // Border color
                         width: 0.2, // Border width
                       ),
                       borderRadius: BorderRadius.circular(4), // Optional rounded corners
@@ -105,7 +107,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                 height: 45,
                                 width: 196,
                                 decoration: BoxDecoration(
-                                    color: widget.selectionSchemaTable!.bg_color=="" || widget.selectionSchemaTable!.bg_color==null  ?ColorConstants.colorB310CA:hexToColor(widget.selectionSchemaTable!.bg_color.toString()),
+                                    color:ColorConstants.colorB310CA,
+                                    //color: widget.selectionSchemaTable!.bg_color=="" || widget.selectionSchemaTable!.bg_color==null  ?ColorConstants.colorB310CA:hexToColor(widget.selectionSchemaTable!.bg_color.toString()),
                                     borderRadius: const BorderRadius.only(
                                       topLeft: Radius.circular(4), // Top-left corner radius
                                       topRight: Radius.circular(4), // Top-right corner radius
@@ -113,30 +116,30 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                     border: isSelected
                                         ? const Border(
                                         left: BorderSide(
-                                          color: ColorConstants.information0,
+                                          color: AppThemes.appBlueColor,
                                           width: 2.0,
                                         ),
                                         right: BorderSide(
-                                          color: ColorConstants.information0,
+                                          color:AppThemes.appBlueColor,
                                           width: 2.0,
                                         ),
                                         top: BorderSide(
-                                          color: ColorConstants.information0,
+                                          color: AppThemes.appBlueColor,
                                           width: 2.0,
                                         )
                                     )
                                         :
-                                    const Border(
+                                    Border(
                                         left: BorderSide(
-                                          color: ColorConstants.white15,
+                                          color: AppThemes.color8,
                                           width: 0.2,
                                         ),
                                         right: BorderSide(
-                                          color: ColorConstants.white15,
+                                          color: AppThemes.color8,
                                           width: 0.2,
                                         ),
                                         top: BorderSide(
-                                          color: ColorConstants.white15,
+                                          color: AppThemes.color8,
                                           width: 0.2,
                                         )
                                     )
@@ -145,9 +148,9 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                   child: Padding(
                                     padding: const EdgeInsets.only(left: 10.0, right: 10.0, top:6.0,bottom: 6.0),
                                     child: RText(
-                                      text: widget.selectionSchemaTable!.tableName,
+                                      text: widget.selectionSchemaTable!.table_name??"",
                                       style: TextStyleTypography.typoNormalStyle16.copyWith(
-                                        color: ColorConstants.white15, // Custom text color
+                                        color: AppThemes.color9, // Custom text color
                                         fontWeight: FontWeight.w500,
                                         fontSize: 16,
                                       ),
@@ -161,8 +164,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                               color: ColorConstants.transparent,
                               width: 202,
                               child: ListView.builder(
-                                shrinkWrap: true, // Only takes up as much space as necessary
-                                itemCount: widget.selectionSchemaTable!.columnModelClass.length,
+                                shrinkWrap: true,
+                                itemCount: widget.selectionSchemaTable!.columns != null ? widget.selectionSchemaTable!.columns!.length : 0,
                                 itemBuilder: (context, index) {
                                   return Container(
                                     height: 36,
@@ -195,16 +198,16 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                   imagePath: "svg",
                                                   height: 24.0,
                                                   width: 24.0,
-                                                  color: ColorConstants.white13, // Custom icon color
+                                                  color: AppThemes.color8, // Custom icon color
                                                 ),
                                                 SizedBox(width: 10,),
                                                 Expanded(
                                                   child: Padding(
                                                     padding: const EdgeInsets.only(bottom: 2.0),
                                                     child: RText(
-                                                      text: widget.selectionSchemaTable!.columnModelClass[index].columnName,
+                                                      text: widget.selectionSchemaTable!.columns![index].name??'',
                                                       style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                        color: ColorConstants.white15, // Custom text color
+                                                        color: AppThemes.color8, // Custom text color
                                                         fontWeight: FontWeight.w500,
                                                         fontSize: 12,
                                                       ),
@@ -249,38 +252,39 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                           height: 45,
                           width: 196,
                           decoration: BoxDecoration(
-                              color: widget.selectionSchemaTable!.bg_color=="" || widget.selectionSchemaTable!.bg_color==null  ?ColorConstants.colorB310CA:hexToColor(widget.selectionSchemaTable!.bg_color.toString()),
+                              color:ColorConstants.colorB310CA,
+                              //color: widget.selectionSchemaTable!.bg_color=="" || widget.selectionSchemaTable!.bg_color==null  ?ColorConstants.colorB310CA:hexToColor(widget.selectionSchemaTable!.bg_color.toString()),
                               borderRadius: const BorderRadius.only(
                                 topLeft: Radius.circular(4), // Top-left corner radius
                                 topRight: Radius.circular(4), // Top-right corner radius
                               ),
                               border: isSelected
-                                  ? const Border(
+                                  ? Border(
                                   left: BorderSide(
-                                    color: ColorConstants.information0,
+                                    color: AppThemes.appBlueColor,
                                     width: 2.0,
                                   ),
-                                  right: BorderSide(
-                                    color: ColorConstants.information0,
+                                  right: const BorderSide(
+                                    color: AppThemes.appBlueColor,
                                     width: 2.0,
                                   ),
-                                  top: BorderSide(
-                                    color: ColorConstants.information0,
+                                  top: const BorderSide(
+                                    color: AppThemes.appBlueColor,
                                     width: 2.0,
                                   )
                               )
                                   :
-                              const Border(
+                              Border(
                                   left: BorderSide(
-                                    color: ColorConstants.white15,
+                                    color: AppThemes.color8,
                                     width: 0.2,
                                   ),
                                   right: BorderSide(
-                                    color: ColorConstants.white15,
+                                    color: AppThemes.color8,
                                     width: 0.2,
                                   ),
                                   top: BorderSide(
-                                    color: ColorConstants.white15,
+                                    color: AppThemes.color8,
                                     width: 0.2,
                                   )
                               )
@@ -289,9 +293,9 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                             child: Padding(
                               padding: const EdgeInsets.only(left: 10.0, right: 10.0, top:6.0,bottom: 6.0),
                               child: RText(
-                                text: widget.selectionSchemaTable!.tableName,
+                                text: widget.selectionSchemaTable!.table_name??"",
                                 style: TextStyleTypography.typoNormalStyle16.copyWith(
-                                  color: ColorConstants.white15, // Custom text color
+                                  color: AppThemes.color9, // Custom text color
                                   fontWeight: FontWeight.w500,
                                   fontSize: 16,
                                 ),
@@ -306,8 +310,8 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                         width: 202,
                         child: ListView.builder(
                           physics: NeverScrollableScrollPhysics(),
-                          shrinkWrap: true, // Only takes up as much space as necessary
-                          itemCount: widget.selectionSchemaTable!.columnModelClass.length,
+                          shrinkWrap: true,
+                          itemCount: widget.selectionSchemaTable!.columns != null ? widget.selectionSchemaTable!.columns!.length : 0,
                           itemBuilder: (context, index) {
                             rowKeys[index] = GlobalKey();
                             leftDotRowKeys[index] = GlobalKey();
@@ -348,7 +352,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columnModelClass[index].columnId) ?
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columns![index].id) ?
                                         GestureDetector(
                                           onPanStart: (details) {
                                             endSchemaIndex = -1;
@@ -372,7 +376,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated left position
-                                                widget.onDotPanUpdate!(globalPosition,"left", widget.schemaIndex, index, widget.selectionSchemaTable!.tableId, widget.selectionSchemaTable!.columnModelClass[index].columnId);
+                                                widget.onDotPanUpdate!(globalPosition,"left", widget.schemaIndex, index, widget.selectionSchemaTable!.id??"", widget.selectionSchemaTable!.columns![index].id??"");
                                               }
                                             }
                                           },
@@ -384,10 +388,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
-                                                widget.allTable![endSchemaIndex].tableId,
-                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
+                                                widget.allTable![endSchemaIndex].id??"",
+                                                widget.allTable![endSchemaIndex].columns![endNodeIndex].id??"",
+                                                widget.selectionSchemaTable!.id??"",
+                                                widget.selectionSchemaTable!.columns![index].id??""
                                               );
                                             }else{
                                               widget.onDotPanEnd!(
@@ -396,10 +400,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
+                                                widget.selectionSchemaTable!.id??"",
+                                                widget.selectionSchemaTable!.columns![index].id??"",
+                                                widget.selectionSchemaTable!.id??"",
+                                                widget.selectionSchemaTable!.columns![index].id??""
                                               );
                                             }
                                           },
@@ -411,7 +415,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                               width: 8.0,
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle, // Makes it a dot
-                                                color: ColorConstants.information0, // Use the same color as before
+                                                color: AppThemes.appBlueColor, // Use the same color as before
                                               ),
                                             )
                                           ),
@@ -433,17 +437,17 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                         Expanded(
                                           child:  GestureDetector(
                                             onTap: (){
-                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.columnModelClass[index].columnId, widget.selectionSchemaTable));
+                                              BlocProvider.of<HomeBloc>(context).add(SelectBothColumnAndTable(widget.selectionSchemaTable!.columns![index].id, widget.selectionSchemaTable));
                                               final key = rowKeys[index];
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;
                                                 final offset = renderBox.localToGlobal(Offset.zero);
-                                                widget.onNodeTap!("both",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy),widget.allTable![widget.schemaIndex].tableId,widget.allTable![widget.schemaIndex].columnModelClass[index].columnId);
+                                                widget.onNodeTap!("both",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy),widget.allTable![widget.schemaIndex].id??"",widget.allTable![widget.schemaIndex].columns![index].id??"");
                                               }
                                             },
                                             child: Container(
                                               decoration: BoxDecoration(
-                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columnModelClass[index].columnId)?Theme.of(context).colorScheme.surface:ColorConstants.transparent,
+                                                color: isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columns![index].id)?AppThemes.color7:ColorConstants.transparent,
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
@@ -453,16 +457,16 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                     imagePath: "svg",
                                                     height: 24.0,
                                                     width: 24.0,
-                                                    color: Theme.of(context).unselectedWidgetColor, // Custom icon color
+                                                    color: AppThemes.color8, // Custom icon color
                                                   ),
                                                   SizedBox(width: 10,),
                                                   Expanded(
                                                     child: Padding(
                                                       padding: const EdgeInsets.only(bottom: 2.0),
                                                       child: RText(
-                                                        text: widget.selectionSchemaTable!.columnModelClass[index].columnName,
+                                                        text: widget.selectionSchemaTable!.columns![index].name??"",
                                                         style: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                          color: Theme.of(context).unselectedWidgetColor, // Custom text color
+                                                          color: AppThemes.color8, // Custom text color
                                                           fontWeight: FontWeight.w500,
                                                           fontSize: 12,
                                                         ),
@@ -478,7 +482,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
 
 
                                         //SizedBox(width: 5,),
-                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columnModelClass[index].columnId)?
+                                        isSelected || isHovered || (state.selectedRowId != null && state.selectedRowId == widget.selectionSchemaTable!.columns![index].id)?
                                         GestureDetector(
                                           behavior: HitTestBehavior.opaque,
                                           dragStartBehavior: DragStartBehavior.down,
@@ -489,7 +493,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated right position
-                                                widget.onDotPanUpdate!(globalPosition, "right", widget.schemaIndex, index, widget.selectionSchemaTable!.tableId, widget.selectionSchemaTable!.columnModelClass[index].columnId);
+                                                widget.onDotPanUpdate!(globalPosition, "right", widget.schemaIndex, index, widget.selectionSchemaTable!.id??"", widget.selectionSchemaTable!.columns![index].id??"");
                                               }
                                             }
                                           },
@@ -517,10 +521,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
-                                                widget.allTable![endSchemaIndex].tableId,
-                                                widget.allTable![endSchemaIndex].columnModelClass[endNodeIndex].columnId,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
+                                                widget.allTable![endSchemaIndex].id??"",
+                                                widget.allTable![endSchemaIndex].columns![endNodeIndex].id??"",
+                                                widget.selectionSchemaTable!.id??"",
+                                                widget.selectionSchemaTable!.columns![index].id??""
                                               );
                                             }else{
                                               widget.onDotPanEnd!(
@@ -529,10 +533,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 endNodeIndex,
                                                 endLeftDotPosition,
                                                 endRightDotPosition,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId,
-                                                widget.selectionSchemaTable!.tableId,
-                                                widget.selectionSchemaTable!.columnModelClass[index].columnId
+                                                widget.selectionSchemaTable!.id??"",
+                                                widget.selectionSchemaTable!.columns![index].id??"",
+                                                widget.selectionSchemaTable!.id??"",
+                                                widget.selectionSchemaTable!.columns![index].id??""
                                               );
                                             }
 
@@ -545,7 +549,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                               width: 8.0,
                                               decoration: BoxDecoration(
                                                 shape: BoxShape.circle, // Makes it a dot
-                                                color: ColorConstants.information0, // Use the same color as before
+                                                color: AppThemes.appBlueColor, // Use the same color as before
                                               ),
                                             )
                                           ),

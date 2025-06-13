@@ -5,7 +5,7 @@ import 'package:quick_diagram/auth/forget_password.dart';
 import 'package:quick_diagram/auth/login.dart';
 import 'package:quick_diagram/auth/otp_page.dart';
 import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/project_dashboard/diagram_dashboard.dart';
 
