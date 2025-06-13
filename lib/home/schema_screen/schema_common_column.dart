@@ -8,7 +8,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/model/hover_dot_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/hover_dot_model.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';

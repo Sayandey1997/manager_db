@@ -10,14 +10,14 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/custom_delete_dialog.dart';
 import 'package:quick_diagram/home/schema_screen/l_shape_arrow_painter.dart';
 import 'package:quick_diagram/home/schema_screen/schema_common_column.dart';
-import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
-import 'package:quick_diagram/home/model/hover_arrow_model.dart';
-import 'package:quick_diagram/home/model/node_tap_model.dart';
-import 'package:quick_diagram/home/model/path_relationShip_model.dart';
-import 'package:quick_diagram/home/model/position_dot_type_model.dart';
-import 'package:quick_diagram/home/model/selection_arrow_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/hover_arrow_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/path_relationShip_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/position_dot_type_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
-import 'package:quick_diagram/home/model/table_position_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
@@ -46,24 +46,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
   Offset? dragStartOffset;
   int? draggingIndex;
-  ValueNotifier<int> selectedIndex1 = ValueNotifier<int>(0);
-  final List<String> tabs1 = [
-    'tabler_icon_search',
-    'folder2',
-    'column_icon',
-    'mouse_pointer',
-    'connector1',
-    'connector2',
-    'note_edit',
-    'auto',
-    'menu',
-    'edit_underline',
-    'delete',
-    'copy',
-    'copy_tick',
-    'eye_icon',
-    'redo'
-  ];
   final ScrollController _horizontalScrollController = ScrollController();
   final ScrollController _verticalScrollController = ScrollController();
   final TransformationController transformationController = TransformationController();
