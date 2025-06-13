@@ -9,7 +9,7 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/grid_common/row_column_index.dart';
-import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
 import 'package:quick_diagram/r_widget/r_input_text.dart';

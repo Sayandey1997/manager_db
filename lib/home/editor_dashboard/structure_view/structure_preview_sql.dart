@@ -4,7 +4,7 @@ import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/model/new_column_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';

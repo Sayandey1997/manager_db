@@ -4,7 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 
 

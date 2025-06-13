@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
@@ -11,14 +12,18 @@ import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboa
 import 'package:quick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
+import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
-import 'package:quick_diagram/home/model/new_column_model.dart';
-import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
-import 'package:quick_diagram/home/model/new_database_model.dart';
-import 'package:quick_diagram/home/model/new_table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
 import 'package:quick_diagram/home/repositories/home_repo.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
@@ -57,6 +62,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<RemoveTableColumn>(_onRemoveColumn);
     on<UpdateTable>(_onUpdateTable);
 
+    on<DatabaseDetailsEvent>(_onDatabaseDetailsEvent);
     on<DatabaseListEvent>(_onDatabaseListEvent);
     on<DatabaseLoadingEvent>(_onDatabaseLoadingEvent);
     on<TablesListEvent>(_onTablesListEvent);
@@ -361,7 +367,34 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     }
   }
 
+  Future<FutureOr<void>> _onDatabaseDetailsEvent(DatabaseDetailsEvent event, Emitter<HomeState> emit) async {
+    try {
+      _onSchemaLoadingEvent(SchemaLoadingEvent(true), emit);
+      DatabaseDetailsModel databaseDetailsModel = await _homeRepo.getDBDetails(event.params);
+      List<TablePositionModel> positions = [];
+      List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
+      if (databaseDetailsModel.status == "success") {
+        if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
+          for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+            var tableId = databaseDetailsModel.data!.tables![i].id;
+            TablePositionModel tablePositionModel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableId??"");
+            positions.add(tablePositionModel);
+            TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"");
+            tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+          }
+        }
+        dotPositionsNotifier.value=[];
+        dotPanEndNotifier.value=[];
+        emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: positions,
+            tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: []));
+      }else{
+        _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+      }
+    } catch (e) {
+      _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+    }
 
+  }
   Future<FutureOr<void>> _onDatabaseListEvent(DatabaseListEvent event, Emitter<HomeState> emit) async {
     try {
       _onDatabaseLoadingEvent(DatabaseLoadingEvent(true), emit);
@@ -380,6 +413,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   FutureOr<void> _onDatabaseLoadingEvent(DatabaseLoadingEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(isDBLoading: event.isDBLoading));
+  }
+  FutureOr<void> _onSchemaLoadingEvent(SchemaLoadingEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(isSchemaLoading: event.isSchemaLoading));
   }
 
   Future<FutureOr<void>> _onTablesListEvent(TablesListEvent event, Emitter<HomeState> emit) async {
@@ -517,6 +553,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (browseDataModel.status == "success") {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        Constants.dbName = browseDataModel.db??Constants.dbName;
+        Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
         QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
@@ -581,6 +619,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
       if (browseDataModel.status == "success") {
+        Constants.dbName = browseDataModel.db??Constants.dbName;
+        Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
         QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
@@ -1069,6 +1109,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        Constants.dbName = browseDataModel.db??Constants.dbName;
+        Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
         QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
@@ -1162,6 +1204,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (browseDataModel.status == "success") {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        Constants.dbName = browseDataModel.db??Constants.dbName;
+        Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
         QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
@@ -1232,6 +1276,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (browseDataModel.status == "success") {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        Constants.dbName = browseDataModel.db??Constants.dbName;
+        Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
         Constants.tableId = browseDataModel.table_id??Constants.tableId;
         QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;

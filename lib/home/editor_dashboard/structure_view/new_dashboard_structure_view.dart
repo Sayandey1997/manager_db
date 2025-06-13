@@ -14,8 +14,8 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_
 import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit, browserOperationType;
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard.dart';
-import 'package:quick_diagram/home/editor_dashboard/new_dashboard_left_panel.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
@@ -26,9 +26,9 @@ import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_tabl
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
-import 'package:quick_diagram/home/model/column_model_class.dart';
-import 'package:quick_diagram/home/model/new_column_model.dart';
-import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_state.dart';

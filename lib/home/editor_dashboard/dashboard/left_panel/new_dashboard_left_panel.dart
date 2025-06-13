@@ -16,14 +16,14 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_c
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
-import 'package:quick_diagram/home/model/column_model_class.dart';
-import 'package:quick_diagram/home/model/new_column_model.dart';
-import 'package:quick_diagram/home/model/new_database_model.dart';
-import 'package:quick_diagram/home/model/new_table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/position_dot_type_model.dart';
-import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
-import 'package:quick_diagram/home/model/table_model_class.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
@@ -35,7 +35,7 @@ import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import '../common_screen/hex_color.dart';
+import '../../../common_screen/hex_color.dart';
 
 
 
@@ -48,10 +48,11 @@ class NewDashboardLeftPanel extends StatefulWidget {
   final Function(bool isCreateTable,TableModelClass? node, String tableType, String dbname, String dbId)? onCreateTable;
   final Function(bool isCreateDatabase, String databaseType)? onCreateDatabase;
   TextEditingController? searchController = TextEditingController();
-  NewDashboardLeftPanel({super.key,this.onTileTapped, this.onCreateTable, this.searchController, this.onTableMenuItemTapped,
+  NewDashboardLeftPanel({super.key,this.onTileTapped,this.onDatabaseNameTapped, this.onCreateTable, this.searchController, this.onTableMenuItemTapped,
     this.onTableColumnMenuItemTapped, this.onLeftPanelWidthChanged, this.onCreateDatabase});
 
   final void Function(bool)? onTileTapped;
+  final void Function(bool)? onDatabaseNameTapped;
 
   @override
   State<NewDashboardLeftPanel> createState() => _NewDashboardLeftPanelState();
@@ -96,7 +97,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     } else {
       // Filter the list based on the search query
       filteredDatabasesNotifier.value = databases.where((node) {
-        return node.database != null && node.database!
+        return node.dbName != null && node.dbName!
             .toLowerCase()
             .contains(widget.searchController!.text.toLowerCase());
       }).toList();
@@ -377,7 +378,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                           context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
                                                                                           homeBloc!.add(TablesListEvent(params: {
                                                                                             "inputData": {
-                                                                                              "db_name": filteredDatabases[dbIndex].database,
+                                                                                              "db_name": filteredDatabases[dbIndex].dbName,
                                                                                               "db_id": filteredDatabases[dbIndex].id
                                                                                             }
                                                                                           }));
@@ -415,15 +416,26 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                         width: 6,
                                                                                       ),
                                                                                       Expanded(
-                                                                                        child: RText(
-                                                                                          text: "${filteredDatabases[dbIndex].database}",
-                                                                                          style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                                            color: AppThemes.color8, // Custom text color
-                                                                                            fontWeight: FontWeight.w500,
-                                                                                            fontSize: 14,
+                                                                                        child: InkWell(
+                                                                                          onTap: () {
+                                                                                            widget.onDatabaseNameTapped!(false);
+                                                                                            homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                                              "inputData": {
+                                                                                                "db_name": filteredDatabases[dbIndex].dbName,
+                                                                                                "db_id": filteredDatabases[dbIndex].id
+                                                                                              }
+                                                                                            }));
+                                                                                          },
+                                                                                          child: RText(
+                                                                                            text: "${filteredDatabases[dbIndex].dbName}",
+                                                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                              color: AppThemes.color8, // Custom text color
+                                                                                              fontWeight: FontWeight.w500,
+                                                                                              fontSize: 14,
+                                                                                            ),
+                                                                                            overflow: TextOverflow.ellipsis,
+                                                                                            maxLines: 1,
                                                                                           ),
-                                                                                          overflow: TextOverflow.ellipsis,
-                                                                                          maxLines: 1,
                                                                                         ),
                                                                                       ),
                                                                                       databaseExpanded ?
@@ -448,7 +460,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             color: Theme.of(context).colorScheme.primaryFixed,
                                                                                           ),
                                                                                           onPressed: () {
-                                                                                            widget.onCreateTable!(true,null,"create", filteredDatabases[dbIndex].database!,filteredDatabases[dbIndex].id!);
+                                                                                            widget.onCreateTable!(true,null,"create", filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
                                                                                           },
                                                                                         ),
 
@@ -457,12 +469,12 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                           onTap: () {
                                                                                             homeBloc!.add(TablesListEvent(params: {
                                                                                               "inputData": {
-                                                                                                "db_name": filteredDatabases[dbIndex].database,
+                                                                                                "db_name": filteredDatabases[dbIndex].dbName,
                                                                                                 "db_id": filteredDatabases[dbIndex].id
                                                                                               }
                                                                                             }));
                                                                                             context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
-                                                                                            widget.onCreateTable!(true,null,"create",filteredDatabases[dbIndex].database!,filteredDatabases[dbIndex].id!);
+                                                                                            widget.onCreateTable!(true,null,"create",filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
                                                                                           },
                                                                                           child: RSVGIcon(
                                                                                             imageName: "plus",
@@ -490,7 +502,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                         children: [
                                                                                           databaseExpanded ?Padding(
                                                                                             padding: const EdgeInsets.only(left:12.0),
-                                                                                            child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].database,filteredDatabases[dbIndex].id),
+                                                                                            child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].dbName,filteredDatabases[dbIndex].id),
                                                                                           ):
                                                                                           Container()
                                                                                           /*AnimatedCrossFade(
