@@ -7,7 +7,7 @@ import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/model/column_model_class.dart';
 import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
-import 'package:quick_diagram/home/model/table_position_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_input_text.dart';

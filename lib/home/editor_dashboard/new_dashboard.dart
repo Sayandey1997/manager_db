@@ -37,7 +37,7 @@ import 'package:quick_diagram/home/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/model/tab_index_data.dart';
 import 'package:quick_diagram/home/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/model/table_model_class.dart';
-import 'package:quick_diagram/home/model/table_position_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
 import 'package:quick_diagram/home/theme/bloc/state.dart';
 import 'package:quick_diagram/home/theme/data.dart';

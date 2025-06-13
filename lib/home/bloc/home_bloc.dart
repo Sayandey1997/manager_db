@@ -11,13 +11,13 @@ import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboa
 import 'package:quick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
-import 'package:quick_diagram/home/model/dot_pan_end_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/model/new_column_model.dart';
 import 'package:quick_diagram/home/model/new_dashboard_insert_model.dart';
 import 'package:quick_diagram/home/model/new_database_model.dart';
 import 'package:quick_diagram/home/model/new_table_model_class.dart';
-import 'package:quick_diagram/home/model/node_tap_model.dart';
-import 'package:quick_diagram/home/model/selection_arrow_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
 import 'package:quick_diagram/home/repositories/home_repo.dart';
 
 
