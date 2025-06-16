@@ -130,6 +130,21 @@ class TablePositionsEvent extends HomeEvent{
   @override
   List<Object?> get props => [tablePositions];
 }
+class UpdateSingleTablePositionEvent extends HomeEvent {
+  final String tableId;
+  final Offset newOffset;
+
+  UpdateSingleTablePositionEvent({
+    required this.tableId,
+    required this.newOffset,
+  });
+
+  @override
+  List<Object?> get props => [tableId, newOffset];
+}
+
+
+
 class RemoveTablePosition extends HomeEvent{
   final TablePositionModel tablePositionModel;
   RemoveTablePosition(this.tablePositionModel);

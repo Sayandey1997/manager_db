@@ -49,6 +49,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<SelectionPullingArrow>(_onArrowPullSelect);
     on<UpdateScalableEvent>(_onScalableUpdate);
     on<TablePositionsEvent>(_onTablePositions);
+    on<UpdateSingleTablePositionEvent>(_onUpdateSingleTablePositionEvent);
     on<RemoveTablePosition>(_onRemoveTablePosition);
     on<TableColumnHeightWidthEvent>(_onTableColumnHeightWidthEvent);
     on<RemoveTableColumnHeightWidth>(_onRemoveTableColumnHeightWidth);
@@ -294,6 +295,17 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onTablePositions(TablePositionsEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(tablePositions: event.tablePositions));
   }
+  FutureOr<void> _onUpdateSingleTablePositionEvent(UpdateSingleTablePositionEvent event, Emitter<HomeState> emit) {
+    final currentPositions = List<TablePositionModel>.from(state.tablePositions ?? []);
+    final index = currentPositions.indexWhere((pos) => pos.tableId == event.tableId);
+
+    if (index != -1) {
+      final updatedPosition = currentPositions[index].copyWith(positionOffset: event.newOffset);
+      currentPositions[index] = updatedPosition;
+      emit(state.copyWith(tablePositions: currentPositions));
+    }
+  }
+
   FutureOr<void> _onRemoveTablePosition(RemoveTablePosition event, Emitter<HomeState> emit) {
     var tempList = [...state.tablePositions];
     int index = tempList.indexWhere((element) => element.tableId == event.tablePositionModel.tableId);
@@ -383,6 +395,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             tableColumnHeightWidth.add(tableColumnHeightWidthModel);
           }
         }
+
+        liveTablePositions.value=positions;
         dotPositionsNotifier.value=[];
         dotPanEndNotifier.value=[];
         emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: positions,

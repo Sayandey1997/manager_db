@@ -27,6 +27,12 @@ class HomeRepo {
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showDatabasesDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
       DatabaseDetailsModel dataModel = DatabaseDetailsModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+
+        if(dataModel.data!= null && dataModel.data!.dbName != null && dataModel.data!.id != null){
+          Constants.schemaDbName = dataModel.data!.dbName!;
+          Constants.dbId = dataModel.data!.id!;
+        }
+
         return dataModel;
       } else {
         return dataModel;
