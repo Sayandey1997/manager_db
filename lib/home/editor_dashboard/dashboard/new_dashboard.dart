@@ -1246,6 +1246,7 @@ class _NewDashboardState extends State<NewDashboard>
                       valueListenable: leftPanelWidth,
                       builder: (context,leftPanelWidthValue,child) {
                       return Container(
+                        color: AppThemes.color2,
                         width: double.infinity,
                         height: double.infinity,
                         child: Stack(

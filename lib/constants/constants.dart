@@ -85,7 +85,8 @@ class Constants {
     "textarea": "",
   };
 
-
+  static String schemaDbName = 'dbName';
+  static String schemaDbId = 'dbId';
   static String dbName = 'dbName';
   static String dbId = 'dbId';
   static String tableName = 'tableName';

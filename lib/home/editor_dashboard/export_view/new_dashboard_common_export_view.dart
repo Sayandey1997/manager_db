@@ -218,7 +218,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                   builder: (isHovered) {
                                     return RContainerButton(
                                       innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                      text: "Import",
+                                      text: "Export",
                                       height: 31,
                                       width: 78,
                                       bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
