@@ -1162,6 +1162,16 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 final item = columnMenuArray[tapIndex];
 
                                                 if (item == "Drop") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableItem = tablesItem.toString();
+                                                  Constants.tableName = tableName ?? "";
+                                                  Constants.tableId = tableId ?? "";
+                                                  Constants.columnName = column.name ?? "";
+                                                  Constants.columnId = column.id ?? "";
+                                                  Constants.columnItem = column.toString();
+                                                  QueryConstants.queryController.text = "Select * From $tableName;";
+
                                                   List<String> columnNames = [column.name ?? ""];
 
                                                   // Show the dialog
@@ -1170,9 +1180,10 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     builder: (BuildContext context) {
                                                       return BlocListener<HomeBloc, HomeState>(
                                                         listenWhen: (previous, current) =>
-                                                        (previous.isStructureLoadingMap[Constants.tableId] ?? false) &&
-                                                            !(current.isStructureLoadingMap[Constants.tableId] ?? false),
+                                                        (previous.isStructureLoadingMap[Constants.tableId] ?? false) && !(current.isStructureLoadingMap[Constants.tableId] ?? false),
                                                         listener: (context, state) {
+                                                          removeTapColumnNotifierAndDispatch(Constants.columnId, context);
+                                                          removePullColumnNotifierAndDispatch(Constants.columnId, context);
                                                           Navigator.pop(context);
                                                         },
                                                         child: StructureColumnDeletePopup(

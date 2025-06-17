@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
@@ -22,6 +23,7 @@ import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
 import 'package:quick_diagram/home/repositories/home_repo.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 
@@ -396,6 +398,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           }
         }
 
+        for (final table in positions) {
+          liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
+        }
         liveTablePositions.value=positions;
         dotPositionsNotifier.value=[];
         dotPanEndNotifier.value=[];
@@ -480,7 +485,28 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
         _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
 
-        emit(state.copyWith(columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+
+        List<TableDetails>? updatedTables;
+        final databaseDetails = state.databaseDetails;
+        if (databaseDetails != null && databaseDetails.tables != null) {
+          for (int i = 0; i < databaseDetails.tables!.length; i++) {
+            if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+              final updatedTable = databaseDetails.tables![i].copyWith(
+                columns: newColumnModel.data!.columns ?? [],
+                indexes: newColumnModel.data!.indexes ?? [],
+                primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+              );
+
+              updatedTables = List.from(databaseDetails.tables!);
+              updatedTables[i] = updatedTable;
+
+              break;
+            }
+          }
+        }
+
+
+        emit(state.copyWith(columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,  databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
         Map<String, bool> _isColumnLoadingMap = Map<String, bool>.from(state.isColumnLoadingMap);
         _isColumnLoadingMap[event.params['inputData']['table_id']] = false;
         emit(state.copyWith(isColumnLoadingMap: _isColumnLoadingMap));
@@ -512,7 +538,29 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
         _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
 
-        emit(state.copyWith(structureListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+        List<TableDetails>? updatedTables;
+        final databaseDetails = state.databaseDetails;
+        if (databaseDetails != null && databaseDetails.tables != null) {
+          for (int i = 0; i < databaseDetails.tables!.length; i++) {
+            if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+              final updatedTable = databaseDetails.tables![i].copyWith(
+                columns: newColumnModel.data!.columns ?? [],
+                indexes: newColumnModel.data!.indexes ?? [],
+                primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+              );
+
+              updatedTables = List.from(databaseDetails.tables!);
+              updatedTables[i] = updatedTable;
+
+              break;
+            }
+          }
+        }
+
+
+
+        emit(state.copyWith(structureListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+            databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
         emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
@@ -601,8 +649,28 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
           _isStructureLoadingMap[Constants.tableId] = false;
 
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
 
-          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
+
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
 
         }else{
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
@@ -670,8 +738,27 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
           _isStructureLoadingMap[Constants.tableId] = false;
 
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
 
-          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureEditErrorMap: _isStructureEditErrorMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureEditErrorMap: _isStructureEditErrorMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
 
         }else{
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
@@ -910,7 +997,28 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
           _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
 
-          emit(state.copyWith(structureListMap:_columnListMap,columnListMap: _columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
+
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
+
+          emit(state.copyWith(structureListMap:_columnListMap,columnListMap: _columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
           _isStructureLoadingMap[event.params['inputData']['table_id']] = false;
           emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
@@ -971,10 +1079,30 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
           _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
 
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
+
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
           emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
               structureListMap:_columnListMap,
               columnListMap: _columnListMap,
               indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)
           ));
 
         }else{
@@ -1038,10 +1166,30 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
           _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
 
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
+
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
           emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
             structureListMap:_columnListMap,
             columnListMap: _columnListMap,
             indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)
           ));
 
         }else{
@@ -1157,7 +1305,30 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
           _isStructureLoadingMap[Constants.tableId] = false;
-          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureEditErrorMap: _isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,));
+
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
+
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
+
+
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap,isStructureEditErrorMap: _isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
 
         }else{
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
@@ -1260,8 +1431,29 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             newDashboardSearchList.add(newDashboardSearchDataModel);
           }
           newDashboardAllSearchList.add(newDashboardSearchList);
+
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
+
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
           emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap,
-            indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,newDashboardSearchModelList: newDashboardAllSearchList,isSearchDataLoading:false));
+            indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,newDashboardSearchModelList: newDashboardAllSearchList,isSearchDataLoading:false,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
 
         }else{
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
@@ -1336,8 +1528,28 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           }
           newDashboardAllInsertList.add(newDashboardInsertList);
 
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
+
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+
           emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap,
-              indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,newDashboardInsertModelList: newDashboardAllInsertList,isInsertDataLoading:false));
+              indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,newDashboardInsertModelList: newDashboardAllInsertList,isInsertDataLoading:false,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
 
         }else{
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
