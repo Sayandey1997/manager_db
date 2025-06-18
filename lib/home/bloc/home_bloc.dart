@@ -50,11 +50,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<SelectionTapArrow>(_onArrowTapSelect);
     on<SelectionPullingArrow>(_onArrowPullSelect);
     on<UpdateScalableEvent>(_onScalableUpdate);
-    on<TablePositionsEvent>(_onTablePositions);
+    //on<TablePositionsEvent>(_onTablePositions);
     on<UpdateSingleTablePositionEvent>(_onUpdateSingleTablePositionEvent);
-    on<RemoveTablePosition>(_onRemoveTablePosition);
-    on<TableColumnHeightWidthEvent>(_onTableColumnHeightWidthEvent);
-    on<RemoveTableColumnHeightWidth>(_onRemoveTableColumnHeightWidth);
+    //on<UpdateSingleTableHeightEvent>(_onUpdateSingleTableHeightEvent);
+    //on<RemoveTablePosition>(_onRemoveTablePosition);
+    //on<TableColumnHeightWidthEvent>(_onTableColumnHeightWidthEvent);
+    //on<RemoveTableColumnHeightWidth>(_onRemoveTableColumnHeightWidth);
     on<RemoveTableNodeTapModelWithRelationPath>(_onRemoveTableNodeTapModelWithRelationPath);
     on<RemoveColumnNodeTapModelWithRelationPath>(_onRemoveColumnNodeTapModelWithRelationPath);
 
@@ -294,43 +295,75 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(tableModelClassList: [...tempList]));
   }
 
-  FutureOr<void> _onTablePositions(TablePositionsEvent event, Emitter<HomeState> emit) {
+  //important
+  /*FutureOr<void> _onTablePositions(TablePositionsEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(tablePositions: event.tablePositions));
-  }
-  FutureOr<void> _onUpdateSingleTablePositionEvent(UpdateSingleTablePositionEvent event, Emitter<HomeState> emit) {
-    final currentPositions = List<TablePositionModel>.from(state.tablePositions ?? []);
-    final index = currentPositions.indexWhere((pos) => pos.tableId == event.tableId);
+  }*/
 
-    if (index != -1) {
-      final updatedPosition = currentPositions[index].copyWith(positionOffset: event.newOffset);
-      currentPositions[index] = updatedPosition;
-      emit(state.copyWith(tablePositions: currentPositions));
+  FutureOr<void> _onUpdateSingleTablePositionEvent(UpdateSingleTablePositionEvent event, Emitter<HomeState> emit) {
+    final Map<String, List<TablePositionModel>> currentPosition = Map.from(state.tablePositions);
+    final tablePositionList = currentPosition[event.dbId];
+
+    if (tablePositionList != null) {
+      final updatedList = List<TablePositionModel>.from(tablePositionList);
+      final index = updatedList.indexWhere((pos) => pos.tableId == event.tableId);
+
+      if (index != -1) {
+        final updatedPosition = updatedList[index].copyWith(positionOffset: event.newOffset);
+        updatedList[index] = updatedPosition;
+
+        // Update the map with the new list for the specific dbId
+        currentPosition[event.dbId] = updatedList;
+
+        emit(state.copyWith(tablePositions: currentPosition));
+      }
     }
   }
+  /*FutureOr<void> _onUpdateSingleTableHeightEvent(UpdateSingleTableHeightEvent event, Emitter<HomeState> emit) {
+    final Map<String, List<TableColumnHeightWidthModel>> currentHeight = Map.from(state.tableColumnHeightWidth);
+    final tableCurrentHeightList = currentHeight[event.dbId];
 
-  FutureOr<void> _onRemoveTablePosition(RemoveTablePosition event, Emitter<HomeState> emit) {
+    if (tableCurrentHeightList != null) {
+      final updatedList = List<TableColumnHeightWidthModel>.from(tableCurrentHeightList);
+      final index = updatedList.indexWhere((pos) => pos.tableId == event.tableId);
+
+      if (index != -1) {
+        final updatedPosition = updatedList[index].copyWith(tableColumnHeightWidth: event.newOffset);
+        updatedList[index] = updatedPosition;
+
+        // Update the map with the new list for the specific dbId
+        currentHeight[event.dbId] = updatedList;
+
+        emit(state.copyWith(tableColumnHeightWidth: currentHeight));
+      }
+    }
+  }*/
+
+  //important
+  /*FutureOr<void> _onRemoveTablePosition(RemoveTablePosition event, Emitter<HomeState> emit) {
     var tempList = [...state.tablePositions];
     int index = tempList.indexWhere((element) => element.tableId == event.tablePositionModel.tableId);
     if(index != -1){
       tempList.removeAt(index);
       emit(state.copyWith(tablePositions: [...tempList]));
     }
-  }
+  }*/
 
-  FutureOr<void> _onTableColumnHeightWidthEvent(TableColumnHeightWidthEvent event, Emitter<HomeState> emit) {
+  //important
+  /*FutureOr<void> _onTableColumnHeightWidthEvent(TableColumnHeightWidthEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(tableColumnHeightWidth: event.tableColumnHeightWidth));
-  }
+  }*/
 
 
-
-  FutureOr<void> _onRemoveTableColumnHeightWidth(RemoveTableColumnHeightWidth event, Emitter<HomeState> emit) {
+  //important
+  /*FutureOr<void> _onRemoveTableColumnHeightWidth(RemoveTableColumnHeightWidth event, Emitter<HomeState> emit) {
     var tempList = [...state.tableColumnHeightWidth];
     int index = tempList.indexWhere((element) => element.tableId == event.tableColumnHeightWidthModel.tableId);
     if(index != -1){
       tempList.removeAt(index);
       emit(state.copyWith(tableColumnHeightWidth: [...tempList]));
     }
-  }
+  }*/
 
   FutureOr<void> _onRemoveColumnNodeTapModelWithRelationPath(
       RemoveColumnNodeTapModelWithRelationPath event, Emitter<HomeState> emit) {
@@ -385,27 +418,61 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     try {
       _onSchemaLoadingEvent(SchemaLoadingEvent(true), emit);
       DatabaseDetailsModel databaseDetailsModel = await _homeRepo.getDBDetails(event.params);
-      List<TablePositionModel> positions = [];
-      List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
+      //List<TablePositionModel> positions = [];
+      currentPositions = Map.from(state.tablePositions);
+      tableColumnHeightWidth = Map.from(state.tableColumnHeightWidth);
       if (databaseDetailsModel.status == "success") {
         if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
-          for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
-            var tableId = databaseDetailsModel.data!.tables![i].id;
-            TablePositionModel tablePositionModel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableId??"");
-            positions.add(tablePositionModel);
-            TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"");
-            tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+          var dbId = databaseDetailsModel.data!.id;
+
+          if (!currentPositions.containsKey(dbId)){
+            for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+              var tableId = databaseDetailsModel.data!.tables![i].id;
+
+              currentPositions.putIfAbsent(dbId??"", () => []);
+              currentPositions[dbId]!.add(
+                TablePositionModel(
+                  positionOffset: const Offset(0.0, 0.0),
+                  tableId: tableId??"",
+                  dbId: dbId??"",
+                ),
+              );
+
+              tableColumnHeightWidth.putIfAbsent(dbId??"", () => []);
+              tableColumnHeightWidth[dbId]!.add(
+                TableColumnHeightWidthModel(
+                  tableColumnHeightWidth: Size(202, 202),
+                  tableId: tableId??"",
+                  dbId: dbId??"",
+                ),
+              );
+
+
+              /*TablePositionModel tablePositionModel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableId??"", dbId: dbId??"");
+            positions.add(tablePositionModel);*/
+              /*TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+              tableColumnHeightWidth.add(tableColumnHeightWidthModel);*/
+            }
+          }/*else{
+            for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+              var tableId = databaseDetailsModel.data!.tables![i].id;
+              TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+              tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+            }
+          }*/
+
+          for (final table in currentPositions[dbId]!) {
+            liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
           }
+          liveTablePositions.value=currentPositions[dbId]!;
+          dotPositionsNotifier.value=[];
+          dotPanEndNotifier.value=[];
+
+
+          emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
+              tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: []));
         }
 
-        for (final table in positions) {
-          liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
-        }
-        liveTablePositions.value=positions;
-        dotPositionsNotifier.value=[];
-        dotPanEndNotifier.value=[];
-        emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: positions,
-            tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: []));
       }else{
         _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
       }

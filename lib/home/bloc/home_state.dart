@@ -39,8 +39,8 @@ class HomeState extends Equatable {
     this.selectionArrowPullModel,
     this.isScalable = true,
     this.tableModelClassList = const [],
-    this.tablePositions = const [],
-    this.tableColumnHeightWidth = const [],
+    this.tablePositions = const {},
+    this.tableColumnHeightWidth = const {},
     this.nodeTapNotifier= const [],
     this.databaseList = const [],
     this.isDBLoading = false,
@@ -92,8 +92,9 @@ class HomeState extends Equatable {
   final SelectionArrowModel? selectionArrowPullModel;
   final bool? isScalable;
   final List<TableModelClass> tableModelClassList;
-  final List<TablePositionModel> tablePositions;
-  final List<TableColumnHeightWidthModel> tableColumnHeightWidth;
+  final Map<String,List<TablePositionModel>> tablePositions;
+
+  final Map<String,List<TableColumnHeightWidthModel>>  tableColumnHeightWidth;
   final List<NodeTapModel> nodeTapNotifier;
 
   //for schema
@@ -172,8 +173,8 @@ class HomeState extends Equatable {
           SelectionArrowModel? selectionArrowPullModel,
           bool? isScalable,
           List<TableModelClass>? tableModelClassList,
-          List<TablePositionModel>? tablePositions,
-          List<TableColumnHeightWidthModel>? tableColumnHeightWidth,
+          Map<String,List<TablePositionModel>>? tablePositions,
+          Map<String,List<TableColumnHeightWidthModel>>? tableColumnHeightWidth,
           List<NodeTapModel>? nodeTapNotifier,
           DatabaseDetails? databaseDetails,
           bool? isSchemaLoading,
