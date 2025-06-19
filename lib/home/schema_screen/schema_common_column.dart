@@ -25,14 +25,14 @@ class SchemaCommonColumn extends StatefulWidget {
   final TableDetails? selectionSchemaTable;
   final int schemaIndex;
   final List<TableDetails>? allTable;
-  final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex)? onDotPanStart;
-  final Function(Offset dotPosition, String dotType, int schemaIndex, int nodeIndex, String tableId, String columnId)? onDotPanUpdate;
-  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId,
-      String firstTableId, String firstColumnId)? onDotPanEnd;
-  final Function(String dotType, int schemaIndex, int nodeIndex, Offset leftDotPosition, Offset rightDotPosition, String tableId, String columnId)? onNodeTap;
+  final String? dbId;
+  final Function({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}) onDotPanStart;
+  final Function({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,required String tableId,required String columnId,required String dbId}) onDotPanUpdate;
+  final Function({required String dotType,required  int schemaIndex,required  int nodeIndex,required Offset leftDotPosition, required Offset rightDotPosition,required  String tableId,required String columnId, required String firstTableId,required  String firstColumnId,required String dbId}) onDotPanEnd;
+  final Function({required String dotType, required int schemaIndex, required int nodeIndex, required Offset leftDotPosition, required Offset rightDotPosition, required String tableId, required String columnId, required String dbId}) onNodeTap;
 
-  const SchemaCommonColumn({super.key, required this.selectionSchemaTable, this.onDotPanUpdate,
-    required this.schemaIndex, this.onDotPanEnd, this.onNodeTap, this.onDotPanStart, required this.allTable});
+  const SchemaCommonColumn({super.key, required this.selectionSchemaTable, required this.onDotPanUpdate,
+    required this.schemaIndex, required this.onDotPanEnd, required this.onNodeTap, required this.onDotPanStart, required this.allTable, required this.dbId});
 
 
   @override
@@ -365,7 +365,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated left position
-                                                widget.onDotPanStart!(globalPosition,"left", widget.schemaIndex, index);
+                                                widget.onDotPanStart(dotPosition:globalPosition,dotType:"left",schemaIndex: widget.schemaIndex,nodeIndex: index);
                                               }
                                             }
                                           },
@@ -376,34 +376,36 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated left position
-                                                widget.onDotPanUpdate!(globalPosition,"left", widget.schemaIndex, index, widget.selectionSchemaTable!.id??"", widget.selectionSchemaTable!.columns![index].id??"");
+                                                widget.onDotPanUpdate(dotPosition:globalPosition,dotType:"left",schemaIndex: widget.schemaIndex,nodeIndex: index,tableId: widget.selectionSchemaTable!.id??"",columnId: widget.selectionSchemaTable!.columns![index].id??"",dbId: widget.dbId??"");
                                               }
                                             }
                                           },
                                           onPanEnd: (details) {
                                             if (widget.onDotPanEnd != null && endSchemaIndex != -1) {
-                                              widget.onDotPanEnd!(
-                                                "draw",
-                                                endSchemaIndex,
-                                                endNodeIndex,
-                                                endLeftDotPosition,
-                                                endRightDotPosition,
-                                                widget.allTable![endSchemaIndex].id??"",
-                                                widget.allTable![endSchemaIndex].columns![endNodeIndex].id??"",
-                                                widget.selectionSchemaTable!.id??"",
-                                                widget.selectionSchemaTable!.columns![index].id??""
+                                              widget.onDotPanEnd(
+                                              dotType:"draw",
+                                              schemaIndex:endSchemaIndex,
+                                              nodeIndex:endNodeIndex,
+                                              leftDotPosition:endLeftDotPosition,
+                                              rightDotPosition:endRightDotPosition,
+                                              tableId: widget.allTable![endSchemaIndex].id??"",
+                                              columnId: widget.allTable![endSchemaIndex].columns![endNodeIndex].id??"",
+                                              firstTableId: widget.selectionSchemaTable!.id??"",
+                                              firstColumnId:widget.selectionSchemaTable!.columns![index].id??"",
+                                              dbId:widget.dbId??""
                                               );
                                             }else{
-                                              widget.onDotPanEnd!(
-                                                "clear",
-                                                endSchemaIndex,
-                                                endNodeIndex,
-                                                endLeftDotPosition,
-                                                endRightDotPosition,
-                                                widget.selectionSchemaTable!.id??"",
-                                                widget.selectionSchemaTable!.columns![index].id??"",
-                                                widget.selectionSchemaTable!.id??"",
-                                                widget.selectionSchemaTable!.columns![index].id??""
+                                              widget.onDotPanEnd(
+                                                dotType:"clear",
+                                                schemaIndex:endSchemaIndex,
+                                                nodeIndex:endNodeIndex,
+                                                leftDotPosition:endLeftDotPosition,
+                                                rightDotPosition:endRightDotPosition,
+                                                tableId:widget.selectionSchemaTable!.id??"",
+                                                columnId:widget.selectionSchemaTable!.columns![index].id??"",
+                                                firstTableId: widget.selectionSchemaTable!.id??"",
+                                                firstColumnId:widget.selectionSchemaTable!.columns![index].id??"",
+                                                dbId:widget.dbId??""
                                               );
                                             }
                                           },
@@ -442,7 +444,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                               if (key != null && key.currentContext != null) {
                                                 final renderBox = key.currentContext!.findRenderObject() as RenderBox;
                                                 final offset = renderBox.localToGlobal(Offset.zero);
-                                                widget.onNodeTap!("both",widget.schemaIndex,index,Offset(offset.dx,offset.dy),Offset(offset.dx+202,offset.dy),widget.allTable![widget.schemaIndex].id??"",widget.allTable![widget.schemaIndex].columns![index].id??"");
+                                                widget.onNodeTap(dotType:"both",schemaIndex:widget.schemaIndex,nodeIndex:index,leftDotPosition:Offset(offset.dx,offset.dy),rightDotPosition:Offset(offset.dx+202,offset.dy),tableId:widget.allTable![widget.schemaIndex].id??"",columnId:widget.allTable![widget.schemaIndex].columns![index].id??"",dbId:widget.dbId??"");
                                               }
                                             },
                                             child: Container(
@@ -493,7 +495,7 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated right position
-                                                widget.onDotPanUpdate!(globalPosition, "right", widget.schemaIndex, index, widget.selectionSchemaTable!.id??"", widget.selectionSchemaTable!.columns![index].id??"");
+                                                widget.onDotPanUpdate(dotPosition:globalPosition,dotType: "right",schemaIndex: widget.schemaIndex,nodeIndex: index,tableId: widget.selectionSchemaTable!.id??"",columnId: widget.selectionSchemaTable!.columns![index].id??"",dbId: widget.dbId??"");
                                               }
                                             }
                                           },
@@ -509,34 +511,36 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated left position
-                                                widget.onDotPanStart!(globalPosition,"right", widget.schemaIndex, index);
+                                                widget.onDotPanStart(dotPosition:globalPosition,dotType:"right",schemaIndex: widget.schemaIndex,nodeIndex: index);
                                               }
                                             }
                                           },
                                           onPanEnd: (details) {
                                             if (widget.onDotPanEnd != null && endSchemaIndex != -1) {
-                                              widget.onDotPanEnd!(
-                                                "draw",
-                                                endSchemaIndex,
-                                                endNodeIndex,
-                                                endLeftDotPosition,
-                                                endRightDotPosition,
-                                                widget.allTable![endSchemaIndex].id??"",
-                                                widget.allTable![endSchemaIndex].columns![endNodeIndex].id??"",
-                                                widget.selectionSchemaTable!.id??"",
-                                                widget.selectionSchemaTable!.columns![index].id??""
+                                              widget.onDotPanEnd(
+                                                dotType:"draw",
+                                                schemaIndex:endSchemaIndex,
+                                                nodeIndex:endNodeIndex,
+                                                leftDotPosition:endLeftDotPosition,
+                                                rightDotPosition:endRightDotPosition,
+                                                tableId:widget.allTable![endSchemaIndex].id??"",
+                                                columnId:widget.allTable![endSchemaIndex].columns![endNodeIndex].id??"",
+                                                firstTableId:widget.selectionSchemaTable!.id??"",
+                                                firstColumnId:widget.selectionSchemaTable!.columns![index].id??"",
+                                                dbId:widget.dbId??""
                                               );
                                             }else{
-                                              widget.onDotPanEnd!(
-                                                "clear",
-                                                endSchemaIndex,
-                                                endNodeIndex,
-                                                endLeftDotPosition,
-                                                endRightDotPosition,
-                                                widget.selectionSchemaTable!.id??"",
-                                                widget.selectionSchemaTable!.columns![index].id??"",
-                                                widget.selectionSchemaTable!.id??"",
-                                                widget.selectionSchemaTable!.columns![index].id??""
+                                              widget.onDotPanEnd(
+                                                dotType:"clear",
+                                                schemaIndex:endSchemaIndex,
+                                                nodeIndex:endNodeIndex,
+                                                leftDotPosition:endLeftDotPosition,
+                                                rightDotPosition:endRightDotPosition,
+                                                tableId:widget.selectionSchemaTable!.id??"",
+                                                columnId:widget.selectionSchemaTable!.columns![index].id??"",
+                                                firstTableId:widget.selectionSchemaTable!.id??"",
+                                                firstColumnId:widget.selectionSchemaTable!.columns![index].id??"",
+                                                dbId:widget.dbId??""
                                               );
                                             }
 

@@ -26,6 +26,8 @@ import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 
+
+Map<String, List<List<NodeTapModel?>>> nodeTapModelWithRelationPaths = {};
 Map<String, List<TablePositionModel>> currentPositions = {};
 final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
@@ -128,6 +130,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                         return InkWell(
                             splashColor: ColorConstants.transparent,
                             hoverColor: ColorConstants.transparent,
+                            highlightColor: Colors.transparent,
                             onTap: (){
                               _selectionMax.value = !_selectionMax.value;
                               widget.onMaxTapped!(_selectionMax.value);
@@ -201,9 +204,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                 var dbId=state.databaseDetails!.id;
                 var columnHeightWidth= state.tableColumnHeightWidth;
                 var currentPositions= state.tablePositions[dbId];
-
-                /*List<Map<String, dynamic>> tablePositionList = currentPositions!.map((e) => e.toJson()).toList();
-                print("tablePositionList::${tablePositionList}");*/
 
 
                 // Calculate dynamic dimensions
@@ -325,11 +325,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             }
 
                                                             BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, true)));
-                                                            _showTooltip(context, localPosition, index, "tapConnect");
+                                                            _showTooltip(context, localPosition, index, "tapConnect", dbId, homeState);
 
                                                           }
                                                         },
-                                                        child: BlocBuilder<HomeBloc, HomeState>(builder: (context, state) {
+                                                        child: BlocBuilder<HomeBloc, HomeState>(
+                                                          builder: (context, state) {
                                                           String savedRelation = '1:1';
                                                           if (state.nodeTapModelWithRelationPath != null) {
                                                             var tapModelList = state.nodeTapModelWithRelationPath[index];
@@ -503,7 +504,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                       }
 
                                                                       BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, true)));
-                                                                      _showTooltip(context,localPosition,index,"pullConnect");
+                                                                      _showTooltip(context,localPosition,index,"pullConnect", dbId, homeState);
 
                                                                     }
                                                                   },
@@ -591,17 +592,17 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                   selectionSchemaTable: schema,
                                                   schemaIndex: index,
                                                   allTable: state.databaseDetails!.tables,
-                                                  onDotPanStart: (offset, dotType, schemaIndex, nodeIndex) {
-
-                                                  },
-                                                  onDotPanUpdate: (offset, dotType, schemaIndex, nodeIndex, tableId, columnId) {
+                                                  dbId: state.databaseDetails!.id,
+                                                  onDotPanStart:({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}){},
+                                                  onDotPanUpdate: (
+                                                      {required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,required String tableId,required String columnId,required String dbId}) {
                                                     nodeTapNotifier=[];
                                                     // Add the dot to the most recent group or start a new one
                                                     if (dotPositionsNotifier.value.isEmpty || dotPanEndNotifier.value.last != null) {
                                                       // Start a new group
                                                       dotPositionsNotifier.value = [
                                                         ...dotPositionsNotifier.value,
-                                                        [PositionDotTypeModel(offset: offset, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,tableId: tableId,columnId: columnId)]
+                                                        [PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,tableId: tableId,columnId: columnId)]
                                                       ];
                                                       dotPanEndNotifier.value = [
                                                         ...dotPanEndNotifier.value,
@@ -610,11 +611,15 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     } else {
                                                       // Add to the current group
                                                       final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
-                                                      updatedPositions.last.add(PositionDotTypeModel(offset: offset, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                      updatedPositions.last.add(PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
                                                       dotPositionsNotifier.value = updatedPositions;
                                                     }
                                                   },
-                                                  onDotPanEnd: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId, firstTableId, firstColumnId) {
+                                                  onDotPanEnd: (
+                                                      { required String dotType, required int schemaIndex, required int nodeIndex, required Offset leftDotPosition,
+                                                        required Offset rightDotPosition,required String tableId,required String columnId,
+                                                        required String firstTableId,required  String firstColumnId,required String dbId
+                                                      }) {
                                                     final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
                                                     updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
                                                     dotPositionsNotifier.value = updatedPositions;
@@ -655,7 +660,16 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     }
 
                                                   },
-                                                  onNodeTap: (dotType, schemaIndex, nodeIndex, leftDotPosition, rightDotPosition, tableId, columnId) {
+                                                  onNodeTap: ({
+                                                    required String dotType,
+                                                    required int schemaIndex,
+                                                    required int nodeIndex,
+                                                    required Offset leftDotPosition,
+                                                    required Offset rightDotPosition,
+                                                    required String tableId,
+                                                    required String columnId,
+                                                    required String dbId,
+                                                  }) {
                                                     // Create a copy of the current nodeTapNotifier list
                                                     final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier);
                                                     // Add the new NodeTapModel to the list if it doesn't already exist
@@ -723,7 +737,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         "end_column_id": updatedNodeTapNotifier[1]?.columnId,
                                                       };
                                                       updatedNodeAllTapNotifier.add(updatedNodeTapNotifier);
-                                                      BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(updatedNodeAllTapNotifier));
+                                                      BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:updatedNodeAllTapNotifier,dbId:dbId));
                                                       // Clear nodeTapNotifier
                                                       nodeTapNotifier = [];
                                                     }
@@ -823,7 +837,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   }
 
 
-  void deletePullingArrow(int index) {
+  void deletePullingArrow(int index, String? dbId) {
     // Remove the arrow from dotPositionsNotifier
     final updatedDotPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
     if (index >= 0 && index < updatedDotPositions.length) {
@@ -841,7 +855,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     }
   }
 
-  void deleteTapArrow(int index) {
+  void deleteTapArrow(int index, String? dbId) {
     var homeState = context.read<HomeBloc>().state;
 
     // Get the current list of node tap models from the state
@@ -854,7 +868,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       updatedNodeAllTapNotifier.removeAt(index);
       BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
       // Dispatch an event to update the state in HomeBloc
-      context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(updatedNodeAllTapNotifier),);
+      context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:updatedNodeAllTapNotifier, dbId: dbId??""),);
     }
   }
 
@@ -929,8 +943,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   }
 
 
-  void _showTooltip(BuildContext context, Offset localPosition, int index, String type) {
-    _overlayEntry = _createOverlayEntry(context, localPosition, index, type);
+  void _showTooltip(BuildContext context, Offset localPosition, int index, String type, String? dbId, HomeState homeState) {
+    _overlayEntry = _createOverlayEntry(context, localPosition, index, type, dbId, homeState);
     Overlay.of(context).insert(_overlayEntry!);
   }
 
@@ -939,7 +953,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     _overlayEntry = null;
   }
 
-  OverlayEntry _createOverlayEntry(BuildContext context, Offset localPosition, int index, String type) {
+  OverlayEntry _createOverlayEntry(BuildContext context, Offset localPosition, int index, String type, String? dbId, HomeState homeState) {
     final renderBox = context.findRenderObject() as RenderBox;
     final globalPosition = renderBox.localToGlobal(localPosition);
     double adjustedDxPosition = (globalPosition.dx);
@@ -985,8 +999,18 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               ),
                               child: InkWell(
                                 onTap: () {
+                                  //for unSelection of all tap arrows
+                                  final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+                                  for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
+                                  }
+                                  //for unSelection of all pulling arrows
+                                  final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
+                                  for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
+                                  }
                                   BlocProvider.of<HomeBloc>(context).add(
-                                    PathRelation(PathRelationShipModel(index, '1:1', type)),
+                                    PathRelation(pathRelationShipModel:PathRelationShipModel(index, '1:1', type), dbId: dbId??""),
                                   );
                                   _hideTooltip();
                                 },
@@ -1009,8 +1033,18 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               ),
                               child: InkWell(
                                 onTap: () {
+                                  //for unSelection of all tap arrows
+                                  final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+                                  for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
+                                  }
+                                  //for unSelection of all pulling arrows
+                                  final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
+                                  for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
+                                  }
                                   BlocProvider.of<HomeBloc>(context).add(
-                                    PathRelation(PathRelationShipModel(index, '1:N', type)),
+                                    PathRelation(pathRelationShipModel:PathRelationShipModel(index, '1:N', type), dbId: dbId??""),
                                   );
                                   _hideTooltip();
                                 },
@@ -1033,8 +1067,18 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               ),
                               child: InkWell(
                                 onTap: () {
+                                  //for unSelection of all tap arrows
+                                  final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+                                  for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
+                                  }
+                                  //for unSelection of all pulling arrows
+                                  final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
+                                  for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
+                                  }
                                   BlocProvider.of<HomeBloc>(context).add(
-                                    PathRelation(PathRelationShipModel(index, 'N:1', type)),
+                                    PathRelation(pathRelationShipModel:PathRelationShipModel(index, 'N:1', type), dbId: dbId??""),
                                   );
                                   _hideTooltip();
                                 },
@@ -1058,9 +1102,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                 },
                                 onDeleteTap: () {
                                   if (type == "pullConnect") {
-                                    deletePullingArrow(index);
+                                    deletePullingArrow(index,dbId);
                                   } else {
-                                    deleteTapArrow(index);
+                                    deleteTapArrow(index,dbId);
                                   }
                                   Navigator.pop(context);
                                   _hideTooltip();

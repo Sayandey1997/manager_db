@@ -147,11 +147,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   FutureOr<void> _onPathRelation(PathRelation event, Emitter<HomeState> emit) {
     emit(state.copyWith(pathRelationShipModel: event.pathRelationShipModel));
     if (event.pathRelationShipModel != null) {
-      add(UpdateRelationEvent(relation: event.pathRelationShipModel!.relation, relationIndex: event.pathRelationShipModel!.relationIndex, type: event.pathRelationShipModel!.type));
+      add(UpdateRelationEvent(relation: event.pathRelationShipModel!.relation, relationIndex: event.pathRelationShipModel!.relationIndex, type: event.pathRelationShipModel!.type, dbId: event.dbId));
     }
   }
 
   FutureOr<void> _onNodeTapModelWithRelationPath(NodeTapModelWithRelationPathEvent event, Emitter<HomeState> emit) {
+    nodeTapModelWithRelationPaths[event.dbId] = event.nodeTapModelWithRelationPath!;
     emit(state.copyWith(nodeTapModelWithRelationPath: event.nodeTapModelWithRelationPath));
   }
 
@@ -180,6 +181,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         }
       }
       tempList[event.relationIndex] = tempTapModelList;
+      nodeTapModelWithRelationPaths[event.dbId] = tempList;
       emit(state.copyWith(nodeTapModelWithRelationPath: tempList));
     }else{
       List<DotPanEndModel?>? tempList = [...state.dotPanEndNotifierState ?? []];
@@ -418,9 +420,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 ),
               );
 
-
-
-
               /*TablePositionModel tablePositionModel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableId??"", dbId: dbId??"");
             positions.add(tablePositionModel);*/
               TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
@@ -441,9 +440,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           dotPositionsNotifier.value=[];
           dotPanEndNotifier.value=[];
 
+          var nodeTapModelWithRelationPath=nodeTapModelWithRelationPaths[dbId];
+          print("nodeTapModelWithRelationPaths::$nodeTapModelWithRelationPath");
+
+
+
 
           emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
-              tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: []));
+              tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: nodeTapModelWithRelationPath??[]));
         }
 
       }else{
