@@ -40,7 +40,7 @@ class HomeState extends Equatable {
     this.isScalable = true,
     this.tableModelClassList = const [],
     this.tablePositions = const {},
-    this.tableColumnHeightWidth = const {},
+    this.tableColumnHeightWidth = const [],
     this.nodeTapNotifier= const [],
     this.databaseList = const [],
     this.isDBLoading = false,
@@ -94,7 +94,7 @@ class HomeState extends Equatable {
   final List<TableModelClass> tableModelClassList;
   final Map<String,List<TablePositionModel>> tablePositions;
 
-  final Map<String,List<TableColumnHeightWidthModel>>  tableColumnHeightWidth;
+  final List<TableColumnHeightWidthModel>  tableColumnHeightWidth;
   final List<NodeTapModel> nodeTapNotifier;
 
   //for schema
@@ -174,7 +174,7 @@ class HomeState extends Equatable {
           bool? isScalable,
           List<TableModelClass>? tableModelClassList,
           Map<String,List<TablePositionModel>>? tablePositions,
-          Map<String,List<TableColumnHeightWidthModel>>? tableColumnHeightWidth,
+          List<TableColumnHeightWidthModel>? tableColumnHeightWidth,
           List<NodeTapModel>? nodeTapNotifier,
           DatabaseDetails? databaseDetails,
           bool? isSchemaLoading,

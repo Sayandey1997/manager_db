@@ -145,22 +145,6 @@ class UpdateSingleTablePositionEvent extends HomeEvent {
   List<Object?> get props => [dbId, tableId, newOffset];
 }
 
-class UpdateSingleTableHeightEvent extends HomeEvent {
-  final String dbId;
-  final String tableId;
-  final Offset newOffset;
-
-  UpdateSingleTableHeightEvent({
-    required this.dbId,
-    required this.tableId,
-    required this.newOffset,
-  });
-
-  @override
-  List<Object?> get props => [dbId, tableId, newOffset];
-}
-
-
 
 class RemoveTablePosition extends HomeEvent{
   final TablePositionModel tablePositionModel;

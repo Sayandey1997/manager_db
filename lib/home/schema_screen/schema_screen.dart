@@ -27,7 +27,6 @@ import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 
 Map<String, List<TablePositionModel>> currentPositions = {};
-Map<String,List<TableColumnHeightWidthModel>> tableColumnHeightWidth = {};
 final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
 final ValueNotifier<List<TablePositionModel>> liveTablePositions = ValueNotifier([]);
@@ -47,9 +46,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
 
-  Timer? _throttleTimer;
+
   List<NodeTapModel?> nodeTapNotifier= [];
-  final Set<int> measuredIndexes = {};
   Offset? dragStartOffset;
   int? draggingIndex;
   String? draggingTableId;
@@ -201,7 +199,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
               }
               else if (state.databaseDetails!=null && state.databaseDetails!.tables!=null && state.databaseDetails!.tables!.isNotEmpty) {
                 var dbId=state.databaseDetails!.id;
-                var columnHeightWidth= state.tableColumnHeightWidth[dbId];
+                var columnHeightWidth= state.tableColumnHeightWidth;
                 var currentPositions= state.tablePositions[dbId];
 
                 /*List<Map<String, dynamic>> tablePositionList = currentPositions!.map((e) => e.toJson()).toList();
@@ -286,7 +284,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
                                                         end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                         positions: offsetPositions,
-                                                        obstacles: columnHeightWidth!,
+                                                        obstacles: columnHeightWidth,
                                                         tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                         selectionColor: AppThemes.appBlueColor,
                                                         hoverPathColor: AppThemes.appBlueColor,
@@ -308,7 +306,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
                                                             end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                             positions: offsetPositions,
-                                                            obstacles: columnHeightWidth!,
+                                                            obstacles: columnHeightWidth,
                                                             tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                             selectionColor: AppThemes.appBlueColor,
                                                             hoverPathColor: AppThemes.appBlueColor,
@@ -345,7 +343,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
                                                               end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                               positions: offsetPositions,
-                                                              obstacles: columnHeightWidth!,
+                                                              obstacles: columnHeightWidth,
                                                               tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                               isHovered:
                                                               (state.hoverArrowTapModel != null && state.hoverArrowTapModel!.hoverIndex == index && state.hoverArrowTapModel!.isHovered == true),
@@ -435,7 +433,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                 start: adjustedStart,
                                                                 end: adjustedEnd,
                                                                 positions: offsetPositions,
-                                                                obstacles: columnHeightWidth!,
+                                                                obstacles: columnHeightWidth,
                                                                 tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                 isTemporaryPath: true,
                                                                 selectionColor: AppThemes.appBlueColor,
@@ -463,7 +461,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                     end: offsetPositions[lastTableIndex].positionOffset +
                                                                         Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                     positions: offsetPositions,
-                                                                    obstacles: columnHeightWidth!,
+                                                                    obstacles: columnHeightWidth,
                                                                     tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                     selectionColor: AppThemes.appBlueColor,
                                                                     hoverPathColor: AppThemes.appBlueColor,
@@ -487,7 +485,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                       end: offsetPositions[lastTableIndex].positionOffset +
                                                                           Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                       positions: offsetPositions,
-                                                                      obstacles: columnHeightWidth!,
+                                                                      obstacles: columnHeightWidth,
                                                                       tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                       selectionColor: AppThemes.appBlueColor,
                                                                       hoverPathColor: AppThemes.appBlueColor,
@@ -528,7 +526,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                             end: offsetPositions[lastTableIndex].positionOffset +
                                                                                 Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                             positions: offsetPositions,
-                                                                            obstacles: columnHeightWidth!,
+                                                                            obstacles: columnHeightWidth,
                                                                             tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
                                                                             isSelected: (state.selectionArrowPullModel != null && state.selectionArrowPullModel!.selectionIndex == index && state.selectionArrowPullModel!.isSelected == true),
                                                                             isHovered: ( state.hoverArrowPullModel != null && state.hoverArrowPullModel!.hoverIndex == index && state.hoverArrowPullModel!.isHovered == true),
@@ -579,18 +577,15 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                           child: GestureDetector(
                                             onPanStart: (details) => _onPanStart(index, details, state.databaseDetails!.id, currentPositions),
                                             onPanUpdate:(details) => _onPanUpdate(schema.id??"",details,state.databaseDetails!.id),
-                                            onPanEnd:(details) => _onPanEnd(schema.id??"",details, state.databaseDetails!.id, columnHeightWidth),
+                                            onPanEnd:(details) => _onPanEnd(schema.id??"",details, state.databaseDetails!.id, columnHeightWidth[index]),
                                             child: Builder(
                                               builder: (context) {
-                                                if (!measuredIndexes.contains(index)) {
-                                                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                                                    final renderBox = _schemaColumnKey.currentContext?.findRenderObject() as RenderBox?;
-                                                    if (renderBox != null) {
-                                                      columnHeightWidth![index] = columnHeightWidth[index].copyWith(tableColumnHeightWidth: renderBox.size);
-                                                      measuredIndexes.add(index);
-                                                    }
-                                                  });
-                                                }
+                                                WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                  final renderBox = _schemaColumnKey.currentContext?.findRenderObject() as RenderBox?;
+                                                  if (renderBox != null) {
+                                                    columnHeightWidth[index] = columnHeightWidth[index].copyWith(tableColumnHeightWidth: renderBox.size);
+                                                  }
+                                                });
                                                 return SchemaCommonColumn(
                                                   key: _schemaColumnKey,
                                                   selectionSchemaTable: schema,
@@ -913,7 +908,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     }
   }
 
-  void _onPanEnd(String tableId, DragEndDetails details, String? dbId, List<TableColumnHeightWidthModel>? columnHeightWidth) {
+  void _onPanEnd(String tableId, DragEndDetails details, String? dbId, TableColumnHeightWidthModel tableColumnHeightWidthModel, ) {
     draggingIndex = null;
     dragStartOffset = null;
     draggingTableId = null;
@@ -922,6 +917,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       tableId: tableId,
       newOffset: currentPosition.positionOffset,
     ));*/
+
     final finalOffset = liveTableOffsets[tableId]?.value;
     if (finalOffset != null) {
       homeBloc.add(UpdateSingleTablePositionEvent(
