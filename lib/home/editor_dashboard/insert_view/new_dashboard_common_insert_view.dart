@@ -552,14 +552,18 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                                       );
 
                                                                       final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+                                                                      print("primaryKeyList[0].columnName>>${primaryKeyList[0].columnName}");
 
                                                                       final tableRecords = tableData.map((e) => e.toJson()).toList();
 
                                                                       final processedTableRecord = <String, dynamic>{
                                                                         for (var i = 0; i < tableRecords.length; i++)
                                                                           tableRecords[i]['column']: browserOperationType == "copy" || browserOperationType == "insert"
-                                                                              ? (tableRecords[i]['column'] == primaryKeyColumn ? 0 : controllerMap[i]?.text ?? '')
+                                                                              ? controllerMap[i]?.text ?? ''
                                                                               : controllerMap[i]?.text ?? '',
+                                                                          /*tableRecords[i]['column']: browserOperationType == "copy" || browserOperationType == "insert"
+                                                                              ? (tableRecords[i]['column'] == primaryKeyColumn ? 0 : controllerMap[i]?.text ?? '')
+                                                                              : controllerMap[i]?.text ?? '',*/
                                                                       };
 
                                                                       allProcessedRecords.add(processedTableRecord);
@@ -779,15 +783,15 @@ class _InsertDataGridItem extends StatelessWidget {
                             }
 
                             final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-
+                            print("primaryKeyList[0].columnName>>${primaryKeyList[0].columnName}");
                             Map<String, dynamic> processedTableRecord;
                             if (browserOperationType == "copy" || browserOperationType == "insert") {
                               processedTableRecord = {
                                 for (var i = 0; i < tableRecords.length; i++)
-                                  tableRecords[i]['column']:
-                                  tableRecords[i]['column'] == primaryKeyColumn
+                                  tableRecords[i]['column']: controllers[i]?.text ?? '',
+                                  /*tableRecords[i]['column'] == primaryKeyColumn
                                       ? 0
-                                      : controllers[i]?.text ?? '',
+                                      : controllers[i]?.text ?? '',*/
                               };
                             } else {
                               processedTableRecord = {
