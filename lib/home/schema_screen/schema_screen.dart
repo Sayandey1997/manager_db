@@ -220,8 +220,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                     trackpadScrollCausesScale: true,
                     transformationController: transformationController,
                     child: Container(
-                      height: maxY,
-                      width: maxX,
+                      height: maxY+30,
+                      width: maxX+30,
                       child: RepaintBoundary(
                         child: Stack(
                           children: [
@@ -921,10 +921,35 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   }
 
   OverlayEntry _createOverlayEntry(BuildContext context, Offset localPosition, int index, String type, String? dbId, HomeState homeState) {
-    final renderBox = context.findRenderObject() as RenderBox;
+   /* final renderBox = context.findRenderObject() as RenderBox;
     final globalPosition = renderBox.localToGlobal(localPosition);
     double adjustedDxPosition = (globalPosition.dx);
-    double adjustedDyPosition = (globalPosition.dy);
+    double adjustedDyPosition = (globalPosition.dy);*/
+
+    final renderBox = context.findRenderObject() as RenderBox;
+    final globalPosition = renderBox.localToGlobal(localPosition);
+
+    final screenSize = MediaQuery.of(context).size;
+
+    const tooltipWidth = 160.0;
+    const tooltipHeight = 50.0;
+
+    double dx = globalPosition.dx;
+    double dy = globalPosition.dy;
+
+    // Adjust horizontal position
+    if (dx + tooltipWidth > screenSize.width) {
+      dx = screenSize.width - tooltipWidth; // 10 px padding from right
+    } else if (dx < 0) {
+      dx = 10; // 10 px padding from left
+    }
+
+    // Adjust vertical position
+    if (dy + tooltipHeight > screenSize.height) {
+      dy = screenSize.height - tooltipHeight; // 10 px padding from bottom
+    } else if (dy < 0) {
+      dy = 10; // 10 px padding from top
+    }
 
     ValueNotifier<bool> isHovered1 = ValueNotifier<bool>(false);
     ValueNotifier<bool> isHovered2 = ValueNotifier<bool>(false);
@@ -932,8 +957,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     return OverlayEntry(
       builder: (context) {
         return Positioned(
-          left: adjustedDxPosition,
-          top: adjustedDyPosition,
+          left: dx,
+          top: dy,
           child: Material(
             color: Colors.transparent,
             child: StatefulBuilder(
