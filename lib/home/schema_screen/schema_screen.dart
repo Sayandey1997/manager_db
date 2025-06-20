@@ -10,6 +10,7 @@ import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/custom_delete_dialog.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/schema_screen/l_shape_arrow_painter.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
@@ -22,6 +23,7 @@ import 'package:quick_diagram/home/schema_screen/model/position_dot_type_model.d
 import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:quick_diagram/home/theme/bloc/bloc.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
@@ -47,14 +49,14 @@ class SchemaScreen extends StatefulWidget {
 class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
 
   ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
-
+  double edgeThreshold = 35.0; // pixels from edge to start scrolling
+  double scrollSpeed = 15.0;   // how fast to scroll
+  Timer? _autoScrollTimer;
 
   List<NodeTapModel?> nodeTapNotifier= [];
   Offset? dragStartOffset;
   int? draggingIndex;
   String? draggingTableId;
-  final ScrollController _horizontalScrollController = ScrollController();
-  final ScrollController _verticalScrollController = ScrollController();
   final TransformationController transformationController = TransformationController();
   OverlayEntry? _overlayEntry;
 
@@ -84,40 +86,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       backgroundColor: ColorConstants.transparent,
       body: Stack(
         children: [
-          Container(
-            color: ColorConstants.transparent,
-            height: double.infinity,
-            width: double.infinity,
-            child: Column(
-              children: [
-                Expanded(
-                  child: RContainer(
-                      color: ColorConstants.transparent,
-                      child: SingleChildScrollView(
-                        scrollDirection: Axis.vertical,
-                        controller: _verticalScrollController,
-                        child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.start,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    schemaWidget(),
-                                  ],
-                                ),
-                              )
-                            ],
-                          ),
-                        ]),
-                      )),
-                ),
-              ],
-            ),
-          ),
+          schemaWidget(),
           ValueListenableBuilder<bool>(
               valueListenable: _selectionMax,
               builder: (context,selectionMax,child) {
@@ -214,248 +183,268 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                   maxX = max(maxX, position.positionOffset.dx + size.tableColumnHeightWidth.width);
                   maxY = max(maxY, position.positionOffset.dy + size.tableColumnHeightWidth.height);
                 }
-                return SingleChildScrollView(
-                  controller: _horizontalScrollController,
-                  physics: NeverScrollableScrollPhysics(),
-                  scrollDirection: Axis.horizontal,
-                  child:  state.databaseDetails != null && state.databaseDetails!.tables != null ?
-                  Container(
-                      height: maxY + 10,
-                      width: maxX + 10,
-                      child: InkWell(
-                        splashColor: ColorConstants.transparent,
-                        highlightColor: ColorConstants.transparent,
-                        hoverColor: ColorConstants.transparent,
-                        onTap: () {
-                          var homeState = homeBloc.state;
+                return state.databaseDetails != null && state.databaseDetails!.tables != null ?
+                InkWell(
+                  splashColor: ColorConstants.transparent,
+                  highlightColor: ColorConstants.transparent,
+                  hoverColor: ColorConstants.transparent,
+                  onTap: () {
+                    var homeState = homeBloc.state;
 
-                          //for unSelection of all tap arrows
-                          final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
-                          for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
-                            BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
-                          }
-                          //for unSelection of all pulling arrows
-                          final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
-                          for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
-                            BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
-                          }
-                          //for unSelection of all tables
-                          BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: null));
+                    //for unSelection of all tap arrows
+                    final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+                    for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
+                      BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
+                    }
+                    //for unSelection of all pulling arrows
+                    final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
+                    for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
+                      BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
+                    }
+                    //for unSelection of all tables
+                    BlocProvider.of<HomeBloc>(context).add(SelectTableEvent(selectedSchemaTableModel: null));
 
-                          if (_overlayEntry != null){
-                            _hideTooltip();
-                          }
+                    if (_overlayEntry != null){
+                      _hideTooltip();
+                    }
 
-                          widget.onCreateTable!(false);
-                        },
-                        child: Center(
-                          child: InteractiveViewer(
-                            boundaryMargin: const EdgeInsets.all(double.infinity),
-                            minScale: 0.01,
-                            maxScale: 3.0,
-                            clipBehavior: Clip.hardEdge,
-                            transformationController: transformationController,
-                            child: Stack(
-                              children: [
-                                ValueListenableBuilder<List<TablePositionModel>>(
-                                    valueListenable: liveTablePositions,
-                                    builder: (context, offsetPosition, _) {
-                                      var offsetPositions = offsetPosition;
-                                    return BlocBuilder<HomeBloc, HomeState>(
-                                      builder: (context, state) {
-                                        // Render all arrow paths
-                                        return Stack(
-                                          children: [
-                                            for (int index = 0; index < state.nodeTapModelWithRelationPath.length; index++)
-                                              (() {
-                                                final _nodeTapNotifier = state.nodeTapModelWithRelationPath[index];
-                                                int firstTableIndex =findTableIndex(offsetPositions,_nodeTapNotifier.first!.tableId);
-                                                int lastTableIndex =findTableIndex(offsetPositions,_nodeTapNotifier.last!.tableId);
-                                                int firstNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_nodeTapNotifier.first!.tableId,_nodeTapNotifier.first!.columnId);
-                                                int lastNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_nodeTapNotifier.last!.tableId,_nodeTapNotifier.last!.columnId);
-                                                if (_nodeTapNotifier.isEmpty) {
-                                                  return Container();
-                                                }
-                                                else {
-                                                  return Listener(
-                                                    onPointerHover: (details) {
-                                                      final localPosition = details.localPosition;
-                                                      final painter = LShapeArrowPainter(
-                                                        start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
-                                                        end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
-                                                        positions: offsetPositions,
-                                                        obstacles: columnHeightWidth,
-                                                        tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
-                                                        selectionColor: AppThemes.appBlueColor,
-                                                        hoverPathColor: AppThemes.appBlueColor,
-                                                        strokeColor: AppThemes.color8,
-                                                      );
-
-                                                      if (!painter.hitTest(localPosition)) {
-                                                        BlocProvider.of<HomeBloc>(context).add(HoverArrow(HoverArrowModel(index, true)));
-                                                      }
-                                                    },
-                                                    child: GestureDetector(
-                                                        key: ValueKey(index),
-                                                        onTapDown: (details) {
-                                                          var homeState = homeBloc.state;
-                                                          // Convert global position to local position
-                                                          final localPosition = details.localPosition;
-                                                          // Perform hit testing
-                                                          final painter = LShapeArrowPainter(
-                                                            start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
-                                                            end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
-                                                            positions: offsetPositions,
-                                                            obstacles: columnHeightWidth,
-                                                            tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
-                                                            selectionColor: AppThemes.appBlueColor,
-                                                            hoverPathColor: AppThemes.appBlueColor,
-                                                            strokeColor: AppThemes.color8,
-                                                          );
-
-                                                          if (!painter.hitTest(localPosition)) {
-                                                            if (_overlayEntry != null){
-                                                              _hideTooltip();
-                                                            }
-
-                                                            //for unSelection of all pulling arrows
-                                                            final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
-                                                            for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
-                                                              BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
-                                                            }
-
-                                                            BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, true)));
-                                                            _showTooltip(context, localPosition, index, "tapConnect", dbId, homeState);
-
+                    widget.onCreateTable!(false);
+                  },
+                  child: InteractiveViewer(
+                    clipBehavior: Clip.hardEdge,
+                    panAxis: PanAxis.free,
+                    boundaryMargin: EdgeInsets.zero, // Important for large child size
+                    constrained: false, // Important for large child size
+                    maxScale: 3.0,
+                    minScale: 0.5,
+                    trackpadScrollCausesScale: true,
+                    transformationController: transformationController,
+                    child: Container(
+                      height: maxY,
+                      width: maxX,
+                      child: RepaintBoundary(
+                        child: Stack(
+                          children: [
+                            ValueListenableBuilder<List<TablePositionModel>>(
+                                valueListenable: liveTablePositions,
+                                builder: (context, offsetPosition, _) {
+                                  var offsetPositions = offsetPosition;
+                                  return BlocBuilder<HomeBloc, HomeState>(
+                                    builder: (context, state) {
+                                      // Render all arrow paths
+                                      return Stack(
+                                        children: [
+                                          for (int index = 0; index < state.nodeTapModelWithRelationPath.length; index++)
+                                            (() {
+                                              final _nodeTapNotifier = state.nodeTapModelWithRelationPath[index];
+                                              int firstTableIndex =findTableIndex(offsetPositions,_nodeTapNotifier.first!.tableId);
+                                              int lastTableIndex =findTableIndex(offsetPositions,_nodeTapNotifier.last!.tableId);
+                                              int firstNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_nodeTapNotifier.first!.tableId,_nodeTapNotifier.first!.columnId);
+                                              int lastNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_nodeTapNotifier.last!.tableId,_nodeTapNotifier.last!.columnId);
+                                              if (_nodeTapNotifier.isEmpty) {
+                                                return Container();
+                                              }
+                                              else {
+                                                return Listener(
+                                                  onPointerHover: (details) {
+                                                    final localPosition = details.localPosition;
+                                                    final painter = LShapeArrowPainter(
+                                                      start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
+                                                      end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
+                                                      positions: offsetPositions,
+                                                      obstacles: columnHeightWidth,
+                                                      tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
+                                                      selectionColor: AppThemes.appBlueColor,
+                                                      hoverPathColor: AppThemes.appBlueColor,
+                                                      strokeColor: AppThemes.color8,
+                                                    );
+                        
+                                                    if (!painter.hitTest(localPosition)) {
+                                                      BlocProvider.of<HomeBloc>(context).add(HoverArrow(HoverArrowModel(index, true)));
+                                                    }
+                                                  },
+                                                  child: GestureDetector(
+                                                      key: ValueKey(index),
+                                                      onTapDown: (details) {
+                                                        var homeState = homeBloc.state;
+                                                        // Convert global position to local position
+                                                        final localPosition = details.localPosition;
+                                                        // Perform hit testing
+                                                        final painter = LShapeArrowPainter(
+                                                          start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
+                                                          end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
+                                                          positions: offsetPositions,
+                                                          obstacles: columnHeightWidth,
+                                                          tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
+                                                          selectionColor: AppThemes.appBlueColor,
+                                                          hoverPathColor: AppThemes.appBlueColor,
+                                                          strokeColor: AppThemes.color8,
+                                                        );
+                        
+                                                        if (!painter.hitTest(localPosition)) {
+                                                          if (_overlayEntry != null){
+                                                            _hideTooltip();
                                                           }
-                                                        },
-                                                        child: BlocBuilder<HomeBloc, HomeState>(
+                        
+                                                          //for unSelection of all pulling arrows
+                                                          final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
+                                                          for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
+                                                            BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
+                                                          }
+                        
+                                                          BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, true)));
+                                                          _showTooltip(context, localPosition, index, "tapConnect", dbId, homeState);
+                        
+                                                        }
+                                                      },
+                                                      child: BlocBuilder<HomeBloc, HomeState>(
                                                           builder: (context, state) {
-                                                          String savedRelation = '1:1';
-                                                          if (state.nodeTapModelWithRelationPath != null) {
-                                                            var tapModelList = state.nodeTapModelWithRelationPath[index];
-                                                            if (tapModelList.first != null) {
-                                                              savedRelation = tapModelList.first!.relation;
+                                                            String savedRelation = '1:1';
+                                                            if (state.nodeTapModelWithRelationPath != null) {
+                                                              var tapModelList = state.nodeTapModelWithRelationPath[index];
+                                                              if (tapModelList.first != null) {
+                                                                savedRelation = tapModelList.first!.relation;
+                                                              }
                                                             }
-                                                          }
-
-                                                          return CustomPaint(
-                                                            painter: LShapeArrowPainter(
-                                                              start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
-                                                              end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
-                                                              positions: offsetPositions,
-                                                              obstacles: columnHeightWidth,
-                                                              tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
-                                                              isHovered:
-                                                              (state.hoverArrowTapModel != null && state.hoverArrowTapModel!.hoverIndex == index && state.hoverArrowTapModel!.isHovered == true),
-                                                              isSelected: (state.selectionArrowTapModel != null && state.selectionArrowTapModel!.selectionIndex == index && state.selectionArrowTapModel!.isSelected == true),
-                                                              relation: savedRelation,
-                                                              selectionColor: AppThemes.appBlueColor,
-                                                              hoverPathColor: AppThemes.appBlueColor,
-                                                              strokeColor: AppThemes.color8,
-                                                            ),
-                                                            child: Container(),
-                                                          );
-                                                        })),
-                                                  );
-                                                }
-                                              })(),
-                                          ],
-                                        );
-                                      },
-                                    );
-                                  }
-                                ),
-                                ValueListenableBuilder<bool>(
-                                    valueListenable: _selectionMax,
-                                    builder: (context, selectionMax, child) {
-                                      return ValueListenableBuilder<List<List<PositionDotTypeModel>>>(
-                                        valueListenable: dotPositionsNotifier,
-                                        builder: (context, allDotGroups, child) {
-                                          return ValueListenableBuilder<List<DotPanEndModel?>>(
-                                            valueListenable: dotPanEndNotifier,
-                                            builder: (context, allPanEnds, child) {
-                                              // Render all arrow paths
-                                              return ValueListenableBuilder<List<TablePositionModel>>(
-                                                  valueListenable: liveTablePositions,
-                                                  builder: (context, offsetPosition, _) {
-                                                    var offsetPositions = offsetPosition;
-                                                  return Stack(
-                                                    children: [
-                                                      for (int index = 0; index < allDotGroups.length; index++)
-                                                        (() {
-                                                          final dotOffset = allDotGroups[index];
-                                                          final _dotPanEndNotifier = allPanEnds[index];
-
-
-                                                          if (dotOffset.isEmpty) return Container();
-
-                                                          if (_dotPanEndNotifier == null) {
-                                                            var horizontalScrollOffset = _horizontalScrollController.offset;
-                                                            var verticalScrollOffset = _verticalScrollController.offset;
-
-                                                            final matrix = transformationController.value;
-                                                            final scale = matrix.getMaxScaleOnAxis();
-                                                            final translation = matrix.getTranslation();
-
-                                                            Offset adjustedStart;
-                                                            Offset adjustedEnd;
-                                                            double translationX = translation.x;
-                                                            double translationY = translation.y;
-                                                            double firstOffsetX = dotOffset.first.offset.dx;
-                                                            double firstOffsetY = dotOffset.first.offset.dy;
-                                                            double lastOffsetX = dotOffset.last.offset.dx;
-                                                            double lastOffsetY = dotOffset.last.offset.dy;
-
-                                                            if (dotOffset.first.dotType == "left") {
-                                                              adjustedStart = Offset(
-                                                                (firstOffsetX -(selectionMax?0:(widget.leftPanelWidth)) - translationX) / scale + horizontalScrollOffset / scale,
-                                                                (firstOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale + verticalScrollOffset / scale,
-                                                              );
-                                                              adjustedEnd = Offset(
-                                                                (lastOffsetX -(selectionMax?0:(widget.leftPanelWidth)) - translationX) / scale + horizontalScrollOffset / scale,
-                                                                (lastOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale + verticalScrollOffset / scale,
-                                                              );
-                                                            } else {
-                                                              adjustedStart = Offset(
-                                                                ((firstOffsetX-(selectionMax?-182:(widget.leftPanelWidth-182)) - translationX) / scale + horizontalScrollOffset / scale) +
-                                                                    (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
-                                                                ((firstOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale + verticalScrollOffset / scale),
-                                                              );
-                                                              adjustedEnd = Offset(
-                                                                ((lastOffsetX-(selectionMax?-182:(widget.leftPanelWidth-182)) - translationX) / scale + horizontalScrollOffset / scale) +
-                                                                    (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
-                                                                ((lastOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale + verticalScrollOffset / scale),
-                                                              );
-                                                            }
-
+                        
                                                             return CustomPaint(
                                                               painter: LShapeArrowPainter(
-                                                                start: adjustedStart,
-                                                                end: adjustedEnd,
+                                                                start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
+                                                                end: offsetPositions[lastTableIndex].positionOffset + Offset(0, (27 + (lastNodeIndex + 1) * 36)),
                                                                 positions: offsetPositions,
                                                                 obstacles: columnHeightWidth,
                                                                 tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
-                                                                isTemporaryPath: true,
+                                                                isHovered:
+                                                                (state.hoverArrowTapModel != null && state.hoverArrowTapModel!.hoverIndex == index && state.hoverArrowTapModel!.isHovered == true),
+                                                                isSelected: (state.selectionArrowTapModel != null && state.selectionArrowTapModel!.selectionIndex == index && state.selectionArrowTapModel!.isSelected == true),
+                                                                relation: savedRelation,
                                                                 selectionColor: AppThemes.appBlueColor,
                                                                 hoverPathColor: AppThemes.appBlueColor,
                                                                 strokeColor: AppThemes.color8,
                                                               ),
+                                                              child: Container(),
+                                                            );
+                                                          })),
+                                                );
+                                              }
+                                            })(),
+                                        ],
+                                      );
+                                    },
+                                  );
+                                }
+                            ),
+                            ValueListenableBuilder<bool>(
+                                valueListenable: _selectionMax,
+                                builder: (context, selectionMax, child) {
+                                  return ValueListenableBuilder<List<List<PositionDotTypeModel>>>(
+                                    valueListenable: dotPositionsNotifier,
+                                    builder: (context, allDotGroups, child) {
+                                      return ValueListenableBuilder<List<DotPanEndModel?>>(
+                                        valueListenable: dotPanEndNotifier,
+                                        builder: (context, allPanEnds, child) {
+                                          // Render all arrow paths
+                                          return ValueListenableBuilder<List<TablePositionModel>>(
+                                              valueListenable: liveTablePositions,
+                                              builder: (context, offsetPosition, _) {
+                                                var offsetPositions = offsetPosition;
+                                                return Stack(
+                                                  children: [
+                                                    for (int index = 0; index < allDotGroups.length; index++)
+                                                      (() {
+                                                        final dotOffset = allDotGroups[index];
+                                                        final _dotPanEndNotifier = allPanEnds[index];
+                        
+                        
+                                                        if (dotOffset.isEmpty) return Container();
+                        
+                                                        if (_dotPanEndNotifier == null) {
+                                                          final matrix = transformationController.value;
+                                                          final scale = matrix.getMaxScaleOnAxis();
+                                                          final translation = matrix.getTranslation();
+                        
+                                                          Offset adjustedStart;
+                                                          Offset adjustedEnd;
+                                                          double translationX = translation.x;
+                                                          double translationY = translation.y;
+                                                          double firstOffsetX = dotOffset.first.offset.dx;
+                                                          double firstOffsetY = dotOffset.first.offset.dy;
+                                                          double lastOffsetX = dotOffset.last.offset.dx;
+                                                          double lastOffsetY = dotOffset.last.offset.dy;
+                        
+                                                          if (dotOffset.first.dotType == "left") {
+                                                            adjustedStart = Offset(
+                                                              (firstOffsetX -(selectionMax?0:(widget.leftPanelWidth)) - translationX) / scale,
+                                                              (firstOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale,
+                                                            );
+                                                            adjustedEnd = Offset(
+                                                              (lastOffsetX -(selectionMax?0:(widget.leftPanelWidth)) - translationX) / scale,
+                                                              (lastOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale,
+                                                            );
+                                                          } else {
+                                                            adjustedStart = Offset(
+                                                              ((firstOffsetX-(selectionMax?-182:(widget.leftPanelWidth-182)) - translationX) / scale) +
+                                                                  (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
+                                                              ((firstOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale),
+                                                            );
+                                                            adjustedEnd = Offset(
+                                                              ((lastOffsetX-(selectionMax?-182:(widget.leftPanelWidth-182)) - translationX) / scale) +
+                                                                  (scale >= 1.0 ? greaterScaleInterpolateValue(scale) : lessScaleInterpolateValue(scale)),
+                                                              ((lastOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale),
                                                             );
                                                           }
-                                                          else {
-                                                            if (_dotPanEndNotifier.dotType == "draw") {
-                                                              int firstTableIndex =findTableIndex(offsetPositions,dotOffset.first.tableId);
-                                                              int lastTableIndex =findTableIndex(offsetPositions,_dotPanEndNotifier.tableId);
-                                                              int firstNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,dotOffset.first.tableId,dotOffset.first.columnId);
-                                                              int lastNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_dotPanEndNotifier.tableId,_dotPanEndNotifier.columnId);
-
-                                                              if(_dotPanEndNotifier.schemaIndex == dotOffset.first.schemaIndex) {
-                                                                return Container();
-                                                              }
-                                                              return Listener(
-                                                                onPointerHover: (details) {
+                        
+                                                          return CustomPaint(
+                                                            painter: LShapeArrowPainter(
+                                                              start: adjustedStart,
+                                                              end: adjustedEnd,
+                                                              positions: offsetPositions,
+                                                              obstacles: columnHeightWidth,
+                                                              tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
+                                                              isTemporaryPath: true,
+                                                              selectionColor: AppThemes.appBlueColor,
+                                                              hoverPathColor: AppThemes.appBlueColor,
+                                                              strokeColor: AppThemes.color8,
+                                                            ),
+                                                          );
+                                                        }
+                                                        else {
+                                                          if (_dotPanEndNotifier.dotType == "draw") {
+                                                            int firstTableIndex =findTableIndex(offsetPositions,dotOffset.first.tableId);
+                                                            int lastTableIndex =findTableIndex(offsetPositions,_dotPanEndNotifier.tableId);
+                                                            int firstNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,dotOffset.first.tableId,dotOffset.first.columnId);
+                                                            int lastNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_dotPanEndNotifier.tableId,_dotPanEndNotifier.columnId);
+                        
+                                                            if(_dotPanEndNotifier.schemaIndex == dotOffset.first.schemaIndex) {
+                                                              return Container();
+                                                            }
+                                                            return Listener(
+                                                              onPointerHover: (details) {
+                                                                final localPosition = details.localPosition;
+                                                                final painter = LShapeArrowPainter(
+                                                                  start: offsetPositions[firstTableIndex].positionOffset +
+                                                                      Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
+                                                                  end: offsetPositions[lastTableIndex].positionOffset +
+                                                                      Offset(0, (27 + (lastNodeIndex + 1) * 36)),
+                                                                  positions: offsetPositions,
+                                                                  obstacles: columnHeightWidth,
+                                                                  tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
+                                                                  selectionColor: AppThemes.appBlueColor,
+                                                                  hoverPathColor: AppThemes.appBlueColor,
+                                                                  strokeColor: AppThemes.color8,
+                                                                );
+                        
+                                                                if (!painter.hitTest(localPosition)) {
+                                                                  BlocProvider.of<HomeBloc>(context).add(HoverPullingArrow(HoverArrowModel(index, true)));
+                                                                }
+                                                              },
+                                                              child: GestureDetector(
+                                                                key: ValueKey(index),
+                                                                onTapDown: (details) {
+                                                                  var homeState = homeBloc.state;
+                                                                  // Convert global position to local position
                                                                   final localPosition = details.localPosition;
+                                                                  // Perform hit testing
                                                                   final painter = LShapeArrowPainter(
                                                                     start: offsetPositions[firstTableIndex].positionOffset +
                                                                         Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
@@ -468,295 +457,271 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                     hoverPathColor: AppThemes.appBlueColor,
                                                                     strokeColor: AppThemes.color8,
                                                                   );
-
+                        
                                                                   if (!painter.hitTest(localPosition)) {
-                                                                    BlocProvider.of<HomeBloc>(context).add(HoverPullingArrow(HoverArrowModel(index, true)));
+                                                                    if (_overlayEntry != null){
+                                                                      _hideTooltip();
+                                                                    }
+                                                                    //for unSelection of all tap arrows
+                                                                    final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+                                                                    for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
+                                                                      BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
+                                                                    }
+                        
+                                                                    BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, true)));
+                                                                    _showTooltip(context,localPosition,index,"pullConnect", dbId, homeState);
+                        
                                                                   }
                                                                 },
-                                                                child: GestureDetector(
-                                                                  key: ValueKey(index),
-                                                                  onTapDown: (details) {
-                                                                    var homeState = homeBloc.state;
-                                                                    // Convert global position to local position
-                                                                    final localPosition = details.localPosition;
-                                                                    // Perform hit testing
-                                                                    final painter = LShapeArrowPainter(
-                                                                      start: offsetPositions[firstTableIndex].positionOffset +
-                                                                          Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
-                                                                      end: offsetPositions[lastTableIndex].positionOffset +
-                                                                          Offset(0, (27 + (lastNodeIndex + 1) * 36)),
-                                                                      positions: offsetPositions,
-                                                                      obstacles: columnHeightWidth,
-                                                                      tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
-                                                                      selectionColor: AppThemes.appBlueColor,
-                                                                      hoverPathColor: AppThemes.appBlueColor,
-                                                                      strokeColor: AppThemes.color8,
-                                                                    );
-
-                                                                    if (!painter.hitTest(localPosition)) {
-                                                                      if (_overlayEntry != null){
-                                                                        _hideTooltip();
-                                                                      }
-                                                                      //for unSelection of all tap arrows
-                                                                      final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
-                                                                      for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
-                                                                        BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
-                                                                      }
-
-                                                                      BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, true)));
-                                                                      _showTooltip(context,localPosition,index,"pullConnect", dbId, homeState);
-
-                                                                    }
-                                                                  },
-                                                                  child: BlocBuilder<HomeBloc, HomeState>(
-                                                                      builder: (context, state) {
-                                                                        String savedRelation = '1:1';
-                                                                        if(state.dotPanEndNotifierState!=null){
-                                                                          if(state.dotPanEndNotifierState.length > index){
-                                                                            var tapModelList =  state.dotPanEndNotifierState[index];
-                                                                            if(tapModelList!= null){
-                                                                              savedRelation = tapModelList.relation;
-                                                                            }
+                                                                child: BlocBuilder<HomeBloc, HomeState>(
+                                                                    builder: (context, state) {
+                                                                      String savedRelation = '1:1';
+                                                                      if(state.dotPanEndNotifierState!=null){
+                                                                        if(state.dotPanEndNotifierState.length > index){
+                                                                          var tapModelList =  state.dotPanEndNotifierState[index];
+                                                                          if(tapModelList!= null){
+                                                                            savedRelation = tapModelList.relation;
                                                                           }
-
                                                                         }
-                                                                        return CustomPaint(
-                                                                          painter: LShapeArrowPainter(
-                                                                            start: offsetPositions[firstTableIndex].positionOffset +
-                                                                                Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
-                                                                            end: offsetPositions[lastTableIndex].positionOffset +
-                                                                                Offset(0, (27 + (lastNodeIndex + 1) * 36)),
-                                                                            positions: offsetPositions,
-                                                                            obstacles: columnHeightWidth,
-                                                                            tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
-                                                                            isSelected: (state.selectionArrowPullModel != null && state.selectionArrowPullModel!.selectionIndex == index && state.selectionArrowPullModel!.isSelected == true),
-                                                                            isHovered: ( state.hoverArrowPullModel != null && state.hoverArrowPullModel!.hoverIndex == index && state.hoverArrowPullModel!.isHovered == true),
-                                                                            relation: savedRelation,
-                                                                            selectionColor: AppThemes.appBlueColor,
-                                                                            hoverPathColor: AppThemes.appBlueColor,
-                                                                            strokeColor: AppThemes.color8,
-                                                                          ),
-                                                                          child: Container(),
-                                                                        );
+                        
                                                                       }
-                                                                  ),
+                                                                      return CustomPaint(
+                                                                        painter: LShapeArrowPainter(
+                                                                          start: offsetPositions[firstTableIndex].positionOffset +
+                                                                              Offset(202, (27 + (firstNodeIndex+ 1) * 36)),
+                                                                          end: offsetPositions[lastTableIndex].positionOffset +
+                                                                              Offset(0, (27 + (lastNodeIndex + 1) * 36)),
+                                                                          positions: offsetPositions,
+                                                                          obstacles: columnHeightWidth,
+                                                                          tableWidth: columnHeightWidth[0].tableColumnHeightWidth.width,
+                                                                          isSelected: (state.selectionArrowPullModel != null && state.selectionArrowPullModel!.selectionIndex == index && state.selectionArrowPullModel!.isSelected == true),
+                                                                          isHovered: ( state.hoverArrowPullModel != null && state.hoverArrowPullModel!.hoverIndex == index && state.hoverArrowPullModel!.isHovered == true),
+                                                                          relation: savedRelation,
+                                                                          selectionColor: AppThemes.appBlueColor,
+                                                                          hoverPathColor: AppThemes.appBlueColor,
+                                                                          strokeColor: AppThemes.color8,
+                                                                        ),
+                                                                        child: Container(),
+                                                                      );
+                                                                    }
                                                                 ),
-                                                              );
-                                                            } else {
-                                                              return Container();
-                                                            }
+                                                              ),
+                                                            );
+                                                          } else {
+                                                            return Container();
                                                           }
-                                                        })(),
-                                                    ],
-                                                  );
-                                                }
-                                              );
-
-
-                                            },
+                                                        }
+                                                      })(),
+                                                  ],
+                                                );
+                                              }
                                           );
+                        
+                        
                                         },
                                       );
-                                    }
-                                ),
-                                // Draw schema tables
-                                ...List.generate(
-                                  state.databaseDetails!.tables!.length,
-                                      (index) {
-                                    final schema =  state.databaseDetails!.tables![index];
-                                    final GlobalKey _schemaColumnKey = GlobalKey();
-                                    return ValueListenableBuilder<Offset>(
-                                        valueListenable: liveTableOffsets[schema.id]!,
-                                        builder: (context, offset, child) {
-                                          return Positioned(
-                                            left: offset.dx,
-                                            top: offset.dy,
-                                            child: child??Container(),
-                                          );
-                                        },
-                                        child: RepaintBoundary(
-                                          child: GestureDetector(
-                                            onPanStart: (details) => _onPanStart(index, details, state.databaseDetails!.id, currentPositions),
-                                            onPanUpdate:(details) => _onPanUpdate(schema.id??"",details,state.databaseDetails!.id),
-                                            onPanEnd:(details) => _onPanEnd(schema.id??"",details, state.databaseDetails!.id, columnHeightWidth[index]),
-                                            child: Builder(
-                                              builder: (context) {
-                                                WidgetsBinding.instance.addPostFrameCallback((_) {
-                                                  final renderBox = _schemaColumnKey.currentContext?.findRenderObject() as RenderBox?;
-                                                  if (renderBox != null) {
-                                                    columnHeightWidth[index] = columnHeightWidth[index].copyWith(tableColumnHeightWidth: renderBox.size);
-                                                  }
-                                                });
-                                                return SchemaCommonColumn(
-                                                  key: _schemaColumnKey,
-                                                  selectionSchemaTable: schema,
-                                                  schemaIndex: index,
-                                                  allTable: state.databaseDetails!.tables,
-                                                  dbId: state.databaseDetails!.id,
-                                                  onDotPanStart:({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}){},
-                                                  onDotPanUpdate: (
-                                                      {required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,required String tableId,required String columnId,required String dbId}) {
-                                                    nodeTapNotifier=[];
-                                                    // Add the dot to the most recent group or start a new one
-                                                    if (dotPositionsNotifier.value.isEmpty || dotPanEndNotifier.value.last != null) {
-                                                      // Start a new group
-                                                      dotPositionsNotifier.value = [
-                                                        ...dotPositionsNotifier.value,
-                                                        [PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,tableId: tableId,columnId: columnId)]
-                                                      ];
-                                                      dotPanEndNotifier.value = [
-                                                        ...dotPanEndNotifier.value,
-                                                        null // Placeholder for the current pan-end model
-                                                      ];
-                                                    } else {
-                                                      // Add to the current group
-                                                      final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
-                                                      updatedPositions.last.add(PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
-                                                      dotPositionsNotifier.value = updatedPositions;
-                                                    }
-                                                  },
-                                                  onDotPanEnd: (
-                                                      { required String dotType, required int schemaIndex, required int nodeIndex, required Offset leftDotPosition,
-                                                        required Offset rightDotPosition,required String tableId,required String columnId,
-                                                        required String firstTableId,required  String firstColumnId,required String dbId
-                                                      }) {
-                                                    final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
-                                                    updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
-                                                    dotPositionsNotifier.value = updatedPositions;
-
-                                                    final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
-                                                    updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
-                                                        leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
-                                                        tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
-                                                    dotPanEndNotifier.value = updatedPanEndNotifier;
-
-
-                                                    var homeState = homeBloc.state;
-                                                    final updatedNodeAllTapNotifier = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
-
-                                                    // Add only the last updated model, not the entire list
-                                                    if (updatedPanEndNotifier.isNotEmpty) {
-                                                      updatedNodeAllTapNotifier.add(updatedPanEndNotifier.last!);
-                                                    }
-
-                                                    BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
-
-
-                                                    if(dotType=="clear"){
-                                                      List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
-                                                          .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
-                                                          .toList();
-                                                      nodePullUpdateNotifier.removeWhere((sublist) {
-                                                        if (sublist.isEmpty) return false;
-
-                                                        String firstTableId = sublist.first.tableId;
-                                                        return sublist.every((nodePull) => nodePull.tableId == firstTableId);
-                                                      });
-                                                      dotPositionsNotifier.value = nodePullUpdateNotifier;
-
-                                                      var nodePullEndNotifier = [...dotPanEndNotifier.value];
-                                                      nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
-                                                      dotPanEndNotifier.value=nodePullEndNotifier;
-                                                    }
-
-                                                  },
-                                                  onNodeTap: ({
-                                                    required String dotType,
-                                                    required int schemaIndex,
-                                                    required int nodeIndex,
-                                                    required Offset leftDotPosition,
-                                                    required Offset rightDotPosition,
-                                                    required String tableId,
-                                                    required String columnId,
-                                                    required String dbId,
-                                                  }) {
-                                                    // Create a copy of the current nodeTapNotifier list
-                                                    final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier);
-                                                    // Add the new NodeTapModel to the list if it doesn't already exist
-                                                    if (!updatedNodeTapNotifier.any((model) => model?.schemaIndex == schemaIndex)) {
-                                                      updatedNodeTapNotifier.add(NodeTapModel(
-                                                          dotType: dotType,
-                                                          schemaIndex: schemaIndex,
-                                                          nodeIndex: nodeIndex,
-                                                          leftDotPosition: leftDotPosition,
-                                                          rightDotPosition: rightDotPosition,
-                                                          relation: "1:1",
-                                                          tableId: tableId,
-                                                          columnId: columnId
-                                                      ));
-                                                    } else {
-                                                      updatedNodeTapNotifier.clear();
-                                                      updatedNodeTapNotifier.add(NodeTapModel(
-                                                          dotType: dotType,
-                                                          schemaIndex: schemaIndex,
-                                                          nodeIndex: nodeIndex,
-                                                          leftDotPosition: leftDotPosition,
-                                                          rightDotPosition: rightDotPosition,
-                                                          relation: "1:1",
-                                                          tableId: tableId,
-                                                          columnId: columnId
-                                                      ));
-                                                    }
-
-                                                    // Update the nodeTapNotifier with the modified list
-                                                    nodeTapNotifier = updatedNodeTapNotifier;
-                                                    var homeState = context.read<HomeBloc>().state;
-                                                    final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
-                                                    if (updatedNodeTapNotifier.length == 2) {
-                                                      Map<String, dynamic> nodeTapMap = {
-                                                        "db_name":Constants.schemaDbName,
-                                                        "db_id":Constants.schemaDbId,
-                                                        "start_dot_type": updatedNodeTapNotifier[0]?.dotType,
-                                                        "start_table_index": updatedNodeTapNotifier[0]?.schemaIndex,
-                                                        "start_column_index": updatedNodeTapNotifier[0]?.nodeIndex,
-                                                        "start_left_offset": {
-                                                          "dx": updatedNodeTapNotifier[0]?.leftDotPosition.dx,
-                                                          "dy": updatedNodeTapNotifier[0]?.leftDotPosition.dy,
-                                                        },
-                                                        "start_right_offset": {
-                                                          "dx": updatedNodeTapNotifier[0]?.rightDotPosition.dx,
-                                                          "dy": updatedNodeTapNotifier[0]?.rightDotPosition.dy,
-                                                        },
-                                                        "start_relation": updatedNodeTapNotifier[0]?.relation,
-                                                        "start_table_id": updatedNodeTapNotifier[0]?.tableId,
-                                                        "start_column_id": updatedNodeTapNotifier[0]?.columnId,
-
-                                                        "end_dot_type": updatedNodeTapNotifier[1]?.dotType,
-                                                        "end_table_index": updatedNodeTapNotifier[1]?.schemaIndex,
-                                                        "end_column_index": updatedNodeTapNotifier[1]?.nodeIndex,
-                                                        "end_left_offset": {
-                                                          "dx": updatedNodeTapNotifier[1]?.leftDotPosition.dx,
-                                                          "dy": updatedNodeTapNotifier[1]?.leftDotPosition.dy,
-                                                        },
-                                                        "end_right_offset": {
-                                                          "dx": updatedNodeTapNotifier[1]?.rightDotPosition.dx,
-                                                          "dy": updatedNodeTapNotifier[1]?.rightDotPosition.dy,
-                                                        },
-                                                        "end_relation": updatedNodeTapNotifier[1]?.relation,
-                                                        "end_table_id": updatedNodeTapNotifier[1]?.tableId,
-                                                        "end_column_id": updatedNodeTapNotifier[1]?.columnId,
-                                                      };
-                                                      updatedNodeAllTapNotifier.add(updatedNodeTapNotifier);
-                                                      BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:updatedNodeAllTapNotifier,dbId:dbId));
-                                                      // Clear nodeTapNotifier
-                                                      nodeTapNotifier = [];
-                                                    }
-                                                  },
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                        )
-                                    );
-                                  },
-                                ),
-                              ],
+                                    },
+                                  );
+                                }
                             ),
-                          ),
+                            // Draw schema tables
+                            ...List.generate(
+                              state.databaseDetails!.tables!.length,
+                                  (index) {
+                                final schema =  state.databaseDetails!.tables![index];
+                                final GlobalKey _schemaColumnKey = GlobalKey();
+                                return ValueListenableBuilder<Offset>(
+                                    valueListenable: liveTableOffsets[schema.id]!,
+                                    builder: (context, offset, child) {
+                                      return Positioned(
+                                        left: offset.dx,
+                                        top: offset.dy,
+                                        child: child??Container(),
+                                      );
+                                    },
+                                    child: RepaintBoundary(
+                                      child: GestureDetector(
+                                        onPanStart: (details) => _onPanStart(index, details, state.databaseDetails!.id, currentPositions),
+                                        onPanUpdate:(details) => _onPanUpdate(schema.id??"",details,state.databaseDetails!.id),
+                                        onPanEnd:(details) => _onPanEnd(schema.id??"",details, state.databaseDetails!.id, columnHeightWidth[index]),
+                                        child: Builder(
+                                          builder: (context) {
+                                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                                              final renderBox = _schemaColumnKey.currentContext?.findRenderObject() as RenderBox?;
+                                              if (renderBox != null) {
+                                                columnHeightWidth[index] = columnHeightWidth[index].copyWith(tableColumnHeightWidth: renderBox.size);
+                                              }
+                                            });
+                                            return SchemaCommonColumn(
+                                              key: _schemaColumnKey,
+                                              selectionSchemaTable: schema,
+                                              schemaIndex: index,
+                                              allTable: state.databaseDetails!.tables,
+                                              dbId: state.databaseDetails!.id,
+                                              onDotPanStart:({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}){},
+                                              onDotPanUpdate: (
+                                                  {required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,required String tableId,required String columnId,required String dbId}) {
+                                                nodeTapNotifier=[];
+                                                // Add the dot to the most recent group or start a new one
+                                                if (dotPositionsNotifier.value.isEmpty || dotPanEndNotifier.value.last != null) {
+                                                  // Start a new group
+                                                  dotPositionsNotifier.value = [
+                                                    ...dotPositionsNotifier.value,
+                                                    [PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,tableId: tableId,columnId: columnId)]
+                                                  ];
+                                                  dotPanEndNotifier.value = [
+                                                    ...dotPanEndNotifier.value,
+                                                    null // Placeholder for the current pan-end model
+                                                  ];
+                                                } else {
+                                                  // Add to the current group
+                                                  final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
+                                                  updatedPositions.last.add(PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                  dotPositionsNotifier.value = updatedPositions;
+                                                }
+                                              },
+                                              onDotPanEnd: (
+                                                  { required String dotType, required int schemaIndex, required int nodeIndex, required Offset leftDotPosition,
+                                                    required Offset rightDotPosition,required String tableId,required String columnId,
+                                                    required String firstTableId,required  String firstColumnId,required String dbId
+                                                  }) {
+                                                final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
+                                                updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                dotPositionsNotifier.value = updatedPositions;
+                        
+                                                final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
+                                                updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
+                                                    leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
+                                                    tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
+                                                dotPanEndNotifier.value = updatedPanEndNotifier;
+                        
+                        
+                                                var homeState = homeBloc.state;
+                                                final updatedNodeAllTapNotifier = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
+                        
+                                                // Add only the last updated model, not the entire list
+                                                if (updatedPanEndNotifier.isNotEmpty) {
+                                                  updatedNodeAllTapNotifier.add(updatedPanEndNotifier.last!);
+                                                }
+                        
+                                                BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
+                        
+                        
+                                                if(dotType=="clear"){
+                                                  List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
+                                                      .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
+                                                      .toList();
+                                                  nodePullUpdateNotifier.removeWhere((sublist) {
+                                                    if (sublist.isEmpty) return false;
+                        
+                                                    String firstTableId = sublist.first.tableId;
+                                                    return sublist.every((nodePull) => nodePull.tableId == firstTableId);
+                                                  });
+                                                  dotPositionsNotifier.value = nodePullUpdateNotifier;
+                        
+                                                  var nodePullEndNotifier = [...dotPanEndNotifier.value];
+                                                  nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
+                                                  dotPanEndNotifier.value=nodePullEndNotifier;
+                                                }
+                        
+                                              },
+                                              onNodeTap: ({
+                                                required String dotType,
+                                                required int schemaIndex,
+                                                required int nodeIndex,
+                                                required Offset leftDotPosition,
+                                                required Offset rightDotPosition,
+                                                required String tableId,
+                                                required String columnId,
+                                                required String dbId,
+                                              }) {
+                                                // Create a copy of the current nodeTapNotifier list
+                                                final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier);
+                                                // Add the new NodeTapModel to the list if it doesn't already exist
+                                                if (!updatedNodeTapNotifier.any((model) => model?.schemaIndex == schemaIndex)) {
+                                                  updatedNodeTapNotifier.add(NodeTapModel(
+                                                      dotType: dotType,
+                                                      schemaIndex: schemaIndex,
+                                                      nodeIndex: nodeIndex,
+                                                      leftDotPosition: leftDotPosition,
+                                                      rightDotPosition: rightDotPosition,
+                                                      relation: "1:1",
+                                                      tableId: tableId,
+                                                      columnId: columnId
+                                                  ));
+                                                } else {
+                                                  updatedNodeTapNotifier.clear();
+                                                  updatedNodeTapNotifier.add(NodeTapModel(
+                                                      dotType: dotType,
+                                                      schemaIndex: schemaIndex,
+                                                      nodeIndex: nodeIndex,
+                                                      leftDotPosition: leftDotPosition,
+                                                      rightDotPosition: rightDotPosition,
+                                                      relation: "1:1",
+                                                      tableId: tableId,
+                                                      columnId: columnId
+                                                  ));
+                                                }
+                        
+                                                // Update the nodeTapNotifier with the modified list
+                                                nodeTapNotifier = updatedNodeTapNotifier;
+                                                var homeState = context.read<HomeBloc>().state;
+                                                final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+                                                if (updatedNodeTapNotifier.length == 2) {
+                                                  Map<String, dynamic> nodeTapMap = {
+                                                    "db_name":Constants.schemaDbName,
+                                                    "db_id":Constants.schemaDbId,
+                                                    "start_dot_type": updatedNodeTapNotifier[0]?.dotType,
+                                                    "start_table_index": updatedNodeTapNotifier[0]?.schemaIndex,
+                                                    "start_column_index": updatedNodeTapNotifier[0]?.nodeIndex,
+                                                    "start_left_offset": {
+                                                      "dx": updatedNodeTapNotifier[0]?.leftDotPosition.dx,
+                                                      "dy": updatedNodeTapNotifier[0]?.leftDotPosition.dy,
+                                                    },
+                                                    "start_right_offset": {
+                                                      "dx": updatedNodeTapNotifier[0]?.rightDotPosition.dx,
+                                                      "dy": updatedNodeTapNotifier[0]?.rightDotPosition.dy,
+                                                    },
+                                                    "start_relation": updatedNodeTapNotifier[0]?.relation,
+                                                    "start_table_id": updatedNodeTapNotifier[0]?.tableId,
+                                                    "start_column_id": updatedNodeTapNotifier[0]?.columnId,
+                        
+                                                    "end_dot_type": updatedNodeTapNotifier[1]?.dotType,
+                                                    "end_table_index": updatedNodeTapNotifier[1]?.schemaIndex,
+                                                    "end_column_index": updatedNodeTapNotifier[1]?.nodeIndex,
+                                                    "end_left_offset": {
+                                                      "dx": updatedNodeTapNotifier[1]?.leftDotPosition.dx,
+                                                      "dy": updatedNodeTapNotifier[1]?.leftDotPosition.dy,
+                                                    },
+                                                    "end_right_offset": {
+                                                      "dx": updatedNodeTapNotifier[1]?.rightDotPosition.dx,
+                                                      "dy": updatedNodeTapNotifier[1]?.rightDotPosition.dy,
+                                                    },
+                                                    "end_relation": updatedNodeTapNotifier[1]?.relation,
+                                                    "end_table_id": updatedNodeTapNotifier[1]?.tableId,
+                                                    "end_column_id": updatedNodeTapNotifier[1]?.columnId,
+                                                  };
+                                                  updatedNodeAllTapNotifier.add(updatedNodeTapNotifier);
+                                                  BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:updatedNodeAllTapNotifier,dbId:dbId));
+                                                  // Clear nodeTapNotifier
+                                                  nodeTapNotifier = [];
+                                                }
+                                              },
+                                            );
+                                          },
+                                        ),
+                                      ),
+                                    )
+                                );
+                              },
+                            ),
+                          ],
                         ),
-                      ))
-                  : Container(),
-                );
+                      ),
+                    ),
+                  ),
+                )
+                : Container();
               }
               else {
                 return Container();
@@ -918,6 +883,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
         liveTablePositions.value = updatedList;
         liveTableOffsets[tableId]?.value = constrainedPosition;
       }
+
+      _interactiveViewerAutoScroll(details.globalPosition);
 
     }
   }
@@ -1139,4 +1106,49 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       ),
     );
   }
+
+  void _interactiveViewerAutoScroll(Offset globalPosition) {
+    if (_autoScrollTimer?.isActive ?? false) return;
+
+    _autoScrollTimer = Timer(const Duration(milliseconds: 16), () {
+      final renderBox = context.findRenderObject() as RenderBox?;
+      if (renderBox == null) return;
+
+      final localPosition = renderBox.globalToLocal(globalPosition);
+      final Size size = renderBox.size;
+
+      final Matrix4 currentTransform = transformationController.value;
+      final double currentX = currentTransform.storage[12];
+      final double currentY = currentTransform.storage[13];
+
+      double dx = 0.0;
+      double dy = 0.0;
+
+      if (localPosition.dx < edgeThreshold) {
+        dx = scrollSpeed;
+      } else if (localPosition.dx > size.width - edgeThreshold) {
+        dx = -scrollSpeed;
+      }
+
+      if (localPosition.dy < edgeThreshold) {
+        dy = scrollSpeed;
+      } else if (localPosition.dy > size.height - edgeThreshold) {
+        dy = -scrollSpeed;
+      }
+
+      //Stop autoscroll if already at/near origin and trying to scroll back
+      const double epsilon = 1.0; // Threshold for "close to zero"
+
+      if ((currentX.abs() < epsilon && dx > 0)) dx = 0;
+      if ((currentY.abs() < epsilon && dy > 0)) dy = 0;
+
+      if (dx != 0 || dy != 0) {
+        final Matrix4 newMatrix = currentTransform.clone()..translate(dx, dy);
+        transformationController.value = newMatrix;
+      }
+    });
+  }
+
+
+
 }
