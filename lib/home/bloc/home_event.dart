@@ -100,29 +100,33 @@ class HoverPullingArrow extends HomeEvent{
 }
 
 class PathRelation extends HomeEvent{
+  final String dbId;
   final PathRelationShipModel? pathRelationShipModel;
-  PathRelation(this.pathRelationShipModel);
+  PathRelation({required this.pathRelationShipModel, required this.dbId});
   @override
-  List<Object?> get props => [pathRelationShipModel];
+  List<Object?> get props => [pathRelationShipModel,dbId];
 }
 class NodeTapModelWithRelationPathEvent extends HomeEvent{
-  final  List<List<NodeTapModel?>>? nodeTapModelWithRelationPath;
-  NodeTapModelWithRelationPathEvent(this.nodeTapModelWithRelationPath);
+  final String dbId;
+  final List<List<NodeTapModel?>>? nodeTapModelWithRelationPath;
+  NodeTapModelWithRelationPathEvent({required this.nodeTapModelWithRelationPath,required this.dbId});
   @override
-  List<Object?> get props => [nodeTapModelWithRelationPath];
+  List<Object?> get props => [nodeTapModelWithRelationPath, dbId];
 }
 
 class UpdateRelationEvent extends HomeEvent{
   final  int relationIndex;
   final String relation;
   final String type;
+  final String dbId;
   UpdateRelationEvent({
     required this.relationIndex,
     required this.relation,
     required this.type,
+    required this.dbId
   });
   @override
-  List<Object?> get props => [relationIndex,relation,type];
+  List<Object?> get props => [relationIndex,relation,type,dbId];
 }
 class TablePositionsEvent extends HomeEvent{
   final  List<TablePositionModel>? tablePositions;

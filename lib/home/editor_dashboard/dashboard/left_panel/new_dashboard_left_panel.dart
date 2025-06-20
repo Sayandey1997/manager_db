@@ -1843,7 +1843,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
         sublist.any((nodeTap) => nodeTap.tableId == node.tableId));
 
     // Dispatch event if changes occurred
-    context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapNotifier));
+    context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:nodeTapNotifier, dbId: Constants.dbId));
   }
   void removeTapColumnNotifierAndDispatch(String columnId, BuildContext context) {
     var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
@@ -1859,7 +1859,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
 
     // Dispatch event if changes occurred
-    context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapNotifier));
+    context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:nodeTapNotifier,dbId: Constants.dbId));
   }
 
   void removePullColumnNotifierAndDispatch(String columnId, BuildContext context) {

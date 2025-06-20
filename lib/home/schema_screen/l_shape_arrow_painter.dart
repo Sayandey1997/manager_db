@@ -38,7 +38,7 @@ class LShapeArrowPainter extends CustomPainter {
     this.selectionColor = ColorConstants.success6,
     this.hoverPathColor = ColorConstants.success,
     this.hoverShadowColor = ColorConstants.grayD7D7D7,
-    this.strokeWidth = 2,
+    this.strokeWidth = 2.5,
     this.pathPadding = 4.0,
     this.arrowSize = 15.0,
     this.tableWidth = 202.0,
