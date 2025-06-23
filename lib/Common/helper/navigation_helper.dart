@@ -152,7 +152,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/table',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -173,15 +173,12 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "table",
-                  isCreateTable: true,
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "table",
+                isCreateTable: true,
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -193,17 +190,14 @@ class CustomNavigationHelper {
               String? db = uri.queryParameters['db'];
               var dbId = uri.queryParameters['dbId']??"db:$db";
 
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  isBottomPanel: true,
-                  isCreateTable: true,
-                  activeIndex: 0,
-                  active_index_label: "CreateTable",
-                  routeType: "table",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                isBottomPanel: true,
+                isCreateTable: true,
+                activeIndex: 0,
+                active_index_label: "CreateTable",
+                routeType: "table",
               );
             }
           },

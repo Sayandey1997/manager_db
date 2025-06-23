@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/scrollConfigBehvior.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
@@ -57,7 +58,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
   Widget contentBox(BuildContext context) {
     return RContainer(
         width: 430,
-        bgColor: AppThemes.getCardColor(),
+        bgColor: AppThemes.color2,
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(35.0),
@@ -71,7 +72,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                           text:"Create New Database",
                           style: TextStyleTypography.typoMediumStyle24
                               .copyWith(fontWeight: FontWeight.w600),
-                          color: Theme.of(context).colorScheme.onPrimary),
+                          color: AppThemes.color9),
                     ),
                     MouseRegion(
                       cursor: SystemMouseCursors.click,
@@ -94,7 +95,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                               imagePath: "svg",
                               height: 24.0,
                               width: 24.0,
-                              color: Theme.of(context).colorScheme.onPrimary
+                              color: AppThemes.color9
                           ),
                         ),
                       ),
@@ -114,46 +115,51 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                           text: 'Database Name',
                           style: TextStyleTypography.typoNormalStyle14
                               .copyWith(fontWeight: FontWeight.w400),
-                          color: Theme.of(context).colorScheme.onPrimary),
+                          color: AppThemes.color9),
                       const SizedBox(
                         height: 6,
                       ),
                       ValueListenableBuilder<bool>(
                         valueListenable: isErrorShow,
                         builder: (context, hasError, child) {
-                          return RInputText(
-                            key: _createNameFieldKey,
-                            controller: _databaseNameTextController,
-                            labelText: '',
-                            isEndContainerShow: true,
-                            height: hasError ? 70 : 44,
-                            // Dynamic height based on error state
-                            borderWidth: 1,
-                            borderType: BorderType.Default,
-                            width: double.infinity,
-                            textColor: Theme.of(context).colorScheme.onPrimary,
-                            cursorColor: Theme.of(context).colorScheme.onPrimary,
-                            bgColor: ColorConstants.transparent,
-                            textFieldDecorationFilled:true,
-                            fillColor: Theme.of(context).scaffoldBackgroundColor,
-                            hintTextColor: Theme.of(context).hintColor,
-                            borderColor: Theme.of(context).dividerColor,
-                            focusColor: Theme.of(context).colorScheme.onPrimary,
-                            errorMessage: "Please enter Database Name",
-                            contentPadding: const EdgeInsets.only(
-                                left: 14.0, top: 4.0, right: 14, bottom: 4),
-                            enabled: true,
-                            hintTextString: 'Enter Database Name',
-                            fontSize: 14,
-                            verticalGap: 14,
-                            cornerRadius: 4,
-                            fontWeight: FontWeight.w400,
-                            inputType: InputType.Text,
-                            isDropDownShow: false,
-                            inputTextSuffixShow: false,
-                            isValidationRequired: true,
-                            onEditingComplete: () {},
-                            onValued: (val) {},
+                          return HoverBuilder(
+                            builder: (isHovered) {
+                              return RInputText(
+                                key: _createNameFieldKey,
+                                controller: _databaseNameTextController,
+                                labelText: '',
+                                isEndContainerShow: true,
+                                height: hasError ? 70 : 44,
+                                // Dynamic height based on error state
+                                borderWidth: 1,
+                                borderType: BorderType.Default,
+                                width: double.infinity,
+
+                                textColor: AppThemes.color9,
+                                bgColor: hasError?ColorConstants.transparent:AppThemes.color5,
+                                isSetting: true,
+                                textFieldDecorationFilled: true,
+                                hintTextColor: AppThemes.color8,
+                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                cursorColor:  AppThemes.color9,
+                                errorMessage: "Please enter Database Name",
+                                contentPadding: const EdgeInsets.only(
+                                    left: 14.0, top: 4.0, right: 14, bottom: 4),
+                                enabled: true,
+                                hintTextString: 'Enter Database Name',
+                                fontSize: 14,
+                                verticalGap: 14,
+                                cornerRadius: 4,
+                                fontWeight: FontWeight.w400,
+                                inputType: InputType.Text,
+                                isDropDownShow: false,
+                                inputTextSuffixShow: false,
+                                isValidationRequired: true,
+                                onEditingComplete: () {},
+                                onValued: (val) {},
+                              );
+                            }
                           );
                         },
                       ),
@@ -175,22 +181,26 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                       isErrorShow.value = true;
                     }
                   },
-                  child: RContainer(
-                    height: 44,
-                    width: double.infinity,
-                    alignment: Alignment.center,
-                    decoration: ShapeDecoration(
-                      color: AppThemes.commonTableButtonColor,
-                      shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(4)),
-                    ),
-                    child: Align(
-                      alignment: Alignment.center,
-                      child: RText(
-                        text: "create",
-                        color: AppThemes.darkIconColor,
-                      ),
-                    ),
+                  child: HoverBuilder(
+                    builder: (isHovered) {
+                      return RContainer(
+                        height: 44,
+                        width: double.infinity,
+                        alignment: Alignment.center,
+                        decoration: ShapeDecoration(
+                          color: isHovered ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                          shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(4)),
+                        ),
+                        child: Align(
+                          alignment: Alignment.center,
+                          child: RText(
+                            text: "create",
+                            color: AppThemes.notificationCountColor,
+                          ),
+                        ),
+                      );
+                    }
                   ),
                 ),
                 const SizedBox(
