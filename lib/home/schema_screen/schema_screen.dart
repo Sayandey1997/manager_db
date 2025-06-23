@@ -28,7 +28,7 @@ import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 
-
+TransformationController transformationController = TransformationController();
 Map<String, List<List<NodeTapModel?>>> nodeTapModelWithRelationPaths = {};
 Map<String, List<TablePositionModel>> currentPositions = {};
 final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
@@ -57,7 +57,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   Offset? dragStartOffset;
   int? draggingIndex;
   String? draggingTableId;
-  final TransformationController transformationController = TransformationController();
   OverlayEntry? _overlayEntry;
 
   late HomeBloc homeBloc;
@@ -75,10 +74,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
   }
   @override
   void dispose() {
-    transformationController.removeListener(_onTransformChanged);
-    transformationController.dispose();
+    /*transformationController.removeListener(_onTransformChanged);
+    transformationController.dispose();*/
     super.dispose();
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -173,6 +174,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                 var dbId=state.databaseDetails!.id;
                 var columnHeightWidth= state.tableColumnHeightWidth;
                 var currentPositions= state.tablePositions[dbId];
+               /* var currentPositions= state.tablePositions[dbId];
 
 
                 // Calculate dynamic dimensions
@@ -182,7 +184,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                   final size = columnHeightWidth![i];
                   maxX = max(maxX, position.positionOffset.dx + size.tableColumnHeightWidth.width);
                   maxY = max(maxY, position.positionOffset.dy + size.tableColumnHeightWidth.height);
-                }
+                }*/
                 return state.databaseDetails != null && state.databaseDetails!.tables != null ?
                 InkWell(
                   splashColor: ColorConstants.transparent,
@@ -219,9 +221,28 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                     minScale: 0.5,
                     trackpadScrollCausesScale: true,
                     transformationController: transformationController,
-                    child: Container(
-                      height: maxY+30,
-                      width: maxX+30,
+                    child:  ValueListenableBuilder<List<TablePositionModel>>(
+                        valueListenable: liveTablePositions,
+                        builder: (context, offsetTablePosition, child) {
+                          var currentPositions= offsetTablePosition;
+
+
+                          // Calculate dynamic dimensions
+                          double maxX = MediaQuery.sizeOf(context).width, maxY = MediaQuery.sizeOf(context).height;
+                          for (int i = 0; i < currentPositions!.length; i++) {
+                            final position = currentPositions[i];
+                            final size = columnHeightWidth[i];
+                            maxX = max(maxX, position.positionOffset.dx + size.tableColumnHeightWidth.width);
+                            maxY = max(maxY, position.positionOffset.dy + size.tableColumnHeightWidth.height);
+                          }
+                          return RepaintBoundary(
+                            child: Container(
+                              height: maxY+30,
+                              width: maxX+30,
+                              child: child
+                            ),
+                          );
+                        },
                       child: RepaintBoundary(
                         child: Stack(
                           children: [
@@ -258,11 +279,13 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       hoverPathColor: AppThemes.appBlueColor,
                                                       strokeColor: AppThemes.color8,
                                                     );
-                        
+
                                                     if (!painter.hitTest(localPosition)) {
                                                       BlocProvider.of<HomeBloc>(context).add(HoverArrow(HoverArrowModel(index, true)));
                                                     }
                                                   },
+
+
                                                   child: GestureDetector(
                                                       key: ValueKey(index),
                                                       onTapDown: (details) {
@@ -280,21 +303,21 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                           hoverPathColor: AppThemes.appBlueColor,
                                                           strokeColor: AppThemes.color8,
                                                         );
-                        
+
                                                         if (!painter.hitTest(localPosition)) {
                                                           if (_overlayEntry != null){
                                                             _hideTooltip();
                                                           }
-                        
+
                                                           //for unSelection of all pulling arrows
                                                           final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
                                                           for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
                                                             BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
                                                           }
-                        
+
                                                           BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, true)));
                                                           _showTooltip(context, localPosition, index, "tapConnect", dbId, homeState);
-                        
+
                                                         }
                                                       },
                                                       child: BlocBuilder<HomeBloc, HomeState>(
@@ -306,7 +329,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                 savedRelation = tapModelList.first!.relation;
                                                               }
                                                             }
-                        
+
                                                             return CustomPaint(
                                                               painter: LShapeArrowPainter(
                                                                 start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
@@ -354,15 +377,15 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       (() {
                                                         final dotOffset = allDotGroups[index];
                                                         final _dotPanEndNotifier = allPanEnds[index];
-                        
-                        
+
+
                                                         if (dotOffset.isEmpty) return Container();
-                        
+
                                                         if (_dotPanEndNotifier == null) {
                                                           final matrix = transformationController.value;
                                                           final scale = matrix.getMaxScaleOnAxis();
                                                           final translation = matrix.getTranslation();
-                        
+
                                                           Offset adjustedStart;
                                                           Offset adjustedEnd;
                                                           double translationX = translation.x;
@@ -371,7 +394,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                           double firstOffsetY = dotOffset.first.offset.dy;
                                                           double lastOffsetX = dotOffset.last.offset.dx;
                                                           double lastOffsetY = dotOffset.last.offset.dy;
-                        
+
                                                           if (dotOffset.first.dotType == "left") {
                                                             adjustedStart = Offset(
                                                               (firstOffsetX -(selectionMax?0:(widget.leftPanelWidth)) - translationX) / scale,
@@ -393,7 +416,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                               ((lastOffsetY - (scale >= 1.0 ? 50 : 55) - translationY) / scale),
                                                             );
                                                           }
-                        
+
                                                           return CustomPaint(
                                                             painter: LShapeArrowPainter(
                                                               start: adjustedStart,
@@ -414,7 +437,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                             int lastTableIndex =findTableIndex(offsetPositions,_dotPanEndNotifier.tableId);
                                                             int firstNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,dotOffset.first.tableId,dotOffset.first.columnId);
                                                             int lastNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_dotPanEndNotifier.tableId,_dotPanEndNotifier.columnId);
-                        
+
                                                             if(_dotPanEndNotifier.schemaIndex == dotOffset.first.schemaIndex) {
                                                               return Container();
                                                             }
@@ -433,7 +456,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                   hoverPathColor: AppThemes.appBlueColor,
                                                                   strokeColor: AppThemes.color8,
                                                                 );
-                        
+
                                                                 if (!painter.hitTest(localPosition)) {
                                                                   BlocProvider.of<HomeBloc>(context).add(HoverPullingArrow(HoverArrowModel(index, true)));
                                                                 }
@@ -457,7 +480,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                     hoverPathColor: AppThemes.appBlueColor,
                                                                     strokeColor: AppThemes.color8,
                                                                   );
-                        
+
                                                                   if (!painter.hitTest(localPosition)) {
                                                                     if (_overlayEntry != null){
                                                                       _hideTooltip();
@@ -467,10 +490,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                     for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
                                                                       BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
                                                                     }
-                        
+
                                                                     BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, true)));
                                                                     _showTooltip(context,localPosition,index,"pullConnect", dbId, homeState);
-                        
+
                                                                   }
                                                                 },
                                                                 child: BlocBuilder<HomeBloc, HomeState>(
@@ -483,7 +506,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                             savedRelation = tapModelList.relation;
                                                                           }
                                                                         }
-                        
+
                                                                       }
                                                                       return CustomPaint(
                                                                         painter: LShapeArrowPainter(
@@ -516,8 +539,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 );
                                               }
                                           );
-                        
-                        
+
+
                                         },
                                       );
                                     },
@@ -541,7 +564,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                     },
                                     child: RepaintBoundary(
                                       child: GestureDetector(
-                                        onPanStart: (details) => _onPanStart(index, details, state.databaseDetails!.id, currentPositions),
+                                        onPanStart: (details) => _onPanStart(index, details, state.databaseDetails!.id, currentPositions!),
                                         onPanUpdate:(details) => _onPanUpdate(schema.id??"",details,state.databaseDetails!.id),
                                         onPanEnd:(details) => _onPanEnd(schema.id??"",details, state.databaseDetails!.id, columnHeightWidth[index]),
                                         child: Builder(
@@ -588,42 +611,42 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
                                                 updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
                                                 dotPositionsNotifier.value = updatedPositions;
-                        
+
                                                 final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
                                                 updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
                                                     leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
                                                     tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
                                                 dotPanEndNotifier.value = updatedPanEndNotifier;
-                        
-                        
+
+
                                                 var homeState = homeBloc.state;
                                                 final updatedNodeAllTapNotifier = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
-                        
+
                                                 // Add only the last updated model, not the entire list
                                                 if (updatedPanEndNotifier.isNotEmpty) {
                                                   updatedNodeAllTapNotifier.add(updatedPanEndNotifier.last!);
                                                 }
-                        
+
                                                 BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
-                        
-                        
+
+
                                                 if(dotType=="clear"){
                                                   List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
                                                       .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
                                                       .toList();
                                                   nodePullUpdateNotifier.removeWhere((sublist) {
                                                     if (sublist.isEmpty) return false;
-                        
+
                                                     String firstTableId = sublist.first.tableId;
                                                     return sublist.every((nodePull) => nodePull.tableId == firstTableId);
                                                   });
                                                   dotPositionsNotifier.value = nodePullUpdateNotifier;
-                        
+
                                                   var nodePullEndNotifier = [...dotPanEndNotifier.value];
                                                   nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
                                                   dotPanEndNotifier.value=nodePullEndNotifier;
                                                 }
-                        
+
                                               },
                                               onNodeTap: ({
                                                 required String dotType,
@@ -662,7 +685,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       columnId: columnId
                                                   ));
                                                 }
-                        
+
                                                 // Update the nodeTapNotifier with the modified list
                                                 nodeTapNotifier = updatedNodeTapNotifier;
                                                 var homeState = context.read<HomeBloc>().state;
@@ -685,7 +708,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     "start_relation": updatedNodeTapNotifier[0]?.relation,
                                                     "start_table_id": updatedNodeTapNotifier[0]?.tableId,
                                                     "start_column_id": updatedNodeTapNotifier[0]?.columnId,
-                        
+
                                                     "end_dot_type": updatedNodeTapNotifier[1]?.dotType,
                                                     "end_table_index": updatedNodeTapNotifier[1]?.schemaIndex,
                                                     "end_column_index": updatedNodeTapNotifier[1]?.nodeIndex,
@@ -1020,7 +1043,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           builder: (context, hovered, child) {
                             return Container(
                               decoration: BoxDecoration(
-                                color: hovered ? Theme.of(context).dividerColor : Colors.transparent,
+                                color: hovered ? AppThemes.color5 : Colors.transparent,
                                 borderRadius: BorderRadius.circular(5),
                               ),
                               child: InkWell(
@@ -1054,7 +1077,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           builder: (context, hovered, child) {
                             return Container(
                               decoration: BoxDecoration(
-                                color: hovered ? Theme.of(context).dividerColor : Colors.transparent,
+                                color: hovered ? AppThemes.color5 : Colors.transparent,
                                 borderRadius: BorderRadius.circular(5),
                               ),
                               child: InkWell(

@@ -406,7 +406,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (databaseDetailsModel.status == "success") {
         if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
           var dbId = databaseDetailsModel.data!.id;
-
+          transformationController.value = Matrix4.identity();
           if (!currentPositions.containsKey(dbId)){
             for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
               var tableId = databaseDetailsModel.data!.tables![i].id;
