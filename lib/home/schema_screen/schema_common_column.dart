@@ -237,6 +237,34 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                 },
                               ),
                             ),
+                            widget.selectionSchemaTable!.columns != null ? widget.selectionSchemaTable!.columns!.length>10?
+                            Padding(
+                              padding: const EdgeInsets.only(left: 3.0),
+                              child: Container(
+                                height: 35,
+                                width: 196,
+                                decoration: BoxDecoration(
+                                    borderRadius: const BorderRadius.only(
+                                      bottomLeft: Radius.circular(4), // Bottom-left corner radius
+                                      bottomRight: Radius.circular(4), // Bottom-right corner radius
+                                    ),
+
+                                ),
+                                child:  Center(
+                                  child: RText(
+                                    text: widget.selectionSchemaTable!.table_name??"",
+                                    style: TextStyleTypography.typoNormalStyle16.copyWith(
+                                      color: AppThemes.color9, // Custom text color
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 16,
+                                    ),
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ),
+                            ):
+                            Container():
+                            Container()
                           ]
                       ),
                     ),
@@ -455,7 +483,14 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                               child: Row(
                                                 children: [
                                                   RSVGIcon(
-                                                    imageName: "",
+                                                    imageName: (widget.selectionSchemaTable != null &&
+                                                        widget.selectionSchemaTable!.primaryKeys != null &&
+                                                        widget.selectionSchemaTable!.columns != null &&
+                                                        widget.selectionSchemaTable!.columns!.length > index &&
+                                                        widget.selectionSchemaTable!.primaryKeys!.isNotEmpty &&
+                                                        widget.selectionSchemaTable!.primaryKeys![0].columnName == widget.selectionSchemaTable!.columns![index].name )
+                                                        ? "column_id_icon"
+                                                        : "",
                                                     imagePath: "svg",
                                                     height: 24.0,
                                                     width: 24.0,
@@ -578,6 +613,34 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                           },
                         ),
                       ),
+                      widget.selectionSchemaTable!.columns != null ? widget.selectionSchemaTable!.columns!.length>10?
+                      Padding(
+                        padding: const EdgeInsets.only(left: 3.0),
+                        child: Container(
+                          height: 35,
+                          width: 196,
+                          decoration: BoxDecoration(
+                            //color:AppThemes.color5,
+                            borderRadius: const BorderRadius.only(
+                              bottomLeft: Radius.circular(4), // Bottom-left corner radius
+                              bottomRight: Radius.circular(4), // Bottom-right corner radius
+                            ),
+                          ),
+                          child:  Center(
+                            child: RText(
+                              text: "Show More",
+                              style: TextStyleTypography.typoNormalStyle16.copyWith(
+                                color: AppThemes.color9, // Custom text color
+                                fontWeight: FontWeight.w400,
+                                fontSize: 12,
+                              ),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ),
+                      ):
+                      Container():
+                      Container()
                     ]
                 ),
               ],
