@@ -229,7 +229,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
                           // Calculate dynamic dimensions
                           double maxX = MediaQuery.sizeOf(context).width, maxY = MediaQuery.sizeOf(context).height;
-                          for (int i = 0; i < currentPositions!.length; i++) {
+                          for (int i = 0; i < currentPositions.length; i++) {
                             final position = currentPositions[i];
                             final size = columnHeightWidth[i];
                             maxX = max(maxX, position.positionOffset.dx + size.tableColumnHeightWidth.width);
@@ -373,15 +373,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 var offsetPositions = offsetPosition;
                                                 return Stack(
                                                   children: [
-                                                    for (int index = 0; index < allDotGroups.length; index++)
+                                                    for (int index = 0; index < allDotGroups.length && index < allPanEnds.length; index++)
                                                       (() {
                                                         final dotOffset = allDotGroups[index];
-                                                        final _dotPanEndNotifier = allPanEnds[index];
-
-
+                                                        final dotPanEndNotifier = allPanEnds[index];
                                                         if (dotOffset.isEmpty) return Container();
-
-                                                        if (_dotPanEndNotifier == null) {
+                                                        if (dotPanEndNotifier == null) {
                                                           final matrix = transformationController.value;
                                                           final scale = matrix.getMaxScaleOnAxis();
                                                           final translation = matrix.getTranslation();
@@ -432,13 +429,13 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                           );
                                                         }
                                                         else {
-                                                          if (_dotPanEndNotifier.dotType == "draw") {
+                                                          if (dotPanEndNotifier.dotType == "draw") {
                                                             int firstTableIndex =findTableIndex(offsetPositions,dotOffset.first.tableId);
-                                                            int lastTableIndex =findTableIndex(offsetPositions,_dotPanEndNotifier.tableId);
+                                                            int lastTableIndex =findTableIndex(offsetPositions,dotPanEndNotifier.tableId);
                                                             int firstNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,dotOffset.first.tableId,dotOffset.first.columnId);
-                                                            int lastNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,_dotPanEndNotifier.tableId,_dotPanEndNotifier.columnId);
+                                                            int lastNodeIndex= findTableNodeIndex( state.databaseDetails!.tables!,dotPanEndNotifier.tableId,dotPanEndNotifier.columnId);
 
-                                                            if(_dotPanEndNotifier.schemaIndex == dotOffset.first.schemaIndex) {
+                                                            if(dotPanEndNotifier.schemaIndex == dotOffset.first.schemaIndex) {
                                                               return Container();
                                                             }
                                                             return Listener(
@@ -582,7 +579,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                               allTable: state.databaseDetails!.tables,
                                               dbId: state.databaseDetails!.id,
                                               onDotPanStart:({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}){},
-                                              onDotPanUpdate: (
+                                              onDotPanUpdate:  (
                                                   {required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,required String tableId,required String columnId,required String dbId}) {
                                                 nodeTapNotifier=[];
                                                 // Add the dot to the most recent group or start a new one
@@ -607,27 +604,32 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                   { required String dotType, required int schemaIndex, required int nodeIndex, required Offset leftDotPosition,
                                                     required Offset rightDotPosition,required String tableId,required String columnId,
                                                     required String firstTableId,required  String firstColumnId,required String dbId
-                                                  }) {
-                                                final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
-                                                updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
-                                                dotPositionsNotifier.value = updatedPositions;
+                                                  })  {
+                                                print("dotType:::$dotType");
+                                                if(dotType=="draw"){
+                                                  final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
+                                                  updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                  dotPositionsNotifier.value = updatedPositions;
 
-                                                final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
-                                                updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
-                                                    leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
-                                                    tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
-                                                dotPanEndNotifier.value = updatedPanEndNotifier;
+                                                  final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
+                                                  updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
+                                                      leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
+                                                      tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
+                                                  dotPanEndNotifier.value = updatedPanEndNotifier;
+                                                  var homeState = homeBloc.state;
+                                                  final updatedNodeAllTapNotifier = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
 
+                                                  // Add only the last updated model, not the entire list
+                                                  if (updatedPanEndNotifier.isNotEmpty) {
+                                                    updatedNodeAllTapNotifier.add(updatedPanEndNotifier.last!);
+                                                  }
 
-                                                var homeState = homeBloc.state;
-                                                final updatedNodeAllTapNotifier = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
-
-                                                // Add only the last updated model, not the entire list
-                                                if (updatedPanEndNotifier.isNotEmpty) {
-                                                  updatedNodeAllTapNotifier.add(updatedPanEndNotifier.last!);
+                                                  BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
                                                 }
 
-                                                BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
+
+
+
 
 
                                                 if(dotType=="clear"){
@@ -640,11 +642,16 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     String firstTableId = sublist.first.tableId;
                                                     return sublist.every((nodePull) => nodePull.tableId == firstTableId);
                                                   });
+                                                  if (dotPanEndNotifier.value.isNotEmpty) {
+                                                    dotPanEndNotifier.value.removeLast();
+                                                  }
                                                   dotPositionsNotifier.value = nodePullUpdateNotifier;
-
-                                                  var nodePullEndNotifier = [...dotPanEndNotifier.value];
+                                                  print("dotPositionsNotifier.value:::${dotPositionsNotifier.value.length}");
+                                                  print("dotPanEndNotifier.value:::${dotPanEndNotifier.value.length}");
+                                                  /*var nodePullEndNotifier = [...dotPanEndNotifier.value];
                                                   nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
                                                   dotPanEndNotifier.value=nodePullEndNotifier;
+                                                  print("dotPanEndNotifier.value:::${dotPanEndNotifier.value.length}");*/
                                                 }
 
                                               },
@@ -1193,6 +1200,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       if (dx != 0 || dy != 0) {
         final Matrix4 newMatrix = currentTransform.clone()..translate(dx, dy);
         transformationController.value = newMatrix;
+        final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
+        dotPositionsNotifier.value = updatedPositions;
+        final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
+        dotPanEndNotifier.value = updatedPanEndNotifier;
       }
     });
   }
