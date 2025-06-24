@@ -20,6 +20,7 @@ import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashbo
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/position_dot_type_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
 import 'package:quick_diagram/home/repositories/home_repo.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
