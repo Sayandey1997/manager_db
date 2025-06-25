@@ -661,7 +661,7 @@ class _InsertDataGridItem extends StatelessWidget {
           ),
         ),
         alignment: Alignment.centerLeft,
-        padding: const EdgeInsets.symmetric(horizontal: 8.0),
+        padding: const EdgeInsets.only(left: 12.0, right: 8.0),
         child: RText(
           text: name.capitalizeFirstCharOnly(),
           style: TextStyleTypography.typoNormalStyle14.copyWith(
