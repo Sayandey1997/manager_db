@@ -185,10 +185,34 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       nodeTapModelWithRelationPaths[event.dbId] = tempList;
       emit(state.copyWith(nodeTapModelWithRelationPath: tempList));
     }else{
+      final updatedPanEnds = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
+      if(updatedPanEnds.isNotEmpty){
+        var item = updatedPanEnds[event.relationIndex];
+        if(item!=null){
+          DotPanEndModel tempItem = DotPanEndModel(dotType: item.dotType,
+              schemaIndex: item.schemaIndex,
+              nodeIndex: item.nodeIndex,
+              leftDotPosition: item.leftDotPosition,
+              rightDotPosition: item.rightDotPosition,
+              relation: event.relation,
+              tableId: item.tableId,
+              columnId: item.columnId,
+              firstTableId: item.firstTableId,
+              firstColumnId: item.firstColumnId
+          );
+
+          updatedPanEnds[event.relationIndex] = tempItem;
+          print("updatedPanEnds::${updatedPanEnds}");
+          dotPanEndNotifier.value=updatedPanEnds;
+        }
+      }
+
+
+
+
       List<DotPanEndModel?>? tempList = [...state.dotPanEndNotifierState ?? []];
       if(tempList.isNotEmpty){
         var item = tempList[event.relationIndex];
-
         if(item!=null){
           DotPanEndModel tempItem = DotPanEndModel(dotType: item.dotType,
               schemaIndex: item.schemaIndex,
@@ -203,7 +227,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           );
 
           tempList[event.relationIndex] = tempItem;
-
+          print("tempList::${tempList}");
           emit(state.copyWith(dotPanEndNotifierState: tempList));
         }
       }
@@ -217,6 +241,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   FutureOr<void> _onDotPanEndNotifier(DotPanEndNotifierEvent event, Emitter<HomeState> emit) async{
+
     emit(state.copyWith(dotPanEndNotifierState: event.dotPanEndNotifierList));
   }
   FutureOr<void> _onDotPanStartNotifier(DotPanStartNotifierEvent event, Emitter<HomeState> emit) async{

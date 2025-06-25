@@ -59,6 +59,7 @@ class NewDashboardStructureView extends StatefulWidget implements PreferredSizeW
 
 class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
   ValueNotifier<String> selectedColumnInsertionList = ValueNotifier<String>("");
+  List<String> columnInsertionList = [];
   late HomeBloc homeBloc;
   final DataGridController _dataGridController = DataGridController();
   final GlobalKey<SfDataGridState> _dataGridKey = GlobalKey<SfDataGridState>();
@@ -77,6 +78,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
   void initState() {
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
+    columnInsertionList = [
+      "at beginning of table",
+    ];
   }
 
   @override
@@ -108,7 +112,8 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         return NewDashboardStructureViewShimmer();
                       }
                       else if (state.structureListMap!=null && state.structureListMap.isNotEmpty && state.structureListMap[Constants.tableId]!=null) {
-                        List<String> columnInsertionList = [
+                        columnInsertionList=[];
+                        columnInsertionList = [
                           "at beginning of table",
                         ];
                         for(int i=0; i<state.structureListMap[Constants.tableId]!.length; i++){

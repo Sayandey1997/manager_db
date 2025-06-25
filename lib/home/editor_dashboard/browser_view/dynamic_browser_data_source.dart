@@ -7,7 +7,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
+import 'package:quick_diagram/Common/common_all/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';

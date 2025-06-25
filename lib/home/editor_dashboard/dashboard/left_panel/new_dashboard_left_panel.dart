@@ -35,7 +35,7 @@ import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import '../../../common_screen/hex_color.dart';
+import '../../common_view/hex_color.dart';
 
 
 
@@ -1057,6 +1057,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               final column = states.columnListMap[tableId]![columnIndex];
               final columnId = column.id ?? "";
               final isSelected = states.selectedRowId == columnId;
+              final isPrimaryKey = states.primaryKeyListMap[tableId]?.any((key) => key.id == columnId) ?? false;
+              print("isPrimaryKey:: $isPrimaryKey");
+
               _hoveredMap.putIfAbsent(columnId, () => ValueNotifier(false));
               final isHoveredNotifier = _hoveredMap[columnId]!;
 
@@ -1126,7 +1129,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             imagePath: "svg",
                                             height: 24.0,
                                             width: 24.0,
-                                            color: AppThemes.color8,
+                                            color: isPrimaryKey ? AppThemes.appBlueColor:AppThemes.color8,
                                           ),
                                           RSVGIcon(
                                             imageName: "star",
@@ -1141,7 +1144,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             imagePath: "svg",
                                             height: 14.0,
                                             width: 14.0,
-                                            color: AppThemes.color8,
+                                            color: (column.columnNull?.toLowerCase() ?? 'no') == "yes"
+                                                ? AppThemes.appBlueColor
+                                                : AppThemes.color8,
                                           ),
                                           const SizedBox(width: 8.0),
                                           RPopupMenuButton(

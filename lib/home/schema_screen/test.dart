@@ -9,7 +9,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/common_screen/custom_delete_dialog.dart';
+import 'package:quick_diagram/home/editor_dashboard/common_view/custom_delete_dialog.dart';
 import 'package:quick_diagram/home/schema_screen/l_shape_arrow_painter.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';

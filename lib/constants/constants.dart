@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:quick_diagram/home/common_screen/highlight_text_controller.dart';
+import 'package:quick_diagram/home/editor_dashboard/common_view/highlight_text_controller.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/q_otp/models/commondata.dart';
 import 'package:quick_diagram/r_widget/q_otp/models/dialog_config.dart';

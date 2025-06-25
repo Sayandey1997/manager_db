@@ -205,7 +205,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/browser',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -226,14 +226,11 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "browser",
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "browser",
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -248,19 +245,16 @@ class CustomNavigationHelper {
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
               print('db: $db');
               print('table: $table');
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  tableName: table,
-                  tableId: tableId,
-                  isBottomPanel: true,
-                  isCreateTable: false,
-                  activeIndex: 0,
-                  active_index_label: "",
-                  routeType: "browser",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                tableName: table,
+                tableId: tableId,
+                isBottomPanel: true,
+                isCreateTable: false,
+                activeIndex: 0,
+                active_index_label: "",
+                routeType: "browser",
               );
             }
           },
@@ -268,7 +262,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/structure',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -289,14 +283,11 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "structure",
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "structure",
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -311,19 +302,16 @@ class CustomNavigationHelper {
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
               print('db: $db');
               print('table: $table');
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  tableName: table,
-                  tableId: tableId,
-                  isBottomPanel: true,
-                  isCreateTable: false,
-                  activeIndex: 1,
-                  active_index_label: "",
-                  routeType: "structure",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                tableName: table,
+                tableId: tableId,
+                isBottomPanel: true,
+                isCreateTable: false,
+                activeIndex: 1,
+                active_index_label: "",
+                routeType: "structure",
               );
             }
           },
@@ -331,7 +319,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/sql',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -352,14 +340,11 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "sql",
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "sql",
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -374,19 +359,16 @@ class CustomNavigationHelper {
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
               print('db: $db');
               print('table: $table');
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  tableName: table,
-                  tableId: tableId,
-                  isBottomPanel: true,
-                  isCreateTable: false,
-                  activeIndex: 2,
-                  active_index_label: "",
-                  routeType: "sql",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                tableName: table,
+                tableId: tableId,
+                isBottomPanel: true,
+                isCreateTable: false,
+                activeIndex: 2,
+                active_index_label: "",
+                routeType: "sql",
               );
             }
           },
@@ -394,7 +376,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/search',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -415,14 +397,11 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "search",
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "search",
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -437,19 +416,16 @@ class CustomNavigationHelper {
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
               print('db: $db');
               print('table: $table');
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  tableName: table,
-                  tableId: tableId,
-                  isBottomPanel: true,
-                  isCreateTable: false,
-                  activeIndex: 3,
-                  active_index_label: "",
-                  routeType: "search",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                tableName: table,
+                tableId: tableId,
+                isBottomPanel: true,
+                isCreateTable: false,
+                activeIndex: 3,
+                active_index_label: "",
+                routeType: "search",
               );
             }
           },
@@ -457,7 +433,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/insert',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -478,14 +454,11 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "insert",
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return  NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "insert",
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -500,19 +473,16 @@ class CustomNavigationHelper {
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
               print('db: $db');
               print('table: $table');
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  tableName: table,
-                  tableId: tableId,
-                  isBottomPanel: true,
-                  isCreateTable: false,
-                  activeIndex: 4,
-                  active_index_label: "",
-                  routeType: "insert",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                tableName: table,
+                tableId: tableId,
+                isBottomPanel: true,
+                isCreateTable: false,
+                activeIndex: 4,
+                active_index_label: "",
+                routeType: "insert",
               );
             }
           },
@@ -520,7 +490,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/export',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -541,14 +511,11 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "export",
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return  NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "export",
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -563,19 +530,16 @@ class CustomNavigationHelper {
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
               print('db: $db');
               print('table: $table');
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  tableName: table,
-                  tableId: tableId,
-                  isBottomPanel: true,
-                  isCreateTable: false,
-                  activeIndex: 5,
-                  active_index_label: "",
-                  routeType: "export",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                tableName: table,
+                tableId: tableId,
+                isBottomPanel: true,
+                isCreateTable: false,
+                activeIndex: 5,
+                active_index_label: "",
+                routeType: "export",
               );
             }
           },
@@ -583,7 +547,7 @@ class CustomNavigationHelper {
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/import',
-          pageBuilder: (context, state) {
+          builder: (context, state) {
             print("state.extra: ${state.extra}");
             if (state.extra != null) {
               print("state.extra>>>> ${state.extra}");
@@ -604,14 +568,11 @@ class CustomNavigationHelper {
               print("isCreateTable:${params['isCreateTable']}");
               print("activeIndex:${params['activeIndex']}");
               print("active_index_label:${params['active_index_label']}");
-              return getPage(
-                child: NewDashboard(
-                  isBottomPanel: isBottomPanel,
-                  routeType: "import",
-                  activeIndex: activeIndex,
-                  active_index_label: active_index_label,
-                ),
-                state: state,
+              return NewDashboard(
+                isBottomPanel: isBottomPanel,
+                routeType: "import",
+                activeIndex: activeIndex,
+                active_index_label: active_index_label,
               );
             }
             else {
@@ -626,19 +587,16 @@ class CustomNavigationHelper {
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
               print('db: $db');
               print('table: $table');
-              return getPage(
-                child: NewDashboard(
-                  dbName: db,
-                  dbId: dbId,
-                  tableName: table,
-                  tableId: tableId,
-                  isBottomPanel: true,
-                  isCreateTable: false,
-                  activeIndex: 6,
-                  active_index_label: "",
-                  routeType: "import",
-                ),
-                state: state,
+              return NewDashboard(
+                dbName: db,
+                dbId: dbId,
+                tableName: table,
+                tableId: tableId,
+                isBottomPanel: true,
+                isCreateTable: false,
+                activeIndex: 6,
+                active_index_label: "",
+                routeType: "import",
               );
             }
           },

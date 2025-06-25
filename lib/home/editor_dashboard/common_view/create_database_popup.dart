@@ -195,7 +195,7 @@ class _SelectPopupWidgetState extends State<CreateDatabasePopup> {
                         child: Align(
                           alignment: Alignment.center,
                           child: RText(
-                            text: "create",
+                            text: "Create",
                             color: AppThemes.notificationCountColor,
                           ),
                         ),
