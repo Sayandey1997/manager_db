@@ -7,7 +7,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
+import 'package:quick_diagram/Common/common_all/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';

@@ -6,7 +6,7 @@ import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/common_screen/theme_switch.dart';
+import 'package:quick_diagram/Common/common_all/theme_switch.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
 import 'package:quick_diagram/home/theme/bloc/event.dart';
 import 'package:quick_diagram/home/theme/data.dart';

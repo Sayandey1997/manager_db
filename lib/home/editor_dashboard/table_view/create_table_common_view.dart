@@ -9,7 +9,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/common_screen/common_tooltip.dart';
+import 'package:quick_diagram/Common/common_all/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view_shimmer.dart';

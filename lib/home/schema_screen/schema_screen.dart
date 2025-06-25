@@ -9,7 +9,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/common_screen/custom_delete_dialog.dart';
+import 'package:quick_diagram/home/editor_dashboard/common_view/custom_delete_dialog.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:quick_diagram/home/schema_screen/l_shape_arrow_painter.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
@@ -497,6 +497,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                     builder: (context, state) {
                                                                       String savedRelation = '1:1';
                                                                       if(state.dotPanEndNotifierState!=null){
+                                                                        print("state.dotPanEndNotifierState.length:: ${state.dotPanEndNotifierState.length}");
+                                                                        print("state.dotPanEndNotifierState:: ${state.dotPanEndNotifierState}");
+                                                                        print("index::$index");
                                                                         if(state.dotPanEndNotifierState.length > index){
                                                                           var tapModelList =  state.dotPanEndNotifierState[index];
                                                                           if(tapModelList!= null){
@@ -839,6 +842,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       updatedDotPositions.removeAt(index);
       dotPositionsNotifier.value = updatedDotPositions;
     }
+    print("dotPositionsNotifier.value::${dotPositionsNotifier.value.length}");
 
     // Remove the arrow from dotPanEndNotifier
     final updatedPanEnds = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
@@ -848,6 +852,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
       BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(dotPanEndNotifier.value));
     }
+    print("dotPanEndNotifier.value::${dotPanEndNotifier.value.length}");
   }
 
   void deleteTapArrow(int index, String? dbId) {

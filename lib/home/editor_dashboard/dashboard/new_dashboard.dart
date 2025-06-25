@@ -6,13 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/common_screen/create_database_popup.dart';
+import 'package:quick_diagram/home/editor_dashboard/common_view/create_database_popup.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
@@ -512,28 +513,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "browser",
-                    imagePath: "svg",
-                    height: 14.0,
-                    width: 14.0,
-                    color: _activeIndex.index ==0
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Browse',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: _activeIndex.index == 0
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+              builder: (isHovered) {
+                return Container(
+                  decoration: BoxDecoration(
+                    color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                    border: Border(
+                      bottom: BorderSide(
+                        color: _activeIndex.index == 0
+                            ? AppThemes.appBlueColor
+                            : Colors.transparent, // fallback when not active
+                        width: 2.0,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  child: Padding(
+                    padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "browser",
+                            imagePath: "svg",
+                            height: 14.0,
+                            width: 14.0,
+                            color: _activeIndex.index ==0
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'Browse',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _activeIndex.index == 0
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
             );
           },
         ),
@@ -543,28 +564,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "structure",
-                    imagePath: "svg",
-                    height: 13.0,
-                    width: 13.0,
-                    color: _activeIndex.index ==1
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Structure',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: _activeIndex.index ==1
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+                builder: (isHovered) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _activeIndex.index == 1
+                              ? AppThemes.appBlueColor
+                              : Colors.transparent, // fallback when not active
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "structure",
+                            imagePath: "svg",
+                            height: 13.0,
+                            width: 13.0,
+                            color: _activeIndex.index ==1
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'Structure',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _activeIndex.index ==1
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              }
             );
           },
         ),
@@ -574,28 +615,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "sql",
-                    imagePath: "svg",
-                    height: 13.0,
-                    width: 13.0,
-                    color: _activeIndex.index ==2
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'SQL',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: _activeIndex.index ==2
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+                builder: (isHovered) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _activeIndex.index == 2
+                              ? AppThemes.appBlueColor
+                              : Colors.transparent, // fallback when not active
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "sql",
+                            imagePath: "svg",
+                            height: 13.0,
+                            width: 13.0,
+                            color: _activeIndex.index ==2
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'SQL',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _activeIndex.index ==2
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              }
             );
           },
         ),
@@ -605,28 +666,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "search2",
-                    imagePath: "svg",
-                    height: 13.0,
-                    width: 13.0,
-                    color: _activeIndex.index ==3
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Search',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: _activeIndex.index ==3
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+                builder: (isHovered) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _activeIndex.index == 3
+                              ? AppThemes.appBlueColor
+                              : Colors.transparent, // fallback when not active
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom:6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "search2",
+                            imagePath: "svg",
+                            height: 13.0,
+                            width: 13.0,
+                            color: _activeIndex.index ==3
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'Search',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _activeIndex.index ==3
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              }
             );
           },
         ),
@@ -636,28 +717,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "insert",
-                    imagePath: "svg",
-                    height: 13.0,
-                    width: 13.0,
-                    color: _activeIndex.index ==4
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Insert',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: _activeIndex.index ==4
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+                builder: (isHovered) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _activeIndex.index == 4
+                              ? AppThemes.appBlueColor
+                              : Colors.transparent, // fallback when not active
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "insert",
+                            imagePath: "svg",
+                            height: 13.0,
+                            width: 13.0,
+                            color: _activeIndex.index ==4
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'Insert',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _activeIndex.index ==4
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              }
             );
           },
         ),
@@ -667,28 +768,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "export",
-                    imagePath: "svg",
-                    height: 13.0,
-                    width: 13.0,
-                    color: _activeIndex.index ==5
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Export',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: _activeIndex.index ==5
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+                builder: (isHovered) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _activeIndex.index == 5
+                              ? AppThemes.appBlueColor
+                              : Colors.transparent, // fallback when not active
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "export",
+                            imagePath: "svg",
+                            height: 13.0,
+                            width: 13.0,
+                            color: _activeIndex.index ==5
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'Export',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _activeIndex.index ==5
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              }
             );
           },
         ),
@@ -698,28 +819,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, _activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "import",
-                    imagePath: "svg",
-                    height: 14.0,
-                    width: 14.0,
-                    color: _activeIndex.index ==6
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Import',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: _activeIndex.index ==6
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+                builder: (isHovered) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: _activeIndex.index == 6
+                              ? AppThemes.appBlueColor
+                              : Colors.transparent, // fallback when not active
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "import",
+                            imagePath: "svg",
+                            height: 14.0,
+                            width: 14.0,
+                            color: _activeIndex.index ==6
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'Import',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: _activeIndex.index ==6
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              }
             );
           },
         ),
@@ -846,28 +987,48 @@ class _NewDashboardState extends State<NewDashboard>
         child: ValueListenableBuilder<TabIndexData>(
           valueListenable: activeIndex,
           builder: (context, activeIndex, child) {
-            return Row(
-              children: [
-                RSVGIcon(
-                    imageName: "table",
-                    imagePath: "svg",
-                    height: 14.0,
-                    width: 14.0,
-                    color: activeIndex.index ==0
-                        ? AppThemes.color9
-                        : AppThemes.color8
-                ),
-                SizedBox(width: 5.0,),
-                RText(
-                  text: 'Table',
-                  style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: activeIndex.index ==0
-                          ? AppThemes.color9
-                          : AppThemes.color8
+            return HoverBuilder(
+                builder: (isHovered) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: isHovered?AppThemes.color2:ColorConstants.transparent,
+                      border: Border(
+                        bottom: BorderSide(
+                          color: activeIndex.index == 0
+                              ? AppThemes.appBlueColor
+                              : Colors.transparent, // fallback when not active
+                          width: 2.0,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                    child: Row(
+                      children: [
+                        RSVGIcon(
+                            imageName: "table",
+                            imagePath: "svg",
+                            height: 14.0,
+                            width: 14.0,
+                            color: activeIndex.index ==0
+                                ? AppThemes.color9
+                                : AppThemes.color8
+                        ),
+                        SizedBox(width: 5.0,),
+                        RText(
+                          text: 'Table',
+                          style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: activeIndex.index ==0
+                                  ? AppThemes.color9
+                                  : AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                );
+              }
             );
           },
         ),
@@ -1417,7 +1578,7 @@ class _NewDashboardState extends State<NewDashboard>
     return DefaultTabController(
       length: tabController!.length,
       child: RTab(
-        labelPadding: EdgeInsets.only(right: tabController!.length == 6 ? 12.0 : 53.0),
+        labelPadding: EdgeInsets.only(right: tabController!.length == 6 ? 12.0 : 43.0),
         padding: const EdgeInsets.only(left: 12.0),
         listTabs: getTemplateTabsTitle(),
         tabController: tabController,
@@ -1425,7 +1586,7 @@ class _NewDashboardState extends State<NewDashboard>
         tabAlignment: TabAlignment.start,
         indicator: UnderlineTabIndicator(
           // Thin blue underline
-          borderSide: BorderSide(width: 3.0, color: AppThemes.appBlueColor,),
+          borderSide: BorderSide(width: 2.0, color: AppThemes.appBlueColor,),
         ),
         onTabTap: (index) {
           if(index==0){
@@ -1476,7 +1637,7 @@ class _NewDashboardState extends State<NewDashboard>
                 }
               }),
             );
-            
+
             CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/structure',
@@ -1741,15 +1902,14 @@ class _NewDashboardState extends State<NewDashboard>
     return DefaultTabController(
       length: tabController!.length,
       child: RTab(
-        labelPadding: const EdgeInsets.only(left: 16.0, right: 0.0),
+        labelPadding: EdgeInsets.only(right: tabController!.length == 6 ? 12.0 : 43.0),
+        padding: const EdgeInsets.only(left: 12.0),
         listTabs: getTemplateTableTabsTitle(),
         tabController: tableTabController,
         scrollable: true,
         tabAlignment: TabAlignment.start,
-        indicator: UnderlineTabIndicator(
-          // Thin blue underline
-          borderSide:
-          BorderSide(width: 2.0, color: AppThemes.appBlueColor,),
+        indicator: const UnderlineTabIndicator(
+          borderSide: BorderSide(width: 2.0, color: AppThemes.appBlueColor,),
         ),
       ),
     );
