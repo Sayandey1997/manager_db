@@ -450,7 +450,7 @@ class DynamicInsertDataSource extends DataGridSource {
                   ),
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8,vertical: 8.0),
+                  padding: const EdgeInsets.only(left: 12.0, right: 8,top: 8, bottom: 8),
                   child: RText(
                     text: (cell.value != null && cell.value.toString().trim().isNotEmpty)
                         ? cell.value.toString()

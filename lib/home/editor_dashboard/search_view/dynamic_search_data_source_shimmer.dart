@@ -43,7 +43,7 @@ class DynamicSearchDataSourceShimmer extends DataGridSource {
           ),
         ),
         child: Padding(
-          padding: const EdgeInsets.only(left:8.0, right:8),
+          padding: const EdgeInsets.only(left:12.0, right:8),
           child: Container(
             width: 29,
             height: 10,

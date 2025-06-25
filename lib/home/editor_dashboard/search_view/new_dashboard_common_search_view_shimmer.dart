@@ -87,7 +87,7 @@ class _NewDashboardInsertViewShimmerState extends State<NewDashboardCommonSearch
             ),
             alignment: Alignment.centerLeft,
             child: Padding(
-                padding: const EdgeInsets.only(left:8.0, right:8.0),
+                padding: const EdgeInsets.only(left:12.0, right:8.0),
                 child: Container(
                   width: 70,
                   height: 10,
