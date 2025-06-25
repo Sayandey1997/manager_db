@@ -1018,6 +1018,8 @@ class _NewDashboardState extends State<NewDashboard>
             return HoverBuilder(
                 builder: (isHovered) {
                   return Container(
+                    height: 31,
+                    width: 110,
                     decoration: BoxDecoration(
                       color: isHovered?AppThemes.color2:ColorConstants.transparent,
                       border: Border(
@@ -1030,8 +1032,10 @@ class _NewDashboardState extends State<NewDashboard>
                       ),
                     ),
                     child: Padding(
-                      padding: EdgeInsets.only(left:10.0, right: 10.0, top: 6.0, bottom: 6.0),
+                      padding: EdgeInsets.only(top: 6.0, bottom: 6.0),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         RSVGIcon(
                             imageName: "table",
@@ -1930,8 +1934,8 @@ class _NewDashboardState extends State<NewDashboard>
     return DefaultTabController(
       length: tabController!.length,
       child: RTab(
-        labelPadding: EdgeInsets.only(right: tabController!.length == 6 ? 12.0 : 43.0),
-        padding: const EdgeInsets.only(left: 12.0),
+        //labelPadding: EdgeInsets.only(right: tableTabController!.length == 6 ? 12.0 : 43.0),
+        padding: const EdgeInsets.only(left: 6.0),
         listTabs: getTemplateTableTabsTitle(),
         tabController: tableTabController,
         scrollable: true,
