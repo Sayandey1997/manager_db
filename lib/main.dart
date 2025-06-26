@@ -17,7 +17,6 @@ import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_event.dart';
 import 'package:quick_diagram/workspace/bloc/work_space_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
-import 'dart:html' as html;
 
 //final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 String staticConfig = "";

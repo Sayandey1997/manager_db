@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'dart:html' as html;
+import 'dart:js_interop' as js;
+import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -1216,8 +1217,6 @@ class _NewDashboardState extends State<NewDashboard>
                                             },
                                           ).toString();
 
-
-
                                           Future.delayed(const Duration(milliseconds: 500), () {
                                             /*CustomNavigationHelper.router.go(
                                               Uri(
@@ -1238,7 +1237,7 @@ class _NewDashboardState extends State<NewDashboard>
                                               },
                                             );*/
 
-                                            html.window.history.pushState(
+                                            web.window.history.pushState(
                                               {
                                                 'dbName': dbname,
                                                 'dbId': dbId,
@@ -1248,7 +1247,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 'isCreateTable': false,
                                                 'activeIndex': activeIndex.value.index,
                                                 'active_index_label': activeIndex.value.label,
-                                              },
+                                              }.jsify(),
                                               '',
                                               newUrl,
                                             );
@@ -1365,7 +1364,7 @@ class _NewDashboardState extends State<NewDashboard>
 
 
                                           Future.delayed(const Duration(milliseconds: 500), () {
-                                            html.window.history.pushState(
+                                            web.window.history.pushState(
                                               {
                                                 'dbName': Constants.dbName,
                                                 'dbId': Constants.dbId,
@@ -1375,7 +1374,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 'isCreateTable': false,
                                                 'activeIndex': 1,
                                                 'active_index_label': "structureEdit",
-                                              },
+                                              }.jsify(),
                                               '',
                                               newUrl,
                                             );
@@ -1423,7 +1422,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             },
                                           ).toString();
                                           Future.delayed(const Duration(milliseconds: 500), () {
-                                            html.window.history.pushState(
+                                            web.window.history.pushState(
                                               {
                                                 'dbName': Constants.dbName,
                                                 'dbId': Constants.dbId,
@@ -1433,7 +1432,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 'isCreateTable': false,
                                                 'activeIndex': 0,
                                                 'active_index_label': "leftPanel",
-                                              },
+                                              }.jsify(),
                                               '',
                                               newUrl,
                                             );
@@ -1724,6 +1723,31 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
+
+            Future.delayed(const Duration(milliseconds: 500), () {
+              web.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 0,
+                  'active_index_label': "",
+                }.jsify(),
+                '',
+                newUrl,
+              );
+            });
+
+            /*final newUrl = Uri(
+              path: '/connection/${Constants.connectionSlug}/browser',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
             Future.delayed(const Duration(milliseconds: 500), () {
               html.window.history.pushState(
                 {
@@ -1740,7 +1764,7 @@ class _NewDashboardState extends State<NewDashboard>
                 newUrl,
               );
             });
-
+*/
 
            /* CustomNavigationHelper.router.go(
               Uri(
@@ -1784,7 +1808,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 500), () {
-              html.window.history.pushState(
+              web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
                   'dbId': Constants.dbId,
@@ -1794,7 +1818,7 @@ class _NewDashboardState extends State<NewDashboard>
                   'isCreateTable': false,
                   'activeIndex': 1,
                   'active_index_label': "",
-                },
+                }.jsify(),
                 '',
                 newUrl,
               );
@@ -1831,7 +1855,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 500), () {
-              html.window.history.pushState(
+              web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
                   'dbId': Constants.dbId,
@@ -1841,7 +1865,7 @@ class _NewDashboardState extends State<NewDashboard>
                   'isCreateTable': false,
                   'activeIndex': 2,
                   'active_index_label': "",
-                },
+                }.jsify(),
                 '',
                 newUrl,
               );
@@ -1890,7 +1914,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 500), () {
-              html.window.history.pushState(
+              web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
                   'dbId': Constants.dbId,
@@ -1900,7 +1924,7 @@ class _NewDashboardState extends State<NewDashboard>
                   'isCreateTable': false,
                   'activeIndex': 3,
                   'active_index_label': "",
-                },
+                }.jsify(),
                 '',
                 newUrl,
               );
@@ -1948,7 +1972,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 500), () {
-              html.window.history.pushState(
+              web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
                   'dbId': Constants.dbId,
@@ -1958,7 +1982,7 @@ class _NewDashboardState extends State<NewDashboard>
                   'isCreateTable': false,
                   'activeIndex': 4,
                   'active_index_label': "",
-                },
+                }.jsify(),
                 '',
                 newUrl,
               );
@@ -1993,7 +2017,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 500), () {
-              html.window.history.pushState(
+              web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
                   'dbId': Constants.dbId,
@@ -2003,7 +2027,7 @@ class _NewDashboardState extends State<NewDashboard>
                   'isCreateTable': false,
                   'activeIndex': 5,
                   'active_index_label': "",
-                },
+                }.jsify(),
                 '',
                 newUrl,
               );
@@ -2038,7 +2062,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 500), () {
-              html.window.history.pushState(
+              web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
                   'dbId': Constants.dbId,
@@ -2048,7 +2072,7 @@ class _NewDashboardState extends State<NewDashboard>
                   'isCreateTable': false,
                   'activeIndex': 6,
                   'active_index_label': "",
-                },
+                }.jsify(),
                 '',
                 newUrl,
               );
