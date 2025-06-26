@@ -17,6 +17,7 @@ import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_event.dart';
 import 'package:quick_diagram/workspace/bloc/work_space_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
+import 'dart:html' as html;
 
 //final GlobalKey<NavigatorState> rootNavigatorKey = GlobalKey<NavigatorState>();
 String staticConfig = "";
@@ -36,10 +37,12 @@ Future<void> main() async {
   //runApp( Phoenix(child: ProviderScope(child: MyApp())) );
   runApp(MyApp());
 }
+class MyApp extends StatefulWidget {
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
 
-class MyApp extends StatelessWidget {
-
-  MyApp({super.key});
+class _MyAppState extends State<MyApp> {
   bool isLoginApiSuccess=false;
   bool isLoading=true;
 
@@ -89,7 +92,7 @@ class MyApp extends StatelessWidget {
                   return child;
                 },
                 debugShowCheckedModeBanner: false,
-                title: 'Kuick Studio',
+                title: 'Kuick Diagram',
                 theme: state.themeData,
                 routerConfig: CustomNavigationHelper.router,
               );
