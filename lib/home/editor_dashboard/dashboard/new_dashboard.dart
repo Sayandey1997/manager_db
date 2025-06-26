@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'dart:html' as html;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -1207,8 +1207,19 @@ class _NewDashboardState extends State<NewDashboard>
 
                                           BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
 
+
+
+                                          final newUrl = Uri(
+                                            path: '/connection/${Constants.connectionSlug}/table',
+                                            queryParameters: {
+                                              'db': dbname,
+                                            },
+                                          ).toString();
+
+
+
                                           Future.delayed(const Duration(milliseconds: 500), () {
-                                            CustomNavigationHelper.router.go(
+                                            /*CustomNavigationHelper.router.go(
                                               Uri(
                                                 path: '/connection/${Constants.connectionSlug}/table',
                                                 queryParameters: {
@@ -1225,6 +1236,21 @@ class _NewDashboardState extends State<NewDashboard>
                                                 'activeIndex': activeIndex.value.index,
                                                 'active_index_label': activeIndex.value.label,
                                               },
+                                            );*/
+
+                                            html.window.history.pushState(
+                                              {
+                                                'dbName': dbname,
+                                                'dbId': dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': activeIndex.value.index,
+                                                'active_index_label': activeIndex.value.label,
+                                              },
+                                              '',
+                                              newUrl,
                                             );
                                           });
 
@@ -1328,7 +1354,35 @@ class _NewDashboardState extends State<NewDashboard>
 
                                           }
 
+                                          final newUrl = Uri(
+                                            path: '/connection/${Constants.connectionSlug}/structure',
+                                            queryParameters: {
+                                              'db': Constants.dbName,
+                                              'table': Constants.tableName,
+                                            },
+                                          ).toString();
+
+
+
                                           Future.delayed(const Duration(milliseconds: 500), () {
+                                            html.window.history.pushState(
+                                              {
+                                                'dbName': Constants.dbName,
+                                                'dbId': Constants.dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': 1,
+                                                'active_index_label': "structureEdit",
+                                              },
+                                              '',
+                                              newUrl,
+                                            );
+                                          });
+
+
+                                         /* Future.delayed(const Duration(milliseconds: 500), () {
                                             CustomNavigationHelper.router.go(
                                               Uri(
                                                 path: '/connection/${Constants.connectionSlug}/structure',
@@ -1348,7 +1402,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 'active_index_label': "structureEdit",
                                               },
                                             );
-                                          });
+                                          });*/
 
 
                                         },
@@ -1360,7 +1414,33 @@ class _NewDashboardState extends State<NewDashboard>
                                           _isCreateTable.value = false;
                                           activeIndex.value = TabIndexData(0,"leftPanel");
                                           tabController!.animateTo(0);
+
+                                          final newUrl = Uri(
+                                            path: '/connection/${Constants.connectionSlug}/browser',
+                                            queryParameters: {
+                                              'db': Constants.dbName,
+                                              'table': Constants.tableName,
+                                            },
+                                          ).toString();
                                           Future.delayed(const Duration(milliseconds: 500), () {
+                                            html.window.history.pushState(
+                                              {
+                                                'dbName': Constants.dbName,
+                                                'dbId': Constants.dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': 0,
+                                                'active_index_label': "leftPanel",
+                                              },
+                                              '',
+                                              newUrl,
+                                            );
+                                          });
+
+
+                                          /*Future.delayed(const Duration(milliseconds: 500), () {
                                             CustomNavigationHelper.router.go(
                                               Uri(
                                                 path: '/connection/${Constants.connectionSlug}/browser',
@@ -1380,7 +1460,7 @@ class _NewDashboardState extends State<NewDashboard>
                                                 'active_index_label': "leftPanel",
                                               },
                                             );
-                                          });
+                                          });*/
 
                                         },
                                         searchController: _searchController,
@@ -1636,7 +1716,33 @@ class _NewDashboardState extends State<NewDashboard>
                 }
               }),
             );
-            CustomNavigationHelper.router.go(
+
+            final newUrl = Uri(
+              path: '/connection/${Constants.connectionSlug}/browser',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
+            Future.delayed(const Duration(milliseconds: 500), () {
+              html.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 0,
+                  'active_index_label': "",
+                },
+                '',
+                newUrl,
+              );
+            });
+
+
+           /* CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/browser',
                 queryParameters: {
@@ -1654,7 +1760,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'activeIndex': 0,
                 'active_index_label': "",
               },
-            );
+            );*/
           }
           else if(index==1){
             tabController!.animateTo(1);
@@ -1670,7 +1776,32 @@ class _NewDashboardState extends State<NewDashboard>
               }),
             );
 
-            CustomNavigationHelper.router.go(
+            final newUrl = Uri(
+              path: '/connection/${Constants.connectionSlug}/structure',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
+            Future.delayed(const Duration(milliseconds: 500), () {
+              html.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 1,
+                  'active_index_label': "",
+                },
+                '',
+                newUrl,
+              );
+            });
+
+
+           /* CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/structure',
                 queryParameters: {
@@ -1688,11 +1819,35 @@ class _NewDashboardState extends State<NewDashboard>
                 'activeIndex': 1,
                 'active_index_label': "",
               },
-            );
+            );*/
           }
           else if(index==2){
             tabController!.animateTo(2);
-            CustomNavigationHelper.router.go(
+            final newUrl = Uri(
+              path: '/connection/${Constants.connectionSlug}/sql',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
+            Future.delayed(const Duration(milliseconds: 500), () {
+              html.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 2,
+                  'active_index_label': "",
+                },
+                '',
+                newUrl,
+              );
+            });
+
+           /* CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/sql',
                 queryParameters: {
@@ -1710,7 +1865,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'activeIndex': 2,
                 'active_index_label': "",
               },
-            );
+            );*/
           }
           else if(index==3){
             tabController!.animateTo(3);
@@ -1726,7 +1881,32 @@ class _NewDashboardState extends State<NewDashboard>
                 }
               }),
             );
-            CustomNavigationHelper.router.go(
+
+            final newUrl = Uri(
+              path: '/connection/${Constants.connectionSlug}/search',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
+            Future.delayed(const Duration(milliseconds: 500), () {
+              html.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 3,
+                  'active_index_label': "",
+                },
+                '',
+                newUrl,
+              );
+            });
+
+           /* CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/search',
                 queryParameters: {
@@ -1744,7 +1924,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'activeIndex': 3,
                 'active_index_label': "",
               },
-            );
+            );*/
           }
           else if(index==4){
             tabController!.animateTo(4);
@@ -1760,7 +1940,30 @@ class _NewDashboardState extends State<NewDashboard>
                 }
               }),
             );
-            CustomNavigationHelper.router.go(
+            final newUrl = Uri(
+              path: '/connection/${Constants.connectionSlug}/insert',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
+            Future.delayed(const Duration(milliseconds: 500), () {
+              html.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 4,
+                  'active_index_label': "",
+                },
+                '',
+                newUrl,
+              );
+            });
+           /* CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/insert',
                 queryParameters: {
@@ -1778,11 +1981,34 @@ class _NewDashboardState extends State<NewDashboard>
                 'activeIndex': 4,
                 'active_index_label': "",
               },
-            );
+            );*/
           }
           else if(index==5){
             tabController!.animateTo(5);
-            CustomNavigationHelper.router.go(
+            final newUrl = Uri(
+              path: '/connection/${Constants.connectionSlug}/export',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
+            Future.delayed(const Duration(milliseconds: 500), () {
+              html.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 5,
+                  'active_index_label': "",
+                },
+                '',
+                newUrl,
+              );
+            });
+           /* CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/export',
                 queryParameters: {
@@ -1800,11 +2026,35 @@ class _NewDashboardState extends State<NewDashboard>
                 'activeIndex': 5,
                 'active_index_label': "",
               },
-            );
+            );*/
           }
           else if(index==6){
             tabController!.animateTo(6);
-            CustomNavigationHelper.router.go(
+            final newUrl =  Uri(
+              path: '/connection/${Constants.connectionSlug}/import',
+              queryParameters: {
+                'db': Constants.dbName,
+                'table': Constants.tableName,
+              },
+            ).toString();
+            Future.delayed(const Duration(milliseconds: 500), () {
+              html.window.history.pushState(
+                {
+                  'dbName': Constants.dbName,
+                  'dbId': Constants.dbId,
+                  'tableName': Constants.tableName,
+                  'tableId': Constants.tableId,
+                  'isBottomPanel': true,
+                  'isCreateTable': false,
+                  'activeIndex': 6,
+                  'active_index_label': "",
+                },
+                '',
+                newUrl,
+              );
+            });
+
+           /* CustomNavigationHelper.router.go(
               Uri(
                 path: '/connection/${Constants.connectionSlug}/import',
                 queryParameters: {
@@ -1822,7 +2072,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'activeIndex': 6,
                 'active_index_label': "",
               },
-            );
+            );*/
           }
         }
       ),

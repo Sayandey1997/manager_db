@@ -149,6 +149,7 @@ class CustomNavigationHelper {
             );
           },
         ),
+
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/table',
