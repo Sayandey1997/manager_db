@@ -479,7 +479,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           fontSize: 12,
                                                           verticalGap: 14,
                                                           cornerRadius: 4,
-                                                          hintTextString: "",
+                                                          hintTextString: "Table Name",
                                                           borderWidth: 1,
                                                           fontWeight: FontWeight.w400,
                                                           inputType: InputType.Text,
@@ -758,7 +758,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           fontSize: 12,
                                                           verticalGap: 14,
                                                           cornerRadius: 4,
-                                                          hintTextString: "",
+                                                          hintTextString: "Table Comments",
                                                           fontWeight: FontWeight.w500,
                                                           inputType: InputType.Text,
                                                           isDropDownShow: false,
@@ -795,120 +795,150 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     const SizedBox(height: 9),
                                                     RPopupMenuButton(
                                                       tooltip: "",
-                                                      constraints: BoxConstraints.tightFor(width: 356,height: 200),
-                                                      //offset: Offset(0.0, 45),
+                                                      constraints: BoxConstraints.tightFor(width: 356,height: bottomPanelHeight.value-50),
                                                       padding: EdgeInsets.zero,
                                                       backgroundColor: AppThemes.color5,
-                                                        shape: RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.circular(4.0),
-                                                          side: BorderSide(
-                                                            color: AppThemes.color4, width: 0.8,
-                                                          ),
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(4.0),
+                                                        side: BorderSide(
+                                                          color: AppThemes.color4, width: 0.8,
                                                         ),
-                                                      onTap: List.generate(collationTypes.length, (selectedIndex) {
+                                                      ),
+                                                      onTap: List.generate(flattenedCollationMenuArray.length, (selectedIndex) {
+                                                        final item = flattenedCollationMenuArray[selectedIndex];
+                                                        if (item['isGroup'] == true || item['isDivider'] == true) {
+                                                          return () {}; // No-op for group/divider
+                                                        }
+
                                                         return () {
-                                                          final item = collationTypes[selectedIndex];
-                                                          selectedTableCollationList.value = item;
-                                                          tableCollationController.text = item;
+                                                          final oldTable = state.addTableModelClassList[index];
+
+                                                          if (oldTable.table_collation != item['label']) {
+                                                            final updatedTable = oldTable.copyWith(table_collation: item['label']);
+                                                            final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                                                              ..[index] = updatedTable;
+                                                            homeBloc.add(UpdateNewTable(updatedTableList));
+                                                          }
 
                                                         };
                                                       }),
-                                                      children: List.generate(collationTypes.length, (idx) {
-                                                        final item = collationTypes[idx];
-                                                        return ValueListenableBuilder<String>(
-                                                            valueListenable: selectedTableCollationList,
-                                                            builder: (context, selectedColumnInsertionList, child) {
-                                                              final isSelected = item == selectedColumnInsertionList;
-                                                              return Container(
-                                                                width: double.infinity,
-                                                                color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
-                                                                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                                                                child: ScrollConfiguration(
-                                                                  behavior: MyCustomScrollBehavior(),
-                                                                  child: SingleChildScrollView(
-                                                                    scrollDirection: Axis.horizontal,
-                                                                    child: Row(
-                                                                      children: [
-                                                                        Text(
-                                                                          collationTypes[idx],
-                                                                          style: TextStyle(
-                                                                            fontSize: 10,
-                                                                            fontWeight: FontWeight.w400,
-                                                                            color: AppThemes.color9
-                                                                          ),
-                                                                        ),
-                                                                      ],
+                                                      children: List.generate(flattenedCollationMenuArray.length, (idx) {
+                                                        final item = flattenedCollationMenuArray[idx];
+
+                                                        if (item['isDivider'] == true) {
+                                                          return Divider(height: 1, thickness: 1, color: AppThemes.color5);
+                                                        }
+
+                                                        if (item['isGroup'] == true) {
+                                                          return Container(
+                                                            width: double.infinity,
+                                                            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Text(
+                                                                item['label'],
+                                                                style: TextStyle(
+                                                                  fontWeight: FontWeight.w700,
+                                                                  fontSize: 10,
+                                                                  color: AppThemes.color9,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          );
+                                                        }
+
+                                                        final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].table_collation;
+
+                                                        return Container(
+                                                          width: double.infinity,
+                                                          color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                                          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                                                          child: ScrollConfiguration(
+                                                            behavior: MyCustomScrollBehavior(),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Row(
+                                                                children: [
+                                                                  Text(
+                                                                    item['label'],
+                                                                    style: TextStyle(
+                                                                        fontSize: 10,
+                                                                        fontWeight: FontWeight.w400,
+                                                                        color: AppThemes.color9
                                                                     ),
                                                                   ),
-                                                                ),
-                                                              );
-                                                            }
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
                                                         );
                                                       }),
                                                       child: HoverBuilder(
-                                                        builder: (isHovered) {
-                                                          return IgnorePointer(
-                                                              ignoring: true,
-                                                              child: RInputText(
-                                                                readOnly: true,
-                                                                maxLines: 100,
-                                                                controller: tableCollationController,
-                                                                labelText: '',
-                                                                isEndContainerShow: true,
-                                                                height: 25,
-                                                                width: 351,
-                                                                isValidationRequired: false,
+                                                          builder: (isHovered) {
+                                                            return IgnorePointer(
+                                                                ignoring: true,
+                                                                child: RInputText(
+                                                                  readOnly: true,
+                                                                  maxLines: 100,
+                                                                  controller: TextEditingController(
+                                                                    text: state.addTableModelClassList[index ?? 0].table_collation,
+                                                                  ),
+                                                                  labelText: '',
+                                                                  isEndContainerShow: true,
+                                                                  height: 25,
+                                                                  width: 351,
+                                                                  isValidationRequired: false,
 
-                                                                borderWidth: 1,
-                                                                enabled: true,
-                                                                cursorColor: AppThemes.color9,
-                                                                textColor: AppThemes.color9,
-                                                                bgColor: AppThemes.color2,
-                                                                isSetting: true,
-                                                                textFieldDecorationFilled: true,
-                                                                hintTextColor: AppThemes.color8,
-                                                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
-                                                                focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
-                                                                borderType: BorderType.Default,
-                                                                contentPadding: const EdgeInsets.only(
-                                                                    left: 10.0,
-                                                                    top: 4.0,
-                                                                    right: 0,
-                                                                    bottom: 4),
-                                                                fontSize: 12,
-                                                                verticalGap: 14,
-                                                                cornerRadius: 4,
-                                                                hintTextString: "",
-                                                                fontWeight: FontWeight.w500,
-                                                                inputType: InputType.Text,
-                                                                isDropDownShow: true,
-                                                                inputTextSuffixShow: false,
-                                                                suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
-                                                                suffixIcon: Padding(
-                                                                  padding: EdgeInsets.only(left: 0.0, right: 10.0),
-                                                                  child: InkWell(
-                                                                    onTap:(){
+                                                                  borderWidth: 1,
+                                                                  enabled: true,
+                                                                  cursorColor: AppThemes.color9,
+                                                                  textColor: AppThemes.color9,
+                                                                  bgColor: AppThemes.color2,
+                                                                  isSetting: true,
+                                                                  textFieldDecorationFilled: true,
+                                                                  hintTextColor: AppThemes.color8,
+                                                                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                  focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                                                  borderType: BorderType.Default,
+                                                                  contentPadding: const EdgeInsets.only(
+                                                                      left: 10.0,
+                                                                      top: 4.0,
+                                                                      right: 0,
+                                                                      bottom: 4),
+                                                                  fontSize: 12,
+                                                                  verticalGap: 14,
+                                                                  cornerRadius: 4,
+                                                                  hintTextString: "Collation",
+                                                                  fontWeight: FontWeight.w500,
+                                                                  inputType: InputType.Text,
+                                                                  isDropDownShow: true,
+                                                                  inputTextSuffixShow: false,
+                                                                  suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
+                                                                  suffixIcon: Padding(
+                                                                    padding: EdgeInsets.only(left: 0.0, right: 10.0),
+                                                                    child: InkWell(
+                                                                      onTap:(){
 
-                                                                    },
-                                                                    child: RSVGIcon(
-                                                                      imageName: "arrow_down",
-                                                                      imagePath: "svg",
-                                                                      height: 16.0,
-                                                                      width: 16.0,
-                                                                      color: AppThemes.color9,
+                                                                      },
+                                                                      child: RSVGIcon(
+                                                                        imageName: "arrow_down",
+                                                                        imagePath: "svg",
+                                                                        height: 16.0,
+                                                                        width: 16.0,
+                                                                        color: AppThemes.color9,
+                                                                      ),
                                                                     ),
                                                                   ),
-                                                                ),
-                                                                onChange: (val) {
+                                                                  onChange: (val) {
 
-                                                                },
-                                                                onTab: (){
+                                                                  },
+                                                                  onTab: (){
 
-                                                                },
-                                                              )
-                                                          );
-                                                        }
-                                                      )
+                                                                  },
+                                                                )
+                                                            );
+                                                          }
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
@@ -1030,7 +1060,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                   fontSize: 12,
                                                                   verticalGap: 14,
                                                                   cornerRadius: 4,
-                                                                  hintTextString: "",
+                                                                  hintTextString: "Storage Engine",
                                                                   fontWeight: FontWeight.w500,
                                                                   inputType: InputType.Text,
                                                                   isDropDownShow: true,
@@ -1193,7 +1223,6 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                   height: 25,
                                                                   width: 228,
                                                                   isValidationRequired: false,
-
                                                                   borderWidth: 1,
                                                                   enabled: true,
                                                                   cursorColor: AppThemes.color9,
@@ -1211,10 +1240,9 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                       right: 0,
                                                                       bottom: 4),
                                                                   fontSize: 12,
-
                                                                   verticalGap: 14,
                                                                   cornerRadius: 4,
-                                                                  hintTextString: "",
+                                                                  hintTextString: "Partition By",
                                                                   fontWeight: FontWeight.w500,
                                                                   inputType: InputType.Text,
                                                                   isDropDownShow: true,
@@ -1223,9 +1251,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                   suffixIcon: Padding(
                                                                     padding: EdgeInsets.only(left: 0.0, right: 10.0),
                                                                     child: InkWell(
-                                                                      onTap:(){
-
-                                                                      },
+                                                                      onTap:(){},
                                                                       child: RSVGIcon(
                                                                         imageName: "arrow_down",
                                                                         imagePath: "svg",

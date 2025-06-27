@@ -566,7 +566,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                       child: GestureDetector(
                                         onPanStart: (details) => _onPanStart(index, details, state.databaseDetails!.id, currentPositions!),
                                         onPanUpdate:(details) => _onPanUpdate(schema.id??"",details,state.databaseDetails!.id),
-                                        onPanEnd:(details) => _onPanEnd(schema.id??"",details, state.databaseDetails!.id, columnHeightWidth[index]),
+                                        onPanEnd:(details) => _onPanEnd(schema.id??"",details, state.databaseDetails!.id, columnHeightWidth[index],schema.table_name??""),
                                         child: Builder(
                                           builder: (context) {
                                             WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -583,14 +583,16 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                               dbId: state.databaseDetails!.id,
                                               onDotPanStart:({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}){},
                                               onDotPanUpdate:  (
-                                                  {required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,required String tableId,required String columnId,required String dbId}) {
+                                                  {required Offset dotPosition,required String dotType,required int schemaIndex,
+                                                    required int nodeIndex,required String tableId,required String columnId,required String dbId, required String tableName, required String columnName
+                                                  }) async {
                                                 nodeTapNotifier=[];
                                                 // Add the dot to the most recent group or start a new one
                                                 if (dotPositionsNotifier.value.isEmpty || dotPanEndNotifier.value.last != null) {
                                                   // Start a new group
                                                   dotPositionsNotifier.value = [
                                                     ...dotPositionsNotifier.value,
-                                                    [PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,tableId: tableId,columnId: columnId)]
+                                                    [PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,tableId: tableId,columnId: columnId,tableName: tableName,columnName: columnName, relation: "1:1")]
                                                   ];
                                                   dotPanEndNotifier.value = [
                                                     ...dotPanEndNotifier.value,
@@ -599,40 +601,50 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 } else {
                                                   // Add to the current group
                                                   final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
-                                                  updatedPositions.last.add(PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                  updatedPositions.last.add(PositionDotTypeModel(offset: dotPosition, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId,tableName: tableName,columnName: columnName,relation: "1:1"));
                                                   dotPositionsNotifier.value = updatedPositions;
                                                 }
                                               },
                                               onDotPanEnd: (
                                                   { required String dotType, required int schemaIndex, required int nodeIndex, required Offset leftDotPosition,
                                                     required Offset rightDotPosition,required String tableId,required String columnId,
-                                                    required String firstTableId,required  String firstColumnId,required String dbId
+                                                    required String firstTableId,required  String firstColumnId,required String dbId, required String tableName,
+                                                    required String columnName,required String firstTableName, required String firstColumnName
                                                   })  {
                                                 print("dotType:::$dotType");
                                                 if(dotType=="draw"){
                                                   final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
-                                                  updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId));
+                                                  updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId, tableName: tableName, columnName: columnName, relation: "1:1"));
                                                   dotPositionsNotifier.value = updatedPositions;
 
                                                   final updatedPanEndNotifier = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
                                                   updatedPanEndNotifier[updatedPanEndNotifier.length - 1] = DotPanEndModel(dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex,
                                                       leftDotPosition: leftDotPosition, rightDotPosition: rightDotPosition, relation: "1:1",
-                                                      tableId: tableId,columnId: columnId, firstTableId: firstTableId, firstColumnId: firstColumnId);
+                                                      tableId: tableId,columnId: columnId, tableName: tableName, columnName:columnName,
+                                                      firstTableId: firstTableId, firstColumnId: firstColumnId, firstTableName: firstTableName, firstColumnName: firstColumnName);
                                                   dotPanEndNotifier.value = updatedPanEndNotifier;
+
+
+                                                  // Check for duplicates
+                                                  final existingConnections = dotPanEndNotifier.value.where((model) =>
+                                                  model != null &&
+                                                      (model.tableId == tableId && model.columnId == columnId && model.firstTableId == firstTableId && model.firstColumnId == firstColumnId)
+                                                  );
+
+
+
+
+
                                                   var homeState = homeBloc.state;
                                                   final updatedNodeAllTapNotifier = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
 
                                                   // Add only the last updated model, not the entire list
-                                                  if (updatedPanEndNotifier.isNotEmpty) {
-                                                    updatedNodeAllTapNotifier.add(updatedPanEndNotifier.last!);
+                                                  if (dotPanEndNotifier.value.isNotEmpty) {
+                                                    updatedNodeAllTapNotifier.add(dotPanEndNotifier.value.last!);
                                                   }
 
                                                   BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(updatedNodeAllTapNotifier));
                                                 }
-
-
-
-
 
 
                                                 if(dotType=="clear"){
@@ -649,13 +661,81 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     dotPanEndNotifier.value.removeLast();
                                                   }
                                                   dotPositionsNotifier.value = nodePullUpdateNotifier;
-                                                  print("dotPositionsNotifier.value:::${dotPositionsNotifier.value.length}");
-                                                  print("dotPanEndNotifier.value:::${dotPanEndNotifier.value.length}");
+                                                  print("dotPositionsNotifier.value:::${dotPositionsNotifier.value}");
+                                                  print("dotPanEndNotifier.value:::${dotPanEndNotifier.value}");
                                                   /*var nodePullEndNotifier = [...dotPanEndNotifier.value];
                                                   nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
                                                   dotPanEndNotifier.value=nodePullEndNotifier;
                                                   print("dotPanEndNotifier.value:::${dotPanEndNotifier.value.length}");*/
                                                 }
+                                                else{
+                                                  var dotPosition=dotPositionsNotifier.value.last;
+                                                  var firstDotPosition= dotPosition.first;
+                                                  var lastDotPosition= dotPosition.last;
+                                                  print("dotPosition>>>::$dotPosition");
+                                                  Map<String, dynamic> pullArrowMap = {
+                                                    "pull_update":{
+                                                      "db_name":Constants.schemaDbName,
+                                                      "db_id":Constants.schemaDbId,
+                                                      "start_table":{
+                                                        "dot_type": firstDotPosition.dotType,
+                                                        "schema_index": firstDotPosition.schemaIndex,
+                                                        "node_index": firstDotPosition.nodeIndex,
+                                                        "table_id": firstDotPosition.tableId,
+                                                        "table_name": firstDotPosition.tableName,
+                                                        "column_id": firstDotPosition.columnId,
+                                                        "column_name": firstDotPosition.columnName,
+                                                        "offset": {
+                                                          "dx": firstDotPosition.offset.dx,
+                                                          "dy": firstDotPosition.offset.dy,
+                                                        },
+                                                        "relation":firstDotPosition.relation
+                                                      },
+                                                      "end_table":{
+                                                        "dot_type": lastDotPosition.dotType,
+                                                        "schema_index": lastDotPosition.schemaIndex,
+                                                        "node_index": lastDotPosition.nodeIndex,
+                                                        "table_id": lastDotPosition.tableId,
+                                                        "table_name": lastDotPosition.tableName,
+                                                        "column_id": lastDotPosition.columnId,
+                                                        "column_name": lastDotPosition.columnName,
+                                                        "offset": {
+                                                          "dx": lastDotPosition.offset.dx,
+                                                          "dy": lastDotPosition.offset.dy,
+                                                        },
+                                                        "relation":lastDotPosition.relation
+                                                      }
+                                                    },
+                                                    "pull_end":{
+                                                      "db_name":Constants.schemaDbName,
+                                                      "db_id":Constants.schemaDbId,
+                                                      "dot_type": dotType,
+                                                      "schema_index": schemaIndex,
+                                                      "node_index": nodeIndex,
+                                                      "table_id": tableId,
+                                                      "table_name": tableName,
+                                                      "column_id": columnId,
+                                                      "column_name": columnName,
+                                                      "left_dot_position":{
+                                                        "dx": leftDotPosition.dx,
+                                                        "dy": leftDotPosition.dy,
+                                                      },
+                                                      "right_dot_position":{
+                                                        "dx": leftDotPosition.dx,
+                                                        "dy": leftDotPosition.dy,
+                                                      },
+                                                      "relation":"1:1",
+                                                      "first_table_id":firstTableId,
+                                                      "first_column_id":firstColumnId,
+                                                      "first_table_name":firstTableName,
+                                                      "first_column_name":firstColumnName,
+                                                    }
+                                                  };
+                                                print("pullArrowMap::${jsonEncode(pullArrowMap)}");
+
+                                                }
+
+
 
                                               },
                                               onNodeTap: ({
@@ -667,6 +747,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 required String tableId,
                                                 required String columnId,
                                                 required String dbId,
+                                                required String tableName, required String columnName
                                               }) {
                                                 // Create a copy of the current nodeTapNotifier list
                                                 final updatedNodeTapNotifier = List<NodeTapModel?>.from(nodeTapNotifier);
@@ -680,9 +761,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       rightDotPosition: rightDotPosition,
                                                       relation: "1:1",
                                                       tableId: tableId,
-                                                      columnId: columnId
+                                                      columnId: columnId,
+                                                    tableName: tableName,
+                                                    columnName: columnName
                                                   ));
-                                                } else {
+                                                }
+                                                else {
                                                   updatedNodeTapNotifier.clear();
                                                   updatedNodeTapNotifier.add(NodeTapModel(
                                                       dotType: dotType,
@@ -692,7 +776,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       rightDotPosition: rightDotPosition,
                                                       relation: "1:1",
                                                       tableId: tableId,
-                                                      columnId: columnId
+                                                      columnId: columnId,
+                                                    tableName: tableName,
+                                                    columnName: columnName
                                                   ));
                                                 }
 
@@ -701,41 +787,81 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                 var homeState = context.read<HomeBloc>().state;
                                                 final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
                                                 if (updatedNodeTapNotifier.length == 2) {
-                                                  Map<String, dynamic> nodeTapMap = {
-                                                    "db_name":Constants.schemaDbName,
-                                                    "db_id":Constants.schemaDbId,
-                                                    "start_dot_type": updatedNodeTapNotifier[0]?.dotType,
-                                                    "start_table_index": updatedNodeTapNotifier[0]?.schemaIndex,
-                                                    "start_column_index": updatedNodeTapNotifier[0]?.nodeIndex,
-                                                    "start_left_offset": {
-                                                      "dx": updatedNodeTapNotifier[0]?.leftDotPosition.dx,
-                                                      "dy": updatedNodeTapNotifier[0]?.leftDotPosition.dy,
-                                                    },
-                                                    "start_right_offset": {
-                                                      "dx": updatedNodeTapNotifier[0]?.rightDotPosition.dx,
-                                                      "dy": updatedNodeTapNotifier[0]?.rightDotPosition.dy,
-                                                    },
-                                                    "start_relation": updatedNodeTapNotifier[0]?.relation,
-                                                    "start_table_id": updatedNodeTapNotifier[0]?.tableId,
-                                                    "start_column_id": updatedNodeTapNotifier[0]?.columnId,
+                                                  final start = updatedNodeTapNotifier[0]!;
+                                                  final end = updatedNodeTapNotifier[1]!;
 
-                                                    "end_dot_type": updatedNodeTapNotifier[1]?.dotType,
-                                                    "end_table_index": updatedNodeTapNotifier[1]?.schemaIndex,
-                                                    "end_column_index": updatedNodeTapNotifier[1]?.nodeIndex,
-                                                    "end_left_offset": {
-                                                      "dx": updatedNodeTapNotifier[1]?.leftDotPosition.dx,
-                                                      "dy": updatedNodeTapNotifier[1]?.leftDotPosition.dy,
-                                                    },
-                                                    "end_right_offset": {
-                                                      "dx": updatedNodeTapNotifier[1]?.rightDotPosition.dx,
-                                                      "dy": updatedNodeTapNotifier[1]?.rightDotPosition.dy,
-                                                    },
-                                                    "end_relation": updatedNodeTapNotifier[1]?.relation,
-                                                    "end_table_id": updatedNodeTapNotifier[1]?.tableId,
-                                                    "end_column_id": updatedNodeTapNotifier[1]?.columnId,
+                                                  // Helper function to create a unique key (unordered to prevent reversed duplicates)
+                                                  String generateKey(NodeTapModel a, NodeTapModel b) {
+                                                    final idA = '${a.schemaIndex}-${a.nodeIndex}-${a.tableId}-${a.columnId}';
+                                                    final idB = '${b.schemaIndex}-${b.nodeIndex}-${b.tableId}-${b.columnId}';
+                                                    final sorted = [idA, idB]..sort();
+                                                    return '${sorted[0]}::${sorted[1]}';
+                                                  }
+
+                                                  // Generate new connection key
+                                                  final newKey = generateKey(start, end);
+
+                                                  // Check for duplicate
+                                                  final existingKeys = updatedNodeAllTapNotifier.map((pair) {
+                                                    if (pair.length != 2 || pair[0] == null || pair[1] == null) return '';
+                                                    return generateKey(pair[0]!, pair[1]!);
+                                                  }).toSet();
+
+
+                                                  if (!existingKeys.contains(newKey)){
+                                                    Map<String, dynamic> nodeTapArrowMap = {
+                                                      "db_name":Constants.schemaDbName,
+                                                      "db_id":Constants.schemaDbId,
+                                                      "start_table":{
+                                                        "dot_type": updatedNodeTapNotifier[0]?.dotType,
+                                                        "schema_index": updatedNodeTapNotifier[0]?.schemaIndex,
+                                                        "node_index": updatedNodeTapNotifier[0]?.nodeIndex,
+                                                        "table_id": updatedNodeTapNotifier[0]?.tableId,
+                                                        "table_name": updatedNodeTapNotifier[0]?.tableName,
+                                                        "column_id": updatedNodeTapNotifier[0]?.columnId,
+                                                        "column_name": updatedNodeTapNotifier[0]?.columnName,
+                                                        "start_left_offset": {
+                                                          "dx": updatedNodeTapNotifier[0]?.leftDotPosition.dx,
+                                                          "dy": updatedNodeTapNotifier[0]?.leftDotPosition.dy,
+                                                        },
+                                                        "start_right_offset": {
+                                                          "dx": updatedNodeTapNotifier[0]?.rightDotPosition.dx,
+                                                          "dy": updatedNodeTapNotifier[0]?.rightDotPosition.dy,
+                                                        },
+                                                        "relation": updatedNodeTapNotifier[1]?.relation,
+                                                      },
+                                                      "end_table":{
+                                                        "db_name":Constants.schemaDbName,
+                                                        "db_id":Constants.schemaDbId,
+                                                        "start_table":{
+                                                        "dot_type": updatedNodeTapNotifier[1]?.dotType,
+                                                        "schema_index": updatedNodeTapNotifier[1]?.schemaIndex,
+                                                        "node_index": updatedNodeTapNotifier[1]?.nodeIndex,
+                                                        "table_id": updatedNodeTapNotifier[1]?.tableId,
+                                                        "table_name": updatedNodeTapNotifier[1]?.tableName,
+                                                        "column_id":updatedNodeTapNotifier[1]?.columnId,
+                                                        "column_name": updatedNodeTapNotifier[1]?.columnName,
+                                                        "end_left_offset": {
+                                                        "dx": updatedNodeTapNotifier[1]?.leftDotPosition.dx,
+                                                        "dy": updatedNodeTapNotifier[1]?.leftDotPosition.dy,
+                                                        },
+                                                        "end_right_offset": {
+                                                        "dx": updatedNodeTapNotifier[1]?.rightDotPosition.dx,
+                                                        "dy": updatedNodeTapNotifier[1]?.rightDotPosition.dy,
+                                                        },
+                                                        "relation": updatedNodeTapNotifier[1]?.relation
+                                                      }
+                                                    }
                                                   };
-                                                  updatedNodeAllTapNotifier.add(updatedNodeTapNotifier);
-                                                  BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:updatedNodeAllTapNotifier,dbId:dbId));
+                                                  print("nodeTapArrowMap::${jsonEncode(nodeTapArrowMap)}");
+                                                    updatedNodeAllTapNotifier.add(updatedNodeTapNotifier);
+                                                    BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:updatedNodeAllTapNotifier,dbId:dbId));
+                                                  }
+
+
+
+
+
                                                   // Clear nodeTapNotifier
                                                   nodeTapNotifier = [];
                                                 }
@@ -924,7 +1050,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     }
   }
 
-  void _onPanEnd(String tableId, DragEndDetails details, String? dbId, TableColumnHeightWidthModel tableColumnHeightWidthModel, ) {
+  void _onPanEnd(String tableId, DragEndDetails details, String? dbId, TableColumnHeightWidthModel tableColumnHeightWidthModel, String table_name, ) {
     draggingIndex = null;
     dragStartOffset = null;
     draggingTableId = null;
@@ -935,6 +1061,20 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     ));*/
 
     final finalOffset = liveTableOffsets[tableId]?.value;
+
+    Map<String, dynamic> tablePositionMap = {
+      "db_name":Constants.schemaDbName,
+      "db_id":Constants.schemaDbId,
+      "table_name":table_name,
+      "table_id":tableId,
+      "position_offset": {
+        "dx": finalOffset!.dx,
+        "dy": finalOffset.dy,
+      },
+    };
+    print("tablePositionMap::${jsonEncode(tablePositionMap)}");
+
+
     if (finalOffset != null) {
       homeBloc.add(UpdateSingleTablePositionEvent(
         dbId: dbId!,

@@ -30,7 +30,7 @@ class HomeRepo {
 
         if(dataModel.data!= null && dataModel.data!.dbName != null && dataModel.data!.id != null){
           Constants.schemaDbName = dataModel.data!.dbName!;
-          Constants.dbId = dataModel.data!.id!;
+          Constants.schemaDbId = dataModel.data!.id!;
         }
 
         return dataModel;

@@ -175,7 +175,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               rightDotPosition: model.rightDotPosition,
               relation: event.relation,
               tableId: model.tableId,
-              columnId: model.columnId
+              columnId: model.columnId,
+              tableName: model.tableName,
+              columnName: model.columnName
             );
             tempTapModelList.add(tempModel);
           }
@@ -198,7 +200,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               tableId: item.tableId,
               columnId: item.columnId,
               firstTableId: item.firstTableId,
-              firstColumnId: item.firstColumnId
+              firstColumnId: item.firstColumnId,
+              tableName: item.tableName,
+              columnName: item.columnName,
+              firstTableName: item.firstTableName,
+              firstColumnName: item.firstColumnName
           );
 
           updatedPanEnds[event.relationIndex] = tempItem;
@@ -223,7 +229,11 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               tableId: item.tableId,
               columnId: item.columnId,
               firstTableId: item.firstTableId,
-              firstColumnId: item.firstColumnId
+              firstColumnId: item.firstColumnId,
+              tableName: item.tableName,
+              columnName: item.columnName,
+              firstTableName: item.firstTableName,
+              firstColumnName: item.firstColumnName
           );
 
           tempList[event.relationIndex] = tempItem;
