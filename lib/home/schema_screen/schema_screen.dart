@@ -11,6 +11,7 @@ import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/custom_delete_dialog.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/schema_screen/l_shape_arrow_painter.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
@@ -26,11 +27,14 @@ import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
+import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 
+ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
 TransformationController transformationController = TransformationController();
 Map<String, List<List<NodeTapModel?>>> nodeTapModelWithRelationPaths = {};
 Map<String, List<TablePositionModel>> currentPositions = {};
+Map<String, List<TablePositionModel>> initialTablePositions = {};
 final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
 final ValueNotifier<List<TablePositionModel>> liveTablePositions = ValueNotifier([]);
@@ -47,8 +51,6 @@ class SchemaScreen extends StatefulWidget {
 }
 
 class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMixin, WidgetsBindingObserver {
-
-  ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
   double edgeThreshold = 35.0; // pixels from edge to start scrolling
   double scrollSpeed = 15.0;   // how fast to scroll
   Timer? _autoScrollTimer;
@@ -143,6 +145,98 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                 );
               }
           ),
+          BlocBuilder<HomeBloc, HomeState>(
+              buildWhen: (previous, current) => previous.tableColumnHeightWidth != current.tableColumnHeightWidth||
+                  previous.databaseDetails != current.databaseDetails
+                  || previous.isSchemaSaveLoading != current.isSchemaSaveLoading || previous.tablePositions!= current.tablePositions,
+              builder: (context,state) {
+                final isLoading = state.isSchemaSaveLoading ?? false;
+              return (state.databaseDetails!=null && state.databaseDetails!.tables!=null && state.databaseDetails!.tables!.isNotEmpty)?
+              ValueListenableBuilder<bool>(
+                  valueListenable: isBottomPanel,
+                  builder: (context, bottomPanelVisible, child) {
+                    return ValueListenableBuilder<bool>(
+                      valueListenable: _selectionMax,
+                      builder: (context,selectionMax,child) {
+                      return ValueListenableBuilder<double>(
+                        valueListenable: bottomPanelHeight,
+                        builder: (context, height, child) {
+                          return selectionMax || !bottomPanelVisible?
+                          Positioned(
+                            bottom: 25, // This is the key
+                            right:18.0,
+                            child: child!,
+                          ):
+                          height>= MediaQuery.sizeOf(context).height-250?
+                          Positioned(
+                            top: 18, // This is the key
+                            right:55.0,
+                            child: child!,
+                          ):
+                          Positioned(
+                            bottom: height+50, // This is the key
+                            right:18.0,
+                            child: child!,
+                          );
+                        },
+                        child: isLoading?
+                        RContainer(
+                            height: 29,
+                            width: 48,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: AppThemes.appBlueColor,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            child: SizedBox(
+                              height: 20,
+                              width: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
+                              ),
+                            )
+                        ):
+                        HoverBuilder(
+                          builder: (isHovered) {
+                            return RContainerButton(
+                              text: "Save",
+                              height: 29,
+                              width: 48,
+                              decoration: BoxDecoration(
+                                color: isHovered
+                                    ? AppThemes.blueHoverColor
+                                    : AppThemes.appBlueColor,
+                                border: Border.all(
+                                  color: isHovered
+                                      ? AppThemes.blueHoverColor
+                                      : ColorConstants.transparent,
+                                  width: 1,
+                                ),
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                              borderRadius: 4.0,
+                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                fontWeight: FontWeight.w400,
+                                color: AppThemes.notificationCountColor,
+                              ),
+                              onPressed: () {
+                                schemaDesignSave();
+                              },
+                            );
+                          },
+                        ),
+                      );
+                    }
+                                  );
+                  }
+                )
+                  :
+                Container();
+
+            }
+          )
+
         ],
       ),
     );
@@ -225,7 +319,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                         valueListenable: liveTablePositions,
                         builder: (context, offsetTablePosition, child) {
                           var currentPositions= offsetTablePosition;
-
 
                           // Calculate dynamic dimensions
                           double maxX = MediaQuery.sizeOf(context).width, maxY = MediaQuery.sizeOf(context).height;
@@ -497,9 +590,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                     builder: (context, state) {
                                                                       String savedRelation = '1:1';
                                                                       if(state.dotPanEndNotifierState!=null){
-                                                                        print("state.dotPanEndNotifierState.length:: ${state.dotPanEndNotifierState.length}");
-                                                                        print("state.dotPanEndNotifierState:: ${state.dotPanEndNotifierState}");
-                                                                        print("index::$index");
                                                                         if(state.dotPanEndNotifierState.length > index){
                                                                           var tapModelList =  state.dotPanEndNotifierState[index];
                                                                           if(tapModelList!= null){
@@ -611,7 +701,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     required String firstTableId,required  String firstColumnId,required String dbId, required String tableName,
                                                     required String columnName,required String firstTableName, required String firstColumnName
                                                   })  {
-                                                print("dotType:::$dotType");
                                                 if(dotType=="draw"){
                                                   final updatedPositions = List<List<PositionDotTypeModel>>.from(dotPositionsNotifier.value);
                                                   updatedPositions.last.add(PositionDotTypeModel(offset: Offset.zero, dotType: dotType, schemaIndex: schemaIndex, nodeIndex: nodeIndex, tableId: tableId, columnId: columnId, tableName: tableName, columnName: columnName, relation: "1:1"));
@@ -661,18 +750,15 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     dotPanEndNotifier.value.removeLast();
                                                   }
                                                   dotPositionsNotifier.value = nodePullUpdateNotifier;
-                                                  print("dotPositionsNotifier.value:::${dotPositionsNotifier.value}");
-                                                  print("dotPanEndNotifier.value:::${dotPanEndNotifier.value}");
                                                   /*var nodePullEndNotifier = [...dotPanEndNotifier.value];
                                                   nodePullEndNotifier.removeWhere((model) => model?.tableId == tableId);
                                                   dotPanEndNotifier.value=nodePullEndNotifier;
-                                                  print("dotPanEndNotifier.value:::${dotPanEndNotifier.value.length}");*/
+                                                 */
                                                 }
                                                 else{
                                                   var dotPosition=dotPositionsNotifier.value.last;
                                                   var firstDotPosition= dotPosition.first;
                                                   var lastDotPosition= dotPosition.last;
-                                                  print("dotPosition>>>::$dotPosition");
                                                   Map<String, dynamic> pullArrowMap = {
                                                     "pull_update":{
                                                       "db_name":Constants.schemaDbName,
@@ -731,8 +817,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                       "first_column_name":firstColumnName,
                                                     }
                                                   };
-                                                print("pullArrowMap::${jsonEncode(pullArrowMap)}");
-
                                                 }
 
 
@@ -831,9 +915,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         "relation": updatedNodeTapNotifier[1]?.relation,
                                                       },
                                                       "end_table":{
-                                                        "db_name":Constants.schemaDbName,
-                                                        "db_id":Constants.schemaDbId,
-                                                        "start_table":{
                                                         "dot_type": updatedNodeTapNotifier[1]?.dotType,
                                                         "schema_index": updatedNodeTapNotifier[1]?.schemaIndex,
                                                         "node_index": updatedNodeTapNotifier[1]?.nodeIndex,
@@ -842,18 +923,16 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                         "column_id":updatedNodeTapNotifier[1]?.columnId,
                                                         "column_name": updatedNodeTapNotifier[1]?.columnName,
                                                         "end_left_offset": {
-                                                        "dx": updatedNodeTapNotifier[1]?.leftDotPosition.dx,
-                                                        "dy": updatedNodeTapNotifier[1]?.leftDotPosition.dy,
+                                                          "dx": updatedNodeTapNotifier[1]?.leftDotPosition.dx,
+                                                          "dy": updatedNodeTapNotifier[1]?.leftDotPosition.dy,
                                                         },
                                                         "end_right_offset": {
-                                                        "dx": updatedNodeTapNotifier[1]?.rightDotPosition.dx,
-                                                        "dy": updatedNodeTapNotifier[1]?.rightDotPosition.dy,
+                                                          "dx": updatedNodeTapNotifier[1]?.rightDotPosition.dx,
+                                                          "dy": updatedNodeTapNotifier[1]?.rightDotPosition.dy,
                                                         },
                                                         "relation": updatedNodeTapNotifier[1]?.relation
                                                       }
-                                                    }
                                                   };
-                                                  print("nodeTapArrowMap::${jsonEncode(nodeTapArrowMap)}");
                                                     updatedNodeAllTapNotifier.add(updatedNodeTapNotifier);
                                                     BlocProvider.of<HomeBloc>(context).add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:updatedNodeAllTapNotifier,dbId:dbId));
                                                   }
@@ -968,7 +1047,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       updatedDotPositions.removeAt(index);
       dotPositionsNotifier.value = updatedDotPositions;
     }
-    print("dotPositionsNotifier.value::${dotPositionsNotifier.value.length}");
+
 
     // Remove the arrow from dotPanEndNotifier
     final updatedPanEnds = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
@@ -978,7 +1057,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
       BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
       BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(dotPanEndNotifier.value));
     }
-    print("dotPanEndNotifier.value::${dotPanEndNotifier.value.length}");
+
   }
 
   void deleteTapArrow(int index, String? dbId) {
@@ -1072,7 +1151,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
         "dy": finalOffset.dy,
       },
     };
-    print("tablePositionMap::${jsonEncode(tablePositionMap)}");
+
 
 
     if (finalOffset != null) {
@@ -1351,6 +1430,185 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
         dotPanEndNotifier.value = updatedPanEndNotifier;
       }
     });
+  }
+
+  void schemaDesignSave() {
+    var homeState = homeBloc.state;
+    List<Map<String, dynamic>> tablePositionList = [];
+    List<Map<String, dynamic>> nodeTapArrowList = [];
+    List<Map<String, dynamic>> nodePullArrowList = [];
+    var dbId = homeState.databaseDetails!.id;
+    var currentPositions = homeState.tablePositions[dbId];
+    if (currentPositions != null) {
+      for (int i = 0; i < currentPositions.length; i++) {
+        Map<String, dynamic> tablePositionMap = {
+          "db_name": Constants.schemaDbName,
+          "db_id": Constants.schemaDbId,
+          "table_name": currentPositions[i].tableName,
+          "table_id": currentPositions[i].tableId,
+          "position_offset": {
+            "dx": currentPositions[i].positionOffset.dx,
+            "dy": currentPositions[i].positionOffset.dy,
+          },
+        };
+        tablePositionList.add(tablePositionMap);
+      }
+    }
+
+
+    final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(
+        homeState.nodeTapModelWithRelationPath ?? []);
+    for(int i=0; i<updatedNodeAllTapNotifier.length; i++){
+      var updatedNodeTapNotifier=updatedNodeAllTapNotifier[i];
+      if (updatedNodeTapNotifier.length == 2) {
+        final start = updatedNodeTapNotifier[0];
+        final end = updatedNodeTapNotifier[1]!;
+
+        Map<String, dynamic> nodeTapArrowMap = {
+          "db_name": Constants.schemaDbName,
+          "db_id": Constants.schemaDbId,
+          "start_table": {
+            "dot_type": start!.dotType,
+            "schema_index": start.schemaIndex,
+            "node_index": start.nodeIndex,
+            "table_id": start.tableId,
+            "table_name": start.tableName,
+            "column_id": start.columnId,
+            "column_name": start.columnName,
+            "start_left_offset": {
+              "dx": start.leftDotPosition.dx,
+              "dy": start.leftDotPosition.dy,
+            },
+            "start_right_offset": {
+              "dx": start.rightDotPosition.dx,
+              "dy": start.rightDotPosition.dy,
+            },
+            "relation": start.relation,
+          },
+          "end_table": {
+            "dot_type":end.dotType,
+            "schema_index": end.schemaIndex,
+            "node_index": end.nodeIndex,
+            "table_id": end.tableId,
+            "table_name": end.tableName,
+            "column_id": end.columnId,
+            "column_name": end.columnName,
+            "end_left_offset": {
+              "dx": end.leftDotPosition.dx,
+              "dy": end.leftDotPosition.dy,
+            },
+            "end_right_offset": {
+              "dx": end.rightDotPosition.dx,
+              "dy": end.rightDotPosition.dy,
+            },
+            "relation": end.relation
+          }
+        };
+        nodeTapArrowList.add(nodeTapArrowMap);
+      }
+    }
+
+
+    for(int i=0; i<dotPositionsNotifier.value.length; i++){
+      var dotPosition=dotPositionsNotifier.value[i];
+      var dotPanEnd=dotPanEndNotifier.value[i];
+      var firstDotPosition= dotPosition.first;
+      var lastDotPosition= dotPosition.last;
+
+      Map<String, dynamic> pullArrowMap = {
+        "pull_update":{
+          "db_name":Constants.schemaDbName,
+          "db_id":Constants.schemaDbId,
+          "start_table":{
+            "dot_type": firstDotPosition.dotType,
+            "schema_index": firstDotPosition.schemaIndex,
+            "node_index": firstDotPosition.nodeIndex,
+            "table_id": firstDotPosition.tableId,
+            "table_name": firstDotPosition.tableName,
+            "column_id": firstDotPosition.columnId,
+            "column_name": firstDotPosition.columnName,
+            "offset": {
+              "dx": firstDotPosition.offset.dx,
+              "dy": firstDotPosition.offset.dy,
+            },
+            "relation":firstDotPosition.relation
+          },
+          "end_table":{
+            "dot_type": lastDotPosition.dotType,
+            "schema_index": lastDotPosition.schemaIndex,
+            "node_index": lastDotPosition.nodeIndex,
+            "table_id": lastDotPosition.tableId,
+            "table_name": lastDotPosition.tableName,
+            "column_id": lastDotPosition.columnId,
+            "column_name": lastDotPosition.columnName,
+            "offset": {
+              "dx": lastDotPosition.offset.dx,
+              "dy": lastDotPosition.offset.dy,
+            },
+            "relation":lastDotPosition.relation
+          }
+        },
+        "pull_end":{
+          "db_name":Constants.schemaDbName,
+          "db_id":Constants.schemaDbId,
+          "dot_type": dotPanEnd!.dotType,
+          "schema_index": dotPanEnd.schemaIndex,
+          "node_index": dotPanEnd.nodeIndex,
+          "table_id": dotPanEnd.tableId,
+          "table_name": dotPanEnd.tableName,
+          "column_id": dotPanEnd.columnId,
+          "column_name": dotPanEnd.columnName,
+          "left_dot_position":{
+            "dx": dotPanEnd.leftDotPosition.dx,
+            "dy": dotPanEnd.leftDotPosition.dy,
+          },
+          "right_dot_position":{
+            "dx": dotPanEnd.leftDotPosition.dx,
+            "dy": dotPanEnd.leftDotPosition.dy,
+          },
+          "relation":"1:1",
+          "first_table_id":dotPanEnd.firstTableId,
+          "first_column_id":dotPanEnd.firstColumnId,
+          "first_table_name":dotPanEnd.firstTableName,
+          "first_column_name":dotPanEnd.firstColumnName,
+        }
+      };
+      nodePullArrowList.add(pullArrowMap);
+    }
+
+    
+
+    final Map<String, dynamic> params = {
+      "inputData": {
+        "table_positions": tablePositionList,
+        "tap_arrow": nodeTapArrowList,
+        "pull_arrow": nodePullArrowList,
+      }
+    };
+    print("params::${jsonEncode(params)}");
+    homeBloc.add(DatabaseSchemaEvent(params: params));
+
+  }
+  bool areTablePositionsEqual(
+      Map<String, List<TablePositionModel>> a,
+      Map<String, List<TablePositionModel>> b,
+      ) {
+    if (a.length != b.length) return false;
+
+    for (final key in a.keys) {
+      if (!b.containsKey(key)) return false;
+
+      final listA = a[key]!;
+      final listB = b[key]!;
+
+      if (listA.length != listB.length) return false;
+
+      for (int i = 0; i < listA.length; i++) {
+        if (listA[i] != listB[i]) return false;
+      }
+    }
+
+    return true;
   }
 
 

@@ -7,6 +7,10 @@ import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/Common/common_all/theme_switch.dart';
+import 'package:quick_diagram/home/bloc/home_bloc.dart';
+import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
+import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
 import 'package:quick_diagram/home/theme/bloc/event.dart';
 import 'package:quick_diagram/home/theme/data.dart';
@@ -79,9 +83,42 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                       hoverColor: ColorConstants.transparent,
                       highlightColor: ColorConstants.transparent,
                       onTap: (){
-                        CustomNavigationHelper.router.go(
-                          CustomNavigationHelper.diagramDashboardPath,
-                        );
+                        var homeState = context.read<HomeBloc>().state;
+                        Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
+                        Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
+                        print("currentPositions::$currentPositions");
+                        print("initialPositions::$initialPositions");
+
+                        final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
+
+                        if (!isEqual) {
+                          print('Changes detected!');
+
+                          showDialog(
+                            barrierDismissible: false,
+                            context: context,
+                            builder: (BuildContext context) {
+                              return ChangesSaveDialog(
+                                onCancelTap: () {
+                                  Navigator.pop(context);
+                                  CustomNavigationHelper.router.go(
+                                    CustomNavigationHelper.diagramDashboardPath,
+                                  );
+                                },
+                                onOKTap: () {
+                                  CustomNavigationHelper.router.go(
+                                    CustomNavigationHelper.diagramDashboardPath,
+                                  );
+                                },
+                              );
+                            },
+                          );
+                        } else {
+                          print('No changes.');
+                          CustomNavigationHelper.router.go(
+                            CustomNavigationHelper.diagramDashboardPath,
+                          );
+                        }
                       },
                       child: RContainer(
                           marginLeft: 18,
@@ -336,7 +373,27 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
       ],
     );
   }
+  bool areTablePositionsEqual(
+      Map<String, List<TablePositionModel>> a,
+      Map<String, List<TablePositionModel>> b,
+      ) {
+    if (a.length != b.length) return false;
 
+    for (final key in a.keys) {
+      if (!b.containsKey(key)) return false;
+
+      final listA = a[key]!;
+      final listB = b[key]!;
+
+      if (listA.length != listB.length) return false;
+
+      for (int i = 0; i < listA.length; i++) {
+        if (listA[i] != listB[i]) return false;
+      }
+    }
+
+    return true;
+  }
 }
 
 

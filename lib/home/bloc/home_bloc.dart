@@ -66,6 +66,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<RemoveTableColumn>(_onRemoveColumn);
     on<UpdateTable>(_onUpdateTable);
 
+    on<DatabaseSchemaEvent>(_onDatabaseSchemaEvent);
     on<DatabaseDetailsEvent>(_onDatabaseDetailsEvent);
     on<DatabaseListEvent>(_onDatabaseListEvent);
     on<DatabaseLoadingEvent>(_onDatabaseLoadingEvent);
@@ -438,6 +439,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       //List<TablePositionModel> positions = [];
       List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
       currentPositions = Map.from(state.tablePositions);
+      initialTablePositions= Map.from(state.tablePositions);
       print("tableColumnHeightWidth::${tableColumnHeightWidth}");
       if (databaseDetailsModel.status == "success") {
         if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
@@ -446,6 +448,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           if (!currentPositions.containsKey(dbId)){
             for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
               var tableId = databaseDetailsModel.data!.tables![i].id;
+              var tableName = databaseDetailsModel.data!.tables![i].table_name;
 
               currentPositions.putIfAbsent(dbId??"", () => []);
               currentPositions[dbId]!.add(
@@ -453,8 +456,21 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   positionOffset: const Offset(0.0, 0.0),
                   tableId: tableId??"",
                   dbId: dbId??"",
+                  tableName: tableName??""
                 ),
               );
+
+              initialTablePositions.putIfAbsent(dbId??"", () => []);
+              initialTablePositions[dbId]!.add(
+                TablePositionModel(
+                    positionOffset: const Offset(0.0, 0.0),
+                    tableId: tableId??"",
+                    dbId: dbId??"",
+                    tableName: tableName??""
+                ),
+              );
+
+
 
               /*TablePositionModel tablePositionModel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableId??"", dbId: dbId??"");
             positions.add(tablePositionModel);*/
@@ -494,6 +510,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     }
 
   }
+  Map<String, List<TablePositionModel>> cloneTablePositions(
+      Map<String, List<TablePositionModel>> original) {
+    return original.map((key, value) => MapEntry(key, List.of(value)));
+  }
   Future<FutureOr<void>> _onDatabaseListEvent(DatabaseListEvent event, Emitter<HomeState> emit) async {
     try {
       _onDatabaseLoadingEvent(DatabaseLoadingEvent(true), emit);
@@ -515,6 +535,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
   FutureOr<void> _onSchemaLoadingEvent(SchemaLoadingEvent event, Emitter<HomeState> emit) {
     emit(state.copyWith(isSchemaLoading: event.isSchemaLoading));
+  }
+  FutureOr<void> _onSchemaSaveLoadingEvent(SchemaSaveLoadingEvent event, Emitter<HomeState> emit) {
+    emit(state.copyWith(isSchemaSaveLoading: event.isSchemaSaveLoading));
   }
 
   Future<FutureOr<void>> _onTablesListEvent(TablesListEvent event, Emitter<HomeState> emit) async {
@@ -1646,6 +1669,71 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
       _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
       emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
+    }
+  }
+
+  Future<void> _onDatabaseSchemaEvent(DatabaseSchemaEvent event, Emitter<HomeState> emit) async {
+    try {
+      _onSchemaSaveLoadingEvent(SchemaSaveLoadingEvent(true), emit);
+      DatabaseDetailsModel databaseDetailsModel = await _homeRepo.getDBSchemaDetails(event.params);
+      List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
+      currentPositions = Map.from(state.tablePositions);
+      print("tableColumnHeightWidth::${tableColumnHeightWidth}");
+      if (databaseDetailsModel.status == "success") {
+        if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
+          var dbId = databaseDetailsModel.data!.id;
+          transformationController.value = Matrix4.identity();
+          if (!currentPositions.containsKey(dbId)){
+            for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+              var tableId = databaseDetailsModel.data!.tables![i].id;
+              var tableName = databaseDetailsModel.data!.tables![i].table_name;
+
+              currentPositions.putIfAbsent(dbId??"", () => []);
+              currentPositions[dbId]!.add(
+                TablePositionModel(
+                    positionOffset: const Offset(0.0, 0.0),
+                    tableId: tableId??"",
+                    dbId: dbId??"",
+                    tableName: tableName??""
+                ),
+              );
+
+
+              /*TablePositionModel tablePositionModel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableId??"", dbId: dbId??"");
+            positions.add(tablePositionModel);*/
+              TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+              tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+            }
+          }else{
+            for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+              var tableId = databaseDetailsModel.data!.tables![i].id;
+              TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+              tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+            }
+          }
+
+          for (final table in currentPositions[dbId]!) {
+            liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
+          }
+          liveTablePositions.value=currentPositions[dbId]!;
+          dotPositionsNotifier.value=[];
+          dotPanEndNotifier.value=[];
+
+          var nodeTapModelWithRelationPath=nodeTapModelWithRelationPaths[dbId];
+          print("nodeTapModelWithRelationPaths::$nodeTapModelWithRelationPath");
+
+
+
+
+          emit(state.copyWith(isSchemaSaveLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
+              tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: nodeTapModelWithRelationPath??[]));
+        }
+
+      }else{
+        _onSchemaSaveLoadingEvent(SchemaSaveLoadingEvent(false), emit);
+      }
+    } catch (e) {
+      _onSchemaSaveLoadingEvent(SchemaSaveLoadingEvent(false), emit);
     }
   }
 }

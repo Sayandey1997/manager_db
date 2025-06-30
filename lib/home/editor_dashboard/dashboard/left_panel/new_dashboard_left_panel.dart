@@ -1,3 +1,4 @@
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
@@ -418,13 +420,50 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                       Expanded(
                                                                                         child: InkWell(
                                                                                           onTap: () {
-                                                                                            widget.onDatabaseNameTapped!(false);
-                                                                                            homeBloc!.add(DatabaseDetailsEvent(params: {
-                                                                                              "inputData": {
-                                                                                                "db_name": filteredDatabases[dbIndex].dbName,
-                                                                                                "db_id": filteredDatabases[dbIndex].id
-                                                                                              }
-                                                                                            }));
+                                                                                            var homeState = context.read<HomeBloc>().state;
+                                                                                            Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
+                                                                                            Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
+                                                                                            print("currentPositions::$currentPositions");
+                                                                                            print("initialPositions::$initialPositions");
+
+                                                                                            final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
+
+                                                                                            if (!isEqual) {
+                                                                                              print('Changes detected!');
+
+                                                                                              showDialog(
+                                                                                              barrierDismissible: false,
+                                                                                              context: context,
+                                                                                              builder: (BuildContext context) {
+                                                                                                return ChangesSaveDialog(
+                                                                                                  onCancelTap: () {
+                                                                                                    Navigator.pop(context);
+                                                                                                  },
+                                                                                                  onOKTap: () {
+                                                                                                    Navigator.pop(context);
+                                                                                                    widget.onDatabaseNameTapped!(false);
+                                                                                                    homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                                                      "inputData": {
+                                                                                                        "db_name": filteredDatabases[dbIndex].dbName,
+                                                                                                        "db_id": filteredDatabases[dbIndex].id
+                                                                                                      }
+                                                                                                    }));
+                                                                                                  },
+                                                                                                );
+                                                                                              },
+                                                                                            );
+                                                                                            } else {
+                                                                                              print('No changes.');
+                                                                                              widget.onDatabaseNameTapped!(false);
+                                                                                              homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                                                "inputData": {
+                                                                                                  "db_name": filteredDatabases[dbIndex].dbName,
+                                                                                                  "db_id": filteredDatabases[dbIndex].id
+                                                                                                }
+                                                                                              }));
+                                                                                            }
+
+
                                                                                           },
                                                                                           child: RText(
                                                                                             text: "${filteredDatabases[dbIndex].dbName}",
@@ -2016,6 +2055,27 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   String extractBaseType(String rawType) {
     final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
     return match != null ? match.group(1)! : rawType;
+  }
+  bool areTablePositionsEqual(
+      Map<String, List<TablePositionModel>> a,
+      Map<String, List<TablePositionModel>> b,
+      ) {
+    if (a.length != b.length) return false;
+
+    for (final key in a.keys) {
+      if (!b.containsKey(key)) return false;
+
+      final listA = a[key]!;
+      final listB = b[key]!;
+
+      if (listA.length != listB.length) return false;
+
+      for (int i = 0; i < listA.length; i++) {
+        if (listA[i] != listB[i]) return false;
+      }
+    }
+
+    return true;
   }
 }
 

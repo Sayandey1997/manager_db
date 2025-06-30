@@ -96,6 +96,9 @@ class _RContainerButtonState extends State<RContainerButton> {
   @override
   Widget build(BuildContext context) {
     return InkWell(
+      splashColor: Colors.transparent,
+      highlightColor: Colors.transparent,
+      hoverColor: Colors.transparent,
       onTap: widget.onPressed,
       onLongPress: widget.onLongPress,
       child: Container(

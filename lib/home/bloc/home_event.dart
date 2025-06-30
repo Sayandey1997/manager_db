@@ -261,7 +261,12 @@ class RemoveTableColumn extends HomeEvent {
   @override
   List<Object?> get props => [columnId];
 }
-
+class DatabaseSchemaEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  DatabaseSchemaEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 class DatabaseDetailsEvent extends HomeEvent{
   final Map<String, dynamic> params;
   DatabaseDetailsEvent({required this.params});
@@ -273,6 +278,12 @@ class SchemaLoadingEvent extends HomeEvent{
   SchemaLoadingEvent(this.isSchemaLoading);
   @override
   List<Object?> get props => [isSchemaLoading];
+}
+class SchemaSaveLoadingEvent extends HomeEvent{
+  final bool? isSchemaSaveLoading;
+  SchemaSaveLoadingEvent(this.isSchemaSaveLoading);
+  @override
+  List<Object?> get props => [isSchemaSaveLoading];
 }
 
 class DatabaseListEvent extends HomeEvent{
