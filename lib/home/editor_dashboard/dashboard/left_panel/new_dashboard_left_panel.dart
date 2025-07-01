@@ -423,6 +423,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             var homeState = context.read<HomeBloc>().state;
                                                                                             Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
                                                                                             Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
+                                                                                            List<List<NodeTapModel?>>? nodeTapModelWithRelationPath = List.from(homeState.nodeTapModelWithRelationPath);
                                                                                             print("currentPositions::$currentPositions");
                                                                                             print("initialPositions::$initialPositions");
 
@@ -437,10 +438,21 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                               builder: (BuildContext context) {
                                                                                                 return ChangesSaveDialog(
                                                                                                   onCancelTap: () {
+                                                                                                    print("initialPositions::$initialPositions");
+                                                                                                    context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
                                                                                                     Navigator.pop(context);
+                                                                                                    widget.onDatabaseNameTapped!(false);
+                                                                                                    homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                                                      "inputData": {
+                                                                                                        "db_name": filteredDatabases[dbIndex].dbName,
+                                                                                                        "db_id": filteredDatabases[dbIndex].id
+                                                                                                      }
+                                                                                                    }));
                                                                                                   },
                                                                                                   onOKTap: () {
+                                                                                                    initialPositions = currentPositions;
                                                                                                     Navigator.pop(context);
+                                                                                                    context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
                                                                                                     widget.onDatabaseNameTapped!(false);
                                                                                                     homeBloc!.add(DatabaseDetailsEvent(params: {
                                                                                                       "inputData": {
@@ -452,7 +464,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                                 );
                                                                                               },
                                                                                             );
-                                                                                            } else {
+                                                                                            }
+                                                                                            else {
                                                                                               print('No changes.');
                                                                                               widget.onDatabaseNameTapped!(false);
                                                                                               homeBloc!.add(DatabaseDetailsEvent(params: {

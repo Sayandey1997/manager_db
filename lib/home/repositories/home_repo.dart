@@ -13,26 +13,23 @@ import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/n
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
+import 'package:quick_diagram/home/schema_screen/model/schema_design_model.dart';
 
 import '../editor_dashboard/structure_view/structure_move_column_popup.dart';
 
 
 class HomeRepo {
-  Future<DatabaseDetailsModel> getDBSchemaDetails(Map<String, dynamic> params) async {
+  Future<SchemaDesignModel> getDBSchemaDetails(Map<String, dynamic> params) async {
     try {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.showDatabasesSchemaDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
-      DatabaseDetailsModel dataModel = DatabaseDetailsModel.fromJson(jsonDecode(response.body));
+      print("getDBSchemaDetails==>>> ${response.body}");
+
+      SchemaDesignModel dataModel = SchemaDesignModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
-
-        if(dataModel.data!= null && dataModel.data!.dbName != null && dataModel.data!.id != null){
-          Constants.schemaDbName = dataModel.data!.dbName!;
-          Constants.schemaDbId = dataModel.data!.id!;
-        }
-
         return dataModel;
       } else {
         return dataModel;
@@ -40,7 +37,7 @@ class HomeRepo {
     } catch (e) {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
-      return DatabaseDetailsModel.fromJson({});
+      return SchemaDesignModel.fromJson({});
     }
   }
   Future<DatabaseDetailsModel> getDBDetails(Map<String, dynamic> params) async {

@@ -8,6 +8,7 @@ import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/Common/common_all/theme_switch.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
+import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
@@ -34,7 +35,7 @@ class NewDashboardAppbar extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
-
+  HomeBloc? homeBloc;
   ScrollController appBarController1= ScrollController();
   ScrollController appBarController2= ScrollController();
   TextEditingController searchController = TextEditingController();
@@ -46,6 +47,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
   @override
   void initState() {
     super.initState();
+    homeBloc = BlocProvider.of<HomeBloc>(context);
 
   }
 
@@ -100,12 +102,28 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                             builder: (BuildContext context) {
                               return ChangesSaveDialog(
                                 onCancelTap: () {
+                                  print("initialPositions::$initialPositions");
+                                  context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
+                                  homeBloc!.add(DatabaseDetailsEvent(params: {
+                                    "inputData": {
+                                      "db_name": Constants.schemaDbName,
+                                      "db_id": Constants.schemaDbId,
+                                    }
+                                  }));
                                   Navigator.pop(context);
                                   CustomNavigationHelper.router.go(
                                     CustomNavigationHelper.diagramDashboardPath,
                                   );
                                 },
                                 onOKTap: () {
+                                  initialPositions = currentPositions;
+                                  context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
+                                  homeBloc!.add(DatabaseDetailsEvent(params: {
+                                    "inputData": {
+                                      "db_name": Constants.schemaDbName,
+                                      "db_id": Constants.schemaDbId,
+                                    }
+                                  }));
                                   CustomNavigationHelper.router.go(
                                     CustomNavigationHelper.diagramDashboardPath,
                                   );

@@ -186,6 +186,9 @@ class LShapeArrowPainter extends CustomPainter {
       drawEndArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
     }else if(relation == "N:1") {
       drawStartArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
+    }else if (relation == "N:M" || relation == "N:N") {
+      drawStartArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
+      drawEndArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
     }
 
 

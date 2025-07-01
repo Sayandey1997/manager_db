@@ -33,6 +33,7 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
 TransformationController transformationController = TransformationController();
 Map<String, List<List<NodeTapModel?>>> nodeTapModelWithRelationPaths = {};
+Map<String, List<List<NodeTapModel?>>> initialNodeTapModelWithRelationPaths = {};
 Map<String, List<TablePositionModel>> currentPositions = {};
 Map<String, List<TablePositionModel>> initialTablePositions = {};
 final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
@@ -1185,7 +1186,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
     final screenSize = MediaQuery.of(context).size;
 
-    const tooltipWidth = 160.0;
+    const tooltipWidth = 200.0;
     const tooltipHeight = 50.0;
 
     double dx = globalPosition.dx;
@@ -1208,6 +1209,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     ValueNotifier<bool> isHovered1 = ValueNotifier<bool>(false);
     ValueNotifier<bool> isHovered2 = ValueNotifier<bool>(false);
     ValueNotifier<bool> isHovered3 = ValueNotifier<bool>(false);
+    ValueNotifier<bool> isHovered4 = ValueNotifier<bool>(false);
     return OverlayEntry(
       builder: (context) {
         return Positioned(
@@ -1334,6 +1336,40 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           },
                         ),
                       ),
+                      MouseRegion(
+                        onEnter: (_) => isHovered4.value = true,
+                        onExit: (_) => isHovered4.value = false,
+                        child: ValueListenableBuilder<bool>(
+                          valueListenable: isHovered4,
+                          builder: (context, hovered, child) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: hovered ? AppThemes.color5 : Colors.transparent,
+                                borderRadius: BorderRadius.circular(5),
+                              ),
+                              child: InkWell(
+                                onTap: () {
+                                  //for unSelection of all tap arrows
+                                  final getNodeTapModelWithRelationPath = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+                                  for (int index = 0; index < getNodeTapModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionTapArrow(SelectionArrowModel(index, false)));
+                                  }
+                                  //for unSelection of all pulling arrows
+                                  final getNodePullModelWithRelationPath = List<DotPanEndModel>.from(homeState.dotPanEndNotifierState ?? []);
+                                  for (int index = 0; index < getNodePullModelWithRelationPath.length; index++){
+                                    BlocProvider.of<HomeBloc>(context).add(SelectionPullingArrow(SelectionArrowModel(index, false)));
+                                  }
+                                  BlocProvider.of<HomeBloc>(context).add(
+                                    PathRelation(pathRelationShipModel:PathRelationShipModel(index, 'N:M', type), dbId: dbId??""),
+                                  );
+                                  _hideTooltip();
+                                },
+                                child: _buildOption('N:M', hovered),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
                       InkWell(
                         onTap: () {
                           if (_overlayEntry != null) {
@@ -1447,8 +1483,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
           "table_name": currentPositions[i].tableName,
           "table_id": currentPositions[i].tableId,
           "position_offset": {
-            "dx": currentPositions[i].positionOffset.dx,
-            "dy": currentPositions[i].positionOffset.dy,
+            "dx": double.parse(currentPositions[i].positionOffset.dx.toStringAsFixed(2)),
+            "dy": double.parse(currentPositions[i].positionOffset.dy.toStringAsFixed(2)),
           },
         };
         tablePositionList.add(tablePositionMap);
@@ -1476,12 +1512,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
             "column_id": start.columnId,
             "column_name": start.columnName,
             "start_left_offset": {
-              "dx": start.leftDotPosition.dx,
-              "dy": start.leftDotPosition.dy,
+              "dx": double.parse(start.leftDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(start.leftDotPosition.dy.toStringAsFixed(2)),
             },
             "start_right_offset": {
-              "dx": start.rightDotPosition.dx,
-              "dy": start.rightDotPosition.dy,
+              "dx": double.parse(start.rightDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(start.rightDotPosition.dy.toStringAsFixed(2)),
             },
             "relation": start.relation,
           },
@@ -1494,12 +1530,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
             "column_id": end.columnId,
             "column_name": end.columnName,
             "end_left_offset": {
-              "dx": end.leftDotPosition.dx,
-              "dy": end.leftDotPosition.dy,
+              "dx": double.parse(end.leftDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(end.leftDotPosition.dy.toStringAsFixed(2)),
             },
             "end_right_offset": {
-              "dx": end.rightDotPosition.dx,
-              "dy": end.rightDotPosition.dy,
+              "dx": double.parse(end.rightDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(end.rightDotPosition.dy.toStringAsFixed(2)),
             },
             "relation": end.relation
           }
@@ -1528,8 +1564,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
             "column_id": firstDotPosition.columnId,
             "column_name": firstDotPosition.columnName,
             "offset": {
-              "dx": firstDotPosition.offset.dx,
-              "dy": firstDotPosition.offset.dy,
+              "dx": double.parse(firstDotPosition.offset.dx.toStringAsFixed(2)),
+              "dy": double.parse( firstDotPosition.offset.dy.toStringAsFixed(2)),
             },
             "relation":firstDotPosition.relation
           },
@@ -1542,8 +1578,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
             "column_id": lastDotPosition.columnId,
             "column_name": lastDotPosition.columnName,
             "offset": {
-              "dx": lastDotPosition.offset.dx,
-              "dy": lastDotPosition.offset.dy,
+              "dx": double.parse(lastDotPosition.offset.dx.toStringAsFixed(2)),
+              "dy": double.parse(lastDotPosition.offset.dy.toStringAsFixed(2)),
             },
             "relation":lastDotPosition.relation
           }
@@ -1559,12 +1595,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
           "column_id": dotPanEnd.columnId,
           "column_name": dotPanEnd.columnName,
           "left_dot_position":{
-            "dx": dotPanEnd.leftDotPosition.dx,
-            "dy": dotPanEnd.leftDotPosition.dy,
+            "dx": double.parse(dotPanEnd.leftDotPosition.dx.toStringAsFixed(2)),
+            "dy": double.parse(dotPanEnd.leftDotPosition.dy.toStringAsFixed(2)),
           },
           "right_dot_position":{
-            "dx": dotPanEnd.leftDotPosition.dx,
-            "dy": dotPanEnd.leftDotPosition.dy,
+            "dx": double.parse(dotPanEnd.leftDotPosition.dx.toStringAsFixed(2)),
+            "dy": double.parse(dotPanEnd.leftDotPosition.dy.toStringAsFixed(2)),
           },
           "relation":"1:1",
           "first_table_id":dotPanEnd.firstTableId,
@@ -1580,12 +1616,12 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
     final Map<String, dynamic> params = {
       "inputData": {
+        "db_name": Constants.schemaDbName,
         "table_positions": tablePositionList,
         "tap_arrow": nodeTapArrowList,
         "pull_arrow": nodePullArrowList,
       }
     };
-    print("params::${jsonEncode(params)}");
     homeBloc.add(DatabaseSchemaEvent(params: params));
 
   }

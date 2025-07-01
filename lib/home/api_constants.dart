@@ -15,7 +15,7 @@ class ApiKeys {
   static const String forgotPassword = 'api/redoqcms/user/forgotpassword';
   static const String onboarding = 'api/redoqcms/user/onboarding';
 
-  static const String showDatabasesSchemaDetails = 'api/kuickdiagram/db/describe';
+  static const String showDatabasesSchemaDetails = 'api/kuickdiagram/db/relation';
   static const String showDatabasesDetails = 'api/kuickdiagram/db/describe';
   static const String showDatabases = 'api/kuickdiagram/db/show-databases';
   static const String showTables = 'api/kuickdiagram/db/show-tables';

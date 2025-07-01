@@ -129,10 +129,11 @@ class UpdateRelationEvent extends HomeEvent{
   List<Object?> get props => [relationIndex,relation,type,dbId];
 }
 class TablePositionsEvent extends HomeEvent{
-  final  List<TablePositionModel>? tablePositions;
-  TablePositionsEvent(this.tablePositions);
+  final String dbId;
+  final  Map<String, List<TablePositionModel>>? tablePositions;
+  TablePositionsEvent({required this.tablePositions,required this.dbId,});
   @override
-  List<Object?> get props => [tablePositions];
+  List<Object?> get props => [tablePositions,dbId];
 }
 class UpdateSingleTablePositionEvent extends HomeEvent {
   final String dbId;

@@ -39,7 +39,7 @@ class _ChangesSaveDialogWidgetState extends State<ChangesSaveDialog> {
         bgColor: AppThemes.color2,
         borderRadius: 4,
         child: Padding(
-          padding: const EdgeInsets.all(50.0),
+          padding: const EdgeInsets.all(45.0),
           child: SingleChildScrollView(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -62,13 +62,13 @@ class _ChangesSaveDialogWidgetState extends State<ChangesSaveDialog> {
                             return RContainerButton(
                               innerPadding: EdgeInsets.only(left: 10,right: 10),
                               text: "Cancel",
-                              height: 31,
+                              height: 44,
                               width: double.infinity,
                               alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 color: ColorConstants.transparent,
                                 border: Border.all(
-                                  color: isHovered? AppThemes.blueHoverColor : AppThemes.color8, // Border color
+                                  color: isHovered? AppThemes.color9 : AppThemes.color8, // Border color
                                   width: 1, // Border width
                                 ),
                                 borderRadius: BorderRadius.circular(4),
@@ -76,7 +76,7 @@ class _ChangesSaveDialogWidgetState extends State<ChangesSaveDialog> {
                               borderRadius: 4.0,
                               textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                 fontWeight: FontWeight.w400,
-                                color: AppThemes.color8,
+                                color: isHovered? AppThemes.color9:AppThemes.color8,
                               ),
                               onPressed: () {
                                 widget.onCancelTap!();
@@ -103,7 +103,7 @@ class _ChangesSaveDialogWidgetState extends State<ChangesSaveDialog> {
                                 ),
                                 innerPadding: EdgeInsets.only(left: 10,right: 10),
                                 text: "OK",
-                                height: 31,
+                                height: 44,
                                 width: 57,
                                 decoration: BoxDecoration(
                                   color: isHovered? AppThemes.blueHoverColor : AppThemes.appBlueColor,
