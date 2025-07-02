@@ -30,6 +30,7 @@ class HomeRepo {
 
       SchemaDesignModel dataModel = SchemaDesignModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
         return dataModel;
       } else {
         return dataModel;

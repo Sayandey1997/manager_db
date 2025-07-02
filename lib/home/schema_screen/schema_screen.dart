@@ -32,9 +32,8 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 
 ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
 TransformationController transformationController = TransformationController();
-Map<String, List<List<NodeTapModel?>>> nodeTapModelWithRelationPaths = {};
-Map<String, List<List<NodeTapModel?>>> initialNodeTapModelWithRelationPaths = {};
-Map<String, List<TablePositionModel>> currentPositions = {};
+
+
 Map<String, List<TablePositionModel>> initialTablePositions = {};
 final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);
@@ -156,80 +155,61 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
               ValueListenableBuilder<bool>(
                   valueListenable: isBottomPanel,
                   builder: (context, bottomPanelVisible, child) {
-                    return ValueListenableBuilder<bool>(
-                      valueListenable: _selectionMax,
-                      builder: (context,selectionMax,child) {
-                      return ValueListenableBuilder<double>(
-                        valueListenable: bottomPanelHeight,
-                        builder: (context, height, child) {
-                          return selectionMax || !bottomPanelVisible?
-                          Positioned(
-                            bottom: 25, // This is the key
-                            right:18.0,
-                            child: child!,
-                          ):
-                          height>= MediaQuery.sizeOf(context).height-250?
-                          Positioned(
-                            top: 18, // This is the key
-                            right:55.0,
-                            child: child!,
-                          ):
-                          Positioned(
-                            bottom: height+50, // This is the key
-                            right:18.0,
-                            child: child!,
-                          );
-                        },
-                        child: isLoading?
-                        RContainer(
+                    return isLoading?
+                    Positioned(
+                      top: 18, // This is the key
+                      right:55.0,
+                      child: RContainer(
+                          height: 29,
+                          width: 48,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            color: AppThemes.appBlueColor,
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
+                            ),
+                          )
+                      ),
+                    ):
+                    Positioned(
+                      top: 18, // This is the key
+                      right:55.0,
+                      child: HoverBuilder(
+                        builder: (isHovered) {
+                          return RContainerButton(
+                            text: "Save",
                             height: 29,
                             width: 48,
-                            alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: AppThemes.appBlueColor,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
-                            child: SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
-                              ),
-                            )
-                        ):
-                        HoverBuilder(
-                          builder: (isHovered) {
-                            return RContainerButton(
-                              text: "Save",
-                              height: 29,
-                              width: 48,
-                              decoration: BoxDecoration(
+                              color: isHovered
+                                  ? AppThemes.blueHoverColor
+                                  : AppThemes.appBlueColor,
+                              border: Border.all(
                                 color: isHovered
                                     ? AppThemes.blueHoverColor
-                                    : AppThemes.appBlueColor,
-                                border: Border.all(
-                                  color: isHovered
-                                      ? AppThemes.blueHoverColor
-                                      : ColorConstants.transparent,
-                                  width: 1,
-                                ),
-                                borderRadius: BorderRadius.circular(4),
+                                    : ColorConstants.transparent,
+                                width: 1,
                               ),
-                              borderRadius: 4.0,
-                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                fontWeight: FontWeight.w400,
-                                color: AppThemes.notificationCountColor,
-                              ),
-                              onPressed: () {
-                                schemaDesignSave();
-                              },
-                            );
-                          },
-                        ),
-                      );
-                    }
-                                  );
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                            borderRadius: 4.0,
+                            textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                              fontWeight: FontWeight.w400,
+                              color: AppThemes.notificationCountColor,
+                            ),
+                            onPressed: () {
+                              schemaDesignSave();
+                            },
+                          );
+                        },
+                      ),
+                    );
                   }
                 )
                   :
@@ -672,7 +652,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                               schemaIndex: index,
                                               allTable: state.databaseDetails!.tables,
                                               dbId: state.databaseDetails!.id,
-                                              onDotPanStart:({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}){},
+                                              onDotPanStart:({required Offset dotPosition,required String dotType,required int schemaIndex,
+                                                required int nodeIndex,required String tableId,required String columnId,required String dbId, required String tableName, required String columnName
+                                              }){},
                                               onDotPanUpdate:  (
                                                   {required Offset dotPosition,required String dotType,required int schemaIndex,
                                                     required int nodeIndex,required String tableId,required String columnId,required String dbId, required String tableName, required String columnName
@@ -1051,6 +1033,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
 
     // Remove the arrow from dotPanEndNotifier
+
     final updatedPanEnds = List<DotPanEndModel?>.from(dotPanEndNotifier.value);
     if (index >= 0 && index < updatedPanEnds.length) {
       updatedPanEnds.removeAt(index);
@@ -1492,8 +1475,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
     }
 
 
-    final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(
-        homeState.nodeTapModelWithRelationPath ?? []);
+    final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
     for(int i=0; i<updatedNodeAllTapNotifier.length; i++){
       var updatedNodeTapNotifier=updatedNodeAllTapNotifier[i];
       if (updatedNodeTapNotifier.length == 2) {
@@ -1602,7 +1584,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
             "dx": double.parse(dotPanEnd.leftDotPosition.dx.toStringAsFixed(2)),
             "dy": double.parse(dotPanEnd.leftDotPosition.dy.toStringAsFixed(2)),
           },
-          "relation":"1:1",
+          "relation":dotPanEnd.relation,
           "first_table_id":dotPanEnd.firstTableId,
           "first_column_id":dotPanEnd.firstColumnId,
           "first_table_name":dotPanEnd.firstTableName,
@@ -1622,6 +1604,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
         "pull_arrow": nodePullArrowList,
       }
     };
+    print("schemaParams:::${jsonEncode(params)}");
     homeBloc.add(DatabaseSchemaEvent(params: params));
 
   }

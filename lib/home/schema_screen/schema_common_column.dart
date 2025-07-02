@@ -26,7 +26,8 @@ class SchemaCommonColumn extends StatefulWidget {
   final int schemaIndex;
   final List<TableDetails>? allTable;
   final String? dbId;
-  final Function({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex}) onDotPanStart;
+  final Function({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,
+    required String tableId,required String columnId,required String dbId, required String tableName, required String columnName}) onDotPanStart;
   final Function({required Offset dotPosition,required String dotType,required int schemaIndex,required int nodeIndex,
     required String tableId,required String columnId,required String dbId, required String tableName, required String columnName}) onDotPanUpdate;
   final Function({required String dotType,required  int schemaIndex,required  int nodeIndex,required Offset leftDotPosition,
@@ -399,7 +400,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated left position
-                                                widget.onDotPanStart(dotPosition:globalPosition,dotType:"left",schemaIndex: widget.schemaIndex,nodeIndex: index);
+                                                widget.onDotPanStart(dotPosition:globalPosition,dotType:"left",schemaIndex: widget.schemaIndex,nodeIndex: index,
+                                                    tableId: widget.selectionSchemaTable!.id??"",columnId: widget.selectionSchemaTable!.columns![index].id??"",
+                                                    dbId: widget.dbId??"", tableName:widget.selectionSchemaTable!.table_name??"",columnName: widget.selectionSchemaTable!.columns![index].name??""
+                                                );
                                               }
                                             }
                                           },
@@ -567,7 +571,10 @@ class _SchemaCommonColumnState extends State<SchemaCommonColumn> {
                                                 RenderBox renderBox = context.findRenderObject() as RenderBox;
                                                 Offset globalPosition = renderBox.localToGlobal(details.localPosition);
                                                 // Trigger the callback with the updated left position
-                                                widget.onDotPanStart(dotPosition:globalPosition,dotType:"right",schemaIndex: widget.schemaIndex,nodeIndex: index);
+                                                widget.onDotPanStart(dotPosition:globalPosition,dotType:"right",schemaIndex: widget.schemaIndex,nodeIndex: index,
+                                                    tableId: widget.selectionSchemaTable!.id??"",columnId: widget.selectionSchemaTable!.columns![index].id??"",
+                                                    dbId: widget.dbId??"",tableName:widget.selectionSchemaTable!.table_name??"",columnName:widget.selectionSchemaTable!.columns![index].name??""
+                                                );
                                               }
                                             }
                                           },

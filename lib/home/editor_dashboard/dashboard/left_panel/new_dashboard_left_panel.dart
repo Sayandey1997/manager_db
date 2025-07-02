@@ -423,7 +423,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             var homeState = context.read<HomeBloc>().state;
                                                                                             Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
                                                                                             Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
-                                                                                            List<List<NodeTapModel?>>? nodeTapModelWithRelationPath = List.from(homeState.nodeTapModelWithRelationPath);
                                                                                             print("currentPositions::$currentPositions");
                                                                                             print("initialPositions::$initialPositions");
 
@@ -452,14 +451,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                                   onOKTap: () {
                                                                                                     initialPositions = currentPositions;
                                                                                                     Navigator.pop(context);
-                                                                                                    context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
-                                                                                                    widget.onDatabaseNameTapped!(false);
-                                                                                                    homeBloc!.add(DatabaseDetailsEvent(params: {
-                                                                                                      "inputData": {
-                                                                                                        "db_name": filteredDatabases[dbIndex].dbName,
-                                                                                                        "db_id": filteredDatabases[dbIndex].id
-                                                                                                      }
-                                                                                                    }));
+                                                                                                    schemaDesignSave();
                                                                                                   },
                                                                                                 );
                                                                                               },
@@ -2089,6 +2081,162 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     }
 
     return true;
+  }
+  void schemaDesignSave() {
+    var homeState = homeBloc!.state;
+    List<Map<String, dynamic>> tablePositionList = [];
+    List<Map<String, dynamic>> nodeTapArrowList = [];
+    List<Map<String, dynamic>> nodePullArrowList = [];
+    var dbId = homeState.databaseDetails!.id;
+    var currentPositions = homeState.tablePositions[dbId];
+    if (currentPositions != null) {
+      for (int i = 0; i < currentPositions.length; i++) {
+        Map<String, dynamic> tablePositionMap = {
+          "db_name": Constants.schemaDbName,
+          "db_id": Constants.schemaDbId,
+          "table_name": currentPositions[i].tableName,
+          "table_id": currentPositions[i].tableId,
+          "position_offset": {
+            "dx": double.parse(currentPositions[i].positionOffset.dx.toStringAsFixed(2)),
+            "dy": double.parse(currentPositions[i].positionOffset.dy.toStringAsFixed(2)),
+          },
+        };
+        tablePositionList.add(tablePositionMap);
+      }
+    }
+
+
+    final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+    for(int i=0; i<updatedNodeAllTapNotifier.length; i++){
+      var updatedNodeTapNotifier=updatedNodeAllTapNotifier[i];
+      if (updatedNodeTapNotifier.length == 2) {
+        final start = updatedNodeTapNotifier[0];
+        final end = updatedNodeTapNotifier[1]!;
+
+        Map<String, dynamic> nodeTapArrowMap = {
+          "db_name": Constants.schemaDbName,
+          "db_id": Constants.schemaDbId,
+          "start_table": {
+            "dot_type": start!.dotType,
+            "schema_index": start.schemaIndex,
+            "node_index": start.nodeIndex,
+            "table_id": start.tableId,
+            "table_name": start.tableName,
+            "column_id": start.columnId,
+            "column_name": start.columnName,
+            "start_left_offset": {
+              "dx": double.parse(start.leftDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(start.leftDotPosition.dy.toStringAsFixed(2)),
+            },
+            "start_right_offset": {
+              "dx": double.parse(start.rightDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(start.rightDotPosition.dy.toStringAsFixed(2)),
+            },
+            "relation": start.relation,
+          },
+          "end_table": {
+            "dot_type":end.dotType,
+            "schema_index": end.schemaIndex,
+            "node_index": end.nodeIndex,
+            "table_id": end.tableId,
+            "table_name": end.tableName,
+            "column_id": end.columnId,
+            "column_name": end.columnName,
+            "end_left_offset": {
+              "dx": double.parse(end.leftDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(end.leftDotPosition.dy.toStringAsFixed(2)),
+            },
+            "end_right_offset": {
+              "dx": double.parse(end.rightDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(end.rightDotPosition.dy.toStringAsFixed(2)),
+            },
+            "relation": end.relation
+          }
+        };
+        nodeTapArrowList.add(nodeTapArrowMap);
+      }
+    }
+
+
+    for(int i=0; i<dotPositionsNotifier.value.length; i++){
+      var dotPosition=dotPositionsNotifier.value[i];
+      var dotPanEnd=dotPanEndNotifier.value[i];
+      var firstDotPosition= dotPosition.first;
+      var lastDotPosition= dotPosition.last;
+
+      Map<String, dynamic> pullArrowMap = {
+        "pull_update":{
+          "db_name":Constants.schemaDbName,
+          "db_id":Constants.schemaDbId,
+          "start_table":{
+            "dot_type": firstDotPosition.dotType,
+            "schema_index": firstDotPosition.schemaIndex,
+            "node_index": firstDotPosition.nodeIndex,
+            "table_id": firstDotPosition.tableId,
+            "table_name": firstDotPosition.tableName,
+            "column_id": firstDotPosition.columnId,
+            "column_name": firstDotPosition.columnName,
+            "offset": {
+              "dx": double.parse(firstDotPosition.offset.dx.toStringAsFixed(2)),
+              "dy": double.parse( firstDotPosition.offset.dy.toStringAsFixed(2)),
+            },
+            "relation":firstDotPosition.relation
+          },
+          "end_table":{
+            "dot_type": lastDotPosition.dotType,
+            "schema_index": lastDotPosition.schemaIndex,
+            "node_index": lastDotPosition.nodeIndex,
+            "table_id": lastDotPosition.tableId,
+            "table_name": lastDotPosition.tableName,
+            "column_id": lastDotPosition.columnId,
+            "column_name": lastDotPosition.columnName,
+            "offset": {
+              "dx": double.parse(lastDotPosition.offset.dx.toStringAsFixed(2)),
+              "dy": double.parse(lastDotPosition.offset.dy.toStringAsFixed(2)),
+            },
+            "relation":lastDotPosition.relation
+          }
+        },
+        "pull_end":{
+          "db_name":Constants.schemaDbName,
+          "db_id":Constants.schemaDbId,
+          "dot_type": dotPanEnd!.dotType,
+          "schema_index": dotPanEnd.schemaIndex,
+          "node_index": dotPanEnd.nodeIndex,
+          "table_id": dotPanEnd.tableId,
+          "table_name": dotPanEnd.tableName,
+          "column_id": dotPanEnd.columnId,
+          "column_name": dotPanEnd.columnName,
+          "left_dot_position":{
+            "dx": double.parse(dotPanEnd.leftDotPosition.dx.toStringAsFixed(2)),
+            "dy": double.parse(dotPanEnd.leftDotPosition.dy.toStringAsFixed(2)),
+          },
+          "right_dot_position":{
+            "dx": double.parse(dotPanEnd.leftDotPosition.dx.toStringAsFixed(2)),
+            "dy": double.parse(dotPanEnd.leftDotPosition.dy.toStringAsFixed(2)),
+          },
+          "relation":dotPanEnd.relation,
+          "first_table_id":dotPanEnd.firstTableId,
+          "first_column_id":dotPanEnd.firstColumnId,
+          "first_table_name":dotPanEnd.firstTableName,
+          "first_column_name":dotPanEnd.firstColumnName,
+        }
+      };
+      nodePullArrowList.add(pullArrowMap);
+    }
+
+
+
+    final Map<String, dynamic> params = {
+      "inputData": {
+        "db_name": Constants.schemaDbName,
+        "table_positions": tablePositionList,
+        "tap_arrow": nodeTapArrowList,
+        "pull_arrow": nodePullArrowList,
+      }
+    };
+    homeBloc!.add(DatabaseSchemaEvent(params: params));
+
   }
 }
 
