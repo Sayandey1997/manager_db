@@ -104,7 +104,6 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                               return ChangesSaveDialog(
                                 onCancelTap: () {
                                   print("initialPositions::$initialPositions");
-                                  context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
                                   homeBloc!.add(DatabaseDetailsEvent(params: {
                                     "inputData": {
                                       "db_name": Constants.schemaDbName,
@@ -118,13 +117,6 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                                 },
                                 onOKTap: () {
                                   initialPositions = currentPositions;
-                                  context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
-                                  homeBloc!.add(DatabaseDetailsEvent(params: {
-                                    "inputData": {
-                                      "db_name": Constants.schemaDbName,
-                                      "db_id": Constants.schemaDbId,
-                                    }
-                                  }));
                                   schemaDesignSave();
                                   CustomNavigationHelper.router.go(
                                     CustomNavigationHelper.diagramDashboardPath,

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
@@ -176,6 +178,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   List<Map<String, dynamic>> flattenedIndexMenuArray = [];
   Map<String, List<String>> groupedVirtualityMenu = {};
   List<Map<String, dynamic>> flattenedVirtualityMenuArray = [];
+  Map<String, List<String>> groupedStorageEngineMenuArray = {};
+  List<Map<String, dynamic>> storageEngineMenuArray = [];
   final _formKey = GlobalKey<FormState>();
   ValueNotifier<bool> _isTableNameErrorShow = ValueNotifier<bool>(false);
   List<ValueNotifier<bool>> _columnNameErrorShowList = [];
@@ -245,9 +249,12 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 flattenedIndexMenuArray = [];
                 groupedVirtualityMenu = {};
                 flattenedVirtualityMenuArray = [];
+                groupedStorageEngineMenuArray = {};
+                storageEngineMenuArray = [];
                 for(int index=0; index<state.createTableDropdownList!.length; index++){
                   var type=state.createTableDropdownList![index].option;
                   var value= state.createTableDropdownList![index].value;
+                  print("type:::${type}");
                   if (type == "Type") {
                     if (value != null && value.common != null && value.common!.isNotEmpty) {
                       groupedTypeMenu[""] = value.common!;
@@ -401,6 +408,32 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
                       for (var type in types) {
                         flattenedVirtualityMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
+                  else if(type=="StorageEngine"){
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      groupedStorageEngineMenuArray[""] = value.common!;
+                    }
+
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.label ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          groupedStorageEngineMenuArray[groupLabel] = types;
+                        }
+                      }
+                    }
+                    // Flatten into array
+                    groupedStorageEngineMenuArray.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        storageEngineMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        storageEngineMenuArray.add({'label': type, 'isGroup': false});
                       }
                     });
                   }
@@ -733,7 +766,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       builder: (isHovered) {
                                                         return RInputText(
                                                           labelText: '',
-                                                          controller: tableCommentController,
+                                                          controller: TextEditingController(text: state.addTableModelClassList[index??0].tableComments)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].tableComments.length)),
                                                           maxLines: 1,
                                                           isEndContainerShow: true,
                                                           isValidationRequired: false,
@@ -766,7 +799,16 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           onEditingComplete: () {},
                                                           onValued: (val) {},
                                                           onChange: (String value) async {
+                                                            final oldTable = state.addTableModelClassList[index];
+                                                            final oldTableName = oldTable.tableComments;
+                                                            if (oldTableName != value) {
+                                                              final updatedTable = oldTable.copyWith(tableComments: value);
 
+                                                              final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                                                                ..[index] = updatedTable;
+
+                                                              homeBloc.add(UpdateNewTable(updatedTableList));
+                                                            }
                                                           },
                                                         );
                                                       }
@@ -977,65 +1019,96 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     ),
                                                     const SizedBox(height: 9),
                                                     RPopupMenuButton(
-                                                        tooltip: "",
-                                                        constraints: BoxConstraints.tightFor(width: 164,height: 200),
-                                                        //offset: Offset(0.0, 45),
-                                                        padding: EdgeInsets.zero,
-                                                        backgroundColor: AppThemes.color5,
-                                                        shape: RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.circular(4.0),
-                                                          side: BorderSide(
-                                                            color: AppThemes.color4, width: 0.8,
-                                                          ),
+                                                      tooltip: "",
+                                                      //constraints: BoxConstraints.tightFor(width: 356,height: bottomPanelHeight.value-50),
+                                                      constraints: BoxConstraints.tightFor(width: 164),
+                                                      padding: EdgeInsets.zero,
+                                                      backgroundColor: AppThemes.color5,
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(4.0),
+                                                        side: BorderSide(
+                                                          color: AppThemes.color4, width: 0.8,
                                                         ),
-                                                        onTap: List.generate(collationTypes.length, (selectedIndex) {
-                                                          return () {
-                                                            final item = collationTypes[selectedIndex];
-                                                            selectedStorageEngineList.value = item;
-                                                            storageEngineController.text = item;
+                                                      ),
+                                                      onTap: List.generate(storageEngineMenuArray.length, (selectedIndex) {
+                                                        final item = storageEngineMenuArray[selectedIndex];
+                                                        if (item['isGroup'] == true || item['isDivider'] == true) {
+                                                          return () {}; // No-op for group/divider
+                                                        }
 
-                                                          };
-                                                        }),
-                                                        children: List.generate(collationTypes.length, (idx) {
-                                                          final item = collationTypes[idx];
-                                                          return ValueListenableBuilder<String>(
-                                                              valueListenable: selectedStorageEngineList,
-                                                              builder: (context, selectedColumnInsertionList, child) {
-                                                                final isSelected = item == selectedColumnInsertionList;
-                                                                return Container(
-                                                                  width: double.infinity,
-                                                                  color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
-                                                                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                                                                  child: ScrollConfiguration(
-                                                                    behavior: MyCustomScrollBehavior(),
-                                                                    child: SingleChildScrollView(
-                                                                      scrollDirection: Axis.horizontal,
-                                                                      child: Row(
-                                                                        children: [
-                                                                          Text(
-                                                                            collationTypes[idx],
-                                                                            style: TextStyle(
-                                                                              fontSize: 10,
-                                                                              fontWeight: FontWeight.w400,
-                                                                                color: AppThemes.color9
-                                                                            ),
-                                                                          ),
-                                                                        ],
-                                                                      ),
+                                                        return () {
+                                                          final oldTable = state.addTableModelClassList[index];
+
+                                                          if (oldTable.tableStorageEngine != item['label']) {
+                                                            final updatedTable = oldTable.copyWith(tableStorageEngine: item['label']);
+                                                            final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                                                              ..[index] = updatedTable;
+                                                            homeBloc.add(UpdateNewTable(updatedTableList));
+                                                          }
+
+                                                        };
+                                                      }),
+                                                      children: List.generate(storageEngineMenuArray.length, (idx) {
+                                                        final item = storageEngineMenuArray[idx];
+
+                                                        if (item['isDivider'] == true) {
+                                                          return Divider(height: 1, thickness: 1, color: AppThemes.color5);
+                                                        }
+
+                                                        if (item['isGroup'] == true) {
+                                                          return Container(
+                                                            width: double.infinity,
+                                                            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Text(
+                                                                item['label'],
+                                                                style: TextStyle(
+                                                                  fontWeight: FontWeight.w700,
+                                                                  fontSize: 10,
+                                                                  color: AppThemes.color9,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          );
+                                                        }
+
+                                                        final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].tableStorageEngine;
+
+                                                        return Container(
+                                                          width: double.infinity,
+                                                          color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                                          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                                                          child: ScrollConfiguration(
+                                                            behavior: MyCustomScrollBehavior(),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Row(
+                                                                children: [
+                                                                  Text(
+                                                                    item['label'],
+                                                                    style: TextStyle(
+                                                                        fontSize: 10,
+                                                                        fontWeight: FontWeight.w400,
+                                                                        color: AppThemes.color9
                                                                     ),
                                                                   ),
-                                                                );
-                                                              }
-                                                          );
-                                                        }),
-                                                        child: HoverBuilder(
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        );
+                                                      }),
+                                                      child: HoverBuilder(
                                                           builder: (isHovered) {
                                                             return IgnorePointer(
                                                                 ignoring: true,
                                                                 child: RInputText(
                                                                   readOnly: true,
                                                                   maxLines: 100,
-                                                                  controller: storageEngineController,
+                                                                  controller: TextEditingController(
+                                                                    text: state.addTableModelClassList[index ?? 0].tableStorageEngine,
+                                                                  ),
                                                                   labelText: '',
                                                                   isEndContainerShow: true,
                                                                   height: 25,
@@ -1090,7 +1163,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                 )
                                                             );
                                                           }
-                                                        )
+                                                      ),
                                                     ),
 
                                                   ],
@@ -1101,7 +1174,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                         ),
                                       ),
                                     ),
-                                    Padding(
+                                   /* Padding(
                                       padding: const EdgeInsets.only(left:17.0,right:17.0, top:15.0, bottom: 15.0),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.start,
@@ -1428,7 +1501,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                           ),
                                         ),
                                       ),
-                                    ),
+                                    ),*/
                                     Padding(
                                       padding: const EdgeInsets.only(top:16,bottom:20.0),
                                       child: Row(
@@ -1504,6 +1577,43 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     for (int i = 0; i < columns.length; i++) {
                                                       _columnNameErrorShowList[i].value = false;
                                                     }
+
+                                                    final List<Map<String, dynamic>> requestColumns = [];
+                                                    for (int i = 0; i < columns.length; i++) {
+
+                                                      requestColumns.add({
+                                                        "name": columns[i].columnName,
+                                                        "type": columns[i].columnType,
+                                                        "length": columns[i].columnLength,
+                                                        "null": columns[i].columnNull,
+                                                        "a_i": columns[i].columnAI,
+                                                        "default": columns[i].columnDefault,
+                                                        "default_value": columns[i].columnDefaultValue,
+                                                        "collation": columns[i].columnCollation,
+                                                        "attributes": columns[i].columnAttributes,
+                                                        "comments": columns[i].columnComment,
+                                                        "virtuality": columns[i].columnVirtuality,
+                                                        "expression": columns[i].columnVirtualityValue
+
+                                                      });
+                                                    }
+
+                                                    homeBloc.add(CreateTableEvent(
+                                                     params: {
+                                                       "inputData": {
+                                                         "db_name": Constants.dbName,
+                                                         "db_id": Constants.dbId,
+                                                         "table_name": state.addTableModelClassList[index].tableName,
+                                                         "action_type": "execute",
+                                                         "table_collation": state.addTableModelClassList[index].table_collation,
+                                                         "engine": state.addTableModelClassList[index].tableStorageEngine,
+                                                         "table_comment": state.addTableModelClassList[index].tableComments,
+                                                         "columns": requestColumns
+                                                       }
+
+                                                     }
+                                                    ));
+
 
                                                   }else{
                                                     if(state.addTableModelClassList[index??0].tableName.isEmpty){

@@ -1677,6 +1677,7 @@ class _NewDashboardState extends State<NewDashboard>
 
   @override
   void dispose() {
+    dbNameClick.value=false;
     tabController?.dispose();
     tableTabController?.dispose();
     super.dispose();

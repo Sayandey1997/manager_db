@@ -76,7 +76,8 @@ class HomeState extends Equatable {
     this.isEditStructurePreviewLoadingMap= const {},
     this.databaseDetails,
     this.isSchemaLoading=false,
-    this.isSchemaSaveLoading=false
+    this.isSchemaSaveLoading=false,
+    this.isCreateTableLoading=false
 
   });
 
@@ -111,6 +112,7 @@ class HomeState extends Equatable {
   final Map<String, List<Tables>> tableListMap;
   final Map<String, bool> isTableLoadingMap;
   final Map<String, bool> expandedNodes;
+  final bool isCreateTableLoading;
   //for column list
   final Map<String,List<Columns>> columnListMap;
   final Map<String,List<Index>> indexesListMap;
@@ -214,7 +216,8 @@ class HomeState extends Equatable {
           List<List<NewDashboardSearchDataModel>>? newDashboardSearchModelList,
           bool? isSearchDataLoading,
           Map<String,bool>? isEditStructurePreviewErrorMap,
-          Map<String,bool>? isEditStructurePreviewLoadingMap
+          Map<String,bool>? isEditStructurePreviewLoadingMap,
+          bool? isCreateTableLoading
           }
       ) =>
       HomeState(
@@ -273,7 +276,8 @@ class HomeState extends Equatable {
           isEditStructurePreviewLoadingMap: isEditStructurePreviewLoadingMap?? this.isEditStructurePreviewLoadingMap,
           databaseDetails:databaseDetails?? this.databaseDetails,
           isSchemaLoading: isSchemaLoading?? this.isSchemaLoading,
-          isSchemaSaveLoading: isSchemaSaveLoading?? this.isSchemaSaveLoading
+          isSchemaSaveLoading: isSchemaSaveLoading?? this.isSchemaSaveLoading,
+          isCreateTableLoading: isCreateTableLoading?? this.isCreateTableLoading
       );
 
   @override
@@ -288,7 +292,7 @@ class HomeState extends Equatable {
     addTableModelClassList, createTableColumnLoading, editStructureModelClassList, editStructureLoading,
     createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap,isStructurePreviewErrorMap,
     isStructurePreviewLoadingMap, newDashboardSearchModelList, isSearchDataLoading,isEditStructurePreviewErrorMap,
-    isEditStructurePreviewLoadingMap,databaseDetails,isSchemaLoading,isSchemaSaveLoading
+    isEditStructurePreviewLoadingMap,databaseDetails,isSchemaLoading,isSchemaSaveLoading,isCreateTableLoading
 
   ];
 }

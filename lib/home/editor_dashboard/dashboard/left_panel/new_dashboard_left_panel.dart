@@ -39,8 +39,7 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import '../../common_view/hex_color.dart';
 
-
-
+ValueNotifier<bool> dbNameClick = ValueNotifier<bool>(false);
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(Constants.editorLeftPanelWidth);
 class NewDashboardLeftPanel extends StatefulWidget {
@@ -420,6 +419,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                       Expanded(
                                                                                         child: InkWell(
                                                                                           onTap: () {
+                                                                                            dbNameClick.value=true;
                                                                                             var homeState = context.read<HomeBloc>().state;
                                                                                             Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
                                                                                             Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
@@ -438,7 +438,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                                 return ChangesSaveDialog(
                                                                                                   onCancelTap: () {
                                                                                                     print("initialPositions::$initialPositions");
-                                                                                                    context.read<HomeBloc>().add(TablePositionsEvent(tablePositions: initialPositions, dbId: Constants.schemaDbId));
                                                                                                     Navigator.pop(context);
                                                                                                     widget.onDatabaseNameTapped!(false);
                                                                                                     homeBloc!.add(DatabaseDetailsEvent(params: {
@@ -449,7 +448,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                                     }));
                                                                                                   },
                                                                                                   onOKTap: () {
-                                                                                                    initialPositions = currentPositions;
                                                                                                     Navigator.pop(context);
                                                                                                     schemaDesignSave();
                                                                                                   },

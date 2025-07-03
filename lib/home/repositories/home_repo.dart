@@ -4,6 +4,7 @@ import 'package:http/http.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/api_constants.dart';
+import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
@@ -12,6 +13,7 @@ import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_tabl
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/schema_design_model.dart';
 
@@ -83,6 +85,25 @@ class HomeRepo {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return NewDatabaseModel.fromJson({});
+    }
+  }
+  Future<CreateTableModel> createTable(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.createTables), headers: ApiHeaders.headers, body: jsonEncode(params));
+      CreateTableModel dataModel = CreateTableModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return CreateTableModel.fromJson({});
     }
   }
   Future<NewTableModelClass> getTable(Map<String, dynamic> params) async {
