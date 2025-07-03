@@ -2395,9 +2395,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             }
 
           }
-
-
-
         }else{
           Map<String, bool> _isTableLoadingMap = Map<String, bool>.from(state.isTableLoadingMap);
           _isTableLoadingMap[Constants.dbId] = false;
