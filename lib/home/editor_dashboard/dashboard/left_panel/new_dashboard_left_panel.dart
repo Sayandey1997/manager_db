@@ -12,6 +12,7 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/common_screen/TableDeletePopup.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
@@ -502,6 +503,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             color: Theme.of(context).colorScheme.primaryFixed,
                                                                                           ),
                                                                                           onPressed: () {
+                                                                                            Constants.dbName = filteredDatabases[dbIndex].dbName ?? "";
+                                                                                            Constants.dbId = filteredDatabases[dbIndex].id ?? "";
                                                                                             widget.onCreateTable!(true,null,"create", filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
                                                                                           },
                                                                                         ),
@@ -896,7 +899,55 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   color: AppThemes.color4, width: 0.8,
                                                 ),
                                               ),
-                                              onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {}),
+                                              onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {
+                                                final item = tableMenuArray[selectedIndex];
+
+                                                if (item == "Drop") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From $table.table_name;";
+
+                                                  // Show the dialog
+                                                  showDialog(
+                                                    context: context,
+                                                    builder: (BuildContext context) {
+                                                      return BlocListener<HomeBloc, HomeState>(
+                                                        listenWhen: (previous, current) =>
+                                                        (previous.isTableLoadingMap[Constants.dbId] ?? false) && !(current.isTableLoadingMap[Constants.dbId] ?? false)
+                                                        && (previous.tableListMap[Constants.dbId] != current.tableListMap[Constants.dbId]),
+                                                        listener: (context, state) {
+                                                          Navigator.pop(context);
+                                                        },
+                                                        child: TableDeletePopup(
+                                                          onCancelTap: () {
+                                                            Navigator.pop(context);
+                                                          },
+                                                          onDeleteTap: () {
+                                                            final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                            homeBloc.add(TableDeleteEvent(
+                                                                params: {
+                                                                  "inputData": {
+                                                                    "db_name": Constants.dbName,
+                                                                    "table_name": Constants.tableName,
+                                                                    "action_type": "execute"
+                                                                  }
+
+                                                                }
+                                                            ));
+                                                          },
+                                                          title: "Drop Table?",
+                                                          message: "Are you sure you want to drop the table?",
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+
+                                                }
+                                                else if (item == "Edit") {
+                                                }
+                                              }),
                                               children: List.generate(
                                                   tableMenuArray.length,
                                                       (index) {
@@ -1250,14 +1301,15 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               }
                                                             }));
                                                           },
-                                                          title: "Delete Column?",
-                                                          message: "Are you sure you want to delete this column?",
+                                                          title: "Drop Column?",
+                                                          message: "Are you sure you want to drop this column?",
                                                         ),
                                                       );
                                                     },
                                                   );
 
-                                                } else if (item == "Edit") {
+                                                }
+                                                else if (item == "Edit") {
                                                   // Prepare constants
                                                   Constants.dbName = databaseName ?? "";
                                                   Constants.dbId = databaseId ?? "";
@@ -1859,25 +1911,25 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     );
   }*/
 
-  void removePullTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+  void removePullTableNotifierAndDispatch(Tables node, BuildContext context) {
     List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
         .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
         .toList();
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodePullUpdateNotifier.removeWhere((sublist) =>
-        sublist.any((nodePull) => nodePull.tableId == node.tableId));
+        sublist.any((nodePull) => nodePull.tableId == node.id));
     dotPositionsNotifier.value = nodePullUpdateNotifier;
 
     //for pull end remove
     var nodePullEndNotifier = [...dotPanEndNotifier.value];
 
-    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.tableId || model?.firstTableId == node.tableId);
+    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.id || model?.firstTableId == node.id);
     dotPanEndNotifier.value=nodePullEndNotifier;
 
     BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
   }
 
-  void removeTapTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+  void removeTapTableNotifierAndDispatch(BuildContext context, Tables table) {
     var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
 
     // Convert nullable lists to non-nullable lists properly
@@ -1887,7 +1939,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodeTapNotifier.removeWhere((sublist) =>
-        sublist.any((nodeTap) => nodeTap.tableId == node.tableId));
+        sublist.any((nodeTap) => nodeTap.tableId == table.id));
 
     // Dispatch event if changes occurred
     context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:nodeTapNotifier, dbId: Constants.dbId));

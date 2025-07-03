@@ -8,6 +8,7 @@ import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/DeleteTableModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
@@ -87,8 +88,30 @@ class HomeRepo {
       return NewDatabaseModel.fromJson({});
     }
   }
+  Future<DeleteTableModel> dropTable(Map<String, dynamic> params) async {
+    try {
+      print("params::${ jsonEncode(params)}");
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.dropTables), headers: ApiHeaders.headers, body: jsonEncode(params));
+      DeleteTableModel dataModel = DeleteTableModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return DeleteTableModel.fromJson({});
+    }
+  }
   Future<CreateTableModel> createTable(Map<String, dynamic> params) async {
     try {
+      print("params::${ jsonEncode(params)}");
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
@@ -96,6 +119,7 @@ class HomeRepo {
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.createTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       CreateTableModel dataModel = CreateTableModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
         return dataModel;
       } else {
         return dataModel;

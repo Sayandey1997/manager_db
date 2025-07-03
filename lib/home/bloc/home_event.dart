@@ -153,9 +153,10 @@ class UpdateSingleTablePositionEvent extends HomeEvent {
 
 class RemoveTablePosition extends HomeEvent{
   final TablePositionModel tablePositionModel;
-  RemoveTablePosition(this.tablePositionModel);
+  final String dbId;
+  RemoveTablePosition(this.tablePositionModel, this.dbId);
   @override
-  List<Object?> get props => [tablePositionModel];
+  List<Object?> get props => [tablePositionModel, dbId];
 }
 
 
@@ -424,6 +425,12 @@ class CreateTableDropDownListEvent extends HomeEvent{
 class CreateTableEvent extends HomeEvent{
   final Map<String, dynamic> params;
   CreateTableEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class TableDeleteEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  TableDeleteEvent({required this.params});
   @override
   List<Object?> get props => [params];
 }
