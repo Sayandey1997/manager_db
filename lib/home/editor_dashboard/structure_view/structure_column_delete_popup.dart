@@ -18,7 +18,7 @@ class StructureColumnDeletePopup extends StatefulWidget {
   final String? title;
   final String? message;
 
-  const StructureColumnDeletePopup({super.key,this.onCancelTap,this.onDeleteTap, this.title="Delete table record?", this.message="Are you sure you want to delete table record?"});
+  const StructureColumnDeletePopup({super.key,this.onCancelTap,this.onDeleteTap, this.title="Drop table record?", this.message="Are you sure you want to drop table record?"});
 
   @override
   State<StructureColumnDeletePopup> createState() => _SelectCustomDeleteDialogWidgetState();

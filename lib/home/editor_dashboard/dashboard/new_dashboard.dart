@@ -50,7 +50,9 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
+ValueNotifier<bool> isBottomPanel = ValueNotifier<bool>(false);
 var dataBaseListInitialCall=false;
+int numberOfColumn = 3;
 class NewDashboard extends StatefulWidget {
   final String? dbName;
   final String? dbId;
@@ -74,7 +76,6 @@ class _NewDashboardState extends State<NewDashboard>
   final GlobalKey columnKey = GlobalKey();
   final GlobalKey leftPanelRowsKey = GlobalKey();
 
-  ValueNotifier<bool> _isBottomPanel = ValueNotifier<bool>(false);
   ValueNotifier<bool> _isCreateTable = ValueNotifier<bool>(false);
   double rightPanelWidth = 300;
   double appbarSize = 74;
@@ -127,7 +128,7 @@ class _NewDashboardState extends State<NewDashboard>
     Constants.connectionSlug = Constants.workspaceConnection["connection"]["slug"];
 
     if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="table" && widget.isCreateTable!=null){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       _isCreateTable.value = widget.isCreateTable!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -138,7 +139,7 @@ class _NewDashboardState extends State<NewDashboard>
       homeBloc.add(CreateTableDropDownListEvent(params: const {}));
       Constants.dbName = widget.dbName!;
       Constants.dbId = widget.dbId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -205,37 +206,37 @@ class _NewDashboardState extends State<NewDashboard>
     print("widget.routeType:${widget.routeType} widget.index: ${widget.activeIndex}");
 
     if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="browser"){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
     }
     else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="structure"){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
     }
     else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="sql"){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
     }
     else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="search"){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
     }
     else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="insert"){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
     }
     else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="export"){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
     }
     else if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="import"){
-      _isBottomPanel.value = widget.isBottomPanel!;
+      isBottomPanel.value = widget.isBottomPanel!;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
     }
@@ -247,7 +248,7 @@ class _NewDashboardState extends State<NewDashboard>
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
       Constants.tableId = widget.tableId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -286,7 +287,7 @@ class _NewDashboardState extends State<NewDashboard>
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
       Constants.tableId = widget.tableId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -321,7 +322,7 @@ class _NewDashboardState extends State<NewDashboard>
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
       Constants.tableId = widget.tableId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -361,7 +362,7 @@ class _NewDashboardState extends State<NewDashboard>
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
       Constants.tableId = widget.tableId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -400,7 +401,7 @@ class _NewDashboardState extends State<NewDashboard>
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
       Constants.tableId = widget.tableId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -439,7 +440,7 @@ class _NewDashboardState extends State<NewDashboard>
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
       Constants.tableId = widget.tableId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -478,7 +479,7 @@ class _NewDashboardState extends State<NewDashboard>
       Constants.dbId = widget.dbId!;
       Constants.tableName = widget.tableName!;
       Constants.tableId = widget.tableId!;
-      _isBottomPanel.value = widget.isBottomPanel ?? false;
+      isBottomPanel.value = widget.isBottomPanel ?? false;
       _isCreateTable.value = widget.isCreateTable ?? false;
       activeIndex.value = TabIndexData(widget.activeIndex!, widget.active_index_label!);
       tabController!.animateTo(activeIndex.value.index);
@@ -1078,431 +1079,428 @@ class _NewDashboardState extends State<NewDashboard>
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async => false,
-      child: Scaffold(
-          appBar: NewDashboardAppbar(
-            onCreateTable: (isCreatedTable) {
-              //isCreateTable.value = isCreatedTable;
-            },
-            onSearchController: (searchController,searchValue){
-              _searchController.text = searchValue;
-            },
-          ),
-          body: Column(
-            children: [
-              Expanded(
-                child: Container(
-                  //color: ColorConstants.blackOlive,
-                  child: ScrollConfiguration(
-                    behavior: MyCustomScrollBehavior(),
-                    child: SingleChildScrollView(
-                      scrollDirection: Axis.horizontal,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ValueListenableBuilder<bool>(
-                            valueListenable: _selectionMax,
-                            builder: (context, selectionMax, child) {
-                              return Row(
-                                key: leftPanelRowsKey,
-                                mainAxisAlignment: MainAxisAlignment.start,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  ValueListenableBuilder<double>(
-                                    valueListenable: leftPanelWidth,
-                                    builder: (context,leftPanelWidthValue,child) {
-                                      return RepaintBoundary(
-                                        child: Container(
-                                          color: AppThemes.canvasBg,
-                                          width: selectionMax ? 0 : leftPanelWidthValue,
-                                          child: child, // Notice: Use the 'child' here
-                                        ),
-                                      );
-                                    },
-                                    child: Container(
-                                      child: NewDashboardLeftPanel(
-                                        onLeftPanelWidthChanged:(changesWidth){
-                                          leftPanelWidth.value = changesWidth;
-                                        },
-                                        onCreateDatabase: (isCreatedDatabase,databaseType) {
-                                          showDialog(
-                                            barrierDismissible: false,
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return CreateDatabasePopup(
-                                                databaseType: databaseType,
-                                                onTap: (value) {
-                                                  if(value=="created"){
-                                                    activeIndex.value = TabIndexData(0,"");
-                                                    tabController!.animateTo(activeIndex.value.index);
-                                                  }
-                                                },
-                                              );
-                                            },
-                                          );
-                                        },
-                                        onCreateTable: (isCreatedTable,node,tableType, dbname,dbId) {
-                                          _isBottomPanel.value = true;
-                                          _isCreateTable.value = true;
-                                          activeIndex.value = TabIndexData(0,"CreateTable");
-                                          tableTabController!.animateTo(activeIndex.value.index);
-
-                                          int counter = 0;
-                                          int numberOfColumn = 3;
-                                          List<ColumnModelClass> newList = [];
-                                          for (int i = 0; i < numberOfColumn; i++) {
-                                            newList.add(ColumnModelClass(
-                                                columnName: "",
-                                                columnOldName: "",
-                                                columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
-                                                oldColumnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
-                                                columnType: "",
-                                                oldColumnType: "",
-                                                columnLength: "",
-                                                oldColumnLength: "",
-                                                columnDefault: "",
-                                                oldColumnDefault: "",
-                                                columnDefaultValue: "",
-                                                oldColumnDefaultValue: "",
-                                                columnCollation: "",
-                                                oldColumnCollation: "",
-                                                columnAttributes: "",
-                                                oldColumnAttributes: "",
-                                                columnNull: false,
-                                                oldColumnNull: false,
-                                                columnIndex: "",
-                                                oldColumnIndex:"",
-                                                columnAI: false,
-                                                oldColumnAI: false,
-                                                columnComment: "",
-                                                oldColumnComment: "",
-                                                columnVirtuality: "",
-                                                oldColumnVirtuality: "",
-                                                columnVirtualityValue: "",
-                                                oldColumnVirtualityValue: "",
-                                                columnMoveType: "",
-                                                oldColumnMoveType: "",
-                                                columnMediaType: "",
-                                                oldColumnMediaType: "",
-                                                columnDisplayTransformation: "",
-                                                oldColumnDisplayTransformation: "",
-                                                columnDisplayTransformationOption: "",
-                                                oldColumnDisplayTransformationOption: "",
-                                                columnInputTransformation: "",
-                                                oldColumnInputTransformation: "",
-                                                columnInputTransformationOption: "",
-                                                oldColumnInputTransformationOption: ""
-                                            ));
-                                          }
-
-
-                                          TableModelClass tableModelClass = TableModelClass(
-                                              tableName: "",
-                                              tableComments: "",
-                                              numberOfColumn: numberOfColumn.toString(),
-                                              bg_color: "",
-                                              tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
-                                              columnModelClass: newList);
-
-                                          BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
-
-
-
-                                          final newUrl = Uri(
-                                            path: '/connection/${Constants.connectionSlug}/table',
-                                            queryParameters: {
-                                              'db': dbname,
-                                            },
-                                          ).toString();
-
-                                          Future.delayed(const Duration(milliseconds: 500), () {
-                                            /*CustomNavigationHelper.router.go(
-                                              Uri(
-                                                path: '/connection/${Constants.connectionSlug}/table',
-                                                queryParameters: {
-                                                  'db': dbname,
-                                                },
-                                              ).toString(),
-                                              extra: {
-                                                'dbName': dbname,
-                                                'dbId': dbId,
-                                                'tableName': Constants.tableName,
-                                                'tableId': Constants.tableId,
-                                                'isBottomPanel': true,
-                                                'isCreateTable': false,
-                                                'activeIndex': activeIndex.value.index,
-                                                'active_index_label': activeIndex.value.label,
+    return Scaffold(
+        appBar: NewDashboardAppbar(
+          onCreateTable: (isCreatedTable) {
+            //isCreateTable.value = isCreatedTable;
+          },
+          onSearchController: (searchController,searchValue){
+            _searchController.text = searchValue;
+          },
+        ),
+        body: Column(
+          children: [
+            Expanded(
+              child: Container(
+                //color: ColorConstants.blackOlive,
+                child: ScrollConfiguration(
+                  behavior: MyCustomScrollBehavior(),
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        ValueListenableBuilder<bool>(
+                          valueListenable: _selectionMax,
+                          builder: (context, selectionMax, child) {
+                            return Row(
+                              key: leftPanelRowsKey,
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                ValueListenableBuilder<double>(
+                                  valueListenable: leftPanelWidth,
+                                  builder: (context,leftPanelWidthValue,child) {
+                                    return RepaintBoundary(
+                                      child: Container(
+                                        color: AppThemes.canvasBg,
+                                        width: selectionMax ? 0 : leftPanelWidthValue,
+                                        child: child, // Notice: Use the 'child' here
+                                      ),
+                                    );
+                                  },
+                                  child: Container(
+                                    child: NewDashboardLeftPanel(
+                                      onLeftPanelWidthChanged:(changesWidth){
+                                        leftPanelWidth.value = changesWidth;
+                                      },
+                                      onCreateDatabase: (isCreatedDatabase,databaseType) {
+                                        showDialog(
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return CreateDatabasePopup(
+                                              databaseType: databaseType,
+                                              onTap: (value) {
+                                                if(value=="created"){
+                                                  activeIndex.value = TabIndexData(0,"");
+                                                  tabController!.animateTo(activeIndex.value.index);
+                                                }
                                               },
-                                            );*/
-
-                                            web.window.history.pushState(
-                                              {
-                                                'dbName': dbname,
-                                                'dbId': dbId,
-                                                'tableName': Constants.tableName,
-                                                'tableId': Constants.tableId,
-                                                'isBottomPanel': true,
-                                                'isCreateTable': false,
-                                                'activeIndex': activeIndex.value.index,
-                                                'active_index_label': activeIndex.value.label,
-                                              }.jsify(),
-                                              '',
-                                              newUrl,
                                             );
-                                          });
+                                          },
+                                        );
+                                      },
+                                      onCreateTable: (isCreatedTable,node,tableType, dbname,dbId) {
+                                        isBottomPanel.value = true;
+                                        _isCreateTable.value = true;
+                                        activeIndex.value = TabIndexData(0,"CreateTable");
+                                        tableTabController!.animateTo(activeIndex.value.index);
+
+                                        int counter = 0;
+
+                                        List<ColumnModelClass> newList = [];
+                                        for (int i = 0; i < numberOfColumn; i++) {
+                                          newList.add(ColumnModelClass(
+                                              columnName: "",
+                                              columnOldName: "",
+                                              columnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+                                              oldColumnId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+                                              columnType: "",
+                                              oldColumnType: "",
+                                              columnLength: "",
+                                              oldColumnLength: "",
+                                              columnDefault: "",
+                                              oldColumnDefault: "",
+                                              columnDefaultValue: "",
+                                              oldColumnDefaultValue: "",
+                                              columnCollation: "",
+                                              oldColumnCollation: "",
+                                              columnAttributes: "",
+                                              oldColumnAttributes: "",
+                                              columnNull: false,
+                                              oldColumnNull: false,
+                                              columnIndex: "",
+                                              oldColumnIndex:"",
+                                              columnAI: false,
+                                              oldColumnAI: false,
+                                              columnComment: "",
+                                              oldColumnComment: "",
+                                              columnVirtuality: "",
+                                              oldColumnVirtuality: "",
+                                              columnVirtualityValue: "",
+                                              oldColumnVirtualityValue: "",
+                                              columnMoveType: "",
+                                              oldColumnMoveType: "",
+                                              columnMediaType: "",
+                                              oldColumnMediaType: "",
+                                              columnDisplayTransformation: "",
+                                              oldColumnDisplayTransformation: "",
+                                              columnDisplayTransformationOption: "",
+                                              oldColumnDisplayTransformationOption: "",
+                                              columnInputTransformation: "",
+                                              oldColumnInputTransformation: "",
+                                              columnInputTransformationOption: "",
+                                              oldColumnInputTransformationOption: ""
+                                          ));
+                                        }
+
+
+                                        TableModelClass tableModelClass = TableModelClass(
+                                            tableName: "",
+                                            tableComments: "",
+                                            numberOfColumn: numberOfColumn.toString(),
+                                            bg_color: "",
+                                            tableId: "${DateTime.now().millisecondsSinceEpoch}${counter++}",
+                                            columnModelClass: newList);
+
+                                        BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
 
 
 
+                                        final newUrl = Uri(
+                                          path: '/connection/${Constants.connectionSlug}/table',
+                                          queryParameters: {
+                                            'db': dbname,
+                                          },
+                                        ).toString();
 
-
-
-                                          /*showDialog(
-                                            barrierDismissible: false,
-                                            context: context,
-                                            builder: (BuildContext context) {
-                                              return CreateTablePopup(
-                                                node: node,
-                                                tableType: tableType,
-                                                onTap: (value) {
-                                                  if(value=="created"){
-                                                    activeIndex.value = TabIndexData(0,"");
-                                                    tabController!.animateTo(activeIndex.value.index);
-                                                  }
-                                                },
-                                              );
+                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                          /*CustomNavigationHelper.router.go(
+                                            Uri(
+                                              path: '/connection/${Constants.connectionSlug}/table',
+                                              queryParameters: {
+                                                'db': dbname,
+                                              },
+                                            ).toString(),
+                                            extra: {
+                                              'dbName': dbname,
+                                              'dbId': dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': activeIndex.value.index,
+                                              'active_index_label': activeIndex.value.label,
                                             },
                                           );*/
-                                        },
-                                        onTableMenuItemTapped: (value) {
-                                          if(value!=null && value.isNotEmpty && value=="browserEdit"){
-                                            activeIndex.value = TabIndexData(2,"browserEdit");
-                                            tabController!.animateTo(2);
-                                          }
-                                        },
-                                        onTableColumnMenuItemTapped:(value, columnData){
-                                          _isBottomPanel.value = true;
-                                          _isCreateTable.value = false;
-                                          activeIndex.value = TabIndexData(1,"structureEdit");
-                                          tabController!.animateTo(1);
 
-                                          print("value::${value}");
-                                          if(value!=null && value.isNotEmpty && value=="structureEdit"){
-                                            String? rawDefault = columnData.columnDefault?.toString();
-                                            String columnDefaultDisplay = (rawDefault == null)
-                                                ? "NULL"
-                                                : (rawDefault.trim().isEmpty)
-                                                ? "NONE"
-                                                : (rawDefault.toLowerCase().contains("current_timestamp"))
-                                                ? "current_timestamp"
-                                                : "As defined:";
-                                            String rawType = columnData.type.toString().trim();
-                                            String extractedValue = "";
-                                            final regex = RegExp(r'\(([^)]+)\)$');
-                                            final match = regex.firstMatch(rawType);
-                                            if (match != null) {
-                                              extractedValue = match.group(1) ?? "";
-                                            }
-
-                                            List<ColumnModelClass> newList = [
-                                              ColumnModelClass(
-                                                columnName: columnData.name.toString(),
-                                                columnOldName: columnData.name.toString(),
-                                                columnId: columnData.id.toString(),
-                                                oldColumnId: columnData.id.toString(),
-                                                columnType: extractBaseType(columnData.type.toString()),
-                                                oldColumnType: extractBaseType(columnData.type.toString()),
-                                                columnLength: extractedValue,
-                                                oldColumnLength: extractedValue,
-                                                columnDefault: columnData.key == "PRI" ? "None" : columnDefaultDisplay,
-                                                oldColumnDefault: columnData.key == "PRI" ? "None" : columnDefaultDisplay,
-                                                columnDefaultValue: columnData.columnDefault,
-                                                oldColumnDefaultValue: columnData.columnDefault,
-                                                columnCollation: columnData.collation?.toString() ?? "",
-                                                oldColumnCollation: columnData.collation?.toString() ?? "",
-                                                columnAttributes: "",
-                                                oldColumnAttributes: "",
-                                                columnNull: columnData.columnNull.toString().toLowerCase().contains('yes'),
-                                                oldColumnNull: columnData.columnNull.toString().toLowerCase().contains('yes'),
-                                                columnIndex: columnData.key.toString(),
-                                                oldColumnIndex: columnData.key.toString(),
-                                                columnAI: columnData.extra.toString().toLowerCase().contains('auto_increment'),
-                                                oldColumnAI: columnData.extra.toString().toLowerCase().contains('auto_increment'),
-                                                columnComment: columnData.comment.toString(),
-                                                oldColumnComment: columnData.comment.toString(),
-                                                columnVirtuality: "",
-                                                oldColumnVirtuality: "",
-                                                columnVirtualityValue: "",
-                                                oldColumnVirtualityValue: "",
-                                                columnMoveType: "",
-                                                oldColumnMoveType: "",
-                                                columnMediaType: "",
-                                                oldColumnMediaType: "",
-                                                columnDisplayTransformation: "",
-                                                oldColumnDisplayTransformation: "",
-                                                columnDisplayTransformationOption: "",
-                                                oldColumnDisplayTransformationOption: "",
-                                                columnInputTransformation: "",
-                                                oldColumnInputTransformation: "",
-                                                columnInputTransformationOption: "",
-                                                oldColumnInputTransformationOption: "",
-                                              )
-                                            ];
-                                            homeBloc.add(NewDashboardSelectEditListEvent(params: newList));
-
-                                          }
-
-                                          final newUrl = Uri(
-                                            path: '/connection/${Constants.connectionSlug}/structure',
-                                            queryParameters: {
-                                              'db': Constants.dbName,
-                                              'table': Constants.tableName,
-                                            },
-                                          ).toString();
+                                          web.window.history.pushState(
+                                            {
+                                              'dbName': dbname,
+                                              'dbId': dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': activeIndex.value.index,
+                                              'active_index_label': activeIndex.value.label,
+                                            }.jsify(),
+                                            '',
+                                            newUrl,
+                                          );
+                                        });
 
 
 
-                                          Future.delayed(const Duration(milliseconds: 500), () {
-                                            web.window.history.pushState(
-                                              {
-                                                'dbName': Constants.dbName,
-                                                'dbId': Constants.dbId,
-                                                'tableName': Constants.tableName,
-                                                'tableId': Constants.tableId,
-                                                'isBottomPanel': true,
-                                                'isCreateTable': false,
-                                                'activeIndex': 1,
-                                                'active_index_label': "structureEdit",
-                                              }.jsify(),
-                                              '',
-                                              newUrl,
-                                            );
-                                          });
 
 
-                                         /* Future.delayed(const Duration(milliseconds: 500), () {
-                                            CustomNavigationHelper.router.go(
-                                              Uri(
-                                                path: '/connection/${Constants.connectionSlug}/structure',
-                                                queryParameters: {
-                                                  'db': Constants.dbName,
-                                                  'table': Constants.tableName,
-                                                },
-                                              ).toString(),
-                                              extra: {
-                                                'dbName': Constants.dbName,
-                                                'dbId': Constants.dbId,
-                                                'tableName': Constants.tableName,
-                                                'tableId': Constants.tableId,
-                                                'isBottomPanel': true,
-                                                'isCreateTable': false,
-                                                'activeIndex': 1,
-                                                'active_index_label': "structureEdit",
+
+                                        /*showDialog(
+                                          barrierDismissible: false,
+                                          context: context,
+                                          builder: (BuildContext context) {
+                                            return CreateTablePopup(
+                                              node: node,
+                                              tableType: tableType,
+                                              onTap: (value) {
+                                                if(value=="created"){
+                                                  activeIndex.value = TabIndexData(0,"");
+                                                  tabController!.animateTo(activeIndex.value.index);
+                                                }
                                               },
                                             );
-                                          });*/
-
-
-                                        },
-                                        onDatabaseNameTapped:(isBottomPanel){
-                                          _isBottomPanel.value = isBottomPanel;
-                                        },
-                                        onTileTapped: (isBottomPanel) {
-                                          _isBottomPanel.value = isBottomPanel;
-                                          _isCreateTable.value = false;
-                                          activeIndex.value = TabIndexData(0,"leftPanel");
-                                          tabController!.animateTo(0);
-
-                                          final newUrl = Uri(
-                                            path: '/connection/${Constants.connectionSlug}/browser',
-                                            queryParameters: {
-                                              'db': Constants.dbName,
-                                              'table': Constants.tableName,
-                                            },
-                                          ).toString();
-                                          Future.delayed(const Duration(milliseconds: 500), () {
-                                            web.window.history.pushState(
-                                              {
-                                                'dbName': Constants.dbName,
-                                                'dbId': Constants.dbId,
-                                                'tableName': Constants.tableName,
-                                                'tableId': Constants.tableId,
-                                                'isBottomPanel': true,
-                                                'isCreateTable': false,
-                                                'activeIndex': 0,
-                                                'active_index_label': "leftPanel",
-                                              }.jsify(),
-                                              '',
-                                              newUrl,
-                                            );
-                                          });
-
-
-                                          /*Future.delayed(const Duration(milliseconds: 500), () {
-                                            CustomNavigationHelper.router.go(
-                                              Uri(
-                                                path: '/connection/${Constants.connectionSlug}/browser',
-                                                queryParameters: {
-                                                  'db': Constants.dbName,
-                                                  'table': Constants.tableName,
-                                                },
-                                              ).toString(),
-                                              extra: {
-                                                'dbName': Constants.dbName,
-                                                'dbId': Constants.dbId,
-                                                'tableName': Constants.tableName,
-                                                'tableId': Constants.tableId,
-                                                'isBottomPanel': true,
-                                                'isCreateTable': false,
-                                                'activeIndex': 0,
-                                                'active_index_label': "leftPanel",
-                                              },
-                                            );
-                                          });*/
-
-                                        },
-                                        searchController: _searchController,
-
-                                      ),
-                                    )
-                                  ),
-                                  ValueListenableBuilder<double>(
-                                      valueListenable: leftPanelWidth,
-                                      builder: (context,leftPanelWidthValue,child) {
-                                      return RepaintBoundary(
-                                        child: SizedBox(
-                                          // Use SizedBox instead of Expanded
-                                            width: selectionMax
-                                                ? MediaQuery.sizeOf(context).width
-                                                : (MediaQuery.sizeOf(context).width -
-                                                leftPanelWidthValue)
-                                                .clamp(0, double.infinity),
-                                            child: child
-                                        ),
-                                      );
-                                    },
-                                    child: ValueListenableBuilder<String>(
-                                      valueListenable: selectionLeftTileName,
-                                      builder: (context, _selectionLeftTileName, child) {
-                                        return _bodyWidget(selectionMax);
+                                          },
+                                        );*/
                                       },
+                                      onTableMenuItemTapped: (value) {
+                                        if(value!=null && value.isNotEmpty && value=="browserEdit"){
+                                          activeIndex.value = TabIndexData(2,"browserEdit");
+                                          tabController!.animateTo(2);
+                                        }
+                                      },
+                                      onTableColumnMenuItemTapped:(value, columnData){
+                                        isBottomPanel.value = true;
+                                        _isCreateTable.value = false;
+                                        activeIndex.value = TabIndexData(1,"structureEdit");
+                                        tabController!.animateTo(1);
+
+                                        print("value::${value}");
+                                        if(value!=null && value.isNotEmpty && value=="structureEdit"){
+                                          String? rawDefault = columnData.columnDefault?.toString();
+                                          String columnDefaultDisplay = (rawDefault == null)
+                                              ? "NULL"
+                                              : (rawDefault.trim().isEmpty)
+                                              ? "NONE"
+                                              : (rawDefault.toLowerCase().contains("current_timestamp"))
+                                              ? "current_timestamp"
+                                              : "As defined:";
+                                          String rawType = columnData.type.toString().trim();
+                                          String extractedValue = "";
+                                          final regex = RegExp(r'\(([^)]+)\)$');
+                                          final match = regex.firstMatch(rawType);
+                                          if (match != null) {
+                                            extractedValue = match.group(1) ?? "";
+                                          }
+
+                                          List<ColumnModelClass> newList = [
+                                            ColumnModelClass(
+                                              columnName: columnData.name.toString(),
+                                              columnOldName: columnData.name.toString(),
+                                              columnId: columnData.id.toString(),
+                                              oldColumnId: columnData.id.toString(),
+                                              columnType: extractBaseType(columnData.type.toString()),
+                                              oldColumnType: extractBaseType(columnData.type.toString()),
+                                              columnLength: extractedValue,
+                                              oldColumnLength: extractedValue,
+                                              columnDefault: columnData.key == "PRI" ? "None" : columnDefaultDisplay,
+                                              oldColumnDefault: columnData.key == "PRI" ? "None" : columnDefaultDisplay,
+                                              columnDefaultValue: columnData.columnDefault,
+                                              oldColumnDefaultValue: columnData.columnDefault,
+                                              columnCollation: columnData.collation?.toString() ?? "",
+                                              oldColumnCollation: columnData.collation?.toString() ?? "",
+                                              columnAttributes: "",
+                                              oldColumnAttributes: "",
+                                              columnNull: columnData.columnNull.toString().toLowerCase().contains('yes'),
+                                              oldColumnNull: columnData.columnNull.toString().toLowerCase().contains('yes'),
+                                              columnIndex: columnData.key.toString(),
+                                              oldColumnIndex: columnData.key.toString(),
+                                              columnAI: columnData.extra.toString().toLowerCase().contains('auto_increment'),
+                                              oldColumnAI: columnData.extra.toString().toLowerCase().contains('auto_increment'),
+                                              columnComment: columnData.comment.toString(),
+                                              oldColumnComment: columnData.comment.toString(),
+                                              columnVirtuality: "",
+                                              oldColumnVirtuality: "",
+                                              columnVirtualityValue: "",
+                                              oldColumnVirtualityValue: "",
+                                              columnMoveType: "",
+                                              oldColumnMoveType: "",
+                                              columnMediaType: "",
+                                              oldColumnMediaType: "",
+                                              columnDisplayTransformation: "",
+                                              oldColumnDisplayTransformation: "",
+                                              columnDisplayTransformationOption: "",
+                                              oldColumnDisplayTransformationOption: "",
+                                              columnInputTransformation: "",
+                                              oldColumnInputTransformation: "",
+                                              columnInputTransformationOption: "",
+                                              oldColumnInputTransformationOption: "",
+                                            )
+                                          ];
+                                          homeBloc.add(NewDashboardSelectEditListEvent(params: newList));
+
+                                        }
+
+                                        final newUrl = Uri(
+                                          path: '/connection/${Constants.connectionSlug}/structure',
+                                          queryParameters: {
+                                            'db': Constants.dbName,
+                                            'table': Constants.tableName,
+                                          },
+                                        ).toString();
+
+
+
+                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                          web.window.history.pushState(
+                                            {
+                                              'dbName': Constants.dbName,
+                                              'dbId': Constants.dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': 1,
+                                              'active_index_label': "structureEdit",
+                                            }.jsify(),
+                                            '',
+                                            newUrl,
+                                          );
+                                        });
+
+
+                                       /* Future.delayed(const Duration(milliseconds: 500), () {
+                                          CustomNavigationHelper.router.go(
+                                            Uri(
+                                              path: '/connection/${Constants.connectionSlug}/structure',
+                                              queryParameters: {
+                                                'db': Constants.dbName,
+                                                'table': Constants.tableName,
+                                              },
+                                            ).toString(),
+                                            extra: {
+                                              'dbName': Constants.dbName,
+                                              'dbId': Constants.dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': 1,
+                                              'active_index_label': "structureEdit",
+                                            },
+                                          );
+                                        });*/
+
+
+                                      },
+                                      onDatabaseNameTapped:(isBottomPanels){
+                                        isBottomPanel.value = isBottomPanels;
+                                      },
+                                      onTileTapped: (isBottomPanels) {
+                                        isBottomPanel.value = isBottomPanels;
+                                        _isCreateTable.value = false;
+                                        activeIndex.value = TabIndexData(0,"leftPanel");
+                                        tabController!.animateTo(0);
+
+                                        final newUrl = Uri(
+                                          path: '/connection/${Constants.connectionSlug}/browser',
+                                          queryParameters: {
+                                            'db': Constants.dbName,
+                                            'table': Constants.tableName,
+                                          },
+                                        ).toString();
+                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                          web.window.history.pushState(
+                                            {
+                                              'dbName': Constants.dbName,
+                                              'dbId': Constants.dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': 0,
+                                              'active_index_label': "leftPanel",
+                                            }.jsify(),
+                                            '',
+                                            newUrl,
+                                          );
+                                        });
+
+
+                                        /*Future.delayed(const Duration(milliseconds: 500), () {
+                                          CustomNavigationHelper.router.go(
+                                            Uri(
+                                              path: '/connection/${Constants.connectionSlug}/browser',
+                                              queryParameters: {
+                                                'db': Constants.dbName,
+                                                'table': Constants.tableName,
+                                              },
+                                            ).toString(),
+                                            extra: {
+                                              'dbName': Constants.dbName,
+                                              'dbId': Constants.dbId,
+                                              'tableName': Constants.tableName,
+                                              'tableId': Constants.tableId,
+                                              'isBottomPanel': true,
+                                              'isCreateTable': false,
+                                              'activeIndex': 0,
+                                              'active_index_label': "leftPanel",
+                                            },
+                                          );
+                                        });*/
+
+                                      },
+                                      searchController: _searchController,
+
                                     ),
+                                  )
+                                ),
+                                ValueListenableBuilder<double>(
+                                    valueListenable: leftPanelWidth,
+                                    builder: (context,leftPanelWidthValue,child) {
+                                    return RepaintBoundary(
+                                      child: SizedBox(
+                                        // Use SizedBox instead of Expanded
+                                          width: selectionMax
+                                              ? MediaQuery.sizeOf(context).width
+                                              : (MediaQuery.sizeOf(context).width -
+                                              leftPanelWidthValue)
+                                              .clamp(0, double.infinity),
+                                          child: child
+                                      ),
+                                    );
+                                  },
+                                  child: ValueListenableBuilder<String>(
+                                    valueListenable: selectionLeftTileName,
+                                    builder: (context, _selectionLeftTileName, child) {
+                                      return _bodyWidget(selectionMax);
+                                    },
                                   ),
-                                ],
-                              );
-                            },
-                          )
-                        ],
-                      ),
+                                ),
+                              ],
+                            );
+                          },
+                        )
+                      ],
                     ),
                   ),
                 ),
               ),
-              NewDashboardBottombar()
-            ],
-          )),
-    );
+            ),
+            NewDashboardBottombar()
+          ],
+        ));
   }
 
   Widget _bodyWidget(bool selectionMax) {
@@ -1554,7 +1552,7 @@ class _NewDashboardState extends State<NewDashboard>
             Visibility(
               visible: !selectionMax,
               child: ValueListenableBuilder<bool>(
-                  valueListenable: _isBottomPanel,
+                  valueListenable: isBottomPanel,
                   builder: (context, bottomPanelVisible, child) {
                   return Visibility(
                     visible: bottomPanelVisible,
@@ -1680,6 +1678,7 @@ class _NewDashboardState extends State<NewDashboard>
 
   @override
   void dispose() {
+    dbNameClick.value=false;
     tabController?.dispose();
     tableTabController?.dispose();
     super.dispose();

@@ -1,3 +1,4 @@
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +12,8 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/bloc/home_state.dart';
+import 'package:quick_diagram/home/common_screen/TableDeletePopup.dart';
+import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
@@ -37,8 +40,7 @@ import 'package:quick_diagram/r_widget/r_text.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import '../../common_view/hex_color.dart';
 
-
-
+ValueNotifier<bool> dbNameClick = ValueNotifier<bool>(false);
 ValueNotifier<int> selectedItemId = ValueNotifier<int>(-1);
 ValueNotifier<double> leftPanelWidth = ValueNotifier<double>(Constants.editorLeftPanelWidth);
 class NewDashboardLeftPanel extends StatefulWidget {
@@ -418,13 +420,46 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                       Expanded(
                                                                                         child: InkWell(
                                                                                           onTap: () {
-                                                                                            widget.onDatabaseNameTapped!(false);
-                                                                                            homeBloc!.add(DatabaseDetailsEvent(params: {
-                                                                                              "inputData": {
-                                                                                                "db_name": filteredDatabases[dbIndex].dbName,
-                                                                                                "db_id": filteredDatabases[dbIndex].id
-                                                                                              }
-                                                                                            }));
+                                                                                            dbNameClick.value=true;
+                                                                                            var homeState = context.read<HomeBloc>().state;
+                                                                                            Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
+                                                                                            Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
+                                                                                            final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
+                                                                                            if (!isEqual) {
+                                                                                              showDialog(
+                                                                                              barrierDismissible: false,
+                                                                                              context: context,
+                                                                                              builder: (BuildContext context) {
+                                                                                                return ChangesSaveDialog(
+                                                                                                  onCancelTap: () {
+                                                                                                    Navigator.pop(context);
+                                                                                                    widget.onDatabaseNameTapped!(false);
+                                                                                                    homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                                                      "inputData": {
+                                                                                                        "db_name": filteredDatabases[dbIndex].dbName,
+                                                                                                        "db_id": filteredDatabases[dbIndex].id
+                                                                                                      }
+                                                                                                    }));
+                                                                                                  },
+                                                                                                  onOKTap: () {
+                                                                                                    Navigator.pop(context);
+                                                                                                    schemaDesignSave();
+                                                                                                  },
+                                                                                                );
+                                                                                              },
+                                                                                            );
+                                                                                            }
+                                                                                            else {
+                                                                                              widget.onDatabaseNameTapped!(false);
+                                                                                              homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                                                "inputData": {
+                                                                                                  "db_name": filteredDatabases[dbIndex].dbName,
+                                                                                                  "db_id": filteredDatabases[dbIndex].id
+                                                                                                }
+                                                                                              }));
+                                                                                            }
+
+
                                                                                           },
                                                                                           child: RText(
                                                                                             text: "${filteredDatabases[dbIndex].dbName}",
@@ -460,6 +495,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             color: Theme.of(context).colorScheme.primaryFixed,
                                                                                           ),
                                                                                           onPressed: () {
+                                                                                            Constants.dbName = filteredDatabases[dbIndex].dbName ?? "";
+                                                                                            Constants.dbId = filteredDatabases[dbIndex].id ?? "";
                                                                                             widget.onCreateTable!(true,null,"create", filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
                                                                                           },
                                                                                         ),
@@ -854,7 +891,55 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   color: AppThemes.color4, width: 0.8,
                                                 ),
                                               ),
-                                              onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {}),
+                                              onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {
+                                                final item = tableMenuArray[selectedIndex];
+
+                                                if (item == "Drop") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From $table.table_name;";
+
+                                                  // Show the dialog
+                                                  showDialog(
+                                                    context: context,
+                                                    builder: (BuildContext context) {
+                                                      return BlocListener<HomeBloc, HomeState>(
+                                                        listenWhen: (previous, current) =>
+                                                        (previous.isTableLoadingMap[Constants.dbId] ?? false) && !(current.isTableLoadingMap[Constants.dbId] ?? false)
+                                                        && (previous.tableListMap[Constants.dbId] != current.tableListMap[Constants.dbId]),
+                                                        listener: (context, state) {
+                                                          Navigator.pop(context);
+                                                        },
+                                                        child: TableDeletePopup(
+                                                          onCancelTap: () {
+                                                            Navigator.pop(context);
+                                                          },
+                                                          onDeleteTap: () {
+                                                            final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                            homeBloc.add(TableDeleteEvent(
+                                                                params: {
+                                                                  "inputData": {
+                                                                    "db_name": Constants.dbName,
+                                                                    "table_name": Constants.tableName,
+                                                                    "action_type": "execute"
+                                                                  }
+
+                                                                }
+                                                            ));
+                                                          },
+                                                          title: "Drop Table?",
+                                                          message: "Are you sure you want to drop the table?",
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+
+                                                }
+                                                else if (item == "Edit") {
+                                                }
+                                              }),
                                               children: List.generate(
                                                   tableMenuArray.length,
                                                       (index) {
@@ -1208,14 +1293,15 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               }
                                                             }));
                                                           },
-                                                          title: "Delete Column?",
-                                                          message: "Are you sure you want to delete this column?",
+                                                          title: "Drop Column?",
+                                                          message: "Are you sure you want to drop this column?",
                                                         ),
                                                       );
                                                     },
                                                   );
 
-                                                } else if (item == "Edit") {
+                                                }
+                                                else if (item == "Edit") {
                                                   // Prepare constants
                                                   Constants.dbName = databaseName ?? "";
                                                   Constants.dbId = databaseId ?? "";
@@ -1817,25 +1903,25 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     );
   }*/
 
-  void removePullTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+  void removePullTableNotifierAndDispatch(Tables node, BuildContext context) {
     List<List<PositionDotTypeModel>> nodePullUpdateNotifier = dotPositionsNotifier.value
         .map((sublist) => sublist.whereType<PositionDotTypeModel>().toList()) // Remove null values
         .toList();
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodePullUpdateNotifier.removeWhere((sublist) =>
-        sublist.any((nodePull) => nodePull.tableId == node.tableId));
+        sublist.any((nodePull) => nodePull.tableId == node.id));
     dotPositionsNotifier.value = nodePullUpdateNotifier;
 
     //for pull end remove
     var nodePullEndNotifier = [...dotPanEndNotifier.value];
 
-    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.tableId || model?.firstTableId == node.tableId);
+    nodePullEndNotifier.removeWhere((model) => model?.tableId == node.id || model?.firstTableId == node.id);
     dotPanEndNotifier.value=nodePullEndNotifier;
 
     BlocProvider.of<HomeBloc>(context).add(DotPanEndNotifierEvent(nodePullEndNotifier));
   }
 
-  void removeTapTableNotifierAndDispatch(TableModelClass node, BuildContext context) {
+  void removeTapTableNotifierAndDispatch(BuildContext context, Tables table) {
     var homeState = BlocProvider.of<HomeBloc>(context, listen: false).state;
 
     // Convert nullable lists to non-nullable lists properly
@@ -1845,7 +1931,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
     // Remove only the sublist where any NodeTapModel matches the provided tableId
     nodeTapNotifier.removeWhere((sublist) =>
-        sublist.any((nodeTap) => nodeTap.tableId == node.tableId));
+        sublist.any((nodeTap) => nodeTap.tableId == table.id));
 
     // Dispatch event if changes occurred
     context.read<HomeBloc>().add(NodeTapModelWithRelationPathEvent(nodeTapModelWithRelationPath:nodeTapNotifier, dbId: Constants.dbId));
@@ -2016,6 +2102,183 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   String extractBaseType(String rawType) {
     final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
     return match != null ? match.group(1)! : rawType;
+  }
+  bool areTablePositionsEqual(
+      Map<String, List<TablePositionModel>> a,
+      Map<String, List<TablePositionModel>> b,
+      ) {
+    if (a.length != b.length) return false;
+
+    for (final key in a.keys) {
+      if (!b.containsKey(key)) return false;
+
+      final listA = a[key]!;
+      final listB = b[key]!;
+
+      if (listA.length != listB.length) return false;
+
+      for (int i = 0; i < listA.length; i++) {
+        if (listA[i] != listB[i]) return false;
+      }
+    }
+
+    return true;
+  }
+  void schemaDesignSave() {
+    var homeState = homeBloc!.state;
+    List<Map<String, dynamic>> tablePositionList = [];
+    List<Map<String, dynamic>> nodeTapArrowList = [];
+    List<Map<String, dynamic>> nodePullArrowList = [];
+    var dbId = homeState.databaseDetails!.id;
+    var currentPositions = homeState.tablePositions[dbId];
+    if (currentPositions != null) {
+      for (int i = 0; i < currentPositions.length; i++) {
+        Map<String, dynamic> tablePositionMap = {
+          "db_name": Constants.schemaDbName,
+          "db_id": Constants.schemaDbId,
+          "table_name": currentPositions[i].tableName,
+          "table_id": currentPositions[i].tableId,
+          "position_offset": {
+            "dx": double.parse(currentPositions[i].positionOffset.dx.toStringAsFixed(2)),
+            "dy": double.parse(currentPositions[i].positionOffset.dy.toStringAsFixed(2)),
+          },
+        };
+        tablePositionList.add(tablePositionMap);
+      }
+    }
+
+
+    final updatedNodeAllTapNotifier = List<List<NodeTapModel?>>.from(homeState.nodeTapModelWithRelationPath ?? []);
+    for(int i=0; i<updatedNodeAllTapNotifier.length; i++){
+      var updatedNodeTapNotifier=updatedNodeAllTapNotifier[i];
+      if (updatedNodeTapNotifier.length == 2) {
+        final start = updatedNodeTapNotifier[0];
+        final end = updatedNodeTapNotifier[1]!;
+
+        Map<String, dynamic> nodeTapArrowMap = {
+          "db_name": Constants.schemaDbName,
+          "db_id": Constants.schemaDbId,
+          "start_table": {
+            "dot_type": start!.dotType,
+            "schema_index": start.schemaIndex,
+            "node_index": start.nodeIndex,
+            "table_id": start.tableId,
+            "table_name": start.tableName,
+            "column_id": start.columnId,
+            "column_name": start.columnName,
+            "start_left_offset": {
+              "dx": double.parse(start.leftDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(start.leftDotPosition.dy.toStringAsFixed(2)),
+            },
+            "start_right_offset": {
+              "dx": double.parse(start.rightDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(start.rightDotPosition.dy.toStringAsFixed(2)),
+            },
+            "relation": start.relation,
+          },
+          "end_table": {
+            "dot_type":end.dotType,
+            "schema_index": end.schemaIndex,
+            "node_index": end.nodeIndex,
+            "table_id": end.tableId,
+            "table_name": end.tableName,
+            "column_id": end.columnId,
+            "column_name": end.columnName,
+            "end_left_offset": {
+              "dx": double.parse(end.leftDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(end.leftDotPosition.dy.toStringAsFixed(2)),
+            },
+            "end_right_offset": {
+              "dx": double.parse(end.rightDotPosition.dx.toStringAsFixed(2)),
+              "dy": double.parse(end.rightDotPosition.dy.toStringAsFixed(2)),
+            },
+            "relation": end.relation
+          }
+        };
+        nodeTapArrowList.add(nodeTapArrowMap);
+      }
+    }
+
+
+    for(int i=0; i<dotPositionsNotifier.value.length; i++){
+      var dotPosition=dotPositionsNotifier.value[i];
+      var dotPanEnd=dotPanEndNotifier.value[i];
+      var firstDotPosition= dotPosition.first;
+      var lastDotPosition= dotPosition.last;
+
+      Map<String, dynamic> pullArrowMap = {
+        "pull_update":{
+          "db_name":Constants.schemaDbName,
+          "db_id":Constants.schemaDbId,
+          "start_table":{
+            "dot_type": firstDotPosition.dotType,
+            "schema_index": firstDotPosition.schemaIndex,
+            "node_index": firstDotPosition.nodeIndex,
+            "table_id": firstDotPosition.tableId,
+            "table_name": firstDotPosition.tableName,
+            "column_id": firstDotPosition.columnId,
+            "column_name": firstDotPosition.columnName,
+            "offset": {
+              "dx": double.parse(firstDotPosition.offset.dx.toStringAsFixed(2)),
+              "dy": double.parse( firstDotPosition.offset.dy.toStringAsFixed(2)),
+            },
+            "relation":firstDotPosition.relation
+          },
+          "end_table":{
+            "dot_type": lastDotPosition.dotType,
+            "schema_index": lastDotPosition.schemaIndex,
+            "node_index": lastDotPosition.nodeIndex,
+            "table_id": lastDotPosition.tableId,
+            "table_name": lastDotPosition.tableName,
+            "column_id": lastDotPosition.columnId,
+            "column_name": lastDotPosition.columnName,
+            "offset": {
+              "dx": double.parse(lastDotPosition.offset.dx.toStringAsFixed(2)),
+              "dy": double.parse(lastDotPosition.offset.dy.toStringAsFixed(2)),
+            },
+            "relation":lastDotPosition.relation
+          }
+        },
+        "pull_end":{
+          "db_name":Constants.schemaDbName,
+          "db_id":Constants.schemaDbId,
+          "dot_type": dotPanEnd!.dotType,
+          "schema_index": dotPanEnd.schemaIndex,
+          "node_index": dotPanEnd.nodeIndex,
+          "table_id": dotPanEnd.tableId,
+          "table_name": dotPanEnd.tableName,
+          "column_id": dotPanEnd.columnId,
+          "column_name": dotPanEnd.columnName,
+          "left_dot_position":{
+            "dx": double.parse(dotPanEnd.leftDotPosition.dx.toStringAsFixed(2)),
+            "dy": double.parse(dotPanEnd.leftDotPosition.dy.toStringAsFixed(2)),
+          },
+          "right_dot_position":{
+            "dx": double.parse(dotPanEnd.leftDotPosition.dx.toStringAsFixed(2)),
+            "dy": double.parse(dotPanEnd.leftDotPosition.dy.toStringAsFixed(2)),
+          },
+          "relation":dotPanEnd.relation,
+          "first_table_id":dotPanEnd.firstTableId,
+          "first_column_id":dotPanEnd.firstColumnId,
+          "first_table_name":dotPanEnd.firstTableName,
+          "first_column_name":dotPanEnd.firstColumnName,
+        }
+      };
+      nodePullArrowList.add(pullArrowMap);
+    }
+
+
+
+    final Map<String, dynamic> params = {
+      "inputData": {
+        "db_name": Constants.schemaDbName,
+        "table_positions": tablePositionList,
+        "tap_arrow": nodeTapArrowList,
+        "pull_arrow": nodePullArrowList,
+      }
+    };
+    homeBloc!.add(DatabaseSchemaEvent(params: params));
+
   }
 }
 

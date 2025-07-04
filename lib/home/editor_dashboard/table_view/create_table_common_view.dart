@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
@@ -19,6 +21,7 @@ import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';
 import 'package:quick_diagram/r_widget/r_checkBox.dart';
+import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_input_text.dart';
 import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
@@ -176,6 +179,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   List<Map<String, dynamic>> flattenedIndexMenuArray = [];
   Map<String, List<String>> groupedVirtualityMenu = {};
   List<Map<String, dynamic>> flattenedVirtualityMenuArray = [];
+  Map<String, List<String>> groupedStorageEngineMenuArray = {};
+  List<Map<String, dynamic>> storageEngineMenuArray = [];
   final _formKey = GlobalKey<FormState>();
   ValueNotifier<bool> _isTableNameErrorShow = ValueNotifier<bool>(false);
   List<ValueNotifier<bool>> _columnNameErrorShowList = [];
@@ -188,12 +193,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
 
   void _increment() {
+    numberOfColumn++;
     _columnValue.value++;
     _isErrorListInitialized=false;
   }
 
   void _decrement() {
     if (_columnValue.value > 1){
+      numberOfColumn--;
       _columnValue.value--;
       _isErrorListInitialized=false;
     }
@@ -245,9 +252,12 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                 flattenedIndexMenuArray = [];
                 groupedVirtualityMenu = {};
                 flattenedVirtualityMenuArray = [];
+                groupedStorageEngineMenuArray = {};
+                storageEngineMenuArray = [];
                 for(int index=0; index<state.createTableDropdownList!.length; index++){
                   var type=state.createTableDropdownList![index].option;
                   var value= state.createTableDropdownList![index].value;
+                  print("type:::${type}");
                   if (type == "Type") {
                     if (value != null && value.common != null && value.common!.isNotEmpty) {
                       groupedTypeMenu[""] = value.common!;
@@ -404,6 +414,32 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                       }
                     });
                   }
+                  else if(type=="StorageEngine"){
+                    if (value != null && value.common != null && value.common!.isNotEmpty) {
+                      groupedStorageEngineMenuArray[""] = value.common!;
+                    }
+
+                    if (value != null && value.groups != null && value.groups!.isNotEmpty) {
+                      for (int groupIndex = 0; groupIndex < value.groups!.length; groupIndex++) {
+                        final group = value.groups![groupIndex];
+                        final groupLabel = group.label ?? "";
+                        final types = group.value ?? [];
+                        if (groupLabel.isNotEmpty && types.isNotEmpty) {
+                          groupedStorageEngineMenuArray[groupLabel] = types;
+                        }
+                      }
+                    }
+                    // Flatten into array
+                    groupedStorageEngineMenuArray.forEach((group, types) {
+                      if (group.isNotEmpty) {
+                        storageEngineMenuArray.add({'label': group, 'isGroup': true});
+                      }
+
+                      for (var type in types) {
+                        storageEngineMenuArray.add({'label': type, 'isGroup': false});
+                      }
+                    });
+                  }
                 }
               }
 
@@ -479,7 +515,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           fontSize: 12,
                                                           verticalGap: 14,
                                                           cornerRadius: 4,
-                                                          hintTextString: "",
+                                                          hintTextString: "Table Name",
                                                           borderWidth: 1,
                                                           fontWeight: FontWeight.w400,
                                                           inputType: InputType.Text,
@@ -733,7 +769,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       builder: (isHovered) {
                                                         return RInputText(
                                                           labelText: '',
-                                                          controller: tableCommentController,
+                                                          controller: TextEditingController(text: state.addTableModelClassList[index??0].tableComments)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].tableComments.length)),
                                                           maxLines: 1,
                                                           isEndContainerShow: true,
                                                           isValidationRequired: false,
@@ -758,7 +794,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           fontSize: 12,
                                                           verticalGap: 14,
                                                           cornerRadius: 4,
-                                                          hintTextString: "",
+                                                          hintTextString: "Table Comments",
                                                           fontWeight: FontWeight.w500,
                                                           inputType: InputType.Text,
                                                           isDropDownShow: false,
@@ -766,7 +802,16 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           onEditingComplete: () {},
                                                           onValued: (val) {},
                                                           onChange: (String value) async {
+                                                            final oldTable = state.addTableModelClassList[index];
+                                                            final oldTableName = oldTable.tableComments;
+                                                            if (oldTableName != value) {
+                                                              final updatedTable = oldTable.copyWith(tableComments: value);
 
+                                                              final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                                                                ..[index] = updatedTable;
+
+                                                              homeBloc.add(UpdateNewTable(updatedTableList));
+                                                            }
                                                           },
                                                         );
                                                       }
@@ -795,120 +840,150 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     const SizedBox(height: 9),
                                                     RPopupMenuButton(
                                                       tooltip: "",
-                                                      constraints: BoxConstraints.tightFor(width: 356,height: 200),
-                                                      //offset: Offset(0.0, 45),
+                                                      constraints: BoxConstraints.tightFor(width: 356,height: bottomPanelHeight.value-50),
                                                       padding: EdgeInsets.zero,
                                                       backgroundColor: AppThemes.color5,
-                                                        shape: RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.circular(4.0),
-                                                          side: BorderSide(
-                                                            color: AppThemes.color4, width: 0.8,
-                                                          ),
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(4.0),
+                                                        side: BorderSide(
+                                                          color: AppThemes.color4, width: 0.8,
                                                         ),
-                                                      onTap: List.generate(collationTypes.length, (selectedIndex) {
+                                                      ),
+                                                      onTap: List.generate(flattenedCollationMenuArray.length, (selectedIndex) {
+                                                        final item = flattenedCollationMenuArray[selectedIndex];
+                                                        if (item['isGroup'] == true || item['isDivider'] == true) {
+                                                          return () {}; // No-op for group/divider
+                                                        }
+
                                                         return () {
-                                                          final item = collationTypes[selectedIndex];
-                                                          selectedTableCollationList.value = item;
-                                                          tableCollationController.text = item;
+                                                          final oldTable = state.addTableModelClassList[index];
+
+                                                          if (oldTable.table_collation != item['label']) {
+                                                            final updatedTable = oldTable.copyWith(table_collation: item['label']);
+                                                            final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                                                              ..[index] = updatedTable;
+                                                            homeBloc.add(UpdateNewTable(updatedTableList));
+                                                          }
 
                                                         };
                                                       }),
-                                                      children: List.generate(collationTypes.length, (idx) {
-                                                        final item = collationTypes[idx];
-                                                        return ValueListenableBuilder<String>(
-                                                            valueListenable: selectedTableCollationList,
-                                                            builder: (context, selectedColumnInsertionList, child) {
-                                                              final isSelected = item == selectedColumnInsertionList;
-                                                              return Container(
-                                                                width: double.infinity,
-                                                                color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
-                                                                padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                                                                child: ScrollConfiguration(
-                                                                  behavior: MyCustomScrollBehavior(),
-                                                                  child: SingleChildScrollView(
-                                                                    scrollDirection: Axis.horizontal,
-                                                                    child: Row(
-                                                                      children: [
-                                                                        Text(
-                                                                          collationTypes[idx],
-                                                                          style: TextStyle(
-                                                                            fontSize: 10,
-                                                                            fontWeight: FontWeight.w400,
-                                                                            color: AppThemes.color9
-                                                                          ),
-                                                                        ),
-                                                                      ],
+                                                      children: List.generate(flattenedCollationMenuArray.length, (idx) {
+                                                        final item = flattenedCollationMenuArray[idx];
+
+                                                        if (item['isDivider'] == true) {
+                                                          return Divider(height: 1, thickness: 1, color: AppThemes.color5);
+                                                        }
+
+                                                        if (item['isGroup'] == true) {
+                                                          return Container(
+                                                            width: double.infinity,
+                                                            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Text(
+                                                                item['label'],
+                                                                style: TextStyle(
+                                                                  fontWeight: FontWeight.w700,
+                                                                  fontSize: 10,
+                                                                  color: AppThemes.color9,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          );
+                                                        }
+
+                                                        final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].table_collation;
+
+                                                        return Container(
+                                                          width: double.infinity,
+                                                          color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                                          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                                                          child: ScrollConfiguration(
+                                                            behavior: MyCustomScrollBehavior(),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Row(
+                                                                children: [
+                                                                  Text(
+                                                                    item['label'],
+                                                                    style: TextStyle(
+                                                                        fontSize: 10,
+                                                                        fontWeight: FontWeight.w400,
+                                                                        color: AppThemes.color9
                                                                     ),
                                                                   ),
-                                                                ),
-                                                              );
-                                                            }
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
                                                         );
                                                       }),
                                                       child: HoverBuilder(
-                                                        builder: (isHovered) {
-                                                          return IgnorePointer(
-                                                              ignoring: true,
-                                                              child: RInputText(
-                                                                readOnly: true,
-                                                                maxLines: 100,
-                                                                controller: tableCollationController,
-                                                                labelText: '',
-                                                                isEndContainerShow: true,
-                                                                height: 25,
-                                                                width: 351,
-                                                                isValidationRequired: false,
+                                                          builder: (isHovered) {
+                                                            return IgnorePointer(
+                                                                ignoring: true,
+                                                                child: RInputText(
+                                                                  readOnly: true,
+                                                                  maxLines: 100,
+                                                                  controller: TextEditingController(
+                                                                    text: state.addTableModelClassList[index ?? 0].table_collation,
+                                                                  ),
+                                                                  labelText: '',
+                                                                  isEndContainerShow: true,
+                                                                  height: 25,
+                                                                  width: 351,
+                                                                  isValidationRequired: false,
 
-                                                                borderWidth: 1,
-                                                                enabled: true,
-                                                                cursorColor: AppThemes.color9,
-                                                                textColor: AppThemes.color9,
-                                                                bgColor: AppThemes.color2,
-                                                                isSetting: true,
-                                                                textFieldDecorationFilled: true,
-                                                                hintTextColor: AppThemes.color8,
-                                                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
-                                                                focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
-                                                                borderType: BorderType.Default,
-                                                                contentPadding: const EdgeInsets.only(
-                                                                    left: 10.0,
-                                                                    top: 4.0,
-                                                                    right: 0,
-                                                                    bottom: 4),
-                                                                fontSize: 12,
-                                                                verticalGap: 14,
-                                                                cornerRadius: 4,
-                                                                hintTextString: "",
-                                                                fontWeight: FontWeight.w500,
-                                                                inputType: InputType.Text,
-                                                                isDropDownShow: true,
-                                                                inputTextSuffixShow: false,
-                                                                suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
-                                                                suffixIcon: Padding(
-                                                                  padding: EdgeInsets.only(left: 0.0, right: 10.0),
-                                                                  child: InkWell(
-                                                                    onTap:(){
+                                                                  borderWidth: 1,
+                                                                  enabled: true,
+                                                                  cursorColor: AppThemes.color9,
+                                                                  textColor: AppThemes.color9,
+                                                                  bgColor: AppThemes.color2,
+                                                                  isSetting: true,
+                                                                  textFieldDecorationFilled: true,
+                                                                  hintTextColor: AppThemes.color8,
+                                                                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                  focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                                                  borderType: BorderType.Default,
+                                                                  contentPadding: const EdgeInsets.only(
+                                                                      left: 10.0,
+                                                                      top: 4.0,
+                                                                      right: 0,
+                                                                      bottom: 4),
+                                                                  fontSize: 12,
+                                                                  verticalGap: 14,
+                                                                  cornerRadius: 4,
+                                                                  hintTextString: "Collation",
+                                                                  fontWeight: FontWeight.w500,
+                                                                  inputType: InputType.Text,
+                                                                  isDropDownShow: true,
+                                                                  inputTextSuffixShow: false,
+                                                                  suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
+                                                                  suffixIcon: Padding(
+                                                                    padding: EdgeInsets.only(left: 0.0, right: 10.0),
+                                                                    child: InkWell(
+                                                                      onTap:(){
 
-                                                                    },
-                                                                    child: RSVGIcon(
-                                                                      imageName: "arrow_down",
-                                                                      imagePath: "svg",
-                                                                      height: 16.0,
-                                                                      width: 16.0,
-                                                                      color: AppThemes.color9,
+                                                                      },
+                                                                      child: RSVGIcon(
+                                                                        imageName: "arrow_down",
+                                                                        imagePath: "svg",
+                                                                        height: 16.0,
+                                                                        width: 16.0,
+                                                                        color: AppThemes.color9,
+                                                                      ),
                                                                     ),
                                                                   ),
-                                                                ),
-                                                                onChange: (val) {
+                                                                  onChange: (val) {
 
-                                                                },
-                                                                onTab: (){
+                                                                  },
+                                                                  onTab: (){
 
-                                                                },
-                                                              )
-                                                          );
-                                                        }
-                                                      )
+                                                                  },
+                                                                )
+                                                            );
+                                                          }
+                                                      ),
                                                     ),
                                                   ],
                                                 ),
@@ -947,65 +1022,96 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     ),
                                                     const SizedBox(height: 9),
                                                     RPopupMenuButton(
-                                                        tooltip: "",
-                                                        constraints: BoxConstraints.tightFor(width: 164,height: 200),
-                                                        //offset: Offset(0.0, 45),
-                                                        padding: EdgeInsets.zero,
-                                                        backgroundColor: AppThemes.color5,
-                                                        shape: RoundedRectangleBorder(
-                                                          borderRadius: BorderRadius.circular(4.0),
-                                                          side: BorderSide(
-                                                            color: AppThemes.color4, width: 0.8,
-                                                          ),
+                                                      tooltip: "",
+                                                      //constraints: BoxConstraints.tightFor(width: 356,height: bottomPanelHeight.value-50),
+                                                      constraints: BoxConstraints.tightFor(width: 164),
+                                                      padding: EdgeInsets.zero,
+                                                      backgroundColor: AppThemes.color5,
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(4.0),
+                                                        side: BorderSide(
+                                                          color: AppThemes.color4, width: 0.8,
                                                         ),
-                                                        onTap: List.generate(collationTypes.length, (selectedIndex) {
-                                                          return () {
-                                                            final item = collationTypes[selectedIndex];
-                                                            selectedStorageEngineList.value = item;
-                                                            storageEngineController.text = item;
+                                                      ),
+                                                      onTap: List.generate(storageEngineMenuArray.length, (selectedIndex) {
+                                                        final item = storageEngineMenuArray[selectedIndex];
+                                                        if (item['isGroup'] == true || item['isDivider'] == true) {
+                                                          return () {}; // No-op for group/divider
+                                                        }
 
-                                                          };
-                                                        }),
-                                                        children: List.generate(collationTypes.length, (idx) {
-                                                          final item = collationTypes[idx];
-                                                          return ValueListenableBuilder<String>(
-                                                              valueListenable: selectedStorageEngineList,
-                                                              builder: (context, selectedColumnInsertionList, child) {
-                                                                final isSelected = item == selectedColumnInsertionList;
-                                                                return Container(
-                                                                  width: double.infinity,
-                                                                  color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
-                                                                  padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                                                                  child: ScrollConfiguration(
-                                                                    behavior: MyCustomScrollBehavior(),
-                                                                    child: SingleChildScrollView(
-                                                                      scrollDirection: Axis.horizontal,
-                                                                      child: Row(
-                                                                        children: [
-                                                                          Text(
-                                                                            collationTypes[idx],
-                                                                            style: TextStyle(
-                                                                              fontSize: 10,
-                                                                              fontWeight: FontWeight.w400,
-                                                                                color: AppThemes.color9
-                                                                            ),
-                                                                          ),
-                                                                        ],
-                                                                      ),
+                                                        return () {
+                                                          final oldTable = state.addTableModelClassList[index];
+
+                                                          if (oldTable.tableStorageEngine != item['label']) {
+                                                            final updatedTable = oldTable.copyWith(tableStorageEngine: item['label']);
+                                                            final updatedTableList = List<TableModelClass>.of(state.addTableModelClassList)
+                                                              ..[index] = updatedTable;
+                                                            homeBloc.add(UpdateNewTable(updatedTableList));
+                                                          }
+
+                                                        };
+                                                      }),
+                                                      children: List.generate(storageEngineMenuArray.length, (idx) {
+                                                        final item = storageEngineMenuArray[idx];
+
+                                                        if (item['isDivider'] == true) {
+                                                          return Divider(height: 1, thickness: 1, color: AppThemes.color5);
+                                                        }
+
+                                                        if (item['isGroup'] == true) {
+                                                          return Container(
+                                                            width: double.infinity,
+                                                            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 6.0),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Text(
+                                                                item['label'],
+                                                                style: TextStyle(
+                                                                  fontWeight: FontWeight.w700,
+                                                                  fontSize: 10,
+                                                                  color: AppThemes.color9,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                          );
+                                                        }
+
+                                                        final isSelected = item['label'] == state.addTableModelClassList[index ?? 0].tableStorageEngine;
+
+                                                        return Container(
+                                                          width: double.infinity,
+                                                          color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                                                          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 16),
+                                                          child: ScrollConfiguration(
+                                                            behavior: MyCustomScrollBehavior(),
+                                                            child: SingleChildScrollView(
+                                                              scrollDirection: Axis.horizontal,
+                                                              child: Row(
+                                                                children: [
+                                                                  Text(
+                                                                    item['label'],
+                                                                    style: TextStyle(
+                                                                        fontSize: 10,
+                                                                        fontWeight: FontWeight.w400,
+                                                                        color: AppThemes.color9
                                                                     ),
                                                                   ),
-                                                                );
-                                                              }
-                                                          );
-                                                        }),
-                                                        child: HoverBuilder(
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        );
+                                                      }),
+                                                      child: HoverBuilder(
                                                           builder: (isHovered) {
                                                             return IgnorePointer(
                                                                 ignoring: true,
                                                                 child: RInputText(
                                                                   readOnly: true,
                                                                   maxLines: 100,
-                                                                  controller: storageEngineController,
+                                                                  controller: TextEditingController(
+                                                                    text: state.addTableModelClassList[index ?? 0].tableStorageEngine,
+                                                                  ),
                                                                   labelText: '',
                                                                   isEndContainerShow: true,
                                                                   height: 25,
@@ -1030,7 +1136,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                   fontSize: 12,
                                                                   verticalGap: 14,
                                                                   cornerRadius: 4,
-                                                                  hintTextString: "",
+                                                                  hintTextString: "Storage Engine",
                                                                   fontWeight: FontWeight.w500,
                                                                   inputType: InputType.Text,
                                                                   isDropDownShow: true,
@@ -1060,7 +1166,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                 )
                                                             );
                                                           }
-                                                        )
+                                                      ),
                                                     ),
 
                                                   ],
@@ -1071,7 +1177,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                         ),
                                       ),
                                     ),
-                                    Padding(
+                                   /* Padding(
                                       padding: const EdgeInsets.only(left:17.0,right:17.0, top:15.0, bottom: 15.0),
                                       child: Row(
                                         mainAxisAlignment: MainAxisAlignment.start,
@@ -1193,7 +1299,6 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                   height: 25,
                                                                   width: 228,
                                                                   isValidationRequired: false,
-
                                                                   borderWidth: 1,
                                                                   enabled: true,
                                                                   cursorColor: AppThemes.color9,
@@ -1211,10 +1316,9 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                       right: 0,
                                                                       bottom: 4),
                                                                   fontSize: 12,
-
                                                                   verticalGap: 14,
                                                                   cornerRadius: 4,
-                                                                  hintTextString: "",
+                                                                  hintTextString: "Partition By",
                                                                   fontWeight: FontWeight.w500,
                                                                   inputType: InputType.Text,
                                                                   isDropDownShow: true,
@@ -1223,9 +1327,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                   suffixIcon: Padding(
                                                                     padding: EdgeInsets.only(left: 0.0, right: 10.0),
                                                                     child: InkWell(
-                                                                      onTap:(){
-
-                                                                      },
+                                                                      onTap:(){},
                                                                       child: RSVGIcon(
                                                                         imageName: "arrow_down",
                                                                         imagePath: "svg",
@@ -1402,7 +1504,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                           ),
                                         ),
                                       ),
-                                    ),
+                                    ),*/
                                     Padding(
                                       padding: const EdgeInsets.only(top:16,bottom:20.0),
                                       child: Row(
@@ -1447,58 +1549,118 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                             }
                                           ),
                                           SizedBox(width: 5,),
-                                          HoverBuilder(
-                                            builder: (isHovered) {
-                                              return RContainerButton(
-                                                innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                                text: "Save",
-                                                height: 30,
-                                                width: 68,
-                                                bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
-                                                borderRadius: 4.0,
-                                                isIconSvg: false,
-                                                svgIconLeft: Padding(
-                                                  padding: const EdgeInsets.only(left:5.0),
-                                                  child: RSVGIcon(
-                                                    imageName: "contact_plus",
-                                                    imagePath: "svg",
-                                                    color: AppThemes.appBlueColor,
-                                                    height: 15,
-                                                    width: 15,
-                                                  ),
-                                                ),
-                                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                  fontWeight: FontWeight.w400,
-                                                  color: AppThemes.notificationCountColor,
-                                                ),
-                                                onPressed: () {
-                                                  if(_formKey.currentState!.validate()){
-                                                    _isTableNameErrorShow.value=false;
-                                                    final columns = state.addTableModelClassList[index].columnModelClass;
-                                                    for (int i = 0; i < columns.length; i++) {
-                                                      _columnNameErrorShowList[i].value = false;
-                                                    }
+                                          BlocBuilder<HomeBloc, HomeState>(
+                                              buildWhen: (previous, current) => previous.isCreateTableLoading != current.isCreateTableLoading || previous.addTableModelClassList!= current.addTableModelClassList,
+                                              builder: (context,state) {
+                                                final isLoading = state.isCreateTableLoading ?? false;
+                                              return HoverBuilder(
+                                                builder: (isHovered) {
+                                                  return isLoading? RContainer(
+                                                      height: 30,
+                                                      width: 68,
+                                                      alignment: Alignment.center,
+                                                      decoration: BoxDecoration(
+                                                        color: AppThemes.appBlueColor,
+                                                        borderRadius: BorderRadius.circular(4),
+                                                      ),
+                                                      child: SizedBox(
+                                                        height: 20,
+                                                        width: 20,
+                                                        child: CircularProgressIndicator(
+                                                          strokeWidth: 2,
+                                                          valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
+                                                        ),
+                                                      )
+                                                  ):
+                                                  RContainerButton(
+                                                    innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                    text: "Save",
+                                                    height: 30,
+                                                    width: 68,
+                                                    bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                                    borderRadius: 4.0,
+                                                    isIconSvg: false,
+                                                    svgIconLeft: Padding(
+                                                      padding: const EdgeInsets.only(left:5.0),
+                                                      child: RSVGIcon(
+                                                        imageName: "contact_plus",
+                                                        imagePath: "svg",
+                                                        color: AppThemes.appBlueColor,
+                                                        height: 15,
+                                                        width: 15,
+                                                      ),
+                                                    ),
+                                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                      fontWeight: FontWeight.w400,
+                                                      color: AppThemes.notificationCountColor,
+                                                    ),
+                                                    onPressed: () {
+                                                      if(_formKey.currentState!.validate()){
+                                                        _isTableNameErrorShow.value=false;
+                                                        final columns = state.addTableModelClassList[index].columnModelClass;
+                                                        for (int i = 0; i < columns.length; i++) {
+                                                          _columnNameErrorShowList[i].value = false;
+                                                        }
 
-                                                  }else{
-                                                    if(state.addTableModelClassList[index??0].tableName.isEmpty){
-                                                      _isTableNameErrorShow.value=true;
-                                                    }else{
-                                                      _isTableNameErrorShow.value=false;
-                                                    }
+                                                        final List<Map<String, dynamic>> requestColumns = [];
+                                                        for (int i = 0; i < columns.length; i++) {
 
-                                                    final columns = state.addTableModelClassList[index].columnModelClass;
-                                                    for (int i = 0; i < columns.length; i++) {
-                                                      final columnName = columns[i].columnName ?? '';
-                                                      print("columnName::${columnName}");
-                                                      if(columnName.isEmpty){
-                                                        _columnNameErrorShowList[i].value = true;
+                                                          requestColumns.add({
+                                                            "name": columns[i].columnName,
+                                                            "type": columns[i].columnType,
+                                                            "length": columns[i].columnLength,
+                                                            "null": columns[i].columnNull,
+                                                            "a_i": columns[i].columnAI,
+                                                            "default": columns[i].columnDefault,
+                                                            "default_value": columns[i].columnDefaultValue,
+                                                            "collation": columns[i].columnCollation,
+                                                            "attributes": columns[i].columnAttributes,
+                                                            "comments": columns[i].columnComment,
+                                                            "virtuality": columns[i].columnVirtuality,
+                                                            "expression": columns[i].columnVirtualityValue
+
+                                                          });
+                                                        }
+
+                                                        homeBloc.add(CreateTableEvent(
+                                                         params: {
+                                                           "inputData": {
+                                                             "db_name": Constants.dbName,
+                                                             "db_id": Constants.dbId,
+                                                             "table_name": state.addTableModelClassList[index].tableName,
+                                                             "action_type": "execute",
+                                                             "table_collation": state.addTableModelClassList[index].table_collation,
+                                                             "engine": state.addTableModelClassList[index].tableStorageEngine,
+                                                             "table_comment": state.addTableModelClassList[index].tableComments,
+                                                             "columns": requestColumns
+                                                           }
+
+                                                         }
+                                                        ));
+
+
                                                       }else{
-                                                        _columnNameErrorShowList[i].value = false;
-                                                      }
+                                                        if(state.addTableModelClassList[index??0].tableName.isEmpty){
+                                                          _isTableNameErrorShow.value=true;
+                                                        }else{
+                                                          _isTableNameErrorShow.value=false;
+                                                        }
 
-                                                    }
-                                                  }
-                                                },
+                                                        final columns = state.addTableModelClassList[index].columnModelClass;
+                                                        for (int i = 0; i < columns.length; i++) {
+                                                          final columnName = columns[i].columnName ?? '';
+                                                          print("columnName::${columnName}");
+                                                          if(columnName.isEmpty){
+                                                            _columnNameErrorShowList[i].value = true;
+                                                          }else{
+                                                            _columnNameErrorShowList[i].value = false;
+                                                          }
+
+                                                        }
+                                                      }
+                                                    },
+                                                  );
+                                                }
                                               );
                                             }
                                           ),

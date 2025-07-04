@@ -129,10 +129,11 @@ class UpdateRelationEvent extends HomeEvent{
   List<Object?> get props => [relationIndex,relation,type,dbId];
 }
 class TablePositionsEvent extends HomeEvent{
-  final  List<TablePositionModel>? tablePositions;
-  TablePositionsEvent(this.tablePositions);
+  final String dbId;
+  final  Map<String, List<TablePositionModel>>? tablePositions;
+  TablePositionsEvent({required this.tablePositions,required this.dbId,});
   @override
-  List<Object?> get props => [tablePositions];
+  List<Object?> get props => [tablePositions,dbId];
 }
 class UpdateSingleTablePositionEvent extends HomeEvent {
   final String dbId;
@@ -152,9 +153,10 @@ class UpdateSingleTablePositionEvent extends HomeEvent {
 
 class RemoveTablePosition extends HomeEvent{
   final TablePositionModel tablePositionModel;
-  RemoveTablePosition(this.tablePositionModel);
+  final String dbId;
+  RemoveTablePosition(this.tablePositionModel, this.dbId);
   @override
-  List<Object?> get props => [tablePositionModel];
+  List<Object?> get props => [tablePositionModel, dbId];
 }
 
 
@@ -261,7 +263,12 @@ class RemoveTableColumn extends HomeEvent {
   @override
   List<Object?> get props => [columnId];
 }
-
+class DatabaseSchemaEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  DatabaseSchemaEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 class DatabaseDetailsEvent extends HomeEvent{
   final Map<String, dynamic> params;
   DatabaseDetailsEvent({required this.params});
@@ -273,6 +280,12 @@ class SchemaLoadingEvent extends HomeEvent{
   SchemaLoadingEvent(this.isSchemaLoading);
   @override
   List<Object?> get props => [isSchemaLoading];
+}
+class SchemaSaveLoadingEvent extends HomeEvent{
+  final bool? isSchemaSaveLoading;
+  SchemaSaveLoadingEvent(this.isSchemaSaveLoading);
+  @override
+  List<Object?> get props => [isSchemaSaveLoading];
 }
 
 class DatabaseListEvent extends HomeEvent{
@@ -406,6 +419,18 @@ class NewDashboardUpdateSelectEditListEvent extends HomeEvent{
 class CreateTableDropDownListEvent extends HomeEvent{
   final Map<String, dynamic> params;
   CreateTableDropDownListEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class CreateTableEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  CreateTableEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class TableDeleteEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  TableDeleteEvent({required this.params});
   @override
   List<Object?> get props => [params];
 }

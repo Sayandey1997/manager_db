@@ -86,7 +86,7 @@ class Constants {
   };
 
   static String schemaDbName = 'dbName';
-  static String schemaDbId = 'dbId';
+  static String schemaDbId = '';
   static String dbName = 'dbName';
   static String dbId = 'dbId';
   static String tableName = 'tableName';

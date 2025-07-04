@@ -335,8 +335,8 @@ class DynamicStructureDataSource extends DataGridSource {
                                           }
                                         }));
                                       },
-                                      title: "Delete Column?",
-                                      message: "Are you sure you want to delete this column?",
+                                      title: "Drop Column?",
+                                      message: "Are you sure you want to drop this column?",
                                     ),
                                   );
                                 },

@@ -7,7 +7,10 @@ class PositionDotTypeModel extends Equatable{
   final int schemaIndex;
   final int nodeIndex;
   final String tableId;
+  final String tableName;
   final String columnId;
+  final String columnName;
+  final String relation;
 
   PositionDotTypeModel(
       { required this.offset,
@@ -15,7 +18,10 @@ class PositionDotTypeModel extends Equatable{
         required this.schemaIndex,
         required this.nodeIndex,
         required this.tableId,
-        required this.columnId
+        required this.tableName,
+        required this.columnId,
+        required this.columnName,
+        required this.relation
       }
   );
 
@@ -25,7 +31,10 @@ class PositionDotTypeModel extends Equatable{
     int? schemaIndex,
     int? nodeIndex,
     String? tableId,
-    String? columnId
+    String? tableName,
+    String? columnId,
+    String? columnName,
+    String? relation
   }){
     return PositionDotTypeModel(
       offset: offset ?? this.offset,
@@ -33,12 +42,15 @@ class PositionDotTypeModel extends Equatable{
       schemaIndex: schemaIndex ?? this.schemaIndex,
       nodeIndex: nodeIndex ?? this.nodeIndex,
       tableId: tableId ?? this.tableId,
-      columnId: columnId ?? this.columnId
+      tableName: tableName ?? this.tableName,
+      columnId: columnId ?? this.columnId,
+      columnName: columnName ?? this.columnName,
+      relation: relation ?? this.relation
     );
   }
 
   @override
-  List<Object?> get props => [offset, dotType, schemaIndex, nodeIndex, tableId, columnId];
+  List<Object?> get props => [offset, dotType, schemaIndex, nodeIndex, tableId, columnId, tableName, columnName, relation];
 
 
 }
