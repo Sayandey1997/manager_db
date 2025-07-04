@@ -591,6 +591,53 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           dotPositionsNotifier.value=positionDotTypeModelListList;
           dotPanEndNotifier.value=dotPanEndModelList;
 
+
+
+          /*if (!currentPositions.containsKey(dbId)){
+            for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+              var tableId = databaseDetailsModel.data!.tables![i].id;
+              var tableName = databaseDetailsModel.data!.tables![i].table_name;
+              currentPositions.putIfAbsent(dbId??"", () => []);
+              currentPositions[dbId]!.add(
+                TablePositionModel(
+                  positionOffset: const Offset(0.0, 0.0),
+                  tableId: tableId??"",
+                  dbId: dbId??"",
+                  tableName: tableName??""
+                ),
+              );
+              initialTablePositions.putIfAbsent(dbId??"", () => []);
+              initialTablePositions[dbId]!.add(
+                TablePositionModel(
+                    positionOffset: const Offset(0.0, 0.0),
+                    tableId: tableId??"",
+                    dbId: dbId??"",
+                    tableName: tableName??""
+                ),
+              );
+              *//*TablePositionModel tablePositionModel= TablePositionModel(positionOffset: Offset(0.0,0.0), tableId: tableId??"", dbId: dbId??"");
+            positions.add(tablePositionModel);*//*
+              TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+              tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+            }
+          }else{
+            for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+              var tableId = databaseDetailsModel.data!.tables![i].id;
+              TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+              tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+            }
+          }
+
+          for (final table in currentPositions[dbId]!) {
+            liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
+          }
+          liveTablePositions.value=currentPositions[dbId]!;
+          dotPositionsNotifier.value=[];
+          dotPanEndNotifier.value=[];
+
+          var nodeTapModelWithRelationPath=nodeTapModelWithRelationPaths[dbId];*/
+
+
           emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
               tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: updatedNodeAllTapNotifier??[],
             dotPanEndNotifierState: dotPanEndModelList
