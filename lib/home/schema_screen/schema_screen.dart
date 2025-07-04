@@ -85,7 +85,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
-    print("dbNameClick:$dbNameClick");
     return Scaffold(
       backgroundColor: ColorConstants.transparent,
       body: Stack(
@@ -156,75 +155,61 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                   builder: (context,state) {
                     final isLoading = state.isSchemaSaveLoading ?? false;
                   return (state.databaseDetails!=null && state.databaseDetails!.tables!=null && state.databaseDetails!.tables!.isNotEmpty)?
-                  ValueListenableBuilder<bool>(
-                      valueListenable: isBottomPanel,
-                      builder: (context, bottomPanelVisible, child) {
-                        return isLoading?
-                        Positioned(
-                          top: 18, // This is the key
-                          right:55.0,
-                          child: RContainer(
-                              height: 29,
-                              width: 48,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: AppThemes.appBlueColor,
-                                borderRadius: BorderRadius.circular(4),
-                              ),
-                              child: SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
-                                ),
-                              )
+                  isLoading?
+                  Positioned(
+                    top: 18, // This is the key
+                    right:55.0,
+                    child: RContainer(
+                        height: 29,
+                        width: 48,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          color: AppThemes.appBlueColor,
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                        child: SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor,),
                           ),
-                        ):
-                        Positioned(
-                          top: 18, // This is the key
-                          right:55.0,
-                          child: HoverBuilder(
-                            builder: (isHovered) {
-                              return RContainerButton(
-                                text: "Save",
-                                height: 29,
-                                width: 48,
-                                decoration: BoxDecoration(
-                                  color: isHovered
-                                      ? AppThemes.blueHoverColor
-                                      : AppThemes.appBlueColor,
-                                  border: Border.all(
-                                    color: isHovered
-                                        ? AppThemes.blueHoverColor
-                                        : ColorConstants.transparent,
-                                    width: 1,
-                                  ),
-                                  borderRadius: BorderRadius.circular(4),
-                                ),
-                                borderRadius: 4.0,
-                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                  fontWeight: FontWeight.w400,
-                                  color: AppThemes.notificationCountColor,
-                                ),
-                                onPressed: () {
-                                  schemaDesignSave();
-                                  Future.delayed(const Duration(milliseconds: 1000), () {
-                                    homeBloc.add(DatabaseDetailsEvent(params: {
-                                      "inputData": {
-                                        "db_name": Constants.schemaDbName,
-                                        "db_id": Constants.schemaDbId,
-                                      }
-                                    }));
-                                  });
-
-                                },
-                              );
-                            },
+                        )
+                    ),
+                  ):
+                  Positioned(
+                    top: 18, // This is the key
+                    right:55.0,
+                    child: HoverBuilder(
+                      builder: (isHovered) {
+                        return RContainerButton(
+                          text: "Save",
+                          height: 29,
+                          width: 48,
+                          decoration: BoxDecoration(
+                            color: isHovered
+                                ? AppThemes.blueHoverColor
+                                : AppThemes.appBlueColor,
+                            border: Border.all(
+                              color: isHovered
+                                  ? AppThemes.blueHoverColor
+                                  : ColorConstants.transparent,
+                              width: 1,
+                            ),
+                            borderRadius: BorderRadius.circular(4),
                           ),
+                          borderRadius: 4.0,
+                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                            fontWeight: FontWeight.w400,
+                            color: AppThemes.notificationCountColor,
+                          ),
+                          onPressed: () {
+                            schemaDesignSave();
+                          },
                         );
-                      }
-                    )
+                      },
+                    ),
+                  )
                       :
                     Container();
 

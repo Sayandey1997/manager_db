@@ -424,21 +424,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             var homeState = context.read<HomeBloc>().state;
                                                                                             Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
                                                                                             Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
-                                                                                            print("currentPositions::$currentPositions");
-                                                                                            print("initialPositions::$initialPositions");
-
                                                                                             final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
-
                                                                                             if (!isEqual) {
-                                                                                              print('Changes detected!');
-
                                                                                               showDialog(
                                                                                               barrierDismissible: false,
                                                                                               context: context,
                                                                                               builder: (BuildContext context) {
                                                                                                 return ChangesSaveDialog(
                                                                                                   onCancelTap: () {
-                                                                                                    print("initialPositions::$initialPositions");
                                                                                                     Navigator.pop(context);
                                                                                                     widget.onDatabaseNameTapped!(false);
                                                                                                     homeBloc!.add(DatabaseDetailsEvent(params: {
@@ -457,7 +450,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                                             );
                                                                                             }
                                                                                             else {
-                                                                                              print('No changes.');
                                                                                               widget.onDatabaseNameTapped!(false);
                                                                                               homeBloc!.add(DatabaseDetailsEvent(params: {
                                                                                                 "inputData": {

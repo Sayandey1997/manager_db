@@ -89,21 +89,14 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                         var homeState = context.read<HomeBloc>().state;
                         Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
                         Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
-                        print("currentPositions::$currentPositions");
-                        print("initialPositions::$initialPositions");
-
                         final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
-
                         if (!isEqual) {
-                          print('Changes detected!');
-
                           showDialog(
                             barrierDismissible: false,
                             context: context,
                             builder: (BuildContext context) {
                               return ChangesSaveDialog(
                                 onCancelTap: () {
-                                  print("initialPositions::$initialPositions");
                                   homeBloc!.add(DatabaseDetailsEvent(params: {
                                     "inputData": {
                                       "db_name": Constants.schemaDbName,
@@ -126,7 +119,6 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                             },
                           );
                         } else {
-                          print('No changes.');
                           CustomNavigationHelper.router.go(
                             CustomNavigationHelper.diagramDashboardPath,
                           );
@@ -168,7 +160,6 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                           padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
                           child: HoverBuilder(
                             builder: (isHovered) {
-                              print("isHovered::${isHovered}");
                               return RInputText(
                                 labelText: '',
                                 controller: searchController,
