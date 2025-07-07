@@ -81,6 +81,7 @@ class HomeState extends Equatable {
     this.isCreateTableQueryLoading=false,
     this.isCreateTableErrorQueryLoading=false,
     this.isDbCreateLoading=false,
+    this.renameTableLoading=false
 
   });
 
@@ -148,6 +149,7 @@ class HomeState extends Equatable {
   final Map<String,bool> isEditStructurePreviewLoadingMap;
   final bool editStructureLoading;
   final bool isDbCreateLoading;
+  final bool renameTableLoading;
 
 
   // for insert view
@@ -226,7 +228,8 @@ class HomeState extends Equatable {
           bool? isCreateTableLoading,
           bool? isCreateTableQueryLoading,
           bool? isCreateTableErrorQueryLoading,
-          bool? isDbCreateLoading
+          bool? isDbCreateLoading,
+          bool? renameTableLoading
           }
       ) =>
       HomeState(
@@ -289,7 +292,8 @@ class HomeState extends Equatable {
           isCreateTableLoading: isCreateTableLoading?? this.isCreateTableLoading,
           isCreateTableQueryLoading: isCreateTableQueryLoading?? this.isCreateTableQueryLoading,
           isCreateTableErrorQueryLoading: isCreateTableErrorQueryLoading?? this.isCreateTableErrorQueryLoading,
-          isDbCreateLoading: isDbCreateLoading?? this.isDbCreateLoading
+          isDbCreateLoading: isDbCreateLoading?? this.isDbCreateLoading,
+          renameTableLoading: renameTableLoading?? this.renameTableLoading
       );
 
   @override
@@ -305,6 +309,6 @@ class HomeState extends Equatable {
     createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap,isStructurePreviewErrorMap,
     isStructurePreviewLoadingMap, newDashboardSearchModelList, isSearchDataLoading,isEditStructurePreviewErrorMap,
     isEditStructurePreviewLoadingMap,databaseDetails,isSchemaLoading,isSchemaSaveLoading,isCreateTableLoading,
-    isCreateTableQueryLoading,isCreateTableErrorQueryLoading, isDbCreateLoading
+    isCreateTableQueryLoading,isCreateTableErrorQueryLoading, isDbCreateLoading, renameTableLoading
   ];
 }

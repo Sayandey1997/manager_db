@@ -18,6 +18,7 @@ import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/n
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_preview_query.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/rename_table_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/schema_design_model.dart';
 
@@ -154,7 +155,7 @@ class HomeRepo {
       return CopyTableModel.fromJson({});
     }
   }
-  Future<CopyTableModel> renameTable(Map<String, dynamic> params) async {
+  Future<RenameTableModel> renameTable(Map<String, dynamic> params) async {
     try {
       print("params::${ jsonEncode(params)}");
       Map<String, String> myMap = {};
@@ -162,7 +163,7 @@ class HomeRepo {
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.renameTables), headers: ApiHeaders.headers, body: jsonEncode(params));
-      CopyTableModel dataModel = CopyTableModel.fromJson(jsonDecode(response.body));
+      RenameTableModel dataModel = RenameTableModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         showToastMessage(ctx!, true, dataModel.msg);
         return dataModel;
@@ -172,7 +173,7 @@ class HomeRepo {
     } catch (e) {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
-      return CopyTableModel.fromJson({});
+      return RenameTableModel.fromJson({});
     }
   }
   Future<CreateTableQuery> createTablePreviewQuery(Map<String, dynamic> params) async {

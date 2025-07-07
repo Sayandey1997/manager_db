@@ -409,6 +409,7 @@ class NewDashboardSelectEditListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+
 class NewDashboardUpdateSelectEditListEvent extends HomeEvent{
   final  List<ColumnModelClass> params;
   NewDashboardUpdateSelectEditListEvent({required this.params});
@@ -439,6 +440,7 @@ class CreateTableDropDownListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+
 class CreateTableEvent extends HomeEvent{
   final Map<String, dynamic> params;
   CreateTableEvent({required this.params});

@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
+import 'dart:js_interop' as js;
+import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/constants/constants.dart';
@@ -11,6 +13,7 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_da
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/DeleteTableModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/create_db_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
 import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
@@ -18,6 +21,7 @@ import 'package:quick_diagram/home/editor_dashboard/table_view/model/copy_table_
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_preview_query.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/rename_table_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
@@ -2593,56 +2597,169 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   Future<void> _onRenameTableEvent(RenameTableEvent event, Emitter<HomeState> emit) async {
     try {
-      CopyTableModel renameTableModel = await _homeRepo.renameTable(event.params);
+      emit(state.copyWith(
+        renameTableLoading: true,
+      ));
+      RenameTableModel renameTableModel = await _homeRepo.renameTable(event.params);
       if (renameTableModel.status == "success") {
-        //emit(state.copyWith(isCreateTableQueryLoading: false,isCreateTableErrorQueryLoading: false));
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+          }
+        };
+        NewTableModelClass newTableModelClass = await _homeRepo.getTable(params);
+        if (newTableModelClass.status == "success") {
+          Map<String, List<Tables>> _oldTableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+          final tableList = _oldTableListMap[event.params['inputData']['db_id']] ?? [];
+          Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+          print("tableListMap::${event.params['inputData']['db_id']}");
+          _tableListMap[event.params['inputData']['db_id']] = newTableModelClass.data??[];
+          if(state.selectedTable!=null && newTableModelClass.data!=null){
+            var selectTableId=state.selectedTable!.id??"";
+            print("selectTableId::${selectTableId}");
+            for (int i = 0; i < tableList.length; i++) {
+              var table = tableList[i];
+
+              if (table.id == selectTableId) {
+                if(newTableModelClass.data!.length==tableList.length){
+                  Constants.tableId = newTableModelClass.data![i].id ?? "";
+                  Constants.tableName = newTableModelClass.data![i].table_name ?? "";
+
+                  final newUrl = Uri(
+                    path: '/connection/${Constants.connectionSlug}/browser',
+                    queryParameters: {
+                      'db': Constants.dbName,
+                      'table': Constants.tableName,
+                    },
+                  ).toString();
+
+                  Future.delayed(const Duration(milliseconds: 800), () {
+                    web.window.history.pushState(
+                      {
+                        'dbName': Constants.dbName,
+                        'dbId': Constants.dbId,
+                        'tableName': Constants.tableName,
+                        'tableId': Constants.tableId,
+                        'isBottomPanel': true,
+                        'isCreateTable': false,
+                        'activeIndex': 0,
+                        'active_index_label': "",
+                      }.jsify(),
+                      '',
+                      newUrl,
+                    );
+                  });
+
+                  print("Matched table index: $i");
+                }
+
+                break; // Found match, exit loop
+              }
+            }
+          }
+
+          emit(state.copyWith(tableListMap: _tableListMap, renameTableLoading: false));
+        }
+        else{
+          emit(state.copyWith(renameTableLoading: false));
+        }
+      }
+      else{
+        emit(state.copyWith(renameTableLoading: false));
       }
     } catch (e) {
-
+      emit(state.copyWith(renameTableLoading: false));
     }
   }
 
   Future<void> _onEditTableEvent(EditTableEvent event, Emitter<HomeState> emit) async {
     try {
+
+      emit(state.copyWith(
+        editStructureLoading: true,
+      ));
+
       NewColumnModel newColumnModel = await _homeRepo.getColumn(event.params);
       if (newColumnModel.status == "success") {
         Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
         _columnListMap[event.params['inputData']['table_id']] = newColumnModel.data!.columns??[];
-
-        Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
-        _indexListMap[event.params['inputData']['table_id']] = newColumnModel.data!.indexes??[];
-
-        Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
-        _primaryKeyListMap[event.params['inputData']['table_id']] = newColumnModel.data!.primaryKeys??[];
-
-
-        List<TableDetails>? updatedTables;
-        final databaseDetails = state.databaseDetails;
-        if (databaseDetails != null && databaseDetails.tables != null) {
-          for (int i = 0; i < databaseDetails.tables!.length; i++) {
-            if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
-              final updatedTable = databaseDetails.tables![i].copyWith(
-                columns: newColumnModel.data!.columns ?? [],
-                indexes: newColumnModel.data!.indexes ?? [],
-                primaryKeys: newColumnModel.data!.primaryKeys ?? [],
-              );
-
-              updatedTables = List.from(databaseDetails.tables!);
-              updatedTables[i] = updatedTable;
-
-              break;
+        List<ColumnModelClass> allColumnModelClassList= [];
+        if(newColumnModel.data!.columns!=null &&newColumnModel.data!.columns!.isNotEmpty){
+          for(int i=0; i<newColumnModel.data!.columns!.length;i++){
+            String? rawDefault = newColumnModel.data!.columns![i].columnDefault?.toString();
+            String columnDefaultDisplay = (rawDefault == null)
+                ? "NULL"
+                : (rawDefault.trim().isEmpty)
+                ? "NONE"
+                : (rawDefault.toLowerCase().contains("current_timestamp"))
+                ? "current_timestamp"
+                : "As defined:";
+            String rawType = newColumnModel.data!.columns![i].type.toString().trim();
+            String extractedValue = "";
+            final regex = RegExp(r'\(([^)]+)\)$');
+            final match = regex.firstMatch(rawType);
+            if (match != null) {
+              extractedValue = match.group(1) ?? "";
             }
+
+            allColumnModelClassList.add(
+                ColumnModelClass(
+                  columnName: newColumnModel.data!.columns![i].name.toString(),
+                  columnOldName: newColumnModel.data!.columns![i].name.toString(),
+                  columnId: newColumnModel.data!.columns![i].id.toString(),
+                  oldColumnId: newColumnModel.data!.columns![i].id.toString(),
+                  columnType: extractBaseType(newColumnModel.data!.columns![i].type.toString()),
+                  oldColumnType: extractBaseType(newColumnModel.data!.columns![i].type.toString()),
+                  columnLength: extractedValue,
+                  oldColumnLength: extractedValue,
+                  columnDefault: newColumnModel.data!.columns![i].key == "PRI" ? "None" : columnDefaultDisplay,
+                  oldColumnDefault: newColumnModel.data!.columns![i].key == "PRI" ? "None" : columnDefaultDisplay,
+                  columnDefaultValue: newColumnModel.data!.columns![i].columnDefault,
+                  oldColumnDefaultValue: newColumnModel.data!.columns![i].columnDefault,
+                  columnCollation: newColumnModel.data!.columns![i].collation?.toString() ?? "",
+                  oldColumnCollation: newColumnModel.data!.columns![i].collation?.toString() ?? "",
+                  columnAttributes: "",
+                  oldColumnAttributes: "",
+                  columnNull: newColumnModel.data!.columns![i].columnNull.toString().toLowerCase().contains('yes'),
+                  oldColumnNull: newColumnModel.data!.columns![i].columnNull.toString().toLowerCase().contains('yes'),
+                  columnIndex: newColumnModel.data!.columns![i].key.toString(),
+                  oldColumnIndex: newColumnModel.data!.columns![i].key.toString(),
+                  columnAI: newColumnModel.data!.columns![i].extra.toString().toLowerCase().contains('auto_increment'),
+                  oldColumnAI: newColumnModel.data!.columns![i].extra.toString().toLowerCase().contains('auto_increment'),
+                  columnComment: newColumnModel.data!.columns![i].comment.toString(),
+                  oldColumnComment: newColumnModel.data!.columns![i].comment.toString(),
+                  columnVirtuality: "",
+                  oldColumnVirtuality: "",
+                  columnVirtualityValue: "",
+                  oldColumnVirtualityValue: "",
+                  columnMoveType: "",
+                  oldColumnMoveType: "",
+                  columnMediaType: "",
+                  oldColumnMediaType: "",
+                  columnDisplayTransformation: "",
+                  oldColumnDisplayTransformation: "",
+                  columnDisplayTransformationOption: "",
+                  oldColumnDisplayTransformationOption: "",
+                  columnInputTransformation: "",
+                  oldColumnInputTransformation: "",
+                  columnInputTransformationOption: "",
+                  oldColumnInputTransformationOption: "",
+                )
+            );
           }
         }
 
+        emit(state.copyWith(editStructureModelClassList:allColumnModelClassList, editStructureLoading: false));
 
-        emit(state.copyWith(columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,  databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
-        Map<String, bool> _isColumnLoadingMap = Map<String, bool>.from(state.isColumnLoadingMap);
-        _isColumnLoadingMap[event.params['inputData']['table_id']] = false;
-        emit(state.copyWith(isColumnLoadingMap: _isColumnLoadingMap));
+      }else{
+        emit(state.copyWith(
+          editStructureLoading: false,
+        ));
       }
     } catch (e) {
-
+      emit(state.copyWith(
+        editStructureLoading: false,
+      ));
     }
   }
 
@@ -2667,6 +2784,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     } catch (e) {
       emit(state.copyWith(isDbCreateLoading: false));
     }
+  }
+  String extractBaseType(String rawType) {
+    final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
+    return match != null ? match.group(1)! : rawType;
   }
 }
 

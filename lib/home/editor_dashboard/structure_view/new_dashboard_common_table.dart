@@ -384,14 +384,16 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   child: Column(
                     children: [
                       state.editStructureModelClassList.length<10?
-                      ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: state.editStructureModelClassList.length,
-                        itemBuilder: (context, i) {
-                          return RepaintBoundary(
-                            child: buildTableColumns(i, state),
-                          );
-                        },
+                      Expanded(
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: state.editStructureModelClassList.length,
+                          itemBuilder: (context, i) {
+                            return RepaintBoundary(
+                              child: buildTableColumns(i, state),
+                            );
+                          },
+                        ),
                       )
                       :
                       Expanded(
