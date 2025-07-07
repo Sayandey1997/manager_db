@@ -9,12 +9,15 @@ import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_da
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_update_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/DeleteTableModel.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/create_db_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/copy_table_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_database_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_model.dart';
+import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_preview_query.dart';
 import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/schema_design_model.dart';
 
@@ -88,6 +91,27 @@ class HomeRepo {
       return NewDatabaseModel.fromJson({});
     }
   }
+  Future<CreateDBModel> createDatabase(Map<String, dynamic> params) async {
+    try {
+      print("params::${ jsonEncode(params)}");
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.createDatabase), headers: ApiHeaders.headers, body: jsonEncode(params));
+      CreateDBModel dataModel = CreateDBModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return CreateDBModel.fromJson({});
+    }
+  }
   Future<DeleteTableModel> dropTable(Map<String, dynamic> params) async {
     try {
       print("params::${ jsonEncode(params)}");
@@ -107,6 +131,75 @@ class HomeRepo {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return DeleteTableModel.fromJson({});
+    }
+  }
+  Future<CopyTableModel> copyTable(Map<String, dynamic> params) async {
+    try {
+      print("params::${ jsonEncode(params)}");
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.copyTables), headers: ApiHeaders.headers, body: jsonEncode(params));
+      CopyTableModel dataModel = CopyTableModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return CopyTableModel.fromJson({});
+    }
+  }
+  Future<CopyTableModel> renameTable(Map<String, dynamic> params) async {
+    try {
+      print("params::${ jsonEncode(params)}");
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.renameTables), headers: ApiHeaders.headers, body: jsonEncode(params));
+      CopyTableModel dataModel = CopyTableModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return CopyTableModel.fromJson({});
+    }
+  }
+  Future<CreateTableQuery> createTablePreviewQuery(Map<String, dynamic> params) async {
+    try {
+      print("params::${ jsonEncode(params)}");
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.createTables), headers: ApiHeaders.headers, body: jsonEncode(params));
+      CreateTableQuery dataModel = CreateTableQuery.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        if(dataModel.query!=null && dataModel.query!.query!=null){
+          previewSQLQuery=dataModel.query!.query!;
+        }else{
+          previewSQLQuery="No Query Found!";
+        }
+        QueryConstants.previewSQLController.text=previewSQLQuery;
+        showToastMessage(ctx!, true, dataModel.msg);
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return CreateTableQuery.fromJson({});
     }
   }
   Future<CreateTableModel> createTable(Map<String, dynamic> params) async {

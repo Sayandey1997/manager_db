@@ -162,7 +162,7 @@ class RemoveTablePosition extends HomeEvent{
 
 class TableColumnHeightWidthEvent extends HomeEvent{
   final  List<TableColumnHeightWidthModel>? tableColumnHeightWidth;
-  TableColumnHeightWidthEvent(this.tableColumnHeightWidth);
+  TableColumnHeightWidthEvent({required this.tableColumnHeightWidth});
   @override
   List<Object?> get props => [tableColumnHeightWidth];
 }
@@ -415,7 +415,24 @@ class NewDashboardUpdateSelectEditListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
-
+class CreateDBEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  CreateDBEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class EditTableEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  EditTableEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class RenameTableEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  RenameTableEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 class CreateTableDropDownListEvent extends HomeEvent{
   final Map<String, dynamic> params;
   CreateTableDropDownListEvent({required this.params});
@@ -425,6 +442,18 @@ class CreateTableDropDownListEvent extends HomeEvent{
 class CreateTableEvent extends HomeEvent{
   final Map<String, dynamic> params;
   CreateTableEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class CreateTablePreviewQuery extends HomeEvent{
+  final Map<String, dynamic> params;
+  CreateTablePreviewQuery({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class CopyTableEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  CopyTableEvent({required this.params});
   @override
   List<Object?> get props => [params];
 }

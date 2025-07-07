@@ -937,7 +937,44 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   );
 
                                                 }
+                                                else if (item == "Copy") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From $table.table_name;";
+                                                  homeBloc!.add(CopyTableEvent(
+                                                      params: {
+                                                        "inputData": {
+                                                          "db_name": Constants.dbName,
+                                                          "table_name": Constants.tableName,
+                                                        }
+
+                                                      }
+                                                  ));
+                                                }
                                                 else if (item == "Edit") {
+                                                 /* homeBloc!.add(
+                                                    ColumnsListEvent(params: {
+                                                      "inputData": {
+                                                        "db_name": databaseName,
+                                                        "table_name": table.table_name,
+                                                        "table_id": table.id,
+                                                      }
+                                                    }),
+                                                  );*/
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableItem = table.toString();
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From ${table.table_name};";
+                                                  columnModificationType = "structureEdit";
+                                                  // Prepare constants
+                                                  /*Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  columnModificationType = "structureEdit";
+                                                  widget.onTableColumnMenuItemTapped!("structureEdit", column);*/
                                                 }
                                               }),
                                               children: List.generate(
@@ -970,8 +1007,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   }),
                                               child: IgnorePointer(
                                                 ignoring: true,
-                                                child: Padding(
-                                                  padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+                                                child: Container(
+                                                  padding: const EdgeInsets.only(left: 4.0,right: 5.0, top: 4.0, bottom: 4.0),
                                                   child: RSVGIcon(
                                                     imageName: "vertical_dot",
                                                     imagePath: "svg",
@@ -982,7 +1019,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 ),
                                               ),
                                             ),
-                                            const SizedBox(width: 5.0),
                                           ],
                                         ),
                                     ],
@@ -1346,8 +1382,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             }),
                                             child: IgnorePointer(
                                               ignoring: true,
-                                              child: Padding(
-                                                padding: const EdgeInsets.only(left: 4.0, top: 4.0, bottom: 4.0),
+                                              child: Container(
+                                                padding: const EdgeInsets.only(left: 4.0,right: 5.0, top: 4.0, bottom: 4.0),
                                                 child: RSVGIcon(
                                                   imageName: "vertical_dot",
                                                   imagePath: "svg",
@@ -1358,8 +1394,6 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               ),
                                             ),
                                           ),
-
-                                          const SizedBox(width: 5.0),
                                         ],
                                       ),
                                   ],

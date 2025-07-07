@@ -14,6 +14,7 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/Common/common_all/common_tooltip.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
+import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_preview_sql.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view_shimmer.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
 import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
@@ -1511,7 +1512,137 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                         mainAxisAlignment: MainAxisAlignment.end,
                                         crossAxisAlignment: CrossAxisAlignment.end,
                                         children: [
-                                          HoverBuilder(
+                                          BlocListener<HomeBloc, HomeState>(
+                                            listenWhen: (previous, current) => previous.isCreateTableErrorQueryLoading != current.isCreateTableErrorQueryLoading,
+                                            listener: (context, state) {
+                                              final isError = state.isCreateTableErrorQueryLoading ?? false;
+                                              print("isError::${isError}");
+                                              if (isError==false) {
+                                                showDialog(
+                                                  context: context,
+                                                  builder: (BuildContext context) {
+                                                    return StructurePreviewSql();
+                                                  },
+                                                );
+                                              }
+                                            },
+                                            child: BlocBuilder<HomeBloc, HomeState>(
+                                                buildWhen: (previous, current) => previous.isCreateTableQueryLoading != current.isCreateTableQueryLoading||
+                                                    previous.addTableModelClassList!= current.addTableModelClassList,
+                                                builder: (context, state) {
+                                                  final isLoading = state.isCreateTableQueryLoading ?? false;
+                                                  return HoverBuilder(
+                                                      builder: (isHovered) {
+                                                        return RContainerButton(
+                                                          isLoading: isLoading,
+                                                          loadingWidget: const SizedBox(
+                                                            height: 20,
+                                                            width: 20,
+                                                            child: CircularProgressIndicator(
+                                                              strokeWidth: 2,
+                                                              valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                            ),
+                                                          ),
+                                                          innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                                          text: "Preview SQL",
+                                                          height: 31,
+                                                          width: 112,
+                                                          decoration: BoxDecoration(
+                                                            color: ColorConstants.transparent,
+                                                            border: Border.all(
+                                                              color: isHovered? AppThemes.color9 : AppThemes.color8,
+                                                              width: 1, // Border width
+                                                            ),
+                                                            borderRadius: BorderRadius.circular(4),
+                                                          ),
+                                                          borderRadius: 4.0,
+                                                          isIconSvg: false,
+                                                          svgIconLeft: Padding(
+                                                            padding: const EdgeInsets.only(left:5.0),
+                                                            child: RSVGIcon(
+                                                              imageName: "contact_plus",
+                                                              imagePath: "svg",
+                                                              color: AppThemes.color8,
+                                                              height: 15,
+                                                              width: 15,
+                                                            ),
+                                                          ),
+                                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                            fontWeight: FontWeight.w400,
+                                                            color: isHovered? AppThemes.color9:AppThemes.color8,
+                                                          ),
+                                                          onPressed: () {
+                                                            if(_formKey.currentState!.validate()){
+                                                              _isTableNameErrorShow.value=false;
+                                                              final columns = state.addTableModelClassList[index].columnModelClass;
+                                                              for (int i = 0; i < columns.length; i++) {
+                                                                _columnNameErrorShowList[i].value = false;
+                                                              }
+
+                                                              final List<Map<String, dynamic>> requestColumns = [];
+                                                              for (int i = 0; i < columns.length; i++) {
+
+                                                                requestColumns.add({
+                                                                  "name": columns[i].columnName,
+                                                                  "type": columns[i].columnType,
+                                                                  "length": columns[i].columnLength,
+                                                                  "null": columns[i].columnNull,
+                                                                  "a_i": columns[i].columnAI,
+                                                                  "default": columns[i].columnDefault,
+                                                                  "default_value": columns[i].columnDefaultValue,
+                                                                  "collation": columns[i].columnCollation,
+                                                                  "attributes": columns[i].columnAttributes,
+                                                                  "comments": columns[i].columnComment,
+                                                                  "virtuality": columns[i].columnVirtuality,
+                                                                  "expression": columns[i].columnVirtualityValue
+
+                                                                });
+                                                              }
+
+                                                              homeBloc.add(CreateTablePreviewQuery(
+                                                                  params: {
+                                                                    "inputData": {
+                                                                      "db_name": Constants.dbName,
+                                                                      "db_id": Constants.dbId,
+                                                                      "table_name": state.addTableModelClassList[index].tableName,
+                                                                      "action_type": "query",
+                                                                      "table_collation": state.addTableModelClassList[index].table_collation,
+                                                                      "engine": state.addTableModelClassList[index].tableStorageEngine,
+                                                                      "table_comment": state.addTableModelClassList[index].tableComments,
+                                                                      "columns": requestColumns
+                                                                    }
+
+                                                                  }
+                                                              ));
+
+
+                                                            }else{
+                                                              if(state.addTableModelClassList[index??0].tableName.isEmpty){
+                                                                _isTableNameErrorShow.value=true;
+                                                              }else{
+                                                                _isTableNameErrorShow.value=false;
+                                                              }
+
+                                                              final columns = state.addTableModelClassList[index].columnModelClass;
+                                                              for (int i = 0; i < columns.length; i++) {
+                                                                final columnName = columns[i].columnName ?? '';
+                                                                print("columnName::${columnName}");
+                                                                if(columnName.isEmpty){
+                                                                  _columnNameErrorShowList[i].value = true;
+                                                                }else{
+                                                                  _columnNameErrorShowList[i].value = false;
+                                                                }
+
+                                                              }
+                                                            }
+                                                          },
+                                                        );
+                                                      }
+                                                  );
+                                                }
+                                            ),
+                                          ),
+                                          /*HoverBuilder(
                                             builder: (isHovered) {
                                               return RContainerButton(
                                                 innerPadding: EdgeInsets.only(left: 10,right: 10),
@@ -1547,7 +1678,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                 },
                                               );
                                             }
-                                          ),
+                                          ),*/
                                           SizedBox(width: 5,),
                                           BlocBuilder<HomeBloc, HomeState>(
                                               buildWhen: (previous, current) => previous.isCreateTableLoading != current.isCreateTableLoading || previous.addTableModelClassList!= current.addTableModelClassList,

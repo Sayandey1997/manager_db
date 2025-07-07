@@ -1130,14 +1130,21 @@ class _NewDashboardState extends State<NewDashboard>
                                           barrierDismissible: false,
                                           context: context,
                                           builder: (BuildContext context) {
-                                            return CreateDatabasePopup(
-                                              databaseType: databaseType,
-                                              onTap: (value) {
-                                                if(value=="created"){
-                                                  activeIndex.value = TabIndexData(0,"");
-                                                  tabController!.animateTo(activeIndex.value.index);
-                                                }
+                                            return BlocListener<HomeBloc, HomeState>(
+                                              listenWhen: (previous, current) =>
+                                              previous.isDbCreateLoading != current.isDbCreateLoading
+                                                  && (previous.databaseList != current.databaseList),
+                                              listener: (context, state) {
+                                                Navigator.pop(context);
                                               },
+                                              child: CreateDatabasePopup(
+                                                databaseType: databaseType,
+                                                onTap: (value) {
+                                                  if(value=="created"){
+
+                                                  }
+                                                },
+                                              ),
                                             );
                                           },
                                         );
