@@ -82,21 +82,22 @@ class _MyAppState extends State<MyApp> {
             create: (context) => OnBoardingBloc(),
           ),
         ],
-        child:  BlocBuilder<ThemeBloc,ThemeState>(
-            builder: (context,state) {
-              return MaterialApp.router(
+        child:  BlocBuilder<ThemeBloc, ThemeState>(
+          builder: (context, themeState) {
+            return MaterialApp.router(
+              debugShowCheckedModeBanner: false,
+              routerConfig: CustomNavigationHelper.router,
+              theme: themeState.themeData,
+              darkTheme: ThemeData.dark(),
+              themeMode: themeState.themeMode,
+              builder: (context, child) {
+                final easyLoadingBuilder = EasyLoading.init();
+                return easyLoadingBuilder(context, child);
+              },
+            );
+          },
+        ),
 
-                builder: (context, child) {
-                  child = EasyLoading.init()(context, child);
-                  return child;
-                },
-                debugShowCheckedModeBanner: false,
-                title: 'Kuick Diagram',
-                theme: state.themeData,
-                routerConfig: CustomNavigationHelper.router,
-              );
-            }
-        )
     );
   }
 }

@@ -81,7 +81,8 @@ class HomeState extends Equatable {
     this.isCreateTableQueryLoading=false,
     this.isCreateTableErrorQueryLoading=false,
     this.isDbCreateLoading=false,
-    this.renameTableLoading=false
+    this.renameTableLoading=false,
+    this.tableDeleteLoading=false
 
   });
 
@@ -150,6 +151,7 @@ class HomeState extends Equatable {
   final bool editStructureLoading;
   final bool isDbCreateLoading;
   final bool renameTableLoading;
+  final bool tableDeleteLoading;
 
 
   // for insert view
@@ -229,7 +231,8 @@ class HomeState extends Equatable {
           bool? isCreateTableQueryLoading,
           bool? isCreateTableErrorQueryLoading,
           bool? isDbCreateLoading,
-          bool? renameTableLoading
+          bool? renameTableLoading,
+          bool? tableDeleteLoading
           }
       ) =>
       HomeState(
@@ -293,7 +296,8 @@ class HomeState extends Equatable {
           isCreateTableQueryLoading: isCreateTableQueryLoading?? this.isCreateTableQueryLoading,
           isCreateTableErrorQueryLoading: isCreateTableErrorQueryLoading?? this.isCreateTableErrorQueryLoading,
           isDbCreateLoading: isDbCreateLoading?? this.isDbCreateLoading,
-          renameTableLoading: renameTableLoading?? this.renameTableLoading
+          renameTableLoading: renameTableLoading?? this.renameTableLoading,
+          tableDeleteLoading: tableDeleteLoading?? this.tableDeleteLoading,
       );
 
   @override
@@ -309,6 +313,6 @@ class HomeState extends Equatable {
     createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap,isStructurePreviewErrorMap,
     isStructurePreviewLoadingMap, newDashboardSearchModelList, isSearchDataLoading,isEditStructurePreviewErrorMap,
     isEditStructurePreviewLoadingMap,databaseDetails,isSchemaLoading,isSchemaSaveLoading,isCreateTableLoading,
-    isCreateTableQueryLoading,isCreateTableErrorQueryLoading, isDbCreateLoading, renameTableLoading
+    isCreateTableQueryLoading,isCreateTableErrorQueryLoading, isDbCreateLoading, renameTableLoading, tableDeleteLoading
   ];
 }

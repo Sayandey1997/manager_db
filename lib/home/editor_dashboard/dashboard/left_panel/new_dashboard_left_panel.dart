@@ -740,68 +740,68 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               final isExpanded = states.expandedNodes[table_id] ?? false;
               print("tablename: ${table.table_name} tableid: ${table.id}  isExpanded: $isExpanded");
               TextEditingController nameController = TextEditingController(text: table.table_name??"");
-              return ValueListenableBuilder(
-                  valueListenable: _isEditName,
-                  builder: (context, editValueName, child) {
-                  return ValueListenableBuilder<bool>(
-                    valueListenable: isHoveredNotifier,
-                    builder: (context, isHovered, _) {
-                      return BlocBuilder<HomeBloc, HomeState>(
-                        buildWhen: (previous, current) =>
-                        previous.selectedTable != current.selectedTable,
-                        builder: (context, selectedState) {
-                          final selectedTableId = selectedState.selectedTable?.id ?? "-1";
-                          return Column(
-                            children: [
-                              InkWell(
-                                onDoubleTap: () {
-                                  _isEditName.value = table.table_name??"";
-                                },
-                                onTap: () {
-                                  context.read<HomeBloc>().add(ToggleExpansionEvent(table.id!));
-                                  if(!isExpanded){
-                                    Constants.dbName = databaseName ?? "";
-                                    Constants.dbId = databaseId ?? "";
-                                    Constants.tableName = table.table_name ?? "";
-                                    Constants.tableId = table.id ?? "";
-                                    homeBloc!.add(ColumnsListEvent(params: {
-                                      "inputData": {
-                                        "db_name": Constants.dbName,
-                                        "table_name": table.table_name,
-                                        "table_id": table.id,
-                                      }
-                                    }));
-                                    QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
-                                    context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
+              return ValueListenableBuilder<bool>(
+                valueListenable: isHoveredNotifier,
+                builder: (context, isHovered, _) {
+                  return BlocBuilder<HomeBloc, HomeState>(
+                    buildWhen: (previous, current) =>
+                    previous.selectedTable != current.selectedTable,
+                    builder: (context, selectedState) {
+                      final selectedTableId = selectedState.selectedTable?.id ?? "-1";
+                      return Column(
+                        children: [
+                          InkWell(
+                            onDoubleTap: () {
+                              _isEditName.value = table.table_name??"";
+                            },
+                            onTap: () {
+                              context.read<HomeBloc>().add(ToggleExpansionEvent(table.id!));
+                              if(!isExpanded){
+                                Constants.dbName = databaseName ?? "";
+                                Constants.dbId = databaseId ?? "";
+                                Constants.tableName = table.table_name ?? "";
+                                Constants.tableId = table.id ?? "";
+                                homeBloc!.add(ColumnsListEvent(params: {
+                                  "inputData": {
+                                    "db_name": Constants.dbName,
+                                    "table_name": table.table_name,
+                                    "table_id": table.id,
                                   }
-                                },
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: 22.0),
-                                  child: MouseRegion(
-                                    onEnter: (_) => isHoveredNotifier.value = true,
-                                    onExit: (_) => isHoveredNotifier.value = false,
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: isHovered || selectedTableId == table.id
-                                            ? AppThemes.color2
-                                            : ColorConstants.transparent,
-                                        borderRadius: BorderRadius.circular(4),
+                                }));
+                                QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
+                                context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
+                              }
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 22.0),
+                              child: MouseRegion(
+                                onEnter: (_) => isHoveredNotifier.value = true,
+                                onExit: (_) => isHoveredNotifier.value = false,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    color: isHovered || selectedTableId == table.id
+                                        ? AppThemes.color2
+                                        : ColorConstants.transparent,
+                                    borderRadius: BorderRadius.circular(4),
+                                  ),
+                                  padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 8.0),
+                                  child: Row(
+                                    children: [
+                                      RSVGIcon(
+                                        imageName: "tablename_icon",
+                                        imagePath: "svg",
+                                        height: 26.0,
+                                        width: 26.0,
+                                        color: AppThemes.color8,
                                       ),
-                                      padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 8.0),
-                                      child: Row(
-                                        children: [
-                                          RSVGIcon(
-                                            imageName: "tablename_icon",
-                                            imagePath: "svg",
-                                            height: 26.0,
-                                            width: 26.0,
-                                            color: AppThemes.color8,
-                                          ),
-                                          const SizedBox(width: 6),
-                                          Expanded(
-                                            child: Row(
-                                              children: [
-                                                Flexible(
+                                      const SizedBox(width: 6),
+                                      Expanded(
+                                        child: Row(
+                                          children: [
+                                            ValueListenableBuilder(
+                                                valueListenable: _isEditName,
+                                                builder: (context, editValueName, child) {
+                                                return Flexible(
                                                   child: InkWell(
                                                     onTap: () {
                                                       Constants.dbName = databaseName ?? "";
@@ -907,262 +907,262 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       ),
                                                     ),
                                                   ),
-                                                ),
-                                                const SizedBox(width: 6),
-                                                Padding(
-                                                  padding: const EdgeInsets.only(top: 4.0),
-                                                  child: RSVGIcon(
-                                                    imageName: "dot",
-                                                    imagePath: "svg",
-                                                    height: 6.0,
-                                                    width: 6.0,
-                                                    color: AppThemes.commonTableColor,
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8.0),
-                                              ],
+                                                );
+                                              }
                                             ),
-                                          ),
-                                          if (isHovered || selectedTableId == table.id)
-                                            Row(
-                                              children: [
-                                                InkWell(
-                                                  onTap: () {
-                                                    context.read<HomeBloc>().add(ToggleExpansionEvent(table.id!));
-                                                    if (!isExpanded) {
-                                                      homeBloc!.add(
-                                                        ColumnsListEvent(params: {
-                                                          "inputData": {
-                                                            "db_name": databaseName,
-                                                            "table_name": table.table_name,
-                                                            "table_id": table.id,
-                                                          }
-                                                        }),
-                                                      );
-
-                                                      QueryConstants.queryController.text = "Select * From ${table.table_name};";
-                                                    }
-                                                  },
-                                                  child: Icon(
-                                                    isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                                    color: AppThemes.color8,
-                                                    size: 24.0,
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 5.0),
-                                                RPopupMenuButton(
-                                                  tooltip: "",
-                                                  constraints: BoxConstraints.tightFor(width: 159),
-                                                  offset: Offset(10, 0),
-                                                  padding: EdgeInsets.zero,
-                                                  backgroundColor: AppThemes.color5,
-                                                  shape: RoundedRectangleBorder(
-                                                    borderRadius: BorderRadius.circular(4.0),
-                                                    side: BorderSide(
-                                                      color: AppThemes.color4, width: 0.8,
-                                                    ),
-                                                  ),
-                                                  onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {
-                                                    final item = tableMenuArray[selectedIndex];
-                                                    Future.microtask(() {
-                                                    if (!context.mounted) return;
-                                                    });
-                                                    if (item == "Drop") {
-                                                      Constants.dbName = databaseName ?? "";
-                                                      Constants.dbId = databaseId ?? "";
-                                                      Constants.tableName = table.table_name ?? "";
-                                                      Constants.tableId = table.id ?? "";
-                                                      QueryConstants.queryController.text = "Select * From $table.table_name;";
-
-                                                      // Show the dialog
-                                                      showDialog(
-                                                        context: Navigator.of(context, rootNavigator: true).context,
-                                                        builder: (dialogContext) {
-                                                          return AlertDialog(
-                                                            backgroundColor: Colors.transparent,
-                                                            contentPadding: EdgeInsets.zero,
-                                                            content: BlocListener<HomeBloc, HomeState>(
-                                                              listenWhen: (previous, current) =>
-                                                              (previous.isTableLoadingMap[Constants.dbId] ?? false) &&
-                                                                  !(current.isTableLoadingMap[Constants.dbId] ?? false) &&
-                                                                  (previous.tableListMap[Constants.dbId] != current.tableListMap[Constants.dbId]),
-                                                              listener: (ctx, state) {
-                                                                if (Navigator.canPop(dialogContext)) {
-                                                                  //Navigator.pop(dialogContext);
-                                                                  Navigator.of(context,rootNavigator: true).pop();
-                                                                }
-                                                              },
-                                                              child: TableDeletePopup(
-                                                                onCancelTap: () {
-                                                                  if (Navigator.canPop(dialogContext)) {
-                                                                    //Navigator.pop(dialogContext);
-                                                                    Navigator.of(context,rootNavigator: true).pop();
-                                                                  }
-                                                                },
-                                                                onDeleteTap: () {
-                                                                  final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
-                                                                  homeBloc.add(TableDeleteEvent(params: {
-                                                                    "inputData": {
-                                                                      "db_name": Constants.dbName,
-                                                                      "table_name": Constants.tableName,
-                                                                      "action_type": "execute"
-                                                                    }
-                                                                  }));
-                                                                },
-                                                                title: "Drop Table?",
-                                                                message: "Are you sure you want to drop the table?",
-                                                              ),
-                                                            ),
-                                                          );
-                                                        },
-                                                      );
-
-                                                    }
-                                                    else if (item == "Copy") {
-                                                      Constants.dbName = databaseName ?? "";
-                                                      Constants.dbId = databaseId ?? "";
-                                                      Constants.tableName = table.table_name ?? "";
-                                                      Constants.tableId = table.id ?? "";
-                                                      QueryConstants.queryController.text = "Select * From $table.table_name;";
-                                                      homeBloc!.add(CopyTableEvent(
-                                                          params: {
-                                                            "inputData": {
-                                                              "db_name": Constants.dbName,
-                                                              "table_name": Constants.tableName,
-                                                            }
-
-                                                          }
-                                                      ));
-                                                    }
-                                                    else if (item == "Edit") {
-                                                      Constants.dbName = databaseName ?? "";
-                                                      Constants.dbId = databaseId ?? "";
-                                                      Constants.tableItem = table.toString();
-                                                      Constants.tableName = table.table_name ?? "";
-                                                      Constants.tableId = table.id ?? "";
-                                                      QueryConstants.queryController.text = "Select * From ${table.table_name};";
-                                                      columnModificationType = "structureEdit";
-                                                      widget.onTableEditTapped!("structureEdit");
-                                                    }
-                                                    else if (item == "Rename") {
-                                                      Constants.dbName = databaseName ?? "";
-                                                      Constants.dbId = databaseId ?? "";
-                                                      Constants.tableItem = table.toString();
-                                                      Constants.tableName = table.table_name ?? "";
-                                                      Constants.tableId = table.id ?? "";
-                                                      QueryConstants.queryController.text = "Select * From ${table.table_name};";
-                                                      showDialog(
-                                                        barrierDismissible: false,
-                                                        context: Navigator.of(context, rootNavigator: true).context,
-                                                        builder: (dialogContext) {
-                                                          return AlertDialog(
-                                                            backgroundColor: Colors.transparent,
-                                                            contentPadding: EdgeInsets.zero,
-                                                            content: BlocListener<HomeBloc, HomeState>(
-                                                              listenWhen: (previous, current) =>
-                                                              previous.renameTableLoading != current.renameTableLoading
-                                                                  && (previous.tableListMap != current.tableListMap),
-                                                              listener: (ctx, state) {
-                                                                if (Navigator.canPop(dialogContext)) {
-                                                                  //Navigator.pop(dialogContext);
-                                                                  Navigator.of(context,rootNavigator: true).pop();
-                                                                }
-                                                              },
-                                                              child: RenameTablePopup(
-                                                                onTap: (value) {},
-                                                                tableName: table.table_name ?? "",
-                                                                table: table,
-                                                              ),
-                                                            ),
-                                                          );
-                                                        },
-                                                      );
-                                                    }
-                                                  }),
-                                                  children: List.generate(
-                                                      tableMenuArray.length,
-                                                          (index) {
-                                                        return Container(
-                                                          width: double.infinity,
-                                                          padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                                                          child: ScrollConfiguration(
-                                                            behavior: MyCustomScrollBehavior(),
-                                                            child: SingleChildScrollView(
-                                                              scrollDirection: Axis.horizontal,
-                                                              child: Row(
-                                                                children: [
-                                                                  /*Container(height: 12.0, width: 12.0),
-                                                                  const SizedBox(width: 8.0),*/
-                                                                  Text(
-                                                                    tableMenuArray[index],
-                                                                    style: TextStyle(
-                                                                        fontSize: 10,
-                                                                        fontWeight: FontWeight.w400,
-                                                                        color: AppThemes.color9
-                                                                    ),
-                                                                  ),
-                                                                ],
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        );
-                                                      }),
-                                                  child: IgnorePointer(
-                                                    ignoring: true,
-                                                    child: Container(
-                                                      padding: const EdgeInsets.only(left: 4.0,right: 5.0, top: 4.0, bottom: 4.0),
-                                                      child: RSVGIcon(
-                                                        imageName: "vertical_dot",
-                                                        imagePath: "svg",
-                                                        height: 14.0,
-                                                        width: 5.0,
-                                                        color: AppThemes.color8,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
+                                            const SizedBox(width: 6),
+                                            Padding(
+                                              padding: const EdgeInsets.only(top: 4.0),
+                                              child: RSVGIcon(
+                                                imageName: "dot",
+                                                imagePath: "svg",
+                                                height: 6.0,
+                                                width: 6.0,
+                                                color: AppThemes.commonTableColor,
+                                              ),
                                             ),
-                                        ],
+                                            const SizedBox(width: 8.0),
+                                          ],
+                                        ),
                                       ),
-                                    ),
+                                      if (isHovered || selectedTableId == table.id)
+                                        Row(
+                                          children: [
+                                            InkWell(
+                                              onTap: () {
+                                                context.read<HomeBloc>().add(ToggleExpansionEvent(table.id!));
+                                                if (!isExpanded) {
+                                                  homeBloc!.add(
+                                                    ColumnsListEvent(params: {
+                                                      "inputData": {
+                                                        "db_name": databaseName,
+                                                        "table_name": table.table_name,
+                                                        "table_id": table.id,
+                                                      }
+                                                    }),
+                                                  );
+
+                                                  QueryConstants.queryController.text = "Select * From ${table.table_name};";
+                                                }
+                                              },
+                                              child: Icon(
+                                                isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                                                color: AppThemes.color8,
+                                                size: 24.0,
+                                              ),
+                                            ),
+                                            const SizedBox(width: 5.0),
+                                            RPopupMenuButton(
+                                              tooltip: "",
+                                              constraints: BoxConstraints.tightFor(width: 159),
+                                              offset: Offset(10, 0),
+                                              padding: EdgeInsets.zero,
+                                              backgroundColor: AppThemes.color5,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius: BorderRadius.circular(4.0),
+                                                side: BorderSide(
+                                                  color: AppThemes.color4, width: 0.8,
+                                                ),
+                                              ),
+                                              onTap: List.generate(tableMenuArray.length, (selectedIndex) => () {
+                                                final item = tableMenuArray[selectedIndex];
+                                                Future.microtask(() {
+                                                if (!context.mounted) return;
+                                                });
+                                                if (item == "Drop") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From $table.table_name;";
+
+                                                  // Show the dialog
+                                                  showDialog(
+                                                    barrierDismissible: false,
+                                                    context: context,
+                                                    useRootNavigator: true,
+                                                    builder: (dialogContext) {
+                                                      return AlertDialog(
+                                                        backgroundColor: Colors.transparent,
+                                                        contentPadding: EdgeInsets.zero,
+                                                        content: BlocListener<HomeBloc, HomeState>(
+                                                          listenWhen: (previous, current) =>
+                                                          (previous.tableDeleteLoading != current.tableDeleteLoading) &&
+                                                              (previous.tableListMap!= current.tableListMap),
+                                                          listener: (ctx, state) {
+                                                            print("state.tableDeleteLoading: ${state.tableDeleteLoading}");
+                                                            if (Navigator.canPop(dialogContext)) {
+                                                              Navigator.of(dialogContext).pop(); // safer pop
+                                                            }
+                                                          },
+                                                          child: TableDeletePopup(
+                                                            onCancelTap: () {
+                                                              if (Navigator.canPop(dialogContext)) {
+                                                                Navigator.of(dialogContext).pop();
+                                                              }
+                                                            },
+                                                            onDeleteTap: () {
+                                                              final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
+                                                              homeBloc.add(TableDeleteEvent(params: {
+                                                                "inputData": {
+                                                                  "db_name": Constants.dbName,
+                                                                  "table_name": Constants.tableName,
+                                                                  "action_type": "execute"
+                                                                }
+                                                              }));
+                                                            },
+                                                            title: "Drop Table?",
+                                                            message: "Are you sure you want to drop the table?",
+                                                          ),
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+
+                                                }
+                                                else if (item == "Copy") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From $table.table_name;";
+                                                  homeBloc!.add(CopyTableEvent(
+                                                      params: {
+                                                        "inputData": {
+                                                          "db_name": Constants.dbName,
+                                                          "table_name": Constants.tableName,
+                                                        }
+
+                                                      }
+                                                  ));
+                                                }
+                                                else if (item == "Edit") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableItem = table.toString();
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From ${table.table_name};";
+                                                  columnModificationType = "structureEdit";
+                                                  widget.onTableEditTapped!("structureEdit");
+                                                }
+                                                else if (item == "Rename") {
+                                                  Constants.dbName = databaseName ?? "";
+                                                  Constants.dbId = databaseId ?? "";
+                                                  Constants.tableItem = table.toString();
+                                                  Constants.tableName = table.table_name ?? "";
+                                                  Constants.tableId = table.id ?? "";
+                                                  QueryConstants.queryController.text = "Select * From ${table.table_name};";
+                                                  showDialog(
+                                                    barrierDismissible: false,
+                                                    context: context,
+                                                    useRootNavigator: true,
+                                                    builder: (dialogContext) {
+                                                      return AlertDialog(
+                                                        backgroundColor: Colors.transparent,
+                                                        contentPadding: EdgeInsets.zero,
+                                                        content: BlocListener<HomeBloc, HomeState>(
+                                                          listenWhen: (previous, current) =>
+                                                          previous.renameTableLoading != current.renameTableLoading
+                                                              && (previous.tableListMap != current.tableListMap),
+                                                          listener: (ctx, state) {
+                                                            if (Navigator.canPop(dialogContext)) {
+                                                              Navigator.of(dialogContext).pop();
+                                                            }
+                                                          },
+                                                          child: RenameTablePopup(
+                                                            onTap: (value) {},
+                                                            tableName: table.table_name ?? "",
+                                                            table: table,
+                                                          ),
+                                                        ),
+                                                      );
+                                                    },
+                                                  );
+                                                }
+                                              }),
+                                              children: List.generate(
+                                                  tableMenuArray.length,
+                                                      (index) {
+                                                    return Container(
+                                                      width: double.infinity,
+                                                      padding: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                                                      child: ScrollConfiguration(
+                                                        behavior: MyCustomScrollBehavior(),
+                                                        child: SingleChildScrollView(
+                                                          scrollDirection: Axis.horizontal,
+                                                          child: Row(
+                                                            children: [
+                                                              /*Container(height: 12.0, width: 12.0),
+                                                              const SizedBox(width: 8.0),*/
+                                                              Text(
+                                                                tableMenuArray[index],
+                                                                style: TextStyle(
+                                                                    fontSize: 10,
+                                                                    fontWeight: FontWeight.w400,
+                                                                    color: AppThemes.color9
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    );
+                                                  }),
+                                              child: IgnorePointer(
+                                                ignoring: true,
+                                                child: Container(
+                                                  padding: const EdgeInsets.only(left: 4.0,right: 5.0, top: 4.0, bottom: 4.0),
+                                                  child: RSVGIcon(
+                                                    imageName: "vertical_dot",
+                                                    imagePath: "svg",
+                                                    height: 14.0,
+                                                    width: 5.0,
+                                                    color: AppThemes.color8,
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                    ],
                                   ),
                                 ),
                               ),
-                              isExpanded ? Padding(
-                                padding: const EdgeInsets.only(left: 20.0),
-                                child: _buildTableExpansionTile(
-                                  table.id,
-                                  table.table_name,
-                                  table,
-                                  databaseName,
-                                  databaseId,
-                                  isExpanded,
-                                ),
-                              ) : Container(),
-                              /*AnimatedCrossFade(
-                                firstChild: Container(),
-                                secondChild: Padding(
-                                  padding: const EdgeInsets.only(left: 20.0),
-                                  child: _buildTableExpansionTile(
-                                    table.id,
-                                    table.tablesInSqlApp,
-                                    table,
-                                    databaseName,
-                                    databaseId,
-                                    isExpanded,
-                                  ),
-                                ),
-                                crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                                duration: const Duration(milliseconds: 300),
-                              ),*/
-                            ],
-                          );
-                        },
+                            ),
+                          ),
+                          isExpanded ? Padding(
+                            padding: const EdgeInsets.only(left: 20.0),
+                            child: _buildTableExpansionTile(
+                              table.id,
+                              table.table_name,
+                              table,
+                              databaseName,
+                              databaseId,
+                              isExpanded,
+                            ),
+                          ) : Container(),
+                          /*AnimatedCrossFade(
+                            firstChild: Container(),
+                            secondChild: Padding(
+                              padding: const EdgeInsets.only(left: 20.0),
+                              child: _buildTableExpansionTile(
+                                table.id,
+                                table.tablesInSqlApp,
+                                table,
+                                databaseName,
+                                databaseId,
+                                isExpanded,
+                              ),
+                            ),
+                            crossFadeState: isExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                            duration: const Duration(milliseconds: 300),
+                          ),*/
+                        ],
                       );
                     },
                   );
-                }
+                },
               );
             },
           );
@@ -1406,7 +1406,9 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
 
                                                   // Show the dialog
                                                   showDialog(
-                                                    context: Navigator.of(context, rootNavigator: true).context,
+                                                    barrierDismissible: false,
+                                                    context: context,
+                                                    useRootNavigator: true,
                                                     builder: (dialogContext) {
                                                       return AlertDialog(
                                                         backgroundColor: Colors.transparent,
@@ -1418,13 +1420,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                             removeTapColumnNotifierAndDispatch(Constants.columnId, context);
                                                             removePullColumnNotifierAndDispatch(Constants.columnId, context);
                                                             if (Navigator.canPop(dialogContext)) {
-                                                              Navigator.pop(dialogContext);
+                                                              Navigator.of(dialogContext).pop();
                                                             }
                                                           },
                                                           child: StructureColumnDeletePopup(
                                                             onCancelTap: () {
                                                               if (Navigator.canPop(dialogContext)) {
-                                                                Navigator.pop(dialogContext);
+                                                                Navigator.of(dialogContext).pop();
                                                               }
                                                             },
                                                             onDeleteTap: () {
