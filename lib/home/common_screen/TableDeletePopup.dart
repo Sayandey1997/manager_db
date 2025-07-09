@@ -82,7 +82,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<TableDeletePopup> {
                               decoration: BoxDecoration(
                                 color: ColorConstants.transparent,
                                 border: Border.all(
-                                  color: isHovered? AppThemes.blueHoverColor : AppThemes.color8, // Border color
+                                  color: isHovered? AppThemes.color9 : AppThemes.color8, // Border color
                                   width: 1, // Border width
                                 ),
                                 borderRadius: BorderRadius.circular(4),
@@ -90,7 +90,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<TableDeletePopup> {
                               borderRadius: 4.0,
                               textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                 fontWeight: FontWeight.w400,
-                                color: AppThemes.color8,
+                                color: isHovered ? AppThemes.color9 : AppThemes.color8,
                               ),
                               onPressed: () {
                                 widget.onCancelTap!();
@@ -105,9 +105,9 @@ class _SelectCustomDeleteDialogWidgetState extends State<TableDeletePopup> {
                     Expanded(
                       child: BlocBuilder<HomeBloc, HomeState>(
                         buildWhen: (previous, current) =>
-                        previous.isTableLoadingMap != current.isTableLoadingMap ,
+                        previous.tableDeleteLoading != current.tableDeleteLoading ,
                         builder: (context, state) {
-                          final isLoading = state.isTableLoadingMap[Constants.dbId] ?? false;
+                          final isLoading = state.tableDeleteLoading ?? false;
                           return HoverBuilder(
                               builder: (isHovered) {
                                 return RContainerButton(

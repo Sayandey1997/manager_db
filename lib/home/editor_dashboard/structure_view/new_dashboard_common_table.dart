@@ -200,6 +200,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 return NewDashboardCommonTableShimmer();
               }
               else if(state.editStructureModelClassList!=null && state.editStructureModelClassList.isNotEmpty){
+                if (_columnNameErrorShowList.length != state.editStructureModelClassList.length) {
+                  _isErrorListInitialized = false;
+                }
                 if (!_isErrorListInitialized) {
                   _initializeErrorList(state.editStructureModelClassList.length);
                   _isErrorListInitialized = true;
@@ -384,14 +387,16 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   child: Column(
                     children: [
                       state.editStructureModelClassList.length<10?
-                      ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: state.editStructureModelClassList.length,
-                        itemBuilder: (context, i) {
-                          return RepaintBoundary(
-                            child: buildTableColumns(i, state),
-                          );
-                        },
+                      Expanded(
+                        child: ListView.builder(
+                          shrinkWrap: true,
+                          itemCount: state.editStructureModelClassList.length,
+                          itemBuilder: (context, i) {
+                            return RepaintBoundary(
+                              child: buildTableColumns(i, state),
+                            );
+                          },
+                        ),
                       )
                       :
                       Expanded(
