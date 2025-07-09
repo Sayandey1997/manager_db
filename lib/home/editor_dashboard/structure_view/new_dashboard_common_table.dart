@@ -200,6 +200,9 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 return NewDashboardCommonTableShimmer();
               }
               else if(state.editStructureModelClassList!=null && state.editStructureModelClassList.isNotEmpty){
+                if (_columnNameErrorShowList.length != state.editStructureModelClassList.length) {
+                  _isErrorListInitialized = false;
+                }
                 if (!_isErrorListInitialized) {
                   _initializeErrorList(state.editStructureModelClassList.length);
                   _isErrorListInitialized = true;

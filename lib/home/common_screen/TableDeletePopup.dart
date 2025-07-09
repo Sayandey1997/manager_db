@@ -105,9 +105,9 @@ class _SelectCustomDeleteDialogWidgetState extends State<TableDeletePopup> {
                     Expanded(
                       child: BlocBuilder<HomeBloc, HomeState>(
                         buildWhen: (previous, current) =>
-                        previous.isTableLoadingMap != current.isTableLoadingMap ,
+                        previous.tableDeleteLoading != current.tableDeleteLoading ,
                         builder: (context, state) {
-                          final isLoading = state.isTableLoadingMap[Constants.dbId] ?? false;
+                          final isLoading = state.tableDeleteLoading ?? false;
                           return HoverBuilder(
                               builder: (isHovered) {
                                 return RContainerButton(

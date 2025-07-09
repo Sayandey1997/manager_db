@@ -8,7 +8,7 @@ class RPopupMenuButton extends StatelessWidget {
   final Widget? child;
   final List<Widget> children;
   final String? tooltip;
-  final List<void Function()> onTap;
+  final List<void Function()>? onTap;
   final double? elevation;
   final double? menuItemHeight;
   final Color? shadowColor;
@@ -27,7 +27,7 @@ class RPopupMenuButton extends StatelessWidget {
   const RPopupMenuButton({
     this.child,
     required this.children,
-    required this.onTap,
+    this.onTap,
     this.tooltip,
     this.elevation,
     this.shadowColor,
@@ -72,7 +72,7 @@ class RPopupMenuButton extends StatelessWidget {
           for (int i = 0; i < children.length; i++)
             PopupMenuItem(
               padding: EdgeInsets.zero,
-              onTap: onTap[i],
+              onTap: (onTap != null && i < onTap!.length) ? onTap![i] : null,
               height: menuItemHeight ?? QInputTextConstant.popupMenuItemHeight,
               child: HoverableMenuItem(
                 child: children[i],
@@ -85,29 +85,20 @@ class RPopupMenuButton extends StatelessWidget {
   }
 }
 
-class HoverableMenuItem extends StatefulWidget {
+class HoverableMenuItem extends StatelessWidget {
   final Widget child;
 
-  const HoverableMenuItem({required this.child});
-
-  @override
-  _HoverableMenuItemState createState() => _HoverableMenuItemState();
-}
-
-class _HoverableMenuItemState extends State<HoverableMenuItem> {
-
+  const HoverableMenuItem({required this.child, super.key});
 
   @override
   Widget build(BuildContext context) {
     return HoverBuilder(
       builder: (isHovered) {
-        return GestureDetector(
-          child: Container(
-            color: isHovered ? AppThemes.color7 : ColorConstants.transparent,
-            child: widget.child,
-          ),
+        return Container(
+          color: isHovered ? AppThemes.color7 : ColorConstants.transparent,
+          child: child,
         );
-      }
+      },
     );
   }
 }
