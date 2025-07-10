@@ -291,6 +291,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           widget.onCreateTable!(false);
                         },
                         child: InteractiveViewer(
+                          key: ValueKey("${state.databaseDetails!.id}_${state.databaseDetails!.tables!.length}"),
                           clipBehavior: Clip.hardEdge,
                           panAxis: PanAxis.free,
                           boundaryMargin: EdgeInsets.zero, // Important for large child size
