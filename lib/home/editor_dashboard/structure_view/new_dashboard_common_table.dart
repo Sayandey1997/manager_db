@@ -1061,7 +1061,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           readOnly: true,
                           maxLines: 1,
                           controller: TextEditingController(
-                            text: state.editStructureModelClassList[i].columnType,
+                            text: state.editStructureModelClassList[i].columnType.isEmpty?"INT":state.editStructureModelClassList[i].columnType,
                           ),
                           labelText: '',
                           isEndContainerShow: true,

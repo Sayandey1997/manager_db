@@ -287,10 +287,10 @@ class _InsertDataGridItem extends StatelessWidget {
           gridLinesVisibility: GridLinesVisibility.none,
           headerGridLinesVisibility: GridLinesVisibility.none,
           columnWidthMode: ColumnWidthMode.fill,
-          headerRowHeight: 53,
+          headerRowHeight: 44,
           onQueryRowHeight: (details) {
             return details.rowIndex == 0
-                ? 53.0
+                ? 44.0
                 :
               dataSource.getRowHeight(details.rowIndex);
           },

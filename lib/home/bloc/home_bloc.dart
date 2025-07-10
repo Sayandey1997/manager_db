@@ -1929,10 +1929,10 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   Future<void> _onCreateTableEvent(CreateTableEvent event, Emitter<HomeState> emit) async {
     try {
-      emit(state.copyWith(isCreateTableLoading: true));
+      emit(state.copyWith(isCreateTableLoading: true,isCreateTableError: true));
       CreateTableModel createTableModel = await _homeRepo.createTable(event.params);
       if (createTableModel.status == "success") {
-        emit(state.copyWith(isCreateTableLoading: false));
+        //emit(state.copyWith(isCreateTableLoading: false));
         Map<String, bool> _isTableLoadingMap = Map<String, bool>.from(state.isTableLoadingMap);
         _isTableLoadingMap[Constants.dbId] = true;
         final Map<String, dynamic> params = {
@@ -2121,10 +2121,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
               dotPositionsNotifier.value=positionDotTypeModelListList;
               dotPanEndNotifier.value=dotPanEndModelList;
+              Constants.tableName=event.params['inputData']['table_name'];
+              Constants.tableId="db:${Constants.dbName}-table:${Constants.tableName}" ;
 
               emit(state.copyWith(isSchemaSaveLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
                   tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: updatedNodeAllTapNotifier??[],
-                  dotPanEndNotifierState: dotPanEndModelList
+                  dotPanEndNotifierState: dotPanEndModelList, isCreateTableError: false
               ));
             }
 

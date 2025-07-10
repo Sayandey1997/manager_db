@@ -2279,7 +2279,47 @@ class _NewDashboardState extends State<NewDashboard>
         if (tabIndex.index == i) {
           switch (i) {
             case 0:
-              return CreateTableCommonView();
+              return CreateTableCommonView(
+                  onCreateTableSuccessTap:(value){
+                    isBottomPanel.value = true;
+                    _isCreateTable.value = false;
+                    activeIndex.value = TabIndexData(1,"");
+                    tabController!.animateTo(1);
+                    homeBloc.add(
+                      StructureListEvent(params: {
+                        "inputData": {
+                          "db_name": Constants.dbName,
+                          "table_name": Constants.tableName,
+                          "table_id": Constants.tableId,
+                        }
+                      }),
+                    );
+
+                    final newUrl = Uri(
+                      path: '/connection/${Constants.connectionSlug}/structure',
+                      queryParameters: {
+                        'db': Constants.dbName,
+                        'table': Constants.tableName,
+                      },
+                    ).toString();
+                    Future.delayed(const Duration(milliseconds: 500), () {
+                      web.window.history.pushState(
+                        {
+                          'dbName': Constants.dbName,
+                          'dbId': Constants.dbId,
+                          'tableName': Constants.tableName,
+                          'tableId': Constants.tableId,
+                          'isBottomPanel': true,
+                          'isCreateTable': false,
+                          'activeIndex': 1,
+                          'active_index_label': "",
+                        }.jsify(),
+                        '',
+                        newUrl,
+                      );
+                    });
+                  }
+              );
             default:
               return SizedBox();
           }

@@ -20,7 +20,7 @@ class AuthRepo {
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.signup), headers: ApiHeaders.headers, body: jsonEncode(params));
+      Response response = await http.post(Uri.parse(Urls.stagingBaseUrl + ApiKeys.signup), headers: ApiHeaders.headers, body: jsonEncode(params));
       SignupModel dataModel = SignupModel.fromJson(response.body);
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         return dataModel;
@@ -36,7 +36,7 @@ class AuthRepo {
 
   Future<OtpVerifyModel> verifyOTP(Map<String, dynamic> params) async {
     try {
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.verifyOTP), headers: ApiHeaders.headers, body: jsonEncode(params));
+      Response response = await http.post(Uri.parse(Urls.stagingBaseUrl + ApiKeys.verifyOTP), headers: ApiHeaders.headers, body: jsonEncode(params));
       OtpVerifyModel dataModel = OtpVerifyModel.fromJson(response.body);
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg!) == "success") {
         return dataModel;
@@ -51,7 +51,7 @@ class AuthRepo {
 
   Future<ChangePasswordModel> changePassword(Map<String, dynamic> params) async {
     try {
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.updateUserDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
+      Response response = await http.post(Uri.parse(Urls.stagingBaseUrl + ApiKeys.updateUserDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
       ChangePasswordModel dataModel = ChangePasswordModel.fromJson(response.body);
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg!) == "success") {
         return dataModel;
@@ -70,7 +70,7 @@ class AuthRepo {
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.login), headers: ApiHeaders.headers, body: jsonEncode(params));
+      Response response = await http.post(Uri.parse(Urls.stagingBaseUrl + ApiKeys.login), headers: ApiHeaders.headers, body: jsonEncode(params));
       LoginModel dataModel = LoginModel.fromJson(response.body);
       return dataModel;
     } catch (e) {
@@ -85,7 +85,7 @@ class AuthRepo {
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
       ApiHeaders.headers = myMap;
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.forgotPassword), headers: ApiHeaders.headers, body: jsonEncode(params));
+      Response response = await http.post(Uri.parse(Urls.stagingBaseUrl + ApiKeys.forgotPassword), headers: ApiHeaders.headers, body: jsonEncode(params));
       ForgetPasswordModel dataModel = ForgetPasswordModel.fromJson(response.body);
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg!) == "success") {
         return dataModel;
@@ -100,7 +100,7 @@ class AuthRepo {
 
   Future<OnboardingDataModel> onBoarding(Map<String, dynamic> params) async {
     try {
-      Response response = await http.post(Uri.parse(Urls.achyutBaseUrl + ApiKeys.onboarding), headers: ApiHeaders.headers, body: jsonEncode(params));
+      Response response = await http.post(Uri.parse(Urls.stagingBaseUrl + ApiKeys.onboarding), headers: ApiHeaders.headers, body: jsonEncode(params));
 
       OnboardingDataModel dataModel = OnboardingDataModel.fromJson(response.body);
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg!) == "success") {

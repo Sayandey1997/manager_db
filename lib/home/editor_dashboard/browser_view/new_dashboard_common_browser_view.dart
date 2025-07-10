@@ -1133,7 +1133,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       ],
                                     ),
 
-
+                                    filteredBrowseData !=null && filteredBrowseData.isNotEmpty?
                                     Positioned(
                                       bottom: 0.0,
                                       child: Column(
@@ -2473,7 +2473,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                           ),
                                         ],
                                       ),
-                                    )
+                                    ):Container()
 
                                   ],
                                 );

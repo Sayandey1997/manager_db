@@ -955,7 +955,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             RPopupMenuButton(
                                               tooltip: "",
                                               constraints: BoxConstraints.tightFor(width: 100),
-                                              offset: Offset(10, 10),
+                                              offset: Offset(22, -4),
                                               position:PopupMenuPosition.over,
                                               padding: EdgeInsets.zero,
                                               backgroundColor: AppThemes.color5,
@@ -1381,7 +1381,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                           RPopupMenuButton(
                                             tooltip: "",
                                             constraints: const BoxConstraints.tightFor(width: 100),
-                                            offset: Offset(10, 10),
+                                            offset: Offset(22, -4),
                                             position:PopupMenuPosition.over,
                                             padding: EdgeInsets.zero,
                                             backgroundColor: AppThemes.color5,
