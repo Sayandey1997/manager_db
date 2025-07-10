@@ -1,8 +1,9 @@
 class Urls {
-  static String baseUrl = "https://sankar.kuickstudio.dinetestapi.com/";
-  //static String achyutBaseUrl = "https://achyut.kuickstudio.dinetestapi.com/";
-  static String stagingBaseUrl = "https://staging.kuickstudio.dinetestapi.com/";
-  //static String stagingBaseUrl = "https://dev.flutter.cms.redoq.com/";
+  //static String baseUrl = "https://sankar.kuickstudio.dinetestapi.com/";
+
+ // static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging
+  static String baseUrl = "https://achyut.kuickstudio.dinetestapi.com/"; //achyut
+
 }
 class ApiKeys {
   static const String workspaceLogin = 'api/redoqcms/user/check-login';
