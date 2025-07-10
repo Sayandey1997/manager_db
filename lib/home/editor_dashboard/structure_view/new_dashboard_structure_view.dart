@@ -280,7 +280,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                           children: [
                             CustomScrollView(
                               slivers: [
-                                SliverToBoxAdapter(
+                                /*SliverToBoxAdapter(
                                   child:Container(
                                     width:MediaQuery.sizeOf(context).width-leftPanelWidth.value,
                                     decoration: BoxDecoration(
@@ -320,7 +320,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                       ),
                                     ),
                                   ),
-                                ),
+                                ),*/
                                 SliverPersistentHeader(
                                   pinned: true,
                                   delegate: StickyTableDelegate(

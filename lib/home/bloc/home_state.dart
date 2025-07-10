@@ -82,7 +82,8 @@ class HomeState extends Equatable {
     this.isCreateTableErrorQueryLoading=false,
     this.isDbCreateLoading=false,
     this.renameTableLoading=false,
-    this.tableDeleteLoading=false
+    this.tableDeleteLoading=false,
+    this.isCreateTableError=true
 
   });
 
@@ -152,7 +153,7 @@ class HomeState extends Equatable {
   final bool isDbCreateLoading;
   final bool renameTableLoading;
   final bool tableDeleteLoading;
-
+  final bool? isCreateTableError;
 
   // for insert view
   final List<List<NewDashboardInsertDataModel>> newDashboardInsertModelList;
@@ -228,6 +229,7 @@ class HomeState extends Equatable {
           Map<String,bool>? isEditStructurePreviewErrorMap,
           Map<String,bool>? isEditStructurePreviewLoadingMap,
           bool? isCreateTableLoading,
+          bool? isCreateTableError,
           bool? isCreateTableQueryLoading,
           bool? isCreateTableErrorQueryLoading,
           bool? isDbCreateLoading,
@@ -298,6 +300,7 @@ class HomeState extends Equatable {
           isDbCreateLoading: isDbCreateLoading?? this.isDbCreateLoading,
           renameTableLoading: renameTableLoading?? this.renameTableLoading,
           tableDeleteLoading: tableDeleteLoading?? this.tableDeleteLoading,
+          isCreateTableError: isCreateTableError?? this.isCreateTableError
       );
 
   @override
@@ -313,6 +316,7 @@ class HomeState extends Equatable {
     createTableDropdownList, createTableDropdownListLoading, isStructureEditErrorMap,isStructurePreviewErrorMap,
     isStructurePreviewLoadingMap, newDashboardSearchModelList, isSearchDataLoading,isEditStructurePreviewErrorMap,
     isEditStructurePreviewLoadingMap,databaseDetails,isSchemaLoading,isSchemaSaveLoading,isCreateTableLoading,
-    isCreateTableQueryLoading,isCreateTableErrorQueryLoading, isDbCreateLoading, renameTableLoading, tableDeleteLoading
+    isCreateTableQueryLoading,isCreateTableErrorQueryLoading, isDbCreateLoading, renameTableLoading, tableDeleteLoading,
+    isCreateTableError
   ];
 }
