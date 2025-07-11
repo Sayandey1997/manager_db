@@ -1132,10 +1132,12 @@ class _NewDashboardState extends State<NewDashboard>
                                           builder: (BuildContext context) {
                                             return BlocListener<HomeBloc, HomeState>(
                                               listenWhen: (previous, current) =>
-                                              previous.isDbCreateLoading != current.isDbCreateLoading
-                                                  && (previous.databaseList != current.databaseList),
+                                              previous.isDbCreateErrorLoading!= current.isDbCreateErrorLoading,
                                               listener: (context, state) {
-                                                Navigator.pop(context);
+                                                final isError = state.isDbCreateErrorLoading ?? false;
+                                                if(isError==false){
+                                                  Navigator.pop(context);
+                                                }
                                               },
                                               child: CreateDatabasePopup(
                                                 databaseType: databaseType,

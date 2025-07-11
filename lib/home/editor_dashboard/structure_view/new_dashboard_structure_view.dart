@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
@@ -63,7 +64,8 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
   late HomeBloc homeBloc;
   final DataGridController _dataGridController = DataGridController();
   final GlobalKey<SfDataGridState> _dataGridKey = GlobalKey<SfDataGridState>();
-
+  final ValueNotifier<int> _isEditColumnLength = ValueNotifier<int>(-1);
+  late TextEditingController columnLengthController;
   final ValueNotifier<int> _columnValue = ValueNotifier<int>(1);
   void _increment() {
     if (_columnValue.value <15){
@@ -84,6 +86,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
     columnInsertionList = [
       "at beginning of table",
     ];
+    columnLengthController = TextEditingController(text: "-1");
   }
 
   @override
@@ -818,21 +821,114 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                               ),
                                             ),
                                             SizedBox(width:10),
-                                            HoverBuilder(
-                                              builder: (isHovered) {
-                                                return Container(
-                                                  height: 25,
-                                                  width: 172,
-                                                  decoration: BoxDecoration(
-                                                    color: AppThemes.color1,
-                                                    border: Border.all(color: isHovered? AppThemes.blueHoverColor : AppThemes.color4),
-                                                    borderRadius: BorderRadius.circular(4),
+                                            Container(
+                                              height: 25,
+                                              width: 172,
+                                              decoration: BoxDecoration(
+                                                color: AppThemes.color1,
+                                                border: Border.all(color: AppThemes.color4),
+                                                borderRadius: BorderRadius.circular(4),
+                                              ),
+                                              child: Row(
+                                                mainAxisAlignment: MainAxisAlignment.start,
+                                                crossAxisAlignment: CrossAxisAlignment.center,
+                                                children: [
+                                                  ValueListenableBuilder(
+                                                      valueListenable: _isEditColumnLength,
+                                                      builder: (context, editValueName, child) {
+                                                        return Expanded(
+                                                          child: ValueListenableBuilder<int>(
+                                                              valueListenable: _columnValue,
+                                                              builder: (context,columnValue,child) {
+                                                                columnLengthController.text=columnValue.toString();
+                                                                return Visibility(
+                                                                    visible: editValueName == columnValue,
+                                                                    replacement: InkWell(
+                                                                      onDoubleTap: () {
+                                                                        _isEditColumnLength.value = columnValue;
+                                                                      },
+                                                                      child: HoverBuilder(
+                                                                          builder: (isHovered) {
+                                                                            return Container(
+                                                                              decoration: BoxDecoration(
+                                                                                color: AppThemes.color1,
+                                                                                border: isHovered? Border.all(color: AppThemes.blueHoverColor): Border.all(color: ColorConstants.transparent),
+                                                                                borderRadius: BorderRadius.only(
+                                                                                  topLeft: Radius.circular(4),
+                                                                                  bottomLeft: Radius.circular(4),
+                                                                                ),
+                                                                              ),
+                                                                              padding: const EdgeInsets.only(left: 8.0,right: 8.0),
+                                                                              child:  RText(
+                                                                                text: "$columnValue",
+                                                                                style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                  fontWeight: FontWeight.w400,
+                                                                                  color: AppThemes.color9,
+                                                                                ),
+                                                                              ),
+                                                                            );
+                                                                          }
+                                                                      ),
+                                                                    ),
+                                                                    child: SizedBox(
+                                                                      height: 24,
+                                                                      child: TextFormField(
+                                                                        keyboardType: TextInputType.number,
+                                                                        inputFormatters: [
+                                                                          FilteringTextInputFormatter.allow(
+                                                                            RegExp(r'^([1-9]|1[0-5])$'),
+                                                                          ),
+                                                                        ],
+                                                                        onTapOutside: (event) async {
+                                                                          final value = int.tryParse(columnLengthController.text);
+                                                                          if (value != null && value >= 1 && value <= 15) {
+                                                                            _isEditColumnLength.value = -1;
+                                                                            _columnValue.value = value;
+                                                                          } else {
+                                                                            showToastMessage(context, false, "Value range will be 1 to 15");
+                                                                            _isEditColumnLength.value = -1;
+                                                                          }
+                                                                        },
+                                                                        onEditingComplete: () async {
+                                                                          final value = int.tryParse(columnLengthController.text);
+                                                                          if (value != null && value >= 1 && value <= 15) {
+                                                                            _isEditColumnLength.value = -1;
+                                                                            _columnValue.value = value;
+                                                                          } else {
+                                                                            showToastMessage(context, false, "Value range will be 1 to 15");
+                                                                            _isEditColumnLength.value = -1;
+                                                                          }
+                                                                        },
+                                                                        decoration: InputDecoration(
+                                                                          contentPadding: EdgeInsets.only(left: 8),
+                                                                          border: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.color5),
+                                                                            borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                          enabledBorder: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.color4),
+                                                                            borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                          focusedBorder: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.appBlueColor),
+                                                                            borderRadius:BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                        ),
+                                                                        controller: columnLengthController,
+                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                          fontWeight: FontWeight.w400,
+                                                                          color: AppThemes.color9,
+                                                                        ),
+                                                                      ),
+                                                                    )
+                                                                );
+                                                              }
+                                                          ),
+                                                        );
+                                                      }
                                                   ),
-                                                  child: Row(
-                                                    mainAxisAlignment: MainAxisAlignment.start,
-                                                    crossAxisAlignment: CrossAxisAlignment.center,
-                                                    children: [
-                                                      Expanded(
+
+                                                  /*Expanded(
                                                         child: Padding(
                                                           padding: const EdgeInsets.only(left: 8.0,right: 8.0),
                                                           child: ValueListenableBuilder<int>(
@@ -850,52 +946,50 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                               }
                                                           ),
                                                         ),
+                                                      ),*/
+                                                  Container(
+                                                    height: 25,
+                                                    width: 18,
+                                                    decoration: BoxDecoration(
+                                                      color: AppThemes.color4,
+                                                      borderRadius: const BorderRadius.only(
+                                                        topRight: Radius.circular(4),
+                                                        bottomRight: Radius.circular(4),
                                                       ),
-                                                      Container(
-                                                        height: 25,
-                                                        width: 18,
-                                                        decoration: BoxDecoration(
-                                                          color: AppThemes.color4,
-                                                          borderRadius: const BorderRadius.only(
-                                                            topRight: Radius.circular(4),
-                                                            bottomRight: Radius.circular(4),
-                                                          ),
+                                                    ),
+                                                    child: Column(
+                                                      mainAxisAlignment: MainAxisAlignment.center,
+                                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                                      children: [
+                                                        InkWell(
+                                                            splashColor: ColorConstants.transparent,
+                                                            focusColor: ColorConstants.transparent,
+                                                            hoverColor: ColorConstants.transparent,
+                                                            highlightColor: ColorConstants.transparent,
+                                                            onTap: _increment,
+                                                            child: Icon(
+                                                              Icons.keyboard_arrow_up ,
+                                                              color: AppThemes.color9,
+                                                              size: 11.0, // Custom arrow size
+                                                            )
                                                         ),
-                                                        child: Column(
-                                                          mainAxisAlignment: MainAxisAlignment.center,
-                                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                                          children: [
-                                                            InkWell(
-                                                                splashColor: ColorConstants.transparent,
-                                                                focusColor: ColorConstants.transparent,
-                                                                hoverColor: ColorConstants.transparent,
-                                                                highlightColor: ColorConstants.transparent,
-                                                                onTap: _increment,
-                                                                child: Icon(
-                                                                  Icons.keyboard_arrow_up ,
-                                                                  color: AppThemes.color9,
-                                                                  size: 11.0, // Custom arrow size
-                                                                )
-                                                            ),
-                                                            InkWell(
-                                                                splashColor: ColorConstants.transparent,
-                                                                focusColor: ColorConstants.transparent,
-                                                                hoverColor: ColorConstants.transparent,
-                                                                highlightColor: ColorConstants.transparent,
-                                                                onTap: _decrement,
-                                                                child: Icon(
-                                                                  Icons.keyboard_arrow_down,
-                                                                  color: AppThemes.color9,
-                                                                  size: 11.0, // Custom arrow size
-                                                                )
-                                                            ),
-                                                          ],
+                                                        InkWell(
+                                                            splashColor: ColorConstants.transparent,
+                                                            focusColor: ColorConstants.transparent,
+                                                            hoverColor: ColorConstants.transparent,
+                                                            highlightColor: ColorConstants.transparent,
+                                                            onTap: _decrement,
+                                                            child: Icon(
+                                                              Icons.keyboard_arrow_down,
+                                                              color: AppThemes.color9,
+                                                              size: 11.0, // Custom arrow size
+                                                            )
                                                         ),
-                                                      )
-                                                    ],
-                                                  ),
-                                                );
-                                              }
+                                                      ],
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
                                             ),
                                             SizedBox(width:14),
                                             RText(text: "Column(s)",

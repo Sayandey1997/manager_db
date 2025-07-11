@@ -2965,18 +2965,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   Future<void> _onCreateDBEvent(CreateDBEvent event, Emitter<HomeState> emit) async {
     try {
-      emit(state.copyWith(isDbCreateLoading: true));
+      emit(state.copyWith(isDbCreateLoading: true, isDbCreateErrorLoading:true));
       CreateDBModel createDBModel = await _homeRepo.createDatabase(event.params);
       if (createDBModel.status == "success") {
         _onDatabaseLoadingEvent(DatabaseLoadingEvent(true), emit);
         Map<String, String> myMap = {};
         NewDatabaseModel newDatabaseModel = await _homeRepo.getDB(myMap);
         if (newDatabaseModel.status == "success") {
-          _onDatabaseLoadingEvent(DatabaseLoadingEvent(false), emit);
-          emit(state.copyWith(databaseList: newDatabaseModel.data,isDbCreateLoading: false));
+          emit(state.copyWith(databaseList: newDatabaseModel.data,isDBLoading: false, isDbCreateLoading: false, isDbCreateErrorLoading:false));
         }else{
-          _onDatabaseLoadingEvent(DatabaseLoadingEvent(false), emit);
-          emit(state.copyWith(isDbCreateLoading: false));
+          emit(state.copyWith(isDbCreateLoading: false, isDBLoading: false));
         }
       }else{
         emit(state.copyWith(isDbCreateLoading: false));

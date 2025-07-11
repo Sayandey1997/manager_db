@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
@@ -43,6 +45,7 @@ class CreateTableCommonView extends StatefulWidget implements PreferredSizeWidge
 }
 
 class _CreateTableCommonViewState extends State<CreateTableCommonView> {
+  TextEditingController tableNameController = TextEditingController();
   TextEditingController tableCollationController = TextEditingController();
   ValueNotifier<String> selectedTableCollationList = ValueNotifier<String>("");
   TextEditingController storageEngineController = TextEditingController();
@@ -154,7 +157,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
     "image/png",
     "text/octetstream"
   ];
-
+  final ValueNotifier<int> _isEditColumnLength = ValueNotifier<int>(-1);
 
   // Controller to manage tooltips
   final Map<String, JustTheController> _tooltipControllers = {};
@@ -187,10 +190,18 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   ValueNotifier<bool> _isTableNameErrorShow = ValueNotifier<bool>(false);
   List<ValueNotifier<bool>> _columnNameErrorShowList = [];
   bool _isErrorListInitialized = false;
+  late TextEditingController columnLengthController;
+  List<TextEditingController> columnNameControllers = [];
+  List<TextEditingController> columnLengthValueControllers = [];
+  List<TextEditingController> columnDefaultValueControllers = [];
+  List<TextEditingController> columnCommentControllers = [];
+  List<TextEditingController> columnVirtualityExpressionControllers = [];
+
   @override
   void initState() {
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
+    columnLengthController = TextEditingController(text: "-1");
   }
 
 
@@ -202,7 +213,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   }
 
   void _decrement() {
-    if (_columnValue.value > 3){
+    if (_columnValue.value > 1){
       _columnValue.value--;
       _isErrorListInitialized=false;
     }
@@ -221,6 +232,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
       body: BlocListener<HomeBloc, HomeState>(
         listener: (context, state) {
           if (state.addTableModelClassList!=null &&state.addTableModelClassList.isNotEmpty) {
+            columnLengthController = TextEditingController(text: state.addTableModelClassList[0].columnModelClass.length.toString());
             _columnValue.value=state.addTableModelClassList[0].columnModelClass.length;
             if(_columnNameErrorShowList.length!=state.addTableModelClassList[0].columnModelClass.length){
               _isErrorListInitialized = false;
@@ -447,6 +459,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                   }
                 }
               }
+              var columnLength=state.addTableModelClassList[index??0].columnModelClass.length;
+              for (int i = 0; i < columnLength; i++) {
+                columnNameControllers.add(TextEditingController());
+                columnLengthValueControllers.add(TextEditingController());
+                columnDefaultValueControllers.add(TextEditingController());
+                columnCommentControllers.add(TextEditingController());
+                columnVirtualityExpressionControllers.add(TextEditingController());
+              }
 
               return Container(
                 decoration: BoxDecoration(
@@ -499,7 +519,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       builder: (isHovered) {
                                                         return RInputText(
                                                           labelText: '',
-                                                          controller: TextEditingController(text: state.addTableModelClassList[index??0].tableName)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].tableName.length)),
+                                                          controller: tableNameController,
+                                                          //controller: TextEditingController(text: state.addTableModelClassList[index??0].tableName)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].tableName.length)),
                                                           maxLines: 1,
                                                           isEndContainerShow: true,
                                                           height: isTableNameErrorShow?45:25,
@@ -529,7 +550,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           onEditingComplete: () {},
                                                           onValued: (val) {},
                                                           onChange: (String value) async {
-                                                            final oldTable = state.addTableModelClassList[index];
+                                                            /*final oldTable = state.addTableModelClassList[index];
                                                             final oldTableName = oldTable.tableName;
                                                             if (oldTableName != value) {
                                                               final updatedTable = oldTable.copyWith(tableName: value);
@@ -538,7 +559,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                 ..[index] = updatedTable;
 
                                                               homeBloc.add(UpdateNewTable(updatedTableList));
-                                                            }
+                                                            }*/
                                                           },
                                                         );
                                                       }
@@ -569,24 +590,101 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     mainAxisAlignment: MainAxisAlignment.start,
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: [
-                                                      Expanded(
-                                                        child: Padding(
-                                                          padding: const EdgeInsets.only(left: 8.0,right: 8.0),
-                                                          child: ValueListenableBuilder<int>(
-                                                              valueListenable: _columnValue,
-                                                              builder: (context,columnValue,child) {
-                                                                return Container(
-                                                                  child:  RText(
-                                                                    text: "$columnValue",
-                                                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                        fontWeight: FontWeight.w400,
-                                                                      color: AppThemes.color9,
+                                                      ValueListenableBuilder(
+                                                          valueListenable: _isEditColumnLength,
+                                                          builder: (context, editValueName, child) {
+                                                          return Expanded(
+                                                            child: ValueListenableBuilder<int>(
+                                                                valueListenable: _columnValue,
+                                                                builder: (context,columnValue,child) {
+                                                                  columnLengthController.text=columnValue.toString();
+                                                                  return Visibility(
+                                                                    visible: editValueName == columnValue,
+                                                                    replacement: InkWell(
+                                                                      onDoubleTap: () {
+                                                                        _isEditColumnLength.value = columnValue;
+                                                                      },
+                                                                      child: HoverBuilder(
+                                                                          builder: (isHovered) {
+                                                                            return Container(
+                                                                              decoration: BoxDecoration(
+                                                                                color: AppThemes.color1,
+                                                                                border: isHovered? Border.all(color: AppThemes.blueHoverColor): Border.all(color: ColorConstants.transparent),
+                                                                                borderRadius: BorderRadius.only(
+                                                                                  topLeft: Radius.circular(4),
+                                                                                  bottomLeft: Radius.circular(4),
+                                                                                ),
+                                                                              ),
+                                                                            padding: const EdgeInsets.only(left: 8.0,right: 8.0),
+                                                                            child:  RText(
+                                                                              text: "$columnValue",
+                                                                              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                fontWeight: FontWeight.w400,
+                                                                                color: AppThemes.color9,
+                                                                              ),
+                                                                            ),
+                                                                          );
+                                                                        }
+                                                                      ),
                                                                     ),
-                                                                  ),
-                                                                );
-                                                              }
-                                                          ),
-                                                        ),
+                                                                    child: SizedBox(
+                                                                      height: 24,
+                                                                      child: TextFormField(
+                                                                        keyboardType: TextInputType.number,
+                                                                        inputFormatters: [
+                                                                          FilteringTextInputFormatter.allow(
+                                                                            RegExp(r'^([1-9]|1[0-5])$'),
+                                                                          ),
+                                                                        ],
+                                                                        onTapOutside: (event) async {
+                                                                          final value = int.tryParse(columnLengthController.text);
+                                                                          if (value != null && value >= 1 && value <= 15) {
+                                                                            _isEditColumnLength.value = -1;
+                                                                            _columnValue.value = value;
+                                                                            _isErrorListInitialized = false;
+                                                                          } else {
+                                                                            showToastMessage(context, false, "Value range will be 1 to 15");
+                                                                            _isEditColumnLength.value = -1;
+                                                                          }
+                                                                        },
+                                                                        onEditingComplete: () async {
+                                                                          final value = int.tryParse(columnLengthController.text);
+                                                                          if (value != null && value >= 1 && value <= 15) {
+                                                                            _isEditColumnLength.value = -1;
+                                                                            _columnValue.value = value;
+                                                                            _isErrorListInitialized = false;
+                                                                          } else {
+                                                                            showToastMessage(context, false, "Value range will be 1 to 15");
+                                                                            _isEditColumnLength.value = -1;
+                                                                          }
+                                                                        },
+                                                                        decoration: InputDecoration(
+                                                                          contentPadding: EdgeInsets.only(left: 8),
+                                                                          border: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.color5),
+                                                                            borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                          enabledBorder: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.color4),
+                                                                            borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                          focusedBorder: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.appBlueColor),
+                                                                            borderRadius:BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                        ),
+                                                                        controller: columnLengthController,
+                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                          fontWeight: FontWeight.w400,
+                                                                          color: AppThemes.color9,
+                                                                        ),
+                                                                      ),
+                                                                    )
+                                                                  );
+                                                                }
+                                                            ),
+                                                          );
+                                                        }
                                                       ),
                                                       Container(
                                                         height: 25,
@@ -667,6 +765,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                         int numberOfColumn = _columnValue.value;
                                                         _initializeErrorList(numberOfColumn);
                                                         List<ColumnModelClass> newList = [];
+
                                                         for (int i = 0; i < numberOfColumn; i++) {
                                                           newList.add(ColumnModelClass(
                                                               columnName: "",
@@ -786,7 +885,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       builder: (isHovered) {
                                                         return RInputText(
                                                           labelText: '',
-                                                          controller: TextEditingController(text: state.addTableModelClassList[index??0].tableComments)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].tableComments.length)),
+                                                          controller: tableCommentController,
+                                                          //controller: TextEditingController(text: state.addTableModelClassList[index??0].tableComments)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].tableComments.length)),
                                                           maxLines: 1,
                                                           isEndContainerShow: true,
                                                           isValidationRequired: false,
@@ -819,7 +919,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           onEditingComplete: () {},
                                                           onValued: (val) {},
                                                           onChange: (String value) async {
-                                                            final oldTable = state.addTableModelClassList[index];
+                                                            /*final oldTable = state.addTableModelClassList[index];
                                                             final oldTableName = oldTable.tableComments;
                                                             if (oldTableName != value) {
                                                               final updatedTable = oldTable.copyWith(tableComments: value);
@@ -828,7 +928,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                                 ..[index] = updatedTable;
 
                                                               homeBloc.add(UpdateNewTable(updatedTableList));
-                                                            }
+                                                            }*/
                                                           },
                                                         );
                                                       }
@@ -1727,18 +1827,18 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           for (int i = 0; i < columns.length; i++) {
 
                                                             requestColumns.add({
-                                                              "name": columns[i].columnName,
+                                                              "name": columnNameControllers[i].text,
                                                               "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType,
-                                                              "length": columns[i].columnLength,
+                                                              "length": columnLengthValueControllers[i].text,//columns[i].columnLength,
                                                               "null": columns[i].columnNull,
                                                               "a_i": columns[i].columnAI,
                                                               "default": columns[i].columnDefault,
-                                                              "default_value": columns[i].columnDefaultValue,
+                                                              "default_value": columnDefaultValueControllers[i].text,//columns[i].columnDefaultValue,
                                                               "collation": columns[i].columnCollation,
                                                               "attributes": columns[i].columnAttributes,
-                                                              "comments": columns[i].columnComment,
+                                                              "comments": columnCommentControllers[i].text,//columns[i].columnComment,
                                                               "virtuality": columns[i].columnVirtuality,
-                                                              "expression": columns[i].columnVirtualityValue
+                                                              "expression": columnVirtualityExpressionControllers[i].text,//columns[i].columnVirtualityValue
 
                                                             });
                                                           }
@@ -1748,11 +1848,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                              "inputData": {
                                                                "db_name": Constants.dbName,
                                                                "db_id": Constants.dbId,
-                                                               "table_name": state.addTableModelClassList[index].tableName,
+                                                               "table_name": tableNameController.text,//state.addTableModelClassList[index].tableName,
                                                                "action_type": "execute",
                                                                "table_collation": state.addTableModelClassList[index].table_collation,
                                                                "engine": state.addTableModelClassList[index].tableStorageEngine,
-                                                               "table_comment": state.addTableModelClassList[index].tableComments,
+                                                               "table_comment": tableCommentController.text,//state.addTableModelClassList[index].tableComments,
                                                                "columns": requestColumns
                                                              }
 
@@ -1760,8 +1860,9 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                           ));
 
 
-                                                        }else{
-                                                          if(state.addTableModelClassList[index??0].tableName.isEmpty){
+                                                        }
+                                                        else{
+                                                          if(tableNameController.text.isEmpty){
                                                             _isTableNameErrorShow.value=true;
                                                           }else{
                                                             _isTableNameErrorShow.value=false;
@@ -1769,7 +1870,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
                                                           final columns = state.addTableModelClassList[index].columnModelClass;
                                                           for (int i = 0; i < columns.length; i++) {
-                                                            final columnName = columns[i].columnName ?? '';
+                                                            final columnName = columnNameControllers[i].text ?? '';
                                                             print("columnName::${columnName}");
                                                             if(columnName.isEmpty){
                                                               _columnNameErrorShowList[i].value = true;
@@ -1857,7 +1958,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               builder: (isHovered) {
                                 return RInputText(
                                   labelText: '',
-                                  controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnName.length)),
+                                  controller: columnNameControllers[i],
+                                  //controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnName.length)),
                                   maxLines: 1,
                                   isEndContainerShow: true,
                                   height: isErrorShown?45:25,
@@ -1894,7 +1996,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   },
                                   onValued: (val) {},
                                   onChange: (String value) async {
-                                    final oldTable = state.addTableModelClassList[index];
+                                   /* final oldTable = state.addTableModelClassList[index];
                                     final oldColumns = oldTable.columnModelClass;
                                     if (oldColumns[i].columnName != value) {
                                       final updatedColumns = List<ColumnModelClass>.of(oldColumns)
@@ -1906,7 +2008,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                         ..[index] = updatedTable;
 
                                       homeBloc.add(UpdateNewTable(updatedTableList));
-                                    }
+                                    }*/
                                   },
                                 );
                               }
@@ -2164,7 +2266,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                           return RInputText(
                             labelText: '',
                             maxLines: 1,
-                            controller:TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnLength)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnLength.length)),
+                            controller: columnLengthValueControllers[i],
+                            //controller:TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnLength)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnLength.length)),
                             isEndContainerShow: true,
                             height: 25,
                             width: 120,
@@ -2192,7 +2295,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             onEditingComplete: () {},
                             onValued: (val) {},
                             onChange: (String value) async {
-                              final oldTable = state.addTableModelClassList[index];
+                              /*final oldTable = state.addTableModelClassList[index];
                               final oldColumns = oldTable.columnModelClass;
 
                               if (oldColumns[i].columnLength != value) {
@@ -2207,7 +2310,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 homeBloc.add(UpdateNewTable(updatedTableList));
                               }
                               ColumnModelClass newClass = state.addTableModelClassList[index??0].columnModelClass[i].copyWith(columnLength: value);
-                              BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));
+                              BlocProvider.of<HomeBloc>(context).add(UpdateTableColumn(newClass));*/
                             },
                           );
                         }
@@ -2302,7 +2405,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   children: [
                                     Expanded(
                                       child: TextField(
-                                        controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnDefaultValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnDefaultValue!.length)),
+                                        controller: columnDefaultValueControllers[i],
+                                        //controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnDefaultValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnDefaultValue!.length)),
                                         maxLines: 1,
                                         style: TextStyle(
                                           fontSize: 12,
@@ -2323,7 +2427,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                           ),
                                         ),
                                         onChanged: (value) {
-                                          final oldTable = state.addTableModelClassList[index];
+                                          /*final oldTable = state.addTableModelClassList[index];
                                           final oldColumns = oldTable.columnModelClass;
                                           if (oldColumns[i].columnDefaultValue != value) {
                                             final updatedColumns = List<ColumnModelClass>.of(oldColumns)
@@ -2335,7 +2439,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                               ..[index] = updatedTable;
 
                                             homeBloc.add(UpdateNewTable(updatedTableList));
-                                          }
+                                          }*/
                                         },
                                         cursorColor: AppThemes.color9,
                                       ),
@@ -3219,7 +3323,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         builder: (isHovered) {
                           return RInputText(
                             labelText: '',
-                            controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnComment)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnComment.length)),
+                            controller: columnCommentControllers[i],
+                            //controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnComment)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnComment.length)),
                             maxLines: 1,
                             isEndContainerShow: true,
                             height: 25,
@@ -3249,7 +3354,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             onEditingComplete: () {},
                             onValued: (val) {},
                             onChange: (String value) async {
-                              final oldTable = state.addTableModelClassList[index];
+                              /*final oldTable = state.addTableModelClassList[index];
                               final oldColumns = oldTable.columnModelClass;
 
                               if (oldColumns[i].columnComment != value) {
@@ -3263,7 +3368,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
                                 homeBloc.add(UpdateNewTable(updatedTableList));
                               }
-
+*/
                             },
                           );
                         }
@@ -3315,7 +3420,8 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   children: [
                                     Expanded(
                                       child: TextField(
-                                        controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnVirtualityValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnVirtualityValue.length)),
+                                        controller: columnVirtualityExpressionControllers[i],
+                                        //controller: TextEditingController(text: state.addTableModelClassList[index??0].columnModelClass[i].columnVirtualityValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.addTableModelClassList[index??0].columnModelClass[i].columnVirtualityValue.length)),
                                         maxLines: 1,
                                         style: TextStyle(
                                           fontSize: 12,
@@ -3336,7 +3442,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                           ),
                                         ),
                                         onChanged: (String value) async {
-                                          final oldTable = state.addTableModelClassList[index];
+                                          /*final oldTable = state.addTableModelClassList[index];
                                           final oldColumns = oldTable.columnModelClass;
                                           if (oldColumns[i].columnVirtualityValue != value) {
                                             final updatedColumns = List<ColumnModelClass>.of(oldColumns)
@@ -3348,7 +3454,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                               ..[index] = updatedTable;
 
                                             homeBloc.add(UpdateNewTable(updatedTableList));
-                                          }
+                                          }*/
                                         },
                                         cursorColor: AppThemes.color9,
                                       ),

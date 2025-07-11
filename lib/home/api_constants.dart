@@ -1,8 +1,8 @@
 class Urls {
   //static String baseUrl = "https://sankar.kuickstudio.dinetestapi.com/";
 
- // static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging
-  static String baseUrl = "https://achyut.kuickstudio.dinetestapi.com/"; //achyut
+  static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging
+  //static String baseUrl = "https://achyut.kuickstudio.dinetestapi.com/"; //achyut
 
 }
 class ApiKeys {
