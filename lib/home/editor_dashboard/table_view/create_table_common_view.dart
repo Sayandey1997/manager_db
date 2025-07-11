@@ -3,8 +3,10 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/painting.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
@@ -154,7 +156,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
     "image/png",
     "text/octetstream"
   ];
-
+  final ValueNotifier<int> _isEditColumnLength = ValueNotifier<int>(-1);
 
   // Controller to manage tooltips
   final Map<String, JustTheController> _tooltipControllers = {};
@@ -187,10 +189,13 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   ValueNotifier<bool> _isTableNameErrorShow = ValueNotifier<bool>(false);
   List<ValueNotifier<bool>> _columnNameErrorShowList = [];
   bool _isErrorListInitialized = false;
+  late TextEditingController columnLengthController;
+
   @override
   void initState() {
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
+    columnLengthController = TextEditingController(text: "-1");
   }
 
 
@@ -202,7 +207,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   }
 
   void _decrement() {
-    if (_columnValue.value > 3){
+    if (_columnValue.value > 1){
       _columnValue.value--;
       _isErrorListInitialized=false;
     }
@@ -221,6 +226,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
       body: BlocListener<HomeBloc, HomeState>(
         listener: (context, state) {
           if (state.addTableModelClassList!=null &&state.addTableModelClassList.isNotEmpty) {
+            columnLengthController = TextEditingController(text: state.addTableModelClassList[0].columnModelClass.length.toString());
             _columnValue.value=state.addTableModelClassList[0].columnModelClass.length;
             if(_columnNameErrorShowList.length!=state.addTableModelClassList[0].columnModelClass.length){
               _isErrorListInitialized = false;
@@ -569,24 +575,101 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     mainAxisAlignment: MainAxisAlignment.start,
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: [
-                                                      Expanded(
-                                                        child: Padding(
-                                                          padding: const EdgeInsets.only(left: 8.0,right: 8.0),
-                                                          child: ValueListenableBuilder<int>(
-                                                              valueListenable: _columnValue,
-                                                              builder: (context,columnValue,child) {
-                                                                return Container(
-                                                                  child:  RText(
-                                                                    text: "$columnValue",
-                                                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                        fontWeight: FontWeight.w400,
-                                                                      color: AppThemes.color9,
+                                                      ValueListenableBuilder(
+                                                          valueListenable: _isEditColumnLength,
+                                                          builder: (context, editValueName, child) {
+                                                          return Expanded(
+                                                            child: ValueListenableBuilder<int>(
+                                                                valueListenable: _columnValue,
+                                                                builder: (context,columnValue,child) {
+                                                                  columnLengthController.text=columnValue.toString();
+                                                                  return Visibility(
+                                                                    visible: editValueName == columnValue,
+                                                                    replacement: InkWell(
+                                                                      onDoubleTap: () {
+                                                                        _isEditColumnLength.value = columnValue;
+                                                                      },
+                                                                      child: HoverBuilder(
+                                                                          builder: (isHovered) {
+                                                                            return Container(
+                                                                              decoration: BoxDecoration(
+                                                                                color: AppThemes.color1,
+                                                                                border: isHovered? Border.all(color: AppThemes.blueHoverColor): null,
+                                                                                borderRadius: BorderRadius.only(
+                                                                                  topLeft: Radius.circular(4),
+                                                                                  bottomLeft: Radius.circular(4),
+                                                                                ),
+                                                                              ),
+                                                                            padding: const EdgeInsets.only(left: 8.0,right: 8.0),
+                                                                            child:  RText(
+                                                                              text: "$columnValue",
+                                                                              style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                                fontWeight: FontWeight.w400,
+                                                                                color: AppThemes.color9,
+                                                                              ),
+                                                                            ),
+                                                                          );
+                                                                        }
+                                                                      ),
                                                                     ),
-                                                                  ),
-                                                                );
-                                                              }
-                                                          ),
-                                                        ),
+                                                                    child: SizedBox(
+                                                                      height: 24,
+                                                                      child: TextFormField(
+                                                                        keyboardType: TextInputType.number,
+                                                                        inputFormatters: [
+                                                                          FilteringTextInputFormatter.allow(
+                                                                            RegExp(r'^([1-9]|1[0-5])$'),
+                                                                          ),
+                                                                        ],
+                                                                        onTapOutside: (event) async {
+                                                                          final value = int.tryParse(columnLengthController.text);
+                                                                          if (value != null && value >= 1 && value <= 15) {
+                                                                            _isEditColumnLength.value = -1;
+                                                                            _columnValue.value = value;
+                                                                            _isErrorListInitialized = false;
+                                                                          } else {
+                                                                            showToastMessage(context, false, "Value range will be 1 to 15");
+                                                                            _isEditColumnLength.value = -1;
+                                                                          }
+                                                                        },
+                                                                        onEditingComplete: () async {
+                                                                          final value = int.tryParse(columnLengthController.text);
+                                                                          if (value != null && value >= 1 && value <= 15) {
+                                                                            _isEditColumnLength.value = -1;
+                                                                            _columnValue.value = value;
+                                                                            _isErrorListInitialized = false;
+                                                                          } else {
+                                                                            showToastMessage(context, false, "Value range will be 1 to 15");
+                                                                            _isEditColumnLength.value = -1;
+                                                                          }
+                                                                        },
+                                                                        decoration: InputDecoration(
+                                                                          contentPadding: EdgeInsets.only(left: 8),
+                                                                          border: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.color5),
+                                                                            borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                          enabledBorder: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.color4),
+                                                                            borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                          focusedBorder: OutlineInputBorder(
+                                                                            borderSide: BorderSide(color:AppThemes.appBlueColor),
+                                                                            borderRadius:BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
+                                                                          ),
+                                                                        ),
+                                                                        controller: columnLengthController,
+                                                                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                          fontWeight: FontWeight.w400,
+                                                                          color: AppThemes.color9,
+                                                                        ),
+                                                                      ),
+                                                                    )
+                                                                  );
+                                                                }
+                                                            ),
+                                                          );
+                                                        }
                                                       ),
                                                       Container(
                                                         height: 25,
@@ -667,6 +750,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                         int numberOfColumn = _columnValue.value;
                                                         _initializeErrorList(numberOfColumn);
                                                         List<ColumnModelClass> newList = [];
+
                                                         for (int i = 0; i < numberOfColumn; i++) {
                                                           newList.add(ColumnModelClass(
                                                               columnName: "",
