@@ -66,7 +66,10 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
 
   final ValueNotifier<int> _columnValue = ValueNotifier<int>(1);
   void _increment() {
-    _columnValue.value++;
+    if (_columnValue.value <15){
+      _columnValue.value++;
+    }
+
   }
 
   void _decrement() {

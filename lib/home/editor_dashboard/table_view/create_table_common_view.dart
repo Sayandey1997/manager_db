@@ -195,7 +195,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
 
   void _increment() {
-    if (_columnValue.value <50){
+    if (_columnValue.value <15){
       numberOfColumn++;
       _columnValue.value++;
       _isErrorListInitialized=false;
@@ -1598,7 +1598,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
                                                                 requestColumns.add({
                                                                   "name": columns[i].columnName,
-                                                                  "type": columns[i].columnType,
+                                                                  "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType,
                                                                   "length": columns[i].columnLength,
                                                                   "null": columns[i].columnNull,
                                                                   "a_i": columns[i].columnAI,
@@ -1726,7 +1726,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
                                                             requestColumns.add({
                                                               "name": columns[i].columnName,
-                                                              "type": columns[i].columnType,
+                                                              "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType,
                                                               "length": columns[i].columnLength,
                                                               "null": columns[i].columnNull,
                                                               "a_i": columns[i].columnAI,
