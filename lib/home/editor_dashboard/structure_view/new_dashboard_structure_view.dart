@@ -852,7 +852,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                             return Container(
                                                                               decoration: BoxDecoration(
                                                                                 color: AppThemes.color1,
-                                                                                border: isHovered? Border.all(color: AppThemes.blueHoverColor): null,
+                                                                                border: isHovered? Border.all(color: AppThemes.blueHoverColor): Border.all(color: ColorConstants.transparent),
                                                                                 borderRadius: BorderRadius.only(
                                                                                   topLeft: Radius.circular(4),
                                                                                   bottomLeft: Radius.circular(4),

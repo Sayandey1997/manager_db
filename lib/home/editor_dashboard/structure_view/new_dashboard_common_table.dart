@@ -168,6 +168,11 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
   List<ValueNotifier<bool>> _columnNameErrorShowList = [];
   bool _isErrorListInitialized = false;
   final _formKey = GlobalKey<FormState>();
+  List<TextEditingController> columnNameControllers = [];
+  List<TextEditingController> columnLengthValueControllers = [];
+  List<TextEditingController> columnDefaultValueControllers = [];
+  List<TextEditingController> columnCommentControllers = [];
+  List<TextEditingController> columnVirtualityExpressionControllers = [];
 
   @override
   void initState() {
@@ -382,6 +387,16 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   }
                 }
 
+                var columnLength=state.editStructureModelClassList.length;
+                for (int i = 0; i < columnLength; i++) {
+                  columnNameControllers.add(TextEditingController(text:state.editStructureModelClassList[i].columnName));
+                  columnLengthValueControllers.add(TextEditingController(text:state.editStructureModelClassList[i].columnLength));
+                  columnDefaultValueControllers.add(TextEditingController(text:state.editStructureModelClassList[i].columnDefaultValue));
+                  columnCommentControllers.add(TextEditingController(text:state.editStructureModelClassList[i].columnComment));
+                  columnVirtualityExpressionControllers.add(TextEditingController(text:state.editStructureModelClassList[i].columnVirtualityValue));
+                }
+
+
                 return SingleChildScrollView(
                   scrollDirection: Axis.vertical,
                   child: Form(
@@ -489,18 +504,21 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                                           changeColumns.add({
                                                             "action": "change",
                                                             "name": columns[i].columnOldName,
-                                                            "new_name": columns[i].columnName,
+                                                            "new_name": columnNameControllers[i].text,//columns[i].columnName,
                                                             "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType, // adjust based on your model
-                                                            "length": columns[i].columnLength,
+                                                            "length": columnLengthValueControllers[i].text,//columns[i].columnLength,
                                                             "default": columns[i].columnDefault,
-                                                            "default_value": columns[i].columnDefaultValue ?? "",
+                                                            "default_value": columns[i].columnDefault.toLowerCase() == "as defined:"||
+                                                                columns[i].columnDefault.toLowerCase() == "as defined"
+                                                                ?columnDefaultValueControllers[i].text ?? "":"",
+                                                            //"default_value": columns[i].columnDefaultValue ?? "",
                                                             "collation": columns[i].columnCollation ?? "",
                                                             "attributes": columns[i].columnAttributes ?? "",
                                                             "null": columns[i].columnNull ?? false,
                                                             "a_i": columns[i].columnAI ?? false,
-                                                            "comments": columns[i].columnComment ?? "",
+                                                            "comments": columnCommentControllers[i].text,//columns[i].columnComment ?? "",
                                                             "virtuality": columns[i].columnVirtuality,
-                                                            "expression": columns[i].columnVirtualityValue,
+                                                            "expression": columnVirtualityExpressionControllers[i].text,//columns[i].columnVirtualityValue,
                                                             "move_column": {
                                                               "position": "",
                                                               "column": ""
@@ -573,19 +591,22 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                                                           changeColumns.add({
                                                             "action": "add",
-                                                            "name": columns[i].columnName,
-                                                            "new_name": columns[i].columnName,
+                                                            "name": columnNameControllers[i].text,//columns[i].columnName,
+                                                            "new_name": columnNameControllers[i].text,//columns[i].columnName,
                                                             "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType, // adjust based on your model
-                                                            "length": columns[i].columnLength,
+                                                            "length": columnLengthValueControllers[i].text,//columns[i].columnLength,
                                                             "default": columns[i].columnDefault,
-                                                            "default_value": columns[i].columnDefaultValue ?? "",
+                                                            "default_value": columns[i].columnDefault.toLowerCase() == "as defined:"||
+                                                                columns[i].columnDefault.toLowerCase() == "as defined"
+                                                                ?columnDefaultValueControllers[i].text ?? "":"",
+                                                            //"default_value": columns[i].columnDefaultValue ?? "",
                                                             "collation": columns[i].columnCollation ?? "",
                                                             "attributes": columns[i].columnAttributes ?? "",
                                                             "null": columns[i].columnNull ?? false,
                                                             "a_i": columns[i].columnAI ?? false,
-                                                            "comments": columns[i].columnComment ?? "",
+                                                            "comments": columnCommentControllers[i].text,//columns[i].columnComment ?? "",
                                                             "virtuality": columns[i].columnVirtuality,
-                                                            "expression": columns[i].columnVirtualityValue,
+                                                            "expression": columnVirtualityExpressionControllers[i].text,//columns[i].columnVirtualityValue,
                                                             "move_column": {
                                                               "position": position,
                                                               "column": column
@@ -614,7 +635,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                                     //for validation error message set
                                                     final columns = state.editStructureModelClassList;
                                                     for (int i = 0; i < columns.length; i++) {
-                                                      final columnName = columns[i].columnName ?? '';
+                                                      final columnName = columnNameControllers[i].text ?? '';
                                                       if(columnName.isEmpty){
                                                         print("columnName1::${columnName}");
                                                         _columnNameErrorShowList[i].value = true;
@@ -693,22 +714,24 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                                         final columns = state.editStructureModelClassList;
                                                         final List<Map<String, dynamic>> changeColumns = [];
                                                         for (int i = 0; i < columns.length; i++) {
-
                                                           changeColumns.add({
                                                             "action": "change",
                                                             "name": columns[i].columnOldName,
-                                                            "new_name": columns[i].columnName,
+                                                            "new_name": columnNameControllers[i].text,//columns[i].columnName,
                                                             "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType, // adjust based on your model
-                                                            "length": columns[i].columnLength,
+                                                            "length": columnLengthValueControllers[i].text,//columns[i].columnLength,
                                                             "default": columns[i].columnDefault,
-                                                            "default_value": columns[i].columnDefault.toLowerCase() == "as defined:"?columns[i].columnDefaultValue ?? "":"",
+                                                            "default_value": columns[i].columnDefault.toLowerCase() == "as defined:"||
+                                                                columns[i].columnDefault.toLowerCase() == "as defined"
+                                                                ?columnDefaultValueControllers[i].text ?? "":"",
+                                                            //"default_value": columns[i].columnDefault.toLowerCase() == "as defined:"?columns[i].columnDefaultValue ?? "":"",
                                                             "collation": columns[i].columnCollation=="null"?"":columns[i].columnCollation,
                                                             "attributes": columns[i].columnAttributes ?? "",
                                                             "null": columns[i].columnNull ?? false,
                                                             "a_i": columns[i].columnAI ?? false,
-                                                            "comments": columns[i].columnComment ?? "",
+                                                            "comments": columnCommentControllers[i].text,//columns[i].columnComment ?? "",
                                                             "virtuality": columns[i].columnVirtuality,
-                                                            "expression": columns[i].columnVirtualityValue,
+                                                            "expression": columnVirtualityExpressionControllers[i].text,//columns[i].columnVirtualityValue,
                                                             "move_column": {
                                                               "position": "",
                                                               "column": ""
@@ -781,19 +804,22 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
                                                           changeColumns.add({
                                                             "action": "add",
-                                                            "name": columns[i].columnName,
-                                                            "new_name": columns[i].columnName,
+                                                            "name": columnNameControllers[i].text,//columns[i].columnName,
+                                                            "new_name": columnNameControllers[i].text,//columns[i].columnName,
                                                             "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType, // adjust based on your model
-                                                            "length": columns[i].columnLength,
+                                                            "length": columnLengthValueControllers[i].text,//columns[i].columnLength,
                                                             "default": columns[i].columnDefault,
-                                                            "default_value": columns[i].columnDefaultValue ?? "",
+                                                            "default_value": columns[i].columnDefault.toLowerCase() == "as defined:"||
+                                                                columns[i].columnDefault.toLowerCase() == "as defined"
+                                                                ?columnDefaultValueControllers[i].text ?? "":"",
+                                                            //"default_value": columns[i].columnDefaultValue ?? "",
                                                             "collation": columns[i].columnCollation ?? "",
                                                             "attributes": columns[i].columnAttributes ?? "",
                                                             "null": columns[i].columnNull ?? false,
                                                             "a_i": columns[i].columnAI ?? false,
-                                                            "comments": columns[i].columnComment ?? "",
+                                                            "comments": columnCommentControllers[i].text,//columns[i].columnComment ?? "",
                                                             "virtuality": columns[i].columnVirtuality,
-                                                            "expression": columns[i].columnVirtualityValue,
+                                                            "expression": columnVirtualityExpressionControllers[i].text,//columns[i].columnVirtualityValue,
                                                             "move_column": {
                                                               "position": position,
                                                               "column": column
@@ -818,11 +844,13 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
 
 
 
-                                                  }else{
+                                                  }
+                                                  else{
+
                                                     //for validation error message set
                                                     final columns = state.editStructureModelClassList;
                                                     for (int i = 0; i < columns.length; i++) {
-                                                      final columnName = columns[i].columnName ?? '';
+                                                      final columnName = columnNameControllers[i].text?? '';
                                                       if(columnName.isEmpty){
                                                         print("columnName1::${columnName}");
                                                         _columnNameErrorShowList[i].value = true;
@@ -900,7 +928,8 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                 builder: (isHovered) {
                                 return RInputText(
                                   labelText: '',
-                                  controller: TextEditingController(text: state.editStructureModelClassList[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnName.length)),
+                                  controller: columnNameControllers[i],
+                                  //controller: TextEditingController(text: state.editStructureModelClassList[i].columnName)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnName.length)),
                                   maxLines: 1,
                                   isEndContainerShow: true,
                                   height: isErrorShown?45:25,
@@ -936,14 +965,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   onEditingComplete: () {},
                                   onValued: (val) {},
                                   onChange: (String value) async {
-                                    final oldClassList = state.editStructureModelClassList;
+                                    /*final oldClassList = state.editStructureModelClassList;
                                     if (oldClassList[i].columnName != value){
                                       final updatedClass = oldClassList[i].copyWith(columnName: value);
                                       final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
                                       BlocProvider.of<HomeBloc>(context).add(
                                         NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
                                       );
-                                    }
+                                    }*/
                                   },
                                 );
                               }
@@ -1185,7 +1214,8 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           return RInputText(
                             labelText: '',
                             maxLines: 1,
-                            controller:TextEditingController(text: state.editStructureModelClassList[i].columnLength)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnLength.length)),
+                            controller: columnLengthValueControllers[i],
+                            //controller:TextEditingController(text: state.editStructureModelClassList[i].columnLength)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnLength.length)),
                             isEndContainerShow: true,
                             height: 25,
                             width: 120,
@@ -1214,14 +1244,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                             onEditingComplete: () {},
                             onValued: (val) {},
                             onChange: (String value) async {
-                              final oldClassList = state.editStructureModelClassList;
+                             /* final oldClassList = state.editStructureModelClassList;
                               if (oldClassList[i].columnLength != value){
                                 final updatedClass = oldClassList[i].copyWith(columnLength: value);
                                 final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
                                 BlocProvider.of<HomeBloc>(context).add(
                                   NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
                                 );
-                              }
+                              }*/
                             },
                           );
                         }
@@ -1317,7 +1347,8 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                   children: [
                                     Expanded(
                                       child: TextField(
-                                        controller: TextEditingController(text: state.editStructureModelClassList[i].columnDefaultValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnDefaultValue!.length)),
+                                        controller:columnDefaultValueControllers[i],
+                                        //controller: TextEditingController(text: state.editStructureModelClassList[i].columnDefaultValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnDefaultValue!.length)),
                                         maxLines: 1,
                                         style: TextStyle(
                                           fontSize: 12,
@@ -1338,14 +1369,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                           ),
                                         ),
                                         onChanged: (value) {
-                                          final oldClassList = state.editStructureModelClassList;
+                                         /* final oldClassList = state.editStructureModelClassList;
                                           if (oldClassList[i].columnDefaultValue != value){
                                             final updatedClass = oldClassList[i].copyWith(columnDefaultValue: value);
                                             final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
                                             BlocProvider.of<HomeBloc>(context).add(
                                               NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
                                             );
-                                          }
+                                          }*/
                                         },
                                         cursorColor: AppThemes.color9,
                                       ),
@@ -2026,7 +2057,8 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         builder: (isHovered) {
                           return RInputText(
                             labelText: '',
-                            controller: TextEditingController(text: state.editStructureModelClassList[i].columnComment)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnComment.length)),
+                            controller: columnCommentControllers[i],
+                            //controller: TextEditingController(text: state.editStructureModelClassList[i].columnComment)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnComment.length)),
                             maxLines: 1,
                             isEndContainerShow: true,
                             height: 25,
@@ -2055,14 +2087,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                             onEditingComplete: () {},
                             onValued: (val) {},
                             onChange: (String value) async {
-                              final oldClassList = state.editStructureModelClassList;
+                              /*final oldClassList = state.editStructureModelClassList;
                               if (oldClassList[i].columnComment != value){
                                 final updatedClass = oldClassList[i].copyWith(columnComment: value);
                                 final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
                                 BlocProvider.of<HomeBloc>(context).add(
                                   NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
                                 );
-                              }
+                              }*/
                             },
                           );
                         }
@@ -2114,7 +2146,8 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                     children: [
                                       Expanded(
                                         child: TextField(
-                                          controller: TextEditingController(text: state.editStructureModelClassList[i].columnVirtualityValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnVirtualityValue.length)),
+                                          controller: columnVirtualityExpressionControllers[i],
+                                          //controller: TextEditingController(text: state.editStructureModelClassList[i].columnVirtualityValue)..selection = TextSelection.fromPosition(TextPosition(offset: state.editStructureModelClassList[i].columnVirtualityValue.length)),
                                           maxLines: 1,
                                           style: TextStyle(
                                             fontSize: 12,
@@ -2135,14 +2168,14 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                             ),
                                           ),
                                           onChanged: (String value) async {
-                                            final oldClassList = state.editStructureModelClassList;
+                                            /*final oldClassList = state.editStructureModelClassList;
                                             if (oldClassList[i].columnVirtualityValue != value){
                                               final updatedClass = oldClassList[i].copyWith(columnVirtualityValue: value);
                                               final updatedClassList = List<ColumnModelClass>.of(oldClassList)..[i] = updatedClass;
                                               BlocProvider.of<HomeBloc>(context).add(
                                                 NewDashboardUpdateSelectEditListEvent(params: updatedClassList),
                                               );
-                                            }
+                                            }*/
                                           },
                                           cursorColor: AppThemes.color9,
                                         ),
