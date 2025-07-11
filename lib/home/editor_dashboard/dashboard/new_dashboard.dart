@@ -52,7 +52,7 @@ import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
 ValueNotifier<bool> isBottomPanel = ValueNotifier<bool>(false);
 var dataBaseListInitialCall=false;
-int numberOfColumn = 3;
+//int numberOfColumn = 3;
 class NewDashboard extends StatefulWidget {
   final String? dbName;
   final String? dbId;
@@ -1156,7 +1156,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         tableTabController!.animateTo(activeIndex.value.index);
 
                                         int counter = 0;
-
+                                        int numberOfColumn = 3;
                                         List<ColumnModelClass> newList = [];
                                         for (int i = 0; i < numberOfColumn; i++) {
                                           newList.add(ColumnModelClass(

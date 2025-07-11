@@ -2090,7 +2090,8 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                       ),
                       const SizedBox(height: 9),
                       Visibility(
-                          visible: state.editStructureModelClassList[i].columnVirtuality.toLowerCase() == "",
+                          visible: state.editStructureModelClassList[i].columnVirtuality.toLowerCase() == ""||
+                              state.editStructureModelClassList[i].columnVirtuality.toLowerCase() =="none",
                           replacement: HoverBuilder(
                               builder: (isHovered) {
                                 return Container(
