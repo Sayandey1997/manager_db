@@ -195,16 +195,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
 
   void _increment() {
-    if (_columnValue.value <50){
-      numberOfColumn++;
+    if (_columnValue.value <15){
       _columnValue.value++;
       _isErrorListInitialized=false;
     }
   }
 
   void _decrement() {
-    if (_columnValue.value > 1){
-      numberOfColumn--;
+    if (_columnValue.value > 3){
       _columnValue.value--;
       _isErrorListInitialized=false;
     }
@@ -224,6 +222,9 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
         listener: (context, state) {
           if (state.addTableModelClassList!=null &&state.addTableModelClassList.isNotEmpty) {
             _columnValue.value=state.addTableModelClassList[0].columnModelClass.length;
+            if(_columnNameErrorShowList.length!=state.addTableModelClassList[0].columnModelClass.length){
+              _isErrorListInitialized = false;
+            }
           }
         },
         child: BlocBuilder<HomeBloc, HomeState>(
@@ -664,6 +665,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                         _isTableNameErrorShow.value=false;
                                                         int counter = 0;
                                                         int numberOfColumn = _columnValue.value;
+                                                        _initializeErrorList(numberOfColumn);
                                                         List<ColumnModelClass> newList = [];
                                                         for (int i = 0; i < numberOfColumn; i++) {
                                                           newList.add(ColumnModelClass(
@@ -712,7 +714,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
 
                                                         TableModelClass tableModelClass = TableModelClass(
-                                                            tableName: "",
+                                                            tableName: state.addTableModelClassList[index??0].tableName,
                                                             tableComments: "",
                                                             numberOfColumn: numberOfColumn.toString(),
                                                             bg_color: "",
@@ -1598,7 +1600,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
                                                                 requestColumns.add({
                                                                   "name": columns[i].columnName,
-                                                                  "type": columns[i].columnType,
+                                                                  "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType,
                                                                   "length": columns[i].columnLength,
                                                                   "null": columns[i].columnNull,
                                                                   "a_i": columns[i].columnAI,
@@ -1726,7 +1728,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
 
                                                             requestColumns.add({
                                                               "name": columns[i].columnName,
-                                                              "type": columns[i].columnType,
+                                                              "type": columns[i].columnType.isEmpty ? "INT" : columns[i].columnType,
                                                               "length": columns[i].columnLength,
                                                               "null": columns[i].columnNull,
                                                               "a_i": columns[i].columnAI,
@@ -1812,11 +1814,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   void _initializeErrorList(int length) {
     print("length::${length}");
     _columnNameErrorShowList = List.generate(length, (_) => ValueNotifier<bool>(false));
+    _isTableNameErrorShow.value=false;
   }
 
 
 
   Widget buildTableColumns(int index, int i, HomeState state,) {
+    print("_columnNameErrorShowList::${_columnNameErrorShowList.length}");
+    print("columnModelClass::${state.addTableModelClassList[index].columnModelClass.length}");
     return ValueListenableBuilder<bool>(
         valueListenable: _columnNameErrorShowList[i],
         builder: (context, isErrorShown, child) {
