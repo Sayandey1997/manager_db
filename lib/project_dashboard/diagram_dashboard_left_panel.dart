@@ -1,12 +1,17 @@
+import 'dart:convert';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/common_screen/create_project_popup.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
+import 'package:quick_diagram/r_widget/r_container_button.dart';
+import 'package:quick_diagram/r_widget/r_input_text.dart';
 import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:quick_diagram/r_widget/r_svgicon.dart';
 import 'package:quick_diagram/r_widget/r_text.dart';
@@ -106,6 +111,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
       ],
     },
   ];
+  TextEditingController connectionController = TextEditingController(text:jsonEncode(Constants.workspaceConnection));
 
   @override
   void initState() {
@@ -232,7 +238,103 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                                   _selectionTitle.value);
                         },
                       ),
-                    )
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 19.0, right: 19.0),
+                      child: HoverBuilder(
+                        builder: (isHovered) {
+                          return Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              RText(
+                                text: "Connection:",
+                                style: TextStyleTypography.typoNormalStyle12.copyWith(
+                                    fontWeight: FontWeight.w500,
+                                    color: AppThemes.color9
+                                ),
+                              ),
+                              SizedBox(height: 10,),
+                              RInputText(
+                                labelText: '',
+                                controller: connectionController,
+                                isEndContainerShow: true,
+                                //height: 200,
+                                maxLines: 500,
+                                width: 271,
+                                enabled: true,
+                                cursorColor: AppThemes.color9,
+                                textColor: AppThemes.color9,
+                                bgColor: AppThemes.color5,
+                                isSetting: true,
+                                textFieldDecorationFilled: true,
+                                hintTextColor: AppThemes.color8,
+                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                                borderType: BorderType.Default,
+                                contentPadding: const EdgeInsets.only(left: 10.0, top: 6.0, right: 10, bottom: 6),
+                                errorMessage: "Enter Connection json",
+                                //isValidationRequired: true,
+                                fontSize: 12,
+                                verticalGap: 14,
+                                cornerRadius: 4,
+                                hintTextString: "Connection Json",
+                                borderWidth: 1,
+                                fontWeight: FontWeight.w400,
+                                inputType: InputType.Text,
+                                isDropDownShow: false,
+                                inputTextSuffixShow: false,
+                                onEditingComplete: () {},
+                                onValued: (val) {},
+                                onChange: (String value) async {
+
+                                },
+                              ),
+                            ],
+                          );
+                        }
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 19.0, right: 19.0, top:10),
+                      child: Align(
+                        alignment: Alignment.topRight,
+                        child: HoverBuilder(
+                            builder: (isHovered) {
+                              return RContainerButton(
+                                innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                text: "Connect",
+                                height: 25,
+                                width: 82,
+                                bgColor:  isHovered? AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                                borderRadius: 4.0,
+                                isIconSvg: false,
+                                svgIconLeft: Padding(
+                                  padding: const EdgeInsets.only(left:5.0),
+                                  child: RSVGIcon(
+                                    imageName: "contact_plus",
+                                    imagePath: "svg",
+                                    color:AppThemes.color9,
+                                    height: 15,
+                                    width: 15,
+                                  ),
+                                ),
+                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppThemes.notificationCountColor
+                                ),
+                                onPressed: (){
+                                  saveConnection();
+
+                                },
+                              );
+                            }
+                        ),
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -390,6 +492,48 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
       ],
     );
   }
+
+  void saveConnection() {
+    try {
+      final jsonString = connectionController.text;
+      final jsonMap = jsonDecode(jsonString);
+
+      // Check if top-level keys exist and are maps
+      if (jsonMap is! Map<String, dynamic> ||
+          !jsonMap.containsKey('workspace') ||
+          !jsonMap.containsKey('connection') ||
+          jsonMap['workspace'] is! Map<String, dynamic> ||
+          jsonMap['connection'] is! Map<String, dynamic>) {
+        throw FormatException("Missing or invalid 'workspace' or 'connection'");
+      }
+
+      final workspace = jsonMap['workspace'] as Map<String, dynamic>;
+      final connection = jsonMap['connection'] as Map<String, dynamic>;
+
+      // Check required keys in 'workspace'
+      if (!workspace.containsKey('id') || workspace['id'] is! int ||
+          !workspace.containsKey('name') || workspace['name'] is! String ||
+          !workspace.containsKey('slug') || workspace['slug'] is! String) {
+        throw FormatException("Invalid workspace format");
+      }
+
+      // Check required keys in 'connection'
+      if (!connection.containsKey('id') || connection['id'] is! int ||
+          !connection.containsKey('name') || connection['name'] is! String ||
+          !connection.containsKey('slug') || connection['slug'] is! String) {
+        throw FormatException("Invalid connection format");
+      }
+
+      // If all checks pass, assign the valid data
+      Constants.workspaceConnection = jsonMap;
+      showToastMessage(context, true, "Connection changed");
+
+    } catch (e) {
+      showToastMessage(context, false, "Invalid connection");
+      print("Invalid JSON: $e");
+    }
+  }
+
 }
 
 class ToggleableSection extends StatefulWidget {

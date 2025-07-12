@@ -351,6 +351,7 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                               //projectBloc,
                               widget.onMenuTapped),
                           onTap: (){
+                            Constants.connectionSlug = Constants.workspaceConnection["connection"]["slug"];
                             CustomNavigationHelper.router.go( Uri(
                               path: '/connection/${Constants.connectionSlug}'
                             ).toString(),);
