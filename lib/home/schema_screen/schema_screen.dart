@@ -252,17 +252,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                       var dbId=state.databaseDetails!.id;
                       var columnHeightWidth= state.tableColumnHeightWidth;
                       var currentPositions= state.tablePositions[dbId];
-                      /* var currentPositions= state.tablePositions[dbId];
-
-
-                    // Calculate dynamic dimensions
-                    double maxX = MediaQuery.sizeOf(context).width, maxY = MediaQuery.sizeOf(context).height;
-                    for (int i = 0; i < currentPositions!.length; i++) {
-                      final position = currentPositions[i];
-                      final size = columnHeightWidth![i];
-                      maxX = max(maxX, position.positionOffset.dx + size.tableColumnHeightWidth.width);
-                      maxY = max(maxY, position.positionOffset.dy + size.tableColumnHeightWidth.height);
-                    }*/
                       return state.databaseDetails != null && state.databaseDetails!.tables != null ?
                       InkWell(
                         splashColor: ColorConstants.transparent,
@@ -407,7 +396,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                       savedRelation = tapModelList.first!.relation;
                                                                     }
                                                                   }
-
+                                                                  print("Positions: ${offsetPositions}");
+                                                                  print("columnHeightWidth: ${columnHeightWidth}");
                                                                   return CustomPaint(
                                                                     painter: LShapeArrowPainter(
                                                                       start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
@@ -648,6 +638,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                     final renderBox = _schemaColumnKey.currentContext?.findRenderObject() as RenderBox?;
                                                     if (renderBox != null) {
                                                       columnHeightWidth[index] = columnHeightWidth[index].copyWith(tableColumnHeightWidth: renderBox.size);
+                                                      //homeBloc.add(TableColumnHeightWidthEvent(tableColumnHeightWidth: columnHeightWidth));
+                                                      liveTablePositions.notifyListeners();
                                                     }
                                                   });
                                                   return SchemaCommonColumn(
