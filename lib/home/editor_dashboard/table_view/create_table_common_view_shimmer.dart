@@ -48,7 +48,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
         decoration: BoxDecoration(
           color: AppThemes.color2,
         ),
-        height: double.infinity,
+        height: MediaQuery.sizeOf(context).height,
         child: Column(
           children: [
             Expanded(
@@ -70,8 +70,9 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                 mainAxisAlignment: MainAxisAlignment.start,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 25,),
+                                  SizedBox(height: 10,),
+                                  /*Padding(
+                                    padding: const EdgeInsets.only(left: 17.0, right: 17.0, top: 25, bottom: 3.0),
                                     child: Row(
                                       mainAxisAlignment: MainAxisAlignment.start,
                                       crossAxisAlignment: CrossAxisAlignment.center,
@@ -161,7 +162,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                         ),
                                       ],
                                     ),
-                                  ),
+                                  ),*/
                                   for (int i = 0; i < 3; i++) ...[
                                     buildTableColumns(i)
                                   ],
@@ -308,7 +309,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                               ),
                             ),
                           ),
-                          Padding(
+                         /* Padding(
                             padding: const EdgeInsets.only(left:17.0,right:17.0, top:15.0, bottom: 15.0),
                             child: Row(
                               children: [
@@ -331,8 +332,8 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                 ),
                               ],
                             ),
-                          ),
-                          Container(
+                          ),*/
+                         /* Container(
                             width: MediaQuery.sizeOf(context).width,
                             color: AppThemes.color5,
                             child: Padding(
@@ -486,7 +487,7 @@ class _CreateTableCommonViewShimmerState extends State<CreateTableCommonViewShim
                                 ),
                               ),
                             ),
-                          ),
+                          ),*/
                           Padding(
                             padding: const EdgeInsets.only(top:16,bottom:20.0),
                             child: Row(
