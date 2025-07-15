@@ -469,7 +469,6 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                   listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
                                                   listener: (context, state) {
                                                     final isError = state.isStructureEditErrorMap[Constants.tableId] ?? false;
-                                                    print("isError::${isError}");
                                                     if (isError==false) {
                                                       if (widget.onGoTap != null) widget.onGoTap!(0);
                                                       browserOperationType = "";
@@ -552,7 +551,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                                       );
 
                                                                       final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-                                                                      print("primaryKeyList[0].columnName>>${primaryKeyList[0].columnName}");
+
 
                                                                       final tableRecords = tableData.map((e) => e.toJson()).toList();
 
@@ -707,7 +706,6 @@ class _InsertDataGridItem extends StatelessWidget {
           listenWhen: (previous, current) => previous.isStructureEditErrorMap[Constants.tableId] != current.isStructureEditErrorMap[Constants.tableId],
           listener: (context, state) {
             final isError = state.isStructureEditErrorMap[Constants.tableId] ?? false;
-            print("isError::${isError}");
             if (isError==false) {
               if (onGoTap != null) onGoTap!(0);
               browserOperationType = "";
@@ -783,7 +781,7 @@ class _InsertDataGridItem extends StatelessWidget {
                             }
 
                             final primaryKeyColumn = primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
-                            print("primaryKeyList[0].columnName>>${primaryKeyList[0].columnName}");
+
                             Map<String, dynamic> processedTableRecord;
                             if (browserOperationType == "copy" || browserOperationType == "insert") {
                               processedTableRecord = {
