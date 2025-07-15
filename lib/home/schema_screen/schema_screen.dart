@@ -396,8 +396,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                       savedRelation = tapModelList.first!.relation;
                                                                     }
                                                                   }
-                                                                  print("Positions: ${offsetPositions}");
-                                                                  print("columnHeightWidth: ${columnHeightWidth}");
                                                                   return CustomPaint(
                                                                     painter: LShapeArrowPainter(
                                                                       start: offsetPositions[firstTableIndex].positionOffset + Offset(202, (27 + (firstNodeIndex + 1) * 36)),
@@ -637,7 +635,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                   WidgetsBinding.instance.addPostFrameCallback((_) {
                                                     final renderBox = _schemaColumnKey.currentContext?.findRenderObject() as RenderBox?;
                                                     if (renderBox != null) {
-                                                      columnHeightWidth[index] = columnHeightWidth[index].copyWith(tableColumnHeightWidth: renderBox.size);
+                                                      print("TableId:${schema.id}:::${renderBox.size}");
+                                                      final idx = columnHeightWidth.indexWhere((e) => e.tableId == schema.id);
+                                                      columnHeightWidth[idx] = columnHeightWidth[idx].copyWith(tableColumnHeightWidth: renderBox.size);
                                                       //homeBloc.add(TableColumnHeightWidthEvent(tableColumnHeightWidth: columnHeightWidth));
                                                       liveTablePositions.notifyListeners();
                                                     }
@@ -1605,7 +1605,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
         "pull_arrow": nodePullArrowList,
       }
     };
-    print("schemaParams:::${jsonEncode(params)}");
     homeBloc.add(DatabaseSchemaEvent(params: params));
 
   }
