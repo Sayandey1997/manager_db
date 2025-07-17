@@ -10,6 +10,7 @@ import 'package:quick_diagram/Common/common_all/theme_switch.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
+import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
@@ -89,8 +90,17 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                         var homeState = context.read<HomeBloc>().state;
                         Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
                         Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
+
+                        List<List<NodeTapModel?>> currentNodeAllTapNotifier = List.from(homeState.nodeTapModelWithRelationPath);
+                        Map<String,List<List<NodeTapModel?>>> initialAllTapNotifier= initialNodeAllTapNotifier;
+
+                        List<DotPanEndModel?> currentPanEndNotifierState = List.from(homeState.dotPanEndNotifierState);
+                        Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState= initialDotPanEndNotifierState;
+
                         final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
-                        if (!isEqual) {
+                        final isEqual2 = areNodeAllTapNotifierEqual(currentNodeAllTapNotifier, initialAllTapNotifier);
+                        final isEqual3 = arePanEndNotifierEqual(currentPanEndNotifierState, initialPanEndNotifierState);
+                        if (!isEqual || !isEqual2 || !isEqual3) {
                           showDialog(
                             barrierDismissible: false,
                             context: context,
@@ -393,6 +403,48 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
       for (int i = 0; i < listA.length; i++) {
         if (listA[i] != listB[i]) return false;
       }
+    }
+
+    return true;
+  }
+  areNodeAllTapNotifierEqual(List<List<NodeTapModel?>> currentNodeAllTapNotifier, Map<String, List<List<NodeTapModel?>>> initialAllTapNotifier) {
+    var a=currentNodeAllTapNotifier;
+    var b=[];
+    if (initialAllTapNotifier.containsKey(Constants.schemaDbId) &&
+        initialAllTapNotifier[Constants.schemaDbId] != null) {
+      b = initialAllTapNotifier[Constants.schemaDbId]!;
+    } else {
+      return true;
+    }
+    if (a.length != b.length) return false;
+
+    for (int i = 0; i < a.length; i++) {
+      final innerListA = a[i];
+      final innerListB = b[i];
+
+      if (innerListA.length != innerListB.length) return false;
+
+      for (int j = 0; j < innerListA.length; j++) {
+        if (innerListA[j] != innerListB[j]) return false;
+      }
+    }
+
+    return true;
+  }
+  arePanEndNotifierEqual(List<DotPanEndModel?> currentPanEndNotifierState, Map<String, List<DotPanEndModel?>?> initialPanEndNotifierState) {
+    var a=currentPanEndNotifierState;
+    var b=[];
+    if (initialPanEndNotifierState.containsKey(Constants.schemaDbId) &&
+        initialPanEndNotifierState[Constants.schemaDbId] != null) {
+      b = initialPanEndNotifierState[Constants.schemaDbId]!;
+    } else {
+      return true;
+    }
+    if (b == null) return true;
+    if (a.length != b.length) return false;
+
+    for (int i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
     }
 
     return true;

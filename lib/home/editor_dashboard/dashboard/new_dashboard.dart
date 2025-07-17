@@ -1289,6 +1289,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         activeIndex.value = TabIndexData(1,"structureEdit");
                                         tabController!.animateTo(1);
 
+                                        print("Constants.tableName::${Constants.tableName}");
                                         print("value::${value}");
                                         if(value!=null && value.isNotEmpty && value=="structureEdit"){
                                           homeBloc.add(
@@ -1312,7 +1313,7 @@ class _NewDashboardState extends State<NewDashboard>
 
 
 
-                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                        Future.delayed(const Duration(milliseconds: 1000), () {
                                           web.window.history.pushState(
                                             {
                                               'dbName': Constants.dbName,

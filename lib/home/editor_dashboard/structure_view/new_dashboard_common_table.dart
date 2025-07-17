@@ -168,6 +168,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
   List<ValueNotifier<bool>> _columnNameErrorShowList = [];
   bool _isErrorListInitialized = false;
   final _formKey = GlobalKey<FormState>();
+
   List<TextEditingController> columnNameControllers = [];
   List<TextEditingController> columnLengthValueControllers = [];
   List<TextEditingController> columnDefaultValueControllers = [];
@@ -201,6 +202,11 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 previous.editStructureModelClassList != current.editStructureModelClassList ||
                 previous.createTableDropdownList != current.createTableDropdownList,
             builder: (context, state) {
+              columnNameControllers = [];
+              columnLengthValueControllers = [];
+              columnDefaultValueControllers = [];
+              columnCommentControllers = [];
+              columnVirtualityExpressionControllers = [];
               if (state.editStructureLoading == true) {
                 return NewDashboardCommonTableShimmer();
               }

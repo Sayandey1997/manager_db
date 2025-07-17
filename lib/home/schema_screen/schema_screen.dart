@@ -33,7 +33,8 @@ import 'package:quick_diagram/r_widget/r_svgicon.dart';
 ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
 TransformationController transformationController = TransformationController();
 
-
+Map<String,List<DotPanEndModel?>?> initialDotPanEndNotifierState= {};
+Map<String, List<List<NodeTapModel?>>> initialNodeAllTapNotifier = {};
 Map<String, List<TablePositionModel>> initialTablePositions = {};
 final ValueNotifier<List<List<PositionDotTypeModel>>> dotPositionsNotifier = ValueNotifier<List<List<PositionDotTypeModel>>>([]);
 final ValueNotifier<List<DotPanEndModel?>> dotPanEndNotifier = ValueNotifier<List<DotPanEndModel?>>([]);

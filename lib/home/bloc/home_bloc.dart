@@ -440,6 +440,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
       Map<String, List<TablePositionModel>> currentPositions  = {};
       Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+      Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+      Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+
       if (databaseDetailsModel.status == "success") {
         if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
           var dbId = databaseDetailsModel.data!.id;
@@ -545,8 +548,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               ));
               updatedNodeAllTapNotifier.add(nodeTapNotifier);
             }
-
-
+            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
+          }else{
+            initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
           }
           if(pullArrow!=null && pullArrow.isNotEmpty){
             for(int i=0;i<pullArrow.length;i++){
@@ -595,8 +604,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   )
               );
             }
+            initialDotPanEndNotifierState=initialPanEndNotifierState;
+            initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+            initialDotPanEndNotifierState=initialPanEndNotifierState;
 
+          }else{
+            initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialDotPanEndNotifierState=initialPanEndNotifierState;
           }
+
           for (final table in currentPositions[dbId]!) {
             liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
           }
@@ -1743,6 +1760,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       SchemaDesignModel schemaDesignModel = await _homeRepo.getDBSchemaDetails(event.params);
       Map<String, List<TablePositionModel>> currentPositions  = {};
       Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+      Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+      Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
       if (schemaDesignModel.status == "success") {
         if(schemaDesignModel.data!=null){
           transformationController.value = Matrix4.identity();
@@ -1803,8 +1822,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               ));
               updatedNodeAllTapNotifier.add(nodeTapNotifier);
             }
-
-
+            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
+          } else{
+            initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
           }
           if(pullArrow!=null && pullArrow.isNotEmpty){
             for(int i=0;i<pullArrow.length;i++){
@@ -1854,6 +1879,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               );
             }
 
+            initialDotPanEndNotifierState=initialPanEndNotifierState;
+            initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+            initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+          }else{
+            initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialDotPanEndNotifierState=initialPanEndNotifierState;
           }
 
           for (final table in currentPositions[dbId]!) {
@@ -1901,6 +1934,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
           Map<String, List<TablePositionModel>> currentPositions  = {};
           Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+          Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+          Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
           transformationController.value = Matrix4.identity();
           final Map<String, dynamic> params = {
             "inputData": {
@@ -2012,8 +2047,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   ));
                   updatedNodeAllTapNotifier.add(nodeTapNotifier);
                 }
-
-
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+                initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
+              }else{
+                initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
               }
               if(pullArrow!=null && pullArrow.isNotEmpty){
                 for(int i=0;i<pullArrow.length;i++){
@@ -2063,6 +2104,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   );
                 }
 
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
+                initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+              }else{
+                initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
               }
               for (final table in currentPositions[dbId]!) {
                 liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
@@ -2121,6 +2170,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
           Map<String, List<TablePositionModel>> currentPositions  = {};
           Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+          Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+          Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
           transformationController.value = Matrix4.identity();
           final Map<String, dynamic> params = {
             "inputData": {
@@ -2233,8 +2284,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   ));
                   updatedNodeAllTapNotifier.add(nodeTapNotifier);
                 }
-
-
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+                initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
+              }else{
+                initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
               }
               if(pullArrow!=null && pullArrow.isNotEmpty){
                 for(int i=0;i<pullArrow.length;i++){
@@ -2284,6 +2341,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   );
                 }
 
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
+                initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+              }else{
+                initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
               }
               for (final table in currentPositions[dbId]!) {
                 liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
@@ -2351,6 +2416,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
           Map<String, List<TablePositionModel>> currentPositions  = {};
           Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+          Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+          Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
           transformationController.value = Matrix4.identity();
           final Map<String, dynamic> params = {
             "inputData": {
@@ -2462,8 +2529,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   ));
                   updatedNodeAllTapNotifier.add(nodeTapNotifier);
                 }
-
-
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+                initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
+              }else{
+                initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
               }
               if(pullArrow!=null && pullArrow.isNotEmpty){
                 for(int i=0;i<pullArrow.length;i++){
@@ -2513,6 +2586,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                   );
                 }
 
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
+                initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+              }else{
+                initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+                initialDotPanEndNotifierState=initialPanEndNotifierState;
               }
               for (final table in currentPositions[dbId]!) {
                 liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
@@ -2588,6 +2669,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
           Map<String, List<TablePositionModel>> currentPositions  = {};
           Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+          Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+          Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
           final Map<String, dynamic> params = {
             "inputData": {
               "db_name": Constants.dbName,
@@ -2697,8 +2780,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 ));
                 updatedNodeAllTapNotifier.add(nodeTapNotifier);
               }
-
-
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+              initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+              print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
+            }else{
+              initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
             }
             if(pullArrow!=null && pullArrow.isNotEmpty){
               for(int i=0;i<pullArrow.length;i++){
@@ -2748,6 +2837,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 );
               }
 
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+              initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+            }else{
+              initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
             }
             for (final table in currentPositions[dbId]!) {
               liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
