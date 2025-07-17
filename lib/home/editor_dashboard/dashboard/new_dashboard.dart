@@ -1313,7 +1313,7 @@ class _NewDashboardState extends State<NewDashboard>
 
 
 
-                                        Future.delayed(const Duration(milliseconds: 1000), () {
+                                        Future.delayed(const Duration(milliseconds: 500), () {
                                           web.window.history.pushState(
                                             {
                                               'dbName': Constants.dbName,
@@ -1734,6 +1734,7 @@ class _NewDashboardState extends State<NewDashboard>
 
   @override
   void dispose() {
+    isBottomPanel.value = false;
     dbNameClick.value=false;
     tabController?.dispose();
     tableTabController?.dispose();
