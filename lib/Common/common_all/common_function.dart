@@ -1,7 +1,11 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
+import 'package:quick_diagram/home/api_constants.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/main.dart';
 import 'package:quick_diagram/r_widget/r_common_dialog.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_row.dart';
@@ -15,7 +19,27 @@ extension StringCasingExtension on String {
     return this[0].toUpperCase() + substring(1);
   }
 }
+Future<void> setHeadersData({String? token,String? newToken,String? userId, String? username, Map<String, dynamic>? xToken}) async{
+  Map<String, String> myMap = {};
+  myMap['content-type'] = 'application/json;charset=UTF-8';
+  myMap['uuid'] = '';
+  myMap['appname'] = 'cms';
+  myMap['scheme'] = 'https';
+  print("xToken $xToken");
+  if(xToken!=null){
 
+    var jsonString = jsonEncode(xToken);
+    String base64Encoded = base64Encode(utf8.encode(jsonString));
+
+    print(base64Encoded);
+    myMap['X-DB-Credentials'] =base64Encoded??"";
+    await HiveDBService().hiveSetString("X-DB-Credentials",base64Encoded??"");
+  }
+  myMap['prj'] = "";
+  myMap['config'] =staticConfig;
+  ApiHeaders.headers = myMap;
+  await HiveDBService().hiveSetObject("headers", ApiHeaders.headers);
+}
 bool checkEmpty(mixedVar) {
   //print('checkEmpty in 1');
   if (mixedVar is List || mixedVar is Map) {

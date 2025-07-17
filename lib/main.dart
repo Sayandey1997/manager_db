@@ -6,8 +6,11 @@ import 'dart:io' show Platform;
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/api_constants.dart';
 import 'package:quick_diagram/home/bloc/home_bloc.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/theme/bloc/bloc.dart';
@@ -15,6 +18,7 @@ import 'package:quick_diagram/home/theme/bloc/event.dart';
 import 'package:quick_diagram/home/theme/bloc/state.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:quick_diagram/network_connectivity/connectivity_event.dart';
+import 'package:quick_diagram/project_dashboard/bloc/project_bloc.dart';
 import 'package:quick_diagram/workspace/bloc/work_space_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 
@@ -30,10 +34,18 @@ Future<void> main() async {
   }
 
   await HiveDBService().open();
-  /*if(Platform.isAndroid||Platform.isIOS) {
-     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-   }*/
-  //runApp( Phoenix(child: ProviderScope(child: MyApp())) );
+  var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
+  Constants.connectionToken=token;
+  Map<String, String> myMap = {};
+  myMap['content-type'] = 'application/json;charset=UTF-8';
+  myMap['uuid'] = '';
+  myMap['appname'] = 'cms';
+  myMap['scheme'] = 'https';
+  myMap['prj'] = "";
+  myMap['config'] =staticConfig;
+  myMap['X-DB-Credentials'] = token??"";
+  ApiHeaders.headers = myMap;
+
   runApp(MyApp());
 }
 class MyApp extends StatefulWidget {
@@ -49,6 +61,9 @@ class _MyAppState extends State<MyApp> {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
         providers: [
+          BlocProvider(
+            create: (context) => ProjectBloc(),
+          ),
           BlocProvider(
             create: (context) => HomeBloc(),
           ),

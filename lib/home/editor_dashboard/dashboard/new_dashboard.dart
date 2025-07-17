@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:js_interop' as js;
+import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -101,6 +102,8 @@ class _NewDashboardState extends State<NewDashboard>
     widget.routeType!=null){
       homeBloc.add(DatabaseListEvent(params: const {}));
       homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+    }else{
+      pageRefresh();
     }
     if(dataBaseListInitialCall==false){
       homeBloc.add(DatabaseListEvent(params: const {}));
@@ -125,7 +128,7 @@ class _NewDashboardState extends State<NewDashboard>
       },
     );
 
-    Constants.connectionSlug = Constants.workspaceConnection["connection"]["slug"];
+    Constants.connectionSlug = Constants.workspaceConnection["inputData"]["user"];
 
     if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="table" && widget.isCreateTable!=null){
       isBottomPanel.value = widget.isBottomPanel!;
@@ -498,6 +501,13 @@ class _NewDashboardState extends State<NewDashboard>
       }
       QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
       context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
+  }
+  Future<void> pageRefresh() async {
+    var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
+    if(Constants.connectionToken!=token){
+    homeBloc.add(DatabaseListEvent(params: const {}));
+    homeBloc.add(CreateTableDropDownListEvent(params: const {}));
     }
   }
   @override
@@ -2338,4 +2348,6 @@ class _NewDashboardState extends State<NewDashboard>
     final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
     return match != null ? match.group(1)! : rawType;
   }
+
+
 }
