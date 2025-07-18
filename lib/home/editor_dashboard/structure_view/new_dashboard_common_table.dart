@@ -202,11 +202,6 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 previous.editStructureModelClassList != current.editStructureModelClassList ||
                 previous.createTableDropdownList != current.createTableDropdownList,
             builder: (context, state) {
-              columnNameControllers = [];
-              columnLengthValueControllers = [];
-              columnDefaultValueControllers = [];
-              columnCommentControllers = [];
-              columnVirtualityExpressionControllers = [];
               if (state.editStructureLoading == true) {
                 return NewDashboardCommonTableShimmer();
               }
@@ -215,6 +210,11 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                   _isErrorListInitialized = false;
                 }
                 if (!_isErrorListInitialized) {
+                  columnNameControllers = [];
+                  columnLengthValueControllers = [];
+                  columnDefaultValueControllers = [];
+                  columnCommentControllers = [];
+                  columnVirtualityExpressionControllers = [];
                   _initializeErrorList(state.editStructureModelClassList.length);
                   _isErrorListInitialized = true;
                 }

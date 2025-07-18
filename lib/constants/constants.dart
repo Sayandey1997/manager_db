@@ -99,11 +99,11 @@ class Constants {
 
   /*static Map<String, dynamic> workspaceConnection = {
     "inputData": {
-      "host": "mysql-b67dc58-dev-8f77.c.aivencloud.com",
-      "port": 13341,
-      "user": "avnadmin",
-      "password": "AVNS_-fkternGkw19LT-yoPr",
-      "database": "defaultdb", // Allow null for no specific database
+      "host": "sql12.freesqldatabase.com",
+      "port": 3306,
+      "user": "sql12790662",
+      "password": "UK745TyZd3",
+      "database": "sql12790662", // Allow null for no specific database
       "connectionLimit": 0, // For pooling
       "ssl": null, // Optional SSL configuration
       "multipleStatements": true, // Allow multiple queries

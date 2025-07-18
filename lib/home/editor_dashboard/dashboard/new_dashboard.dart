@@ -1235,7 +1235,7 @@ class _NewDashboardState extends State<NewDashboard>
                                           },
                                         ).toString();
 
-                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                        Future.delayed(const Duration(milliseconds: 50), () {
                                           /*CustomNavigationHelper.router.go(
                                             Uri(
                                               path: '/connection/${Constants.connectionSlug}/table',
@@ -1323,7 +1323,7 @@ class _NewDashboardState extends State<NewDashboard>
 
 
 
-                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                        Future.delayed(const Duration(milliseconds: 50), () {
                                           web.window.history.pushState(
                                             {
                                               'dbName': Constants.dbName,
@@ -1428,7 +1428,7 @@ class _NewDashboardState extends State<NewDashboard>
 
 
 
-                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                        Future.delayed(const Duration(milliseconds: 50), () {
                                           web.window.history.pushState(
                                             {
                                               'dbName': Constants.dbName,
@@ -1446,7 +1446,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         });
 
 
-                                       /* Future.delayed(const Duration(milliseconds: 500), () {
+                                       /* Future.delayed(const Duration(milliseconds: 50), () {
                                           CustomNavigationHelper.router.go(
                                             Uri(
                                               path: '/connection/${Constants.connectionSlug}/structure',
@@ -1486,7 +1486,7 @@ class _NewDashboardState extends State<NewDashboard>
                                             'table': Constants.tableName,
                                           },
                                         ).toString();
-                                        Future.delayed(const Duration(milliseconds: 500), () {
+                                        Future.delayed(const Duration(milliseconds: 50), () {
                                           web.window.history.pushState(
                                             {
                                               'dbName': Constants.dbName,
@@ -1504,7 +1504,7 @@ class _NewDashboardState extends State<NewDashboard>
                                         });
 
 
-                                        /*Future.delayed(const Duration(milliseconds: 500), () {
+                                        /*Future.delayed(const Duration(milliseconds: 50), () {
                                           CustomNavigationHelper.router.go(
                                             Uri(
                                               path: '/connection/${Constants.connectionSlug}/browser',
@@ -1790,7 +1790,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
 
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -1814,7 +1814,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               html.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -1873,7 +1873,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -1920,7 +1920,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -1979,7 +1979,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -2037,7 +2037,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -2082,7 +2082,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -2127,7 +2127,7 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-            Future.delayed(const Duration(milliseconds: 500), () {
+            Future.delayed(const Duration(milliseconds: 50), () {
               web.window.history.pushState(
                 {
                   'dbName': Constants.dbName,
@@ -2316,7 +2316,7 @@ class _NewDashboardState extends State<NewDashboard>
                         'table': Constants.tableName,
                       },
                     ).toString();
-                    Future.delayed(const Duration(milliseconds: 500), () {
+                    Future.delayed(const Duration(milliseconds: 50), () {
                       web.window.history.pushState(
                         {
                           'dbName': Constants.dbName,

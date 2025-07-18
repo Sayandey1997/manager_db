@@ -473,11 +473,11 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                       //widget.onTapped!(0, 'Main Boards', 'Members');
                     },
                         () {
-                      if (widget.onLogoutTapped != null) {
+                      /*if (widget.onLogoutTapped != null) {
                         widget.onLogoutTapped!();
                       } else {
                         // Logout not tapped!
-                      }
+                      }*/
                     },
                   ],
                   child: RSVGIcon(
