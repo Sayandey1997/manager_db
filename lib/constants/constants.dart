@@ -97,8 +97,36 @@ class Constants {
   static String columnItem = '';
   static String totalRows = '';
 
+  /*static Map<String, dynamic> workspaceConnection = {
+    "inputData": {
+      "host": "sql12.freesqldatabase.com",
+      "port": 3306,
+      "user": "sql12790662",
+      "password": "UK745TyZd3",
+      "database": "sql12790662", // Allow null for no specific database
+      "connectionLimit": 0, // For pooling
+      "ssl": null, // Optional SSL configuration
+      "multipleStatements": true, // Allow multiple queries
+      "charset": "utf8mb4", // Support emojis and special characters
+      "timezone": "+05:30" // UTC for consistency
+    }
+  };*/
 
   static Map<String, dynamic> workspaceConnection = {
+    "inputData": {
+      "host": "redoq-dev-db-cluster.cluster-cs0kxsrqdtm7.ap-south-1.rds.amazonaws.com",
+      "port": 3306,
+      "user": "biswajit.0907epg",
+      "password": "YGE#GD\$#FVodjscu",
+      "database": null, // Allow null for no specific database
+      "connectionLimit": 0, // For pooling
+      "ssl": null, // Optional SSL configuration
+      "multipleStatements": true, // Allow multiple queries
+      "charset": "utf8mb4", // Support emojis and special characters
+      "timezone": "+05:30" // UTC for consistency
+    }
+  };
+  /*static Map<String, dynamic> workspaceConnection = {
     "workspace": {
       "id": 100,
       "name": "Personal",
@@ -109,9 +137,10 @@ class Constants {
       "name": "My Connection",
       "slug": "my-connection",
     },
-  };
+  };*/
 
   static String connectionSlug = '';
+  static String connectionToken = '';
 
 }
 

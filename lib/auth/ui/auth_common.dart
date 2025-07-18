@@ -1,4 +1,6 @@
 
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
@@ -26,9 +28,10 @@ void getOnBoarding(String? userId, BuildContext context) {
   print("OnBoarding::");
   context.read<OnBoardingBloc>().add(GetOnboardingEvent(params: params));
 }
-Future<void> setHeaderData({String? token,String? newToken,String? userId, String? username}) async{
+
+Future<void> setHeaderData({String? token,String? newToken,String? userId, String? username, Map<String, dynamic>? xToken}) async{
   Map<String, String> myMap = {};
-  myMap['content-type'] = 'application/json';
+  myMap['content-type'] = 'application/json;charset=UTF-8';
   myMap['uuid'] = '';
   myMap['appname'] = 'cms';
   myMap['scheme'] = 'https';
@@ -43,6 +46,10 @@ Future<void> setHeaderData({String? token,String? newToken,String? userId, Strin
   if(!checkEmpty(userId)){
     myMap['userid'] =userId??"";
     await HiveDBService().hiveSetString("userId", userId??"");
+  }
+  if(!checkEmpty(xToken)){
+    myMap['x-token'] =jsonEncode(xToken)??"";
+    await HiveDBService().hiveSetString("x-token", jsonEncode(xToken)??"");
   }
   myMap['prj'] = "";
   myMap['config'] =staticConfig;

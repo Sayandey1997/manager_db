@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/hover_builder.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
@@ -9,6 +10,8 @@ import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/common_screen/create_project_popup.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/theme/data.dart';
+import 'package:quick_diagram/project_dashboard/bloc/project_bloc.dart';
+import 'package:quick_diagram/project_dashboard/bloc/project_event.dart';
 import 'package:quick_diagram/r_widget/r_container.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
 import 'package:quick_diagram/r_widget/r_input_text.dart';
@@ -34,6 +37,7 @@ class DiagramDashboardLeftPanel extends StatefulWidget {
 class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
   ValueNotifier<String> _profileName = ValueNotifier<String>("Profile name");
   ValueNotifier<String> _selectionTitle = ValueNotifier<String>("My Diagrams");
+  late ProjectBloc projectBloc;
   List<Map<String, dynamic>> leftMenuList = [
     {
       "section": "Main Boards",
@@ -119,6 +123,8 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
     super.initState();
   }
   getPreference() async {
+    projectBloc= BlocProvider.of<ProjectBloc>(context,listen: false);
+
     print("getPreference::${await HiveDBService().hiveGetString('userName')}");
     String userName = (await HiveDBService().hiveGetString('userName')) ?? 'Profile name';
     _profileName.value=userName;
@@ -467,11 +473,11 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                       //widget.onTapped!(0, 'Main Boards', 'Members');
                     },
                         () {
-                      if (widget.onLogoutTapped != null) {
+                      /*if (widget.onLogoutTapped != null) {
                         widget.onLogoutTapped!();
                       } else {
                         // Logout not tapped!
-                      }
+                      }*/
                     },
                   ],
                   child: RSVGIcon(
@@ -493,46 +499,47 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
     );
   }
 
-  void saveConnection() {
+  Future<void> saveConnection() async {
     try {
       final jsonString = connectionController.text;
       final jsonMap = jsonDecode(jsonString);
 
-      // Check if top-level keys exist and are maps
+      // Validate top-level key 'inputData'
       if (jsonMap is! Map<String, dynamic> ||
-          !jsonMap.containsKey('workspace') ||
-          !jsonMap.containsKey('connection') ||
-          jsonMap['workspace'] is! Map<String, dynamic> ||
-          jsonMap['connection'] is! Map<String, dynamic>) {
-        throw FormatException("Missing or invalid 'workspace' or 'connection'");
+          !jsonMap.containsKey('inputData') ||
+          jsonMap['inputData'] is! Map<String, dynamic>) {
+        throw FormatException("Missing or invalid 'inputData'");
       }
 
-      final workspace = jsonMap['workspace'] as Map<String, dynamic>;
-      final connection = jsonMap['connection'] as Map<String, dynamic>;
+      final inputData = jsonMap['inputData'] as Map<String, dynamic>;
 
-      // Check required keys in 'workspace'
-      if (!workspace.containsKey('id') || workspace['id'] is! int ||
-          !workspace.containsKey('name') || workspace['name'] is! String ||
-          !workspace.containsKey('slug') || workspace['slug'] is! String) {
-        throw FormatException("Invalid workspace format");
+      // Validate required fields in inputData
+      if (!inputData.containsKey('host') || inputData['host'] is! String ||
+          !inputData.containsKey('port') || inputData['port'] is! int ||
+          !inputData.containsKey('user') || inputData['user'] is! String ||
+          !inputData.containsKey('password') || inputData['password'] is! String ||
+          !inputData.containsKey('multipleStatements') || inputData['multipleStatements'] is! bool ||
+          !inputData.containsKey('charset') || inputData['charset'] is! String ||
+          !inputData.containsKey('timezone') || inputData['timezone'] is! String) {
+        throw FormatException("Invalid 'inputData' fields");
       }
 
-      // Check required keys in 'connection'
-      if (!connection.containsKey('id') || connection['id'] is! int ||
-          !connection.containsKey('name') || connection['name'] is! String ||
-          !connection.containsKey('slug') || connection['slug'] is! String) {
-        throw FormatException("Invalid connection format");
-      }
+      // Fire the event with validated inputData
+      projectBloc.add(ConnectionEvent(params: {
+        "inputData": inputData,
+      }));
 
-      // If all checks pass, assign the valid data
+      // Update constants and headers
       Constants.workspaceConnection = jsonMap;
       showToastMessage(context, true, "Connection changed");
+      setHeadersData(xToken: {"inputData": inputData});
 
     } catch (e) {
       showToastMessage(context, false, "Invalid connection");
       print("Invalid JSON: $e");
     }
   }
+
 
 }
 

@@ -1,8 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
+import 'package:quick_diagram/home/api_constants.dart';
+import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/theme/data.dart';
 import 'package:quick_diagram/project_dashboard/main_boards/dashboard_project_card.dart';
 import 'package:quick_diagram/r_widget/r_container_button.dart';
@@ -31,7 +34,7 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
   @override
   void initState() {
     super.initState();
-    Constants.connectionSlug = Constants.workspaceConnection["connection"]["slug"];
+    Constants.connectionSlug = Constants.workspaceConnection["inputData"]["user"];
     print("connectionSlug>>>${Constants.connectionSlug}");
   }
 
@@ -350,8 +353,13 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                               index,
                               //projectBloc,
                               widget.onMenuTapped),
-                          onTap: (){
-                            Constants.connectionSlug = Constants.workspaceConnection["connection"]["slug"];
+                          onTap: () async {
+                            var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
+                            print("token $token");
+                            if(token==''){
+                              await setHeadersData(xToken:Constants.workspaceConnection);
+                            }
+                            Constants.connectionSlug = Constants.workspaceConnection["inputData"]["user"];
                             CustomNavigationHelper.router.go( Uri(
                               path: '/connection/${Constants.connectionSlug}'
                             ).toString(),);

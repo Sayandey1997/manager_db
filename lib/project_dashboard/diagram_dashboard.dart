@@ -59,7 +59,7 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
   @override
   void initState() {
     var workSpaceBloc = BlocProvider.of<WorkSpaceBloc>(context);
-    workSpaceBloc.add(OnWorkSpaceEvent(
+    /*workSpaceBloc.add(OnWorkSpaceEvent(
       userDetails: {"email": "asd@yopmail.com", "password": "123456","isRemember":true},
       params: {
         "inputData": {
@@ -67,7 +67,7 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
           "password": "123456"
         }
       }
-    ));
+    ));*/
     super.initState();
   }
   @override

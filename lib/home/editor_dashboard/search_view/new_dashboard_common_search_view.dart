@@ -355,7 +355,7 @@ class _InsertDataGridItem extends StatelessWidget {
                           ),
                           textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                             fontWeight: FontWeight.w400,
-                            color: AppThemes.color9,
+                            color: AppThemes.notificationCountColor,
                           ),
                           onPressed: () {
                             final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);
