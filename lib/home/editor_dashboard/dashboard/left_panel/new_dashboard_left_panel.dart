@@ -17,6 +17,8 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/TableDeletePopup.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/rename_table_popup.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/tab_index_data.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
@@ -1084,6 +1086,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         && (previous.tableListMap != current.tableListMap),
                                                                     listener: (ctx, state) {
                                                                       if (Navigator.canPop(dialogContext)) {
+                                                                        activeIndex.value = TabIndexData(0,"");
+                                                                        tabController!.animateTo(0);
                                                                         Navigator.of(dialogContext).pop();
                                                                       }
                                                                     },

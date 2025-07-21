@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:js_interop' as js;
+import 'package:quick_diagram/Common/common_all/common_function.dart';
 import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
@@ -53,6 +54,8 @@ import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
 ValueNotifier<bool> isBottomPanel = ValueNotifier<bool>(false);
 var dataBaseListInitialCall=false;
+TabController? tabController;
+ValueNotifier<TabIndexData> activeIndex = ValueNotifier(TabIndexData(0,""));
 //int numberOfColumn = 3;
 class NewDashboard extends StatefulWidget {
   final String? dbName;
@@ -84,8 +87,8 @@ class _NewDashboardState extends State<NewDashboard>
   ValueNotifier<String> selectionLeftTileName = ValueNotifier<String>("");
   ValueNotifier<TableModelClass?> selectionSchema =
   ValueNotifier<TableModelClass?>(null);
-  ValueNotifier<TabIndexData> activeIndex = ValueNotifier(TabIndexData(0,""));
-  TabController? tabController;
+
+
   TabController? tableTabController;
   late HomeBloc homeBloc;
   ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
@@ -94,23 +97,10 @@ class _NewDashboardState extends State<NewDashboard>
 
 
   @override
-  void initState() {
+  initState() {
     super.initState();
     homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
-    if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
-    widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
-    widget.routeType!=null){
-      homeBloc.add(DatabaseListEvent(params: const {}));
-      homeBloc.add(CreateTableDropDownListEvent(params: const {}));
-    }else{
-      pageRefresh();
-    }
-    if(dataBaseListInitialCall==false){
-      homeBloc.add(DatabaseListEvent(params: const {}));
-      homeBloc.add(CreateTableDropDownListEvent(params: const {}));
-      dataBaseListInitialCall=true;
-    }
-
+    getXDBCredentials();
 
     tabController = TabController(vsync: this, length: getTemplateTabsTitle().length);
     tabController?.addListener(
@@ -501,6 +491,31 @@ class _NewDashboardState extends State<NewDashboard>
       }
       QueryConstants.queryController.text = "Select * From ${Constants.tableName};";
       context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: Tables(table_name: Constants.tableName, id: Constants.tableId)));
+    }
+  }
+  getXDBCredentials() async {
+    String XDBCredentials = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
+    print("XDBCredentials::${XDBCredentials}");
+    if(XDBCredentials.isEmpty){
+      CustomNavigationHelper.router.go(
+        CustomNavigationHelper.diagramDashboardPath,
+      );
+      showToastMessage(context, false, "Connection token expired.");
+    }else{
+
+      if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
+          widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
+          widget.routeType!=null){
+        homeBloc.add(DatabaseListEvent(params: const {}));
+        homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+      }else{
+        pageRefresh();
+      }
+      if(dataBaseListInitialCall==false){
+        homeBloc.add(DatabaseListEvent(params: const {}));
+        homeBloc.add(CreateTableDropDownListEvent(params: const {}));
+        dataBaseListInitialCall=true;
+      }
     }
   }
   Future<void> pageRefresh() async {
