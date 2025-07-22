@@ -17,6 +17,8 @@ import 'package:quick_diagram/home/bloc/home_state.dart';
 import 'package:quick_diagram/home/common_screen/TableDeletePopup.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
 import 'package:quick_diagram/home/editor_dashboard/common_view/rename_table_popup.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/model/tab_index_data.dart';
+import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
 import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
@@ -96,20 +98,42 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     super.dispose();
   }
 
+
   void _filterSearchResults() {
-    // Filter the data based on search query
-    if (widget.searchController==null || widget.searchController!.text.isEmpty) {
-      // If search query is empty, show all items
+    var homeState = homeBloc!.state;
+    final query = widget.searchController?.text.trim().toLowerCase() ?? "";
+
+    if (query.isEmpty) {
       filteredDatabasesNotifier.value = List.from(databases);
     } else {
-      // Filter the list based on the search query
-      filteredDatabasesNotifier.value = databases.where((node) {
-        return node.dbName != null && node.dbName!
-            .toLowerCase()
-            .contains(widget.searchController!.text.toLowerCase());
-      }).toList();
+      final List<Database> matchedDatabases = [];
+
+      for (var db in databases) {
+        final dbName = db.dbName?.toLowerCase() ?? '';
+        final dbId = db.id ?? '';
+        final tables = homeState.tableListMap[dbId] ?? [];
+        final columnsMap = homeState.columnListMap;
+
+        final dbNameMatches = dbName.contains(query);
+
+        final matchedTables = tables.where((table) {
+          final tableNameMatch = (table.table_name?.toLowerCase() ?? '').contains(query);
+          final columnMatch = (columnsMap[table.id]?.any((column) {
+            return (column.name?.toLowerCase().contains(query) ?? false) ||
+                (column.type?.toLowerCase().contains(query) ?? false);
+          }) ?? false);
+          return tableNameMatch || columnMatch;
+        }).toList();
+
+        if (dbNameMatches || matchedTables.isNotEmpty) {
+          matchedDatabases.add(db);
+        }
+      }
+
+      filteredDatabasesNotifier.value = matchedDatabases;
     }
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -197,428 +221,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               const SizedBox(
                                 height: 6,
                               ),
-                              Expanded(
-                                child: ValueListenableBuilder<bool>(
-                                    valueListenable: isExpanded,
-                                    builder: (context,currentValue,_) {
-                                      return AnimatedCrossFade(
-                                        crossFadeState: currentValue==true ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                                        duration: const Duration(milliseconds: 300),
-                                        firstChild: Container(),
-                                        secondChild: Container(
-                                          constraints: BoxConstraints(
-                                            maxHeight: MediaQuery.of(context).size.height * 0.85, // Adjust as needed
-                                          ),
-                                          child: Column(
-                                            children: [
-                                              Padding(
-                                                padding: const EdgeInsets.only(left:7.0, right:11.0),
-                                                child: Row(
-                                                  mainAxisAlignment: MainAxisAlignment.start,
-                                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                                  children: [
-                                                    Align(
-                                                      alignment: Alignment.topLeft,
-                                                      child: RContainerButton(
-                                                        text: "Add New Database",
-                                                        height: 31, // Adjust as needed
-                                                        bgColor: ColorConstants.transparent,
-                                                        color: ColorConstants.transparent,
-                                                        borderRadius: 4.0,
-                                                        isIconSvg: true,
-                                                        svgIconLeft: RSVGIcon(
-                                                          imageName: "plus",
-                                                          imagePath: "svg",
-                                                          color: Theme.of(context).colorScheme.primaryFixed,
-                                                          height: 22,
-                                                          width: 22,
-                                                        ),
-                                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                          fontWeight: FontWeight.w700,
-                                                          color: Theme.of(context).colorScheme.primaryFixed,
-                                                        ),
-                                                        onPressed: () {
-                                                          widget.onCreateDatabase!(true,"create");
-                                                        },
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                              const SizedBox(
-                                                height: 8,
-                                              ),
-                                              BlocBuilder<HomeBloc, HomeState>(
-                                                  buildWhen: (previous, current) => previous.databaseList != current.databaseList || previous.isDBLoading != current.isDBLoading,
-                                                  builder: (context,state) {
-                                                    if (state.isDBLoading!=null && state.isDBLoading == true) {
-                                                      return Padding(
-                                                          padding: const EdgeInsets.all(8.0),
-                                                          child: ListView.builder(
-                                                            itemCount: 4,
-                                                            shrinkWrap: true,
-                                                            itemBuilder: (context, index) {
-                                                              return Padding(
-                                                                padding: const EdgeInsets.only(left: 22.0, bottom: 8.0),
-                                                                child: Shimmer(
-                                                                  duration: Duration(seconds: 2),
-                                                                  color: Theme.of(context).shadowColor,
-                                                                  colorOpacity: 0.3,
-                                                                  enabled: true,
-                                                                  child: Row(
-                                                                    children: [
-                                                                      // Icon placeholder
-                                                                      Container(
-                                                                        width: 14.0,
-                                                                        height: 14.0,
-                                                                        decoration: BoxDecoration(
-                                                                          color: AppThemes.color5,
-                                                                          borderRadius: BorderRadius.circular(4),
-                                                                        ),
-                                                                        child:Center(
-                                                                          child: Container(
-                                                                            width: 9.0,
-                                                                            height: 8.0,
-                                                                            decoration: BoxDecoration(
-                                                                              color: AppThemes.color4,
-                                                                              borderRadius: BorderRadius.circular(4),
-                                                                            ),
-                                                                          ),
-                                                                        ),
-                                                                      ),
-                                                                      const SizedBox(width: 10),
-                                                                      Container(
-                                                                        width: 9,
-                                                                        height: 10,
-                                                                        decoration: BoxDecoration(
-                                                                          color: AppThemes.color4,
-                                                                          borderRadius: BorderRadius.circular(4),
-                                                                        ),
-                                                                      ),
-                                                                      const SizedBox(width: 10),
-                                                                      // Text line placeholder
-                                                                      Expanded(
-                                                                        child: Container(
-                                                                          height: 10.0,
-                                                                          decoration: BoxDecoration(
-                                                                            color: AppThemes.color4,
-                                                                            borderRadius: BorderRadius.circular(4),
-                                                                          ),
-                                                                        ),
-                                                                      ),
-                                                                      const SizedBox(width: 10),
-                                                                      Container(
-                                                                        width: 9,
-                                                                        height: 10,
-                                                                        decoration: BoxDecoration(
-                                                                          color: AppThemes.color4,
-                                                                          borderRadius: BorderRadius.circular(4),
-                                                                        ),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              );
-                                                            },
-                                                          )
-                                                      );
-                                                    }
-                                                    else if (state.databaseList!=null && state.databaseList.isNotEmpty) {
-                                                      var data = state.databaseList;
-                                                      databases = List.from(data);  // Directly assign without fromJson
-                                                      filteredDatabasesNotifier.value = List.from(databases);
-                                                      if(widget.searchController!=null){
-                                                        widget.searchController!.addListener(_filterSearchResults);
-                                                      }
-
-                                                      return Expanded(
-                                                        child: ScrollConfiguration(
-                                                          behavior: MyCustomScrollBehavior(),
-                                                          child: SingleChildScrollView(
-                                                            scrollDirection: Axis.vertical,
-                                                            child: ValueListenableBuilder<List<Database>>(
-                                                              valueListenable: filteredDatabasesNotifier,
-                                                              builder: (context, filteredDatabases, _) {
-                                                                return ListView.builder(
-                                                                  padding: EdgeInsets.zero,
-                                                                  shrinkWrap: true,
-                                                                  itemCount: filteredDatabases.length,
-                                                                  itemBuilder: (context, dbIndex) {
-                                                                    return  BlocBuilder<HomeBloc, HomeState>(
-                                                                        buildWhen: (previous, current) => previous.databaseExpandedNodes != current.databaseExpandedNodes,
-                                                                        builder: (context, extendedState) {
-                                                                          bool databaseExpanded = extendedState.databaseExpandedNodes[filteredDatabases[dbIndex].id] ?? false;
-                                                                          return Padding(
-                                                                            padding: const EdgeInsets.only(bottom: 4.0),
-                                                                            child: Column(
-                                                                              children: [
-                                                                                Padding(
-                                                                                  padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                                                                  child: Row(
-                                                                                    children: [
-                                                                                      databaseExpanded ?
-                                                                                      InkWell(
-                                                                                        onTap: () {
-                                                                                          context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
-                                                                                        },
-                                                                                        child: Container(
-                                                                                          height: 18,
-                                                                                          width: 18,
-                                                                                          decoration: BoxDecoration(
-                                                                                            color: AppThemes.color5,
-                                                                                            borderRadius: BorderRadius.circular(4.0),
-                                                                                          ),
-                                                                                          child: Padding(
-                                                                                            padding: const EdgeInsets.all(4.0),
-                                                                                            child: RSVGIcon(
-                                                                                              imageName: "minus",
-                                                                                              imagePath: "svg",
-                                                                                              color: AppThemes.color9,
-                                                                                              height: 14,
-                                                                                              width: 14,
-                                                                                            ),
-                                                                                          ),
-                                                                                        ),
-                                                                                      ):
-                                                                                      InkWell(
-                                                                                        onTap: () {
-                                                                                          context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
-                                                                                          homeBloc!.add(TablesListEvent(params: {
-                                                                                            "inputData": {
-                                                                                              "db_name": filteredDatabases[dbIndex].dbName,
-                                                                                              "db_id": filteredDatabases[dbIndex].id
-                                                                                            }
-                                                                                          }));
-                                                                                        },
-                                                                                        child: Container(
-                                                                                          height: 18,
-                                                                                          width: 18,
-                                                                                          decoration: BoxDecoration(
-                                                                                            color: AppThemes.color5,
-                                                                                            borderRadius: BorderRadius.circular(4.0),
-                                                                                          ),
-                                                                                          child: Padding(
-                                                                                            padding: const EdgeInsets.all(4.0),
-                                                                                            child: RSVGIcon(
-                                                                                              imageName: "plus_icon",
-                                                                                              imagePath: "svg",
-                                                                                              color: AppThemes.color9,
-                                                                                              height: 14,
-                                                                                              width: 14,
-                                                                                            ),
-                                                                                          ),
-                                                                                        ),
-                                                                                      ),
-                                                                                      const SizedBox(
-                                                                                        width: 2,
-                                                                                      ),
-                                                                                      RSVGIcon(
-                                                                                        imageName: "database_icon",
-                                                                                        imagePath: "svg",
-                                                                                        height: 26.0,
-                                                                                        width: 26.0,
-                                                                                        color: AppThemes.color8, // Custom icon color
-                                                                                      ),
-                                                                                      const SizedBox(
-                                                                                        width: 6,
-                                                                                      ),
-                                                                                      Expanded(
-                                                                                        child: InkWell(
-                                                                                          onTap: () {
-                                                                                            dbNameClick.value=true;
-                                                                                            var homeState = context.read<HomeBloc>().state;
-                                                                                            Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
-                                                                                            Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
-
-                                                                                            List<List<NodeTapModel?>> currentNodeAllTapNotifier = List.from(homeState.nodeTapModelWithRelationPath);
-                                                                                            Map<String,List<List<NodeTapModel?>>> initialAllTapNotifier= initialNodeAllTapNotifier;
-
-                                                                                            List<DotPanEndModel?> currentPanEndNotifierState = List.from(homeState.dotPanEndNotifierState);
-                                                                                            Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState= initialDotPanEndNotifierState;
-
-                                                                                            final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
-                                                                                            final isEqual2 = areNodeAllTapNotifierEqual(currentNodeAllTapNotifier, initialAllTapNotifier);
-                                                                                            final isEqual3 = arePanEndNotifierEqual(currentPanEndNotifierState, initialPanEndNotifierState);
-                                                                                            if (!isEqual || !isEqual2 || !isEqual3) {
-                                                                                              showDialog(
-                                                                                              barrierDismissible: false,
-                                                                                              context: context,
-                                                                                              builder: (BuildContext context) {
-                                                                                                return ChangesSaveDialog(
-                                                                                                  onCancelTap: () {
-                                                                                                    Navigator.pop(context);
-                                                                                                    widget.onDatabaseNameTapped!(false);
-                                                                                                    homeBloc!.add(DatabaseDetailsEvent(params: {
-                                                                                                      "inputData": {
-                                                                                                        "db_name": filteredDatabases[dbIndex].dbName,
-                                                                                                        "db_id": filteredDatabases[dbIndex].id
-                                                                                                      }
-                                                                                                    }));
-                                                                                                  },
-                                                                                                  onOKTap: () {
-                                                                                                    Navigator.pop(context);
-                                                                                                    schemaDesignSave();
-                                                                                                  },
-                                                                                                );
-                                                                                              },
-                                                                                            );
-                                                                                            }
-                                                                                            else {
-                                                                                              widget.onDatabaseNameTapped!(false);
-                                                                                              homeBloc!.add(DatabaseDetailsEvent(params: {
-                                                                                                "inputData": {
-                                                                                                  "db_name": filteredDatabases[dbIndex].dbName,
-                                                                                                  "db_id": filteredDatabases[dbIndex].id
-                                                                                                }
-                                                                                              }));
-                                                                                            }
-
-
-                                                                                          },
-                                                                                          child: RText(
-                                                                                            text: "${filteredDatabases[dbIndex].dbName}",
-                                                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                                              color: AppThemes.color8, // Custom text color
-                                                                                              fontWeight: FontWeight.w500,
-                                                                                              fontSize: 14,
-                                                                                            ),
-                                                                                            overflow: TextOverflow.ellipsis,
-                                                                                            maxLines: 1,
-                                                                                          ),
-                                                                                        ),
-                                                                                      ),
-                                                                                      databaseExpanded ?
-                                                                                      Padding(
-                                                                                        padding: const EdgeInsets.only(left:10.0),
-                                                                                        child: RContainerButton(
-                                                                                          text: "Add Table",
-                                                                                          height: 31, // Adjust as needed
-                                                                                          bgColor: ColorConstants.transparent,
-                                                                                          color: ColorConstants.transparent,
-                                                                                          borderRadius: 4.0,
-                                                                                          isIconSvg: true,
-                                                                                          svgIconLeft: RSVGIcon(
-                                                                                            imageName: "plus",
-                                                                                            imagePath: "svg",
-                                                                                            color: Theme.of(context).colorScheme.primaryFixed,
-                                                                                            height: 22,
-                                                                                            width: 22,
-                                                                                          ),
-                                                                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                            fontWeight: FontWeight.w700,
-                                                                                            color: Theme.of(context).colorScheme.primaryFixed,
-                                                                                          ),
-                                                                                          onPressed: () {
-                                                                                            Constants.dbName = filteredDatabases[dbIndex].dbName ?? "";
-                                                                                            Constants.dbId = filteredDatabases[dbIndex].id ?? "";
-                                                                                            widget.onCreateTable!(true,null,"create", filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
-                                                                                          },
-                                                                                        ),
-
-                                                                                      ):
-                                                                                      InkWell(
-                                                                                          onTap: () {
-                                                                                            Constants.dbName = filteredDatabases[dbIndex].dbName ?? "";
-                                                                                            Constants.dbId = filteredDatabases[dbIndex].id ?? "";
-                                                                                            homeBloc!.add(TablesListEvent(params: {
-                                                                                              "inputData": {
-                                                                                                "db_name": filteredDatabases[dbIndex].dbName,
-                                                                                                "db_id": filteredDatabases[dbIndex].id
-                                                                                              }
-                                                                                            }));
-                                                                                            context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
-                                                                                            widget.onCreateTable!(true,null,"create",filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
-                                                                                          },
-                                                                                          child: RSVGIcon(
-                                                                                            imageName: "plus",
-                                                                                            imagePath: "svg",
-                                                                                            color: Theme.of(context).colorScheme.primaryFixed,
-                                                                                            height: 20,
-                                                                                            width: 20,
-                                                                                          )
-                                                                                      )
-                                                                                    ],
-                                                                                  ),
-                                                                                ),
-                                                                                const SizedBox(
-                                                                                  height: 2,
-                                                                                ),
-                                                                                Padding(
-                                                                                  padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                                                                  child: Container(
-                                                                                      margin: const EdgeInsets.symmetric(vertical: 1.0),
-                                                                                      decoration: BoxDecoration(
-                                                                                        color:ColorConstants.transparent,
-                                                                                        borderRadius: BorderRadius.circular(4),
-                                                                                      ),
-                                                                                      child: Column(
-                                                                                        children: [
-                                                                                          databaseExpanded ?Padding(
-                                                                                            padding: const EdgeInsets.only(left:12.0),
-                                                                                            child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].dbName,filteredDatabases[dbIndex].id),
-                                                                                          ):
-                                                                                          Container()
-                                                                                          /*AnimatedCrossFade(
-                                                                                          firstChild: Container(), // Empty when collapsed
-                                                                                          secondChild:  Padding(
-                                                                                            padding: const EdgeInsets.only(left:12.0),
-                                                                                            child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].database,filteredDatabases[dbIndex].id),
-                                                                                          ),
-                                                                                          crossFadeState: databaseExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
-                                                                                          duration: const Duration(milliseconds: 300), // Custom animation duration
-                                                                                        ),*/
-                                                                                        ],
-                                                                                      )
-                                                                                  ),
-                                                                                ),
-
-
-
-                                                                                /*Padding(
-                                                                                padding: const EdgeInsets.only(left:11.0, right:11.0),
-                                                                                child: Container(
-                                                                                    margin: const EdgeInsets.symmetric(vertical: 2.0),
-                                                                                    decoration: BoxDecoration(
-                                                                                      color:ColorConstants.transparent,
-                                                                                      borderRadius: BorderRadius.circular(4),
-                                                                                    ),
-                                                                                    child: Column(
-                                                                                      children: [
-                                                                                        Padding(
-                                                                                          padding: const EdgeInsets.only(left:20.0),
-                                                                                          child: _buildCustomExpansionTile(filteredDatabases[index], index, filteredDatabases[index],filteredDatabases),
-                                                                                        ),
-                                                                                      ],
-                                                                                    )
-                                                                                ),
-                                                                              ),*/
-                                                                              ],
-                                                                            ),
-                                                                          );
-                                                                        }
-                                                                    );
-                                                                  },
-                                                                );
-                                                              },
-                                                            ),
-                                                          ),
-                                                        ),
-                                                      );
-                                                    }
-                                                    else {
-                                                      return Container();
-                                                    }
-                                                  }
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-
-                                      );
-                                    }
-                                ),
-                              ),
-
+                              schemaExpansionTile(),
                             ],
                           ),
                         ),
@@ -663,6 +266,431 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
     );
   }
 
+  // database list
+  Widget schemaExpansionTile() {
+    return Expanded(
+      child: ValueListenableBuilder<bool>(
+          valueListenable: isExpanded,
+          builder: (context,currentValue,_) {
+            return AnimatedCrossFade(
+              crossFadeState: currentValue==true ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+              duration: const Duration(milliseconds: 300),
+              firstChild: Container(),
+              secondChild: Container(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.of(context).size.height * 0.85, // Adjust as needed
+                ),
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(left:7.0, right:11.0),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Align(
+                            alignment: Alignment.topLeft,
+                            child: RContainerButton(
+                              text: "Add New Database",
+                              height: 31, // Adjust as needed
+                              bgColor: ColorConstants.transparent,
+                              color: ColorConstants.transparent,
+                              borderRadius: 4.0,
+                              isIconSvg: true,
+                              svgIconLeft: RSVGIcon(
+                                imageName: "plus",
+                                imagePath: "svg",
+                                color: Theme.of(context).colorScheme.primaryFixed,
+                                height: 22,
+                                width: 22,
+                              ),
+                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                fontWeight: FontWeight.w700,
+                                color: Theme.of(context).colorScheme.primaryFixed,
+                              ),
+                              onPressed: () {
+                                widget.onCreateDatabase!(true,"create");
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 8,
+                    ),
+                    BlocBuilder<HomeBloc, HomeState>(
+                        buildWhen: (previous, current) => previous.databaseList != current.databaseList || previous.isDBLoading != current.isDBLoading,
+                        builder: (context,state) {
+                          if (state.isDBLoading!=null && state.isDBLoading == true) {
+                            return Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: ListView.builder(
+                                  itemCount: 4,
+                                  shrinkWrap: true,
+                                  itemBuilder: (context, index) {
+                                    return Padding(
+                                      padding: const EdgeInsets.only(left: 22.0, bottom: 8.0),
+                                      child: Shimmer(
+                                        duration: Duration(seconds: 2),
+                                        color: Theme.of(context).shadowColor,
+                                        colorOpacity: 0.3,
+                                        enabled: true,
+                                        child: Row(
+                                          children: [
+                                            // Icon placeholder
+                                            Container(
+                                              width: 14.0,
+                                              height: 14.0,
+                                              decoration: BoxDecoration(
+                                                color: AppThemes.color5,
+                                                borderRadius: BorderRadius.circular(4),
+                                              ),
+                                              child:Center(
+                                                child: Container(
+                                                  width: 9.0,
+                                                  height: 8.0,
+                                                  decoration: BoxDecoration(
+                                                    color: AppThemes.color4,
+                                                    borderRadius: BorderRadius.circular(4),
+                                                  ),
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 10),
+                                            Container(
+                                              width: 9,
+                                              height: 10,
+                                              decoration: BoxDecoration(
+                                                color: AppThemes.color4,
+                                                borderRadius: BorderRadius.circular(4),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 10),
+                                            // Text line placeholder
+                                            Expanded(
+                                              child: Container(
+                                                height: 10.0,
+                                                decoration: BoxDecoration(
+                                                  color: AppThemes.color4,
+                                                  borderRadius: BorderRadius.circular(4),
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 10),
+                                            Container(
+                                              width: 9,
+                                              height: 10,
+                                              decoration: BoxDecoration(
+                                                color: AppThemes.color4,
+                                                borderRadius: BorderRadius.circular(4),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                )
+                            );
+                          }
+                          else if (state.databaseList!=null && state.databaseList.isNotEmpty) {
+                            var data = state.databaseList;
+                            databases = List.from(data);  // Directly assign without fromJson
+                            filteredDatabasesNotifier.value = List.from(databases);
+                            if(widget.searchController!=null){
+                              widget.searchController!.addListener(_filterSearchResults);
+                            }
+
+                            return Expanded(
+                              child: ScrollConfiguration(
+                                behavior: MyCustomScrollBehavior(),
+                                child: SingleChildScrollView(
+                                  scrollDirection: Axis.vertical,
+                                  child: ValueListenableBuilder<List<Database>>(
+                                    valueListenable: filteredDatabasesNotifier,
+                                    builder: (context, filteredDatabases, _) {
+                                      return ListView.builder(
+                                        padding: EdgeInsets.zero,
+                                        shrinkWrap: true,
+                                        itemCount: filteredDatabases.length,
+                                        itemBuilder: (context, dbIndex) {
+                                          return  BlocBuilder<HomeBloc, HomeState>(
+                                              buildWhen: (previous, current) => previous.databaseExpandedNodes != current.databaseExpandedNodes,
+                                              builder: (context, extendedState) {
+                                                bool databaseExpanded = extendedState.databaseExpandedNodes[filteredDatabases[dbIndex].id] ?? false;
+                                                return Padding(
+                                                  padding: const EdgeInsets.only(bottom: 4.0),
+                                                  child: Column(
+                                                    children: [
+                                                      Padding(
+                                                        padding: const EdgeInsets.only(left:11.0, right:11.0),
+                                                        child: Row(
+                                                          children: [
+                                                            databaseExpanded ?
+                                                            InkWell(
+                                                              onTap: () {
+                                                                context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
+                                                              },
+                                                              child: Container(
+                                                                height: 18,
+                                                                width: 18,
+                                                                decoration: BoxDecoration(
+                                                                  color: AppThemes.color5,
+                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                ),
+                                                                child: Padding(
+                                                                  padding: const EdgeInsets.all(4.0),
+                                                                  child: RSVGIcon(
+                                                                    imageName: "minus",
+                                                                    imagePath: "svg",
+                                                                    color: AppThemes.color9,
+                                                                    height: 14,
+                                                                    width: 14,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ):
+                                                            InkWell(
+                                                              onTap: () {
+                                                                context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
+                                                                homeBloc!.add(TablesListEvent(params: {
+                                                                  "inputData": {
+                                                                    "db_name": filteredDatabases[dbIndex].dbName,
+                                                                    "db_id": filteredDatabases[dbIndex].id
+                                                                  }
+                                                                }));
+                                                              },
+                                                              child: Container(
+                                                                height: 18,
+                                                                width: 18,
+                                                                decoration: BoxDecoration(
+                                                                  color: AppThemes.color5,
+                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                ),
+                                                                child: Padding(
+                                                                  padding: const EdgeInsets.all(4.0),
+                                                                  child: RSVGIcon(
+                                                                    imageName: "plus_icon",
+                                                                    imagePath: "svg",
+                                                                    color: AppThemes.color9,
+                                                                    height: 14,
+                                                                    width: 14,
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            const SizedBox(
+                                                              width: 2,
+                                                            ),
+                                                            RSVGIcon(
+                                                              imageName: "database_icon",
+                                                              imagePath: "svg",
+                                                              height: 26.0,
+                                                              width: 26.0,
+                                                              color: AppThemes.color8, // Custom icon color
+                                                            ),
+                                                            const SizedBox(
+                                                              width: 6,
+                                                            ),
+                                                            Expanded(
+                                                              child: InkWell(
+                                                                onTap: () {
+                                                                  dbNameClick.value=true;
+                                                                  var homeState = context.read<HomeBloc>().state;
+                                                                  Map<String, List<TablePositionModel>> currentPositions = Map.from(homeState.tablePositions);
+                                                                  Map<String, List<TablePositionModel>> initialPositions= initialTablePositions;
+
+                                                                  List<List<NodeTapModel?>> currentNodeAllTapNotifier = List.from(homeState.nodeTapModelWithRelationPath);
+                                                                  Map<String,List<List<NodeTapModel?>>> initialAllTapNotifier= initialNodeAllTapNotifier;
+
+                                                                  List<DotPanEndModel?> currentPanEndNotifierState = List.from(homeState.dotPanEndNotifierState);
+                                                                  Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState= initialDotPanEndNotifierState;
+
+                                                                  final isEqual = areTablePositionsEqual(currentPositions, initialPositions);
+                                                                  final isEqual2 = areNodeAllTapNotifierEqual(currentNodeAllTapNotifier, initialAllTapNotifier);
+                                                                  final isEqual3 = arePanEndNotifierEqual(currentPanEndNotifierState, initialPanEndNotifierState);
+                                                                  if (!isEqual || !isEqual2 || !isEqual3) {
+                                                                    showDialog(
+                                                                      barrierDismissible: false,
+                                                                      context: context,
+                                                                      builder: (BuildContext context) {
+                                                                        return ChangesSaveDialog(
+                                                                          onCancelTap: () {
+                                                                            Navigator.pop(context);
+                                                                            widget.onDatabaseNameTapped!(false);
+                                                                            homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                              "inputData": {
+                                                                                "db_name": filteredDatabases[dbIndex].dbName,
+                                                                                "db_id": filteredDatabases[dbIndex].id
+                                                                              }
+                                                                            }));
+                                                                          },
+                                                                          onOKTap: () {
+                                                                            Navigator.pop(context);
+                                                                            schemaDesignSave();
+                                                                          },
+                                                                        );
+                                                                      },
+                                                                    );
+                                                                  }
+                                                                  else {
+                                                                    widget.onDatabaseNameTapped!(false);
+                                                                    homeBloc!.add(DatabaseDetailsEvent(params: {
+                                                                      "inputData": {
+                                                                        "db_name": filteredDatabases[dbIndex].dbName,
+                                                                        "db_id": filteredDatabases[dbIndex].id
+                                                                      }
+                                                                    }));
+                                                                  }
+
+
+                                                                },
+                                                                child: RText(
+                                                                  text: "${filteredDatabases[dbIndex].dbName}",
+                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                    color: AppThemes.color8, // Custom text color
+                                                                    fontWeight: FontWeight.w500,
+                                                                    fontSize: 14,
+                                                                  ),
+                                                                  overflow: TextOverflow.ellipsis,
+                                                                  maxLines: 1,
+                                                                ),
+                                                              ),
+                                                            ),
+                                                            databaseExpanded ?
+                                                            Padding(
+                                                              padding: const EdgeInsets.only(left:10.0),
+                                                              child: RContainerButton(
+                                                                text: "Add Table",
+                                                                height: 31, // Adjust as needed
+                                                                bgColor: ColorConstants.transparent,
+                                                                color: ColorConstants.transparent,
+                                                                borderRadius: 4.0,
+                                                                isIconSvg: true,
+                                                                svgIconLeft: RSVGIcon(
+                                                                  imageName: "plus",
+                                                                  imagePath: "svg",
+                                                                  color: Theme.of(context).colorScheme.primaryFixed,
+                                                                  height: 22,
+                                                                  width: 22,
+                                                                ),
+                                                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                                  fontWeight: FontWeight.w700,
+                                                                  color: Theme.of(context).colorScheme.primaryFixed,
+                                                                ),
+                                                                onPressed: () {
+                                                                  Constants.dbName = filteredDatabases[dbIndex].dbName ?? "";
+                                                                  Constants.dbId = filteredDatabases[dbIndex].id ?? "";
+                                                                  widget.onCreateTable!(true,null,"create", filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
+                                                                },
+                                                              ),
+
+                                                            ):
+                                                            InkWell(
+                                                                onTap: () {
+                                                                  Constants.dbName = filteredDatabases[dbIndex].dbName ?? "";
+                                                                  Constants.dbId = filteredDatabases[dbIndex].id ?? "";
+                                                                  homeBloc!.add(TablesListEvent(params: {
+                                                                    "inputData": {
+                                                                      "db_name": filteredDatabases[dbIndex].dbName,
+                                                                      "db_id": filteredDatabases[dbIndex].id
+                                                                    }
+                                                                  }));
+                                                                  context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
+                                                                  widget.onCreateTable!(true,null,"create",filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
+                                                                },
+                                                                child: RSVGIcon(
+                                                                  imageName: "plus",
+                                                                  imagePath: "svg",
+                                                                  color: Theme.of(context).colorScheme.primaryFixed,
+                                                                  height: 20,
+                                                                  width: 20,
+                                                                )
+                                                            )
+                                                          ],
+                                                        ),
+                                                      ),
+                                                      const SizedBox(
+                                                        height: 2,
+                                                      ),
+                                                      Padding(
+                                                        padding: const EdgeInsets.only(left:11.0, right:11.0),
+                                                        child: Container(
+                                                            margin: const EdgeInsets.symmetric(vertical: 1.0),
+                                                            decoration: BoxDecoration(
+                                                              color:ColorConstants.transparent,
+                                                              borderRadius: BorderRadius.circular(4),
+                                                            ),
+                                                            child: Column(
+                                                              children: [
+                                                                databaseExpanded ?Padding(
+                                                                  padding: const EdgeInsets.only(left:12.0),
+                                                                  child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].dbName,filteredDatabases[dbIndex].id),
+                                                                ):
+                                                                Container()
+                                                                /*AnimatedCrossFade(
+                                                                                          firstChild: Container(), // Empty when collapsed
+                                                                                          secondChild:  Padding(
+                                                                                            padding: const EdgeInsets.only(left:12.0),
+                                                                                            child: _buildDatabaseExpansionTile(filteredDatabases[dbIndex].database,filteredDatabases[dbIndex].id),
+                                                                                          ),
+                                                                                          crossFadeState: databaseExpanded ? CrossFadeState.showSecond : CrossFadeState.showFirst,
+                                                                                          duration: const Duration(milliseconds: 300), // Custom animation duration
+                                                                                        ),*/
+                                                              ],
+                                                            )
+                                                        ),
+                                                      ),
+
+
+
+                                                      /*Padding(
+                                                                                padding: const EdgeInsets.only(left:11.0, right:11.0),
+                                                                                child: Container(
+                                                                                    margin: const EdgeInsets.symmetric(vertical: 2.0),
+                                                                                    decoration: BoxDecoration(
+                                                                                      color:ColorConstants.transparent,
+                                                                                      borderRadius: BorderRadius.circular(4),
+                                                                                    ),
+                                                                                    child: Column(
+                                                                                      children: [
+                                                                                        Padding(
+                                                                                          padding: const EdgeInsets.only(left:20.0),
+                                                                                          child: _buildCustomExpansionTile(filteredDatabases[index], index, filteredDatabases[index],filteredDatabases),
+                                                                                        ),
+                                                                                      ],
+                                                                                    )
+                                                                                ),
+                                                                              ),*/
+                                                    ],
+                                                  ),
+                                                );
+                                              }
+                                          );
+                                        },
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                          else {
+                            return Container();
+                          }
+                        }
+                    ),
+                  ],
+                ),
+              ),
+
+            );
+          }
+      ),
+    );
+  }
+  //table list
   Widget _buildDatabaseExpansionTile(String? databaseName, String? databaseId) {
     return BlocBuilder<HomeBloc, HomeState>(
       buildWhen: (previous, current) =>
@@ -736,14 +764,43 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                 },
               )
           );
-        } else if (states.tableListMap[databaseId] != null &&
-            states.tableListMap[databaseId]!.isNotEmpty) {
+        }
+        else if (states.tableListMap[databaseId] != null && states.tableListMap[databaseId]!.isNotEmpty) {
+          final query = widget.searchController?.text.trim().toLowerCase() ?? "";
+
+          /*final tables = states.tableListMap[databaseId] ?? [];
+          final dbNameMatch = (databaseName ?? '').toLowerCase().contains(query);
+          final filteredTables = dbNameMatch
+              ? tables
+              : tables.where((table) {
+            final tableNameMatch = (table.table_name ?? '').toLowerCase().contains(query);
+            final columns = states.columnListMap[table.id] ?? [];
+            final columnMatch = columns.any((col) =>
+            (col.name?.toLowerCase().contains(query) ?? false) ||
+                (col.type?.toLowerCase().contains(query) ?? false));
+
+            return tableNameMatch || columnMatch;
+          }).toList();*/
+          final tables = states.tableListMap[databaseId] ?? [];
+          final dbNameMatch = (databaseName ?? '').toLowerCase().contains(query);
+
+          final filteredTables = tables.where((table) {
+            final tableNameMatch = (table.table_name ?? '').toLowerCase().contains(query);
+            final columns = states.columnListMap[table.id] ?? [];
+            final columnMatch = columns.any((col) =>
+            (col.name?.toLowerCase().contains(query) ?? false) ||
+                (col.type?.toLowerCase().contains(query) ?? false));
+
+            // If DB name matches, show all tables and their columns
+            return dbNameMatch || tableNameMatch || columnMatch;
+          }).toList();
+
           return ListView.builder(
             padding: EdgeInsets.zero,
             shrinkWrap: true,
-            itemCount: states.tableListMap[databaseId]!.length,
+            itemCount: filteredTables.length,//states.tableListMap[databaseId]!.length,
             itemBuilder: (context, tableIndex) {
-              final table = states.tableListMap[databaseId]![tableIndex];
+              final table = filteredTables[tableIndex]; // states.tableListMap[databaseId]![tableIndex];
               final table_id = table.id ?? "";
               _hoveredMap.putIfAbsent(table_id, () => ValueNotifier(false));
               final isHoveredNotifier = _hoveredMap[table_id]!;
@@ -1084,6 +1141,8 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                         && (previous.tableListMap != current.tableListMap),
                                                                     listener: (ctx, state) {
                                                                       if (Navigator.canPop(dialogContext)) {
+                                                                        //activeIndex.value = TabIndexData(0,"");
+                                                                        //tabController!.animateTo(0);
                                                                         Navigator.of(dialogContext).pop();
                                                                       }
                                                                     },
@@ -1186,8 +1245,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
       },
     );
   }
-
-
+  // column list
   Widget _buildTableExpansionTile(
       String? tableId,
       String? tableName,
@@ -1288,12 +1346,26 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
           );
         }
         else if (states.columnListMap != null && states.columnListMap.isNotEmpty) {
+          final query = widget.searchController?.text.trim().toLowerCase() ?? "";
+          final columns = states.columnListMap[tableId] ?? [];
+          // If the table name matches, show all columns. Otherwise, filter columns.
+          final dbNameMatch = (databaseName ?? '').toLowerCase().contains(query);
+          final isTableMatch = (tableName ?? '').toLowerCase().contains(query);
+
+          final filteredColumns = dbNameMatch || isTableMatch
+              ? columns
+              : columns.where((col) =>
+          (col.name?.toLowerCase().contains(query) ?? false) ||
+              (col.type?.toLowerCase().contains(query) ?? false)).toList();
+
+
+
           return ListView.builder(
             padding: EdgeInsets.zero,
             shrinkWrap: true,
-            itemCount: states.columnListMap[tableId]?.length ?? 0,
+            itemCount: filteredColumns.length, //states.columnListMap[tableId]?.length ?? 0,
             itemBuilder: (context, columnIndex) {
-              final column = states.columnListMap[tableId]![columnIndex];
+              final column = filteredColumns[columnIndex]; //states.columnListMap[tableId]![columnIndex];
               final columnId = column.id ?? "";
               final isSelected = states.selectedRowId == columnId;
               final isPrimaryKey = states.primaryKeyListMap[tableId]?.any((key) => key.id == columnId) ?? false;

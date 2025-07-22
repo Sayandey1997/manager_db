@@ -41,6 +41,7 @@ class CustomNavigationHelper {
     return token;
   }
   static Future<void> initialize() async {
+    print("initialize::::");
     var token = await _instance.getToken();
     //print('token in helper:::: $token +++++ ${token.length}');
     //var routerConfigVal = loginPath;

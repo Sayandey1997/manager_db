@@ -204,7 +204,7 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
                 },
               );
             }
-            return const SizedBox();
+            return _NoDataFoundView();
           },
         ),
       ),

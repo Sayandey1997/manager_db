@@ -174,6 +174,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
   List<TextEditingController> columnDefaultValueControllers = [];
   List<TextEditingController> columnCommentControllers = [];
   List<TextEditingController> columnVirtualityExpressionControllers = [];
+  ScrollController columnHorizontalScrollController = ScrollController();
 
   @override
   void initState() {
@@ -206,18 +207,19 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 return NewDashboardCommonTableShimmer();
               }
               else if(state.editStructureModelClassList!=null && state.editStructureModelClassList.isNotEmpty){
-                if (_columnNameErrorShowList.length != state.editStructureModelClassList.length) {
+                columnNameControllers = [];
+                columnLengthValueControllers = [];
+                columnDefaultValueControllers = [];
+                columnCommentControllers = [];
+                columnVirtualityExpressionControllers = [];
+                _initializeErrorList(state.editStructureModelClassList.length);
+                /*if (_columnNameErrorShowList.length != state.editStructureModelClassList.length) {
                   _isErrorListInitialized = false;
                 }
                 if (!_isErrorListInitialized) {
-                  columnNameControllers = [];
-                  columnLengthValueControllers = [];
-                  columnDefaultValueControllers = [];
-                  columnCommentControllers = [];
-                  columnVirtualityExpressionControllers = [];
                   _initializeErrorList(state.editStructureModelClassList.length);
                   _isErrorListInitialized = true;
-                }
+                }*/
                 if(state.createTableDropdownList!=null){
                   groupedTypeMenu = {};
                   flattenedTypeMenuArray = [];
@@ -410,18 +412,26 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     child: Column(
                       children: [
                         SizedBox(height:17),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: SizedBox(
-                            width: 1555,
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: state.editStructureModelClassList.length,
-                              itemBuilder: (context, i) {
-                                return RepaintBoundary(
-                                  child: buildTableColumns(i, state),
-                                );
-                              },
+                        ScrollConfiguration(
+                          behavior: MyCustomScrollBehavior(),
+                          child: Scrollbar(
+                            controller: columnHorizontalScrollController,
+                            interactive: true,
+                            child: SingleChildScrollView(
+                              controller: columnHorizontalScrollController,
+                              scrollDirection: Axis.horizontal,
+                              child: SizedBox(
+                                width: 1555,
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: state.editStructureModelClassList.length,
+                                  itemBuilder: (context, i) {
+                                    return RepaintBoundary(
+                                      child: buildTableColumns(i, state),
+                                    );
+                                  },
+                                ),
+                              ),
                             ),
                           ),
                         ),

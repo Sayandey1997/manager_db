@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:quick_diagram/Common/common_all/common_function.dart';
+import 'package:quick_diagram/Common/helper/navigation_helper.dart';
 import 'package:quick_diagram/constants/constants.dart';
 import 'package:quick_diagram/home/api_constants.dart';
 import 'package:quick_diagram/home/bloc/home_event.dart';
@@ -19,6 +20,7 @@ import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/n
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_model.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/create_table_preview_query.dart';
 import 'package:quick_diagram/home/editor_dashboard/table_view/model/rename_table_model.dart';
+import 'package:quick_diagram/home/hive_db_provider.dart';
 import 'package:quick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:quick_diagram/home/schema_screen/model/schema_design_model.dart';
 
@@ -407,5 +409,10 @@ class HomeRepo {
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowseDataModel.fromJson({});
     }
+  }
+
+  Future<String> getXDBCredentials() async {
+    String token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
+    return token;
   }
 }
