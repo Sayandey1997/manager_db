@@ -100,6 +100,7 @@ class _MyAppState extends State<MyApp> {
         child:  BlocBuilder<ThemeBloc, ThemeState>(
           builder: (context, themeState) {
             return MaterialApp.router(
+              title: "Kuick Diagram",
               debugShowCheckedModeBanner: false,
               routerConfig: CustomNavigationHelper.router,
               theme: themeState.themeData,

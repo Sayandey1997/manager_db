@@ -4,19 +4,20 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="new color code set and design modification at browser page">
-      <change beforePath="$PROJECT_DIR$/.dart_tool/dartpad/web_plugin_registrant.dart" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/dartpad/web_plugin_registrant.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.flutter-plugins" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins" afterDir="false" />
+    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="Horizontal scrollbar set">
+      <change beforePath="$PROJECT_DIR$/.dart_tool/package_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_config.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.dart_tool/package_config_subset" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_config_subset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/kuick-diagram.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/kuick-diagram.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/shelf/Uncommitted_changes_before_Update_at_26-05-2025_10_28__Changes_.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/Runner/GeneratedPluginRegistrant.h" beforeDir="false" afterPath="$PROJECT_DIR$/ios/Runner/GeneratedPluginRegistrant.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/Runner/GeneratedPluginRegistrant.m" beforeDir="false" afterPath="$PROJECT_DIR$/ios/Runner/GeneratedPluginRegistrant.m" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" beforeDir="false" afterPath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.bin" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/favicon.png" beforeDir="false" afterPath="$PROJECT_DIR$/web/favicon.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/icons/Icon-192.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/web/icons/Icon-512.png" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -44,24 +45,37 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Flutter.main.dart.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.readMode.enableVisualFormatting&quot;: &quot;true&quot;,
-    &quot;cf.first.check.clang-format&quot;: &quot;false&quot;,
-    &quot;cidr.known.project.marker&quot;: &quot;true&quot;,
-    &quot;com.codeium.enabled&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;dev__suman__nandi__new&quot;,
-    &quot;io.flutter.reload.alreadyRun&quot;: &quot;true&quot;,
-    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/suman/flutter/projects/website_builder_flutter&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.tabs&quot;,
-    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Flutter.main.dart.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.cidr.known.project.marker": "true",
+    "RunOnceActivity.readMode.enableVisualFormatting": "true",
+    "cf.first.check.clang-format": "false",
+    "cidr.known.project.marker": "true",
+    "com.codeium.enabled": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "dev__suman__nandi__new",
+    "io.flutter.reload.alreadyRun": "true",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/web/icons",
+    "settings.editor.selected.configurable": "editor.preferences.tabs",
+    "show.migrate.to.gradle.popup": "false",
+    "structure.view.defaults.are.configured": "true"
   }
-}</component>
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\assets\svg" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\lib\home\editor_dashboard\common_view" />
+      <recent name="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\lib\Common\common_all" />
+      <recent name="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\lib\home\editor_dashboard\dashboard\model" />
+      <recent name="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\lib\home\schema_screen\model" />
+      <recent name="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\lib\home\editor_dashboard\dashboard\left_panel\model" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="main.dart" type="FlutterRunConfigurationType" factoryName="Flutter">
       <option name="filePath" value="$PROJECT_DIR$/lib/main.dart" />
@@ -77,38 +91,437 @@
       <option name="presentableId" value="Default" />
       <updated>1742900052253</updated>
     </task>
-    <task id="LOCAL-00001" summary="build update">
+    <task id="LOCAL-00013" summary="All Popup menu button design modification">
       <option name="closed" value="true" />
-      <created>1744028933566</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
+      <created>1749793213503</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
       <option name="project" value="LOCAL" />
-      <updated>1744028933566</updated>
+      <updated>1749793213503</updated>
     </task>
-    <task id="LOCAL-00002" summary="new color code set and design modification">
+    <task id="LOCAL-00014" summary="schema table design using api">
       <option name="closed" value="true" />
-      <created>1748965648171</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
+      <created>1749828715204</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
       <option name="project" value="LOCAL" />
-      <updated>1748965648171</updated>
+      <updated>1749828715204</updated>
     </task>
-    <task id="LOCAL-00003" summary="new color code set and design modification at browser page">
+    <task id="LOCAL-00015" summary="hover lag solve in schema">
       <option name="closed" value="true" />
-      <created>1749051964942</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
+      <created>1750089166176</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
       <option name="project" value="LOCAL" />
-      <updated>1749051964942</updated>
+      <updated>1750089166176</updated>
     </task>
-    <option name="localTasksCounter" value="4" />
+    <task id="LOCAL-00016" summary="lag issue solve when change the table position in schema">
+      <option name="closed" value="true" />
+      <created>1750172725457</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1750172725457</updated>
+    </task>
+    <task id="LOCAL-00017" summary="lag issue solve when change the table position in schema">
+      <option name="closed" value="true" />
+      <created>1750261254216</created>
+      <option name="number" value="00017" />
+      <option name="presentableId" value="LOCAL-00017" />
+      <option name="project" value="LOCAL" />
+      <updated>1750261254216</updated>
+    </task>
+    <task id="LOCAL-00018" summary="lag issue solve when change the table position in schema">
+      <option name="closed" value="true" />
+      <created>1750319250480</created>
+      <option name="number" value="00018" />
+      <option name="presentableId" value="LOCAL-00018" />
+      <option name="project" value="LOCAL" />
+      <updated>1750319250480</updated>
+    </task>
+    <task id="LOCAL-00019" summary="height witdh issue fixed and tap arrow set as per database">
+      <option name="closed" value="true" />
+      <created>1750344923479</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1750344923479</updated>
+    </task>
+    <task id="LOCAL-00020" summary="Interactive viewer design modification">
+      <option name="closed" value="true" />
+      <created>1750424569758</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1750424569758</updated>
+    </task>
+    <task id="LOCAL-00021" summary="Interactive viewer design modification">
+      <option name="closed" value="true" />
+      <created>1750426874702</created>
+      <option name="number" value="00021" />
+      <option name="presentableId" value="LOCAL-00021" />
+      <option name="project" value="LOCAL" />
+      <updated>1750426874702</updated>
+    </task>
+    <task id="LOCAL-00022" summary="Interactive viewer design modification">
+      <option name="closed" value="true" />
+      <created>1750690318410</created>
+      <option name="number" value="00022" />
+      <option name="presentableId" value="LOCAL-00022" />
+      <option name="project" value="LOCAL" />
+      <updated>1750690318410</updated>
+    </task>
+    <task id="LOCAL-00023" summary="pulling arrow creation error fixed">
+      <option name="closed" value="true" />
+      <created>1750769115544</created>
+      <option name="number" value="00023" />
+      <option name="presentableId" value="LOCAL-00023" />
+      <option name="project" value="LOCAL" />
+      <updated>1750769115544</updated>
+    </task>
+    <task id="LOCAL-00024" summary="pulling arrow creation error fixed">
+      <option name="closed" value="true" />
+      <created>1750778960278</created>
+      <option name="number" value="00024" />
+      <option name="presentableId" value="LOCAL-00024" />
+      <option name="project" value="LOCAL" />
+      <updated>1750778960278</updated>
+    </task>
+    <task id="LOCAL-00025" summary="pulling arrow relation staying error fixed, tab hover effect in bottom panel">
+      <option name="closed" value="true" />
+      <created>1750855174114</created>
+      <option name="number" value="00025" />
+      <option name="presentableId" value="LOCAL-00025" />
+      <option name="project" value="LOCAL" />
+      <updated>1750855174114</updated>
+    </task>
+    <task id="LOCAL-00026" summary="pulling arrow relation staying error fixed, tab hover effect in bottom panel">
+      <option name="closed" value="true" />
+      <created>1750863429341</created>
+      <option name="number" value="00026" />
+      <option name="presentableId" value="LOCAL-00026" />
+      <option name="project" value="LOCAL" />
+      <updated>1750863429341</updated>
+    </task>
+    <task id="LOCAL-00027" summary="pulling arrow relation staying error fixed, tab hover effect in bottom panel">
+      <option name="closed" value="true" />
+      <created>1750863790933</created>
+      <option name="number" value="00027" />
+      <option name="presentableId" value="LOCAL-00027" />
+      <option name="project" value="LOCAL" />
+      <updated>1750863790933</updated>
+    </task>
+    <task id="LOCAL-00028" summary="route set">
+      <option name="closed" value="true" />
+      <created>1750946010794</created>
+      <option name="number" value="00028" />
+      <option name="presentableId" value="LOCAL-00028" />
+      <option name="project" value="LOCAL" />
+      <updated>1750946010794</updated>
+    </task>
+    <task id="LOCAL-00029" summary="route set">
+      <option name="closed" value="true" />
+      <created>1750948904781</created>
+      <option name="number" value="00029" />
+      <option name="presentableId" value="LOCAL-00029" />
+      <option name="project" value="LOCAL" />
+      <updated>1750948904781</updated>
+    </task>
+    <task id="LOCAL-00030" summary="json format ready for schema design">
+      <option name="closed" value="true" />
+      <created>1751038951731</created>
+      <option name="number" value="00030" />
+      <option name="presentableId" value="LOCAL-00030" />
+      <option name="project" value="LOCAL" />
+      <updated>1751038951731</updated>
+    </task>
+    <task id="LOCAL-00031" summary="json format ready for schema design at save button">
+      <option name="closed" value="true" />
+      <created>1751297767527</created>
+      <option name="number" value="00031" />
+      <option name="presentableId" value="LOCAL-00031" />
+      <option name="project" value="LOCAL" />
+      <updated>1751297767527</updated>
+    </task>
+    <task id="LOCAL-00032" summary="json format ready for schema design at save button">
+      <option name="closed" value="true" />
+      <created>1751387302193</created>
+      <option name="number" value="00032" />
+      <option name="presentableId" value="LOCAL-00032" />
+      <option name="project" value="LOCAL" />
+      <updated>1751387302193</updated>
+    </task>
+    <task id="LOCAL-00033" summary="schema design save at save button">
+      <option name="closed" value="true" />
+      <created>1751472455170</created>
+      <option name="number" value="00033" />
+      <option name="presentableId" value="LOCAL-00033" />
+      <option name="project" value="LOCAL" />
+      <updated>1751472455170</updated>
+    </task>
+    <task id="LOCAL-00034" summary="Create table data process">
+      <option name="closed" value="true" />
+      <created>1751541309333</created>
+      <option name="number" value="00034" />
+      <option name="presentableId" value="LOCAL-00034" />
+      <option name="project" value="LOCAL" />
+      <updated>1751541309333</updated>
+    </task>
+    <task id="LOCAL-00035" summary="Create table data process and api implementation">
+      <option name="closed" value="true" />
+      <created>1751554940386</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1751554940386</updated>
+    </task>
+    <task id="LOCAL-00036" summary="Create table data process and api implementation">
+      <option name="closed" value="true" />
+      <created>1751557824227</created>
+      <option name="number" value="00036" />
+      <option name="presentableId" value="LOCAL-00036" />
+      <option name="project" value="LOCAL" />
+      <updated>1751557824227</updated>
+    </task>
+    <task id="LOCAL-00037" summary="Create table data process and api implementation">
+      <option name="closed" value="true" />
+      <created>1751613991188</created>
+      <option name="number" value="00037" />
+      <option name="presentableId" value="LOCAL-00037" />
+      <option name="project" value="LOCAL" />
+      <updated>1751613991188</updated>
+    </task>
+    <task id="LOCAL-00038" summary="Create table data process and api implementation">
+      <option name="closed" value="true" />
+      <created>1751627486581</created>
+      <option name="number" value="00038" />
+      <option name="presentableId" value="LOCAL-00038" />
+      <option name="project" value="LOCAL" />
+      <updated>1751627486581</updated>
+    </task>
+    <task id="LOCAL-00039" summary="Create Db data process and api implementation">
+      <option name="closed" value="true" />
+      <created>1751869004583</created>
+      <option name="number" value="00039" />
+      <option name="presentableId" value="LOCAL-00039" />
+      <option name="project" value="LOCAL" />
+      <updated>1751869004583</updated>
+    </task>
+    <task id="LOCAL-00040" summary="Create Db data process and api implementation">
+      <option name="closed" value="true" />
+      <created>1751904685805</created>
+      <option name="number" value="00040" />
+      <option name="presentableId" value="LOCAL-00040" />
+      <option name="project" value="LOCAL" />
+      <updated>1751904685805</updated>
+    </task>
+    <task id="LOCAL-00041" summary="rename table and drop table api implementation">
+      <option name="closed" value="true" />
+      <created>1751990630689</created>
+      <option name="number" value="00041" />
+      <option name="presentableId" value="LOCAL-00041" />
+      <option name="project" value="LOCAL" />
+      <updated>1751990630689</updated>
+    </task>
+    <task id="LOCAL-00042" summary="RPopupMenu related error solve">
+      <option name="closed" value="true" />
+      <created>1752062458629</created>
+      <option name="number" value="00042" />
+      <option name="presentableId" value="LOCAL-00042" />
+      <option name="project" value="LOCAL" />
+      <updated>1752062458629</updated>
+    </task>
+    <task id="LOCAL-00043" summary="RPopupMenu related error solve">
+      <option name="closed" value="true" />
+      <created>1752127937011</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1752127937011</updated>
+    </task>
+    <task id="LOCAL-00044" summary="Base url change and some design modification">
+      <option name="closed" value="true" />
+      <created>1752151001309</created>
+      <option name="number" value="00044" />
+      <option name="presentableId" value="LOCAL-00044" />
+      <option name="project" value="LOCAL" />
+      <updated>1752151001309</updated>
+    </task>
+    <task id="LOCAL-00045" summary="Base url change and some design modification">
+      <option name="closed" value="true" />
+      <created>1752161531967</created>
+      <option name="number" value="00045" />
+      <option name="presentableId" value="LOCAL-00045" />
+      <option name="project" value="LOCAL" />
+      <updated>1752161531967</updated>
+    </task>
+    <task id="LOCAL-00046" summary="design change at create table page">
+      <option name="closed" value="true" />
+      <created>1752216753262</created>
+      <option name="number" value="00046" />
+      <option name="presentableId" value="LOCAL-00046" />
+      <option name="project" value="LOCAL" />
+      <updated>1752216753262</updated>
+    </task>
+    <task id="LOCAL-00047" summary="design change at create table page">
+      <option name="closed" value="true" />
+      <created>1752220741085</created>
+      <option name="number" value="00047" />
+      <option name="presentableId" value="LOCAL-00047" />
+      <option name="project" value="LOCAL" />
+      <updated>1752220741085</updated>
+    </task>
+    <task id="LOCAL-00048" summary="design change at create table page">
+      <option name="closed" value="true" />
+      <created>1752240117380</created>
+      <option name="number" value="00048" />
+      <option name="presentableId" value="LOCAL-00048" />
+      <option name="project" value="LOCAL" />
+      <updated>1752240117380</updated>
+    </task>
+    <task id="LOCAL-00049" summary="error solve in create table page and structure edit page">
+      <option name="closed" value="true" />
+      <created>1752248417152</created>
+      <option name="number" value="00049" />
+      <option name="presentableId" value="LOCAL-00049" />
+      <option name="project" value="LOCAL" />
+      <updated>1752248417152</updated>
+    </task>
+    <task id="LOCAL-00050" summary="connection json set at edit text in project dashboard left panel">
+      <option name="closed" value="true" />
+      <created>1752316232532</created>
+      <option name="number" value="00050" />
+      <option name="presentableId" value="LOCAL-00050" />
+      <option name="project" value="LOCAL" />
+      <updated>1752316232532</updated>
+    </task>
+    <task id="LOCAL-00051" summary="number of column will be set 3+ number of add column in create table page">
+      <option name="closed" value="true" />
+      <created>1752484492758</created>
+      <option name="number" value="00051" />
+      <option name="presentableId" value="LOCAL-00051" />
+      <option name="project" value="LOCAL" />
+      <updated>1752484492758</updated>
+    </task>
+    <task id="LOCAL-00052" summary="number of column will be set 3+ number of add column in create table page">
+      <option name="closed" value="true" />
+      <created>1752508245850</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1752508245850</updated>
+    </task>
+    <task id="LOCAL-00053" summary="height width fix at schema screen design">
+      <option name="closed" value="true" />
+      <created>1752570790647</created>
+      <option name="number" value="00053" />
+      <option name="presentableId" value="LOCAL-00053" />
+      <option name="project" value="LOCAL" />
+      <updated>1752570790647</updated>
+    </task>
+    <task id="LOCAL-00054" summary="insert error fix">
+      <option name="closed" value="true" />
+      <created>1752583223572</created>
+      <option name="number" value="00054" />
+      <option name="presentableId" value="LOCAL-00054" />
+      <option name="project" value="LOCAL" />
+      <updated>1752583223572</updated>
+    </task>
+    <task id="LOCAL-00055" summary="Structure edit related error fix">
+      <option name="closed" value="true" />
+      <created>1752733137345</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1752733137345</updated>
+    </task>
+    <task id="LOCAL-00056" summary="Structure edit related error fix">
+      <option name="closed" value="true" />
+      <created>1752739129034</created>
+      <option name="number" value="00056" />
+      <option name="presentableId" value="LOCAL-00056" />
+      <option name="project" value="LOCAL" />
+      <updated>1752739129034</updated>
+    </task>
+    <task id="LOCAL-00057" summary="connection funtionality set">
+      <option name="closed" value="true" />
+      <created>1752766662356</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1752766662356</updated>
+    </task>
+    <task id="LOCAL-00058" summary="connection funtionality set">
+      <option name="closed" value="true" />
+      <created>1752843873030</created>
+      <option name="number" value="00058" />
+      <option name="presentableId" value="LOCAL-00058" />
+      <option name="project" value="LOCAL" />
+      <updated>1752843873030</updated>
+    </task>
+    <task id="LOCAL-00059" summary="connection funtionality set">
+      <option name="closed" value="true" />
+      <created>1753110995275</created>
+      <option name="number" value="00059" />
+      <option name="presentableId" value="LOCAL-00059" />
+      <option name="project" value="LOCAL" />
+      <updated>1753110995275</updated>
+    </task>
+    <task id="LOCAL-00060" summary="Common search bar implementation for database, table and column search.">
+      <option name="closed" value="true" />
+      <created>1753181242097</created>
+      <option name="number" value="00060" />
+      <option name="presentableId" value="LOCAL-00060" />
+      <option name="project" value="LOCAL" />
+      <updated>1753181242097</updated>
+    </task>
+    <task id="LOCAL-00061" summary="Horizontal scrollbar set">
+      <option name="closed" value="true" />
+      <created>1753187129240</created>
+      <option name="number" value="00061" />
+      <option name="presentableId" value="LOCAL-00061" />
+      <option name="project" value="LOCAL" />
+      <updated>1753187129240</updated>
+    </task>
+    <option name="localTasksCounter" value="62" />
     <servers />
   </component>
+  <component name="Vcs.Log.History.Properties">
+    <option name="COLUMN_ID_ORDER">
+      <list>
+        <option value="Default.Root" />
+        <option value="Default.Author" />
+        <option value="Default.Date" />
+        <option value="Default.Subject" />
+      </list>
+    </option>
+  </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="build update" />
-    <MESSAGE value="Column edit and drop from left panel" />
-    <MESSAGE value="new color code set and design modification" />
-    <MESSAGE value="new color code set and design modification at browser page" />
-    <option name="LAST_COMMIT_MESSAGE" value="new color code set and design modification at browser page" />
+    <MESSAGE value="lag issue solve when change the table position in schema" />
+    <MESSAGE value="height witdh issue fixed and tap arrow set as per database" />
+    <MESSAGE value="Interactive viewer design modification" />
+    <MESSAGE value="pulling arrow creation error fixed" />
+    <MESSAGE value="pulling arrow relation staying error fixed, tab hover effect in bottom panel" />
+    <MESSAGE value="route set" />
+    <MESSAGE value="json format ready for schema design" />
+    <MESSAGE value="json format ready for schema design at save button" />
+    <MESSAGE value="schema design save at save button" />
+    <MESSAGE value="Create table data process" />
+    <MESSAGE value="Create table data process and api implementation" />
+    <MESSAGE value="Create Db data process and api implementation" />
+    <MESSAGE value="rename table and drop table api implementation" />
+    <MESSAGE value="RPopupMenu related error solve" />
+    <MESSAGE value="Base url change and some design modification" />
+    <MESSAGE value="design change at create table page" />
+    <MESSAGE value="error solve in create table page and structure edit page" />
+    <MESSAGE value="connection json set at edit text in project dashboard left panel" />
+    <MESSAGE value="number of column will be set 3+ number of add column in create table page" />
+    <MESSAGE value="height width fix at schema screen design" />
+    <MESSAGE value="insert error fix" />
+    <MESSAGE value="Structure edit related error fix" />
+    <MESSAGE value="connection funtionality set" />
+    <MESSAGE value="Common search bar implementation for database, table and column search." />
+    <MESSAGE value="Horizontal scrollbar set" />
+    <option name="LAST_COMMIT_MESSAGE" value="Horizontal scrollbar set" />
   </component>
 </project>
