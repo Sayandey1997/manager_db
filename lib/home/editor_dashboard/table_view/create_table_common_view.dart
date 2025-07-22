@@ -54,6 +54,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
   ValueNotifier<String> selectedPartitionByList = ValueNotifier<String>("");
   TextEditingController expressionController = TextEditingController();
   TextEditingController tableCommentController = TextEditingController();
+  ScrollController columnHorizontalScrollController = ScrollController();
   late HomeBloc homeBloc;
   List<String> typeMenuArray = [
     "INT",
@@ -833,18 +834,26 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               builder: (context,isTableNameErrorShow,child) {
                                 return isTableNameErrorShow?SizedBox(height: 0):SizedBox(height: 20,);
                               },),
-                              SingleChildScrollView(
-                                scrollDirection: Axis.horizontal,
-                                child: SizedBox(
-                                  width: 1705,
-                                  child: ListView.builder(
-                                    shrinkWrap: true,
-                                    itemCount: state.addTableModelClassList[index??0].columnModelClass.length,
-                                    itemBuilder: (context, i) {
-                                      return RepaintBoundary(
-                                        child: buildTableColumns(index, i, state),
-                                      );
-                                    },
+                              ScrollConfiguration(
+                                behavior: MyCustomScrollBehavior(),
+                                child: Scrollbar(
+                                  controller: columnHorizontalScrollController,
+                                  interactive: true,
+                                  child: SingleChildScrollView(
+                                    controller: columnHorizontalScrollController,
+                                    scrollDirection: Axis.horizontal,
+                                    child: SizedBox(
+                                      width: 1705,
+                                      child: ListView.builder(
+                                        shrinkWrap: true,
+                                        itemCount: state.addTableModelClassList[index??0].columnModelClass.length,
+                                        itemBuilder: (context, i) {
+                                          return RepaintBoundary(
+                                            child: buildTableColumns(index, i, state),
+                                          );
+                                        },
+                                      ),
+                                    ),
                                   ),
                                 ),
                               ),

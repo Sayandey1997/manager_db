@@ -174,6 +174,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
   List<TextEditingController> columnDefaultValueControllers = [];
   List<TextEditingController> columnCommentControllers = [];
   List<TextEditingController> columnVirtualityExpressionControllers = [];
+  ScrollController columnHorizontalScrollController = ScrollController();
 
   @override
   void initState() {
@@ -411,18 +412,26 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                     child: Column(
                       children: [
                         SizedBox(height:17),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: SizedBox(
-                            width: 1555,
-                            child: ListView.builder(
-                              shrinkWrap: true,
-                              itemCount: state.editStructureModelClassList.length,
-                              itemBuilder: (context, i) {
-                                return RepaintBoundary(
-                                  child: buildTableColumns(i, state),
-                                );
-                              },
+                        ScrollConfiguration(
+                          behavior: MyCustomScrollBehavior(),
+                          child: Scrollbar(
+                            controller: columnHorizontalScrollController,
+                            interactive: true,
+                            child: SingleChildScrollView(
+                              controller: columnHorizontalScrollController,
+                              scrollDirection: Axis.horizontal,
+                              child: SizedBox(
+                                width: 1555,
+                                child: ListView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: state.editStructureModelClassList.length,
+                                  itemBuilder: (context, i) {
+                                    return RepaintBoundary(
+                                      child: buildTableColumns(i, state),
+                                    );
+                                  },
+                                ),
+                              ),
                             ),
                           ),
                         ),
