@@ -206,18 +206,19 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                 return NewDashboardCommonTableShimmer();
               }
               else if(state.editStructureModelClassList!=null && state.editStructureModelClassList.isNotEmpty){
-                if (_columnNameErrorShowList.length != state.editStructureModelClassList.length) {
+                columnNameControllers = [];
+                columnLengthValueControllers = [];
+                columnDefaultValueControllers = [];
+                columnCommentControllers = [];
+                columnVirtualityExpressionControllers = [];
+                _initializeErrorList(state.editStructureModelClassList.length);
+                /*if (_columnNameErrorShowList.length != state.editStructureModelClassList.length) {
                   _isErrorListInitialized = false;
                 }
                 if (!_isErrorListInitialized) {
-                  columnNameControllers = [];
-                  columnLengthValueControllers = [];
-                  columnDefaultValueControllers = [];
-                  columnCommentControllers = [];
-                  columnVirtualityExpressionControllers = [];
                   _initializeErrorList(state.editStructureModelClassList.length);
                   _isErrorListInitialized = true;
-                }
+                }*/
                 if(state.createTableDropdownList!=null){
                   groupedTypeMenu = {};
                   flattenedTypeMenuArray = [];

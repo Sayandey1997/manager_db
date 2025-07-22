@@ -54,8 +54,7 @@ import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
 ValueNotifier<bool> isBottomPanel = ValueNotifier<bool>(false);
 var dataBaseListInitialCall=false;
-TabController? tabController;
-ValueNotifier<TabIndexData> activeIndex = ValueNotifier(TabIndexData(0,""));
+
 //int numberOfColumn = 3;
 class NewDashboard extends StatefulWidget {
   final String? dbName;
@@ -88,7 +87,8 @@ class _NewDashboardState extends State<NewDashboard>
   ValueNotifier<TableModelClass?> selectionSchema =
   ValueNotifier<TableModelClass?>(null);
 
-
+  TabController? tabController;
+  ValueNotifier<TabIndexData> activeIndex = ValueNotifier(TabIndexData(0,""));
   TabController? tableTabController;
   late HomeBloc homeBloc;
   ValueNotifier<bool> isHoveredNotifier = ValueNotifier<bool>(false);
@@ -1585,173 +1585,182 @@ class _NewDashboardState extends State<NewDashboard>
   }
 
   Widget _bodyWidget(bool selectionMax) {
-    return BlocBuilder<ThemeBloc, ThemeState>(
-      builder: (context, state) {
-        return Stack(
-          children: [
-            Column(
-              children: [
-                Expanded(
-                  child:  ValueListenableBuilder<double>(
-                      valueListenable: leftPanelWidth,
-                      builder: (context,leftPanelWidthValue,child) {
-                      return Container(
-                        color: AppThemes.color2,
-                        width: double.infinity,
-                        height: double.infinity,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
-                                fit: BoxFit.cover),
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 10),
-                              switchInCurve: Curves.easeInOut,
-                              switchOutCurve: Curves.easeInOut,
-                              child: Builder(
-                                builder: (context) {
-                                  return SchemaScreen(
-                                    onCreateTable: (isCreatedTable) {
-                                      //isCreateTable.value = isCreatedTable;
-                                    },
-                                    onMaxTapped: (onMax) {
-                                      _selectionMax.value = onMax!;
-                                    },
-                                    leftPanelWidth: leftPanelWidthValue
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    }
-                  ),
-                ),
-              ],
-            ),
-            Visibility(
-              visible: !selectionMax,
-              child: ValueListenableBuilder<bool>(
-                  valueListenable: isBottomPanel,
-                  builder: (context, bottomPanelVisible, child) {
-                  return Visibility(
-                    visible: bottomPanelVisible,
-                    child: Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      child: Column(
-                        children: [
-                          Stack(
+    return BlocListener<HomeBloc, HomeState>(
+      listenWhen: (previous, current) =>
+      previous.renameTableLoading != current.renameTableLoading
+          && (previous.tableListMap != current.tableListMap),
+      listener: (ctx, state) {
+        activeIndex.value = TabIndexData(0,"");
+        tabController!.animateTo(0);
+      },
+      child: BlocBuilder<ThemeBloc, ThemeState>(
+        builder: (context, state) {
+          return Stack(
+            children: [
+              Column(
+                children: [
+                  Expanded(
+                    child:  ValueListenableBuilder<double>(
+                        valueListenable: leftPanelWidth,
+                        builder: (context,leftPanelWidthValue,child) {
+                        return Container(
+                          color: AppThemes.color2,
+                          width: double.infinity,
+                          height: double.infinity,
+                          child: Stack(
+                            fit: StackFit.expand,
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.only(top: 3.0),
-                                child: Column(
-                                  children: [
-                                    Container(
-                                      width: double.infinity,
-                                      height: 1,
-                                      decoration: BoxDecoration(
-                                        color: AppThemes.color6,
-                                      ),
-                                    ),
-                                    Container(
-                                      width: double.infinity,
-                                      decoration: BoxDecoration(
-                                        color: AppThemes.getColor5(context),
-                                      ),
-                                      child: SingleChildScrollView(
-                                        scrollDirection: Axis.horizontal,
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(left:0.0, right:15.0),
-                                              child: ValueListenableBuilder<bool>(
-                                                valueListenable: _isCreateTable,
-                                                builder: (context, isCreateTable, child) {
-                                                  return isCreateTable? _customTableTabView(context) : _customTabView(context);
-                                                }
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.only(top: 35.0),
-                                child: SizedBox(
-                                  width: double.infinity,
-                                  child: ValueListenableBuilder<double>(
-                                    valueListenable: bottomPanelHeight,
-                                    builder: (context, height, child) {
-                                      if(height<0){
-                                        height=0;
-                                      }
-                                      return RepaintBoundary(
-                                        child: Container(
-                                          height: height,
-                                          child: child, // Notice: Use the 'child' here
-                                        ),
-                                      );
-                                    },
-                                    child: ValueListenableBuilder<bool>(
-                                        valueListenable: _isCreateTable,
-                                        builder: (context, isCreateTable, child) {
-                                        return ValueListenableBuilder<TabIndexData>(
-                                          valueListenable: activeIndex,
-                                          builder: (context, activeIndex, _) {
-                                            return isCreateTable? _buildBottomTableContent(activeIndex) : _buildBottomContent(activeIndex);
-                                          },
-                                        );
-                                      }
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              GestureDetector(
-                                behavior: HitTestBehavior.translucent,
-                                onVerticalDragUpdate: (details) {
-                                  // Update height while dragging
-                                  double newHeight = bottomPanelHeight.value - details.primaryDelta!;
-                                  newHeight = newHeight.clamp(200, MediaQuery.sizeOf(context).height - 200); // Min 100px, Max 500px
-                                  bottomPanelHeight.value = newHeight;
-                                },
-                                child: Align(
-                                  alignment: Alignment.topRight,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(right: 35.0),
-                                    child: MouseRegion(
-                                      cursor: SystemMouseCursors.resizeRow,
-                                      child: Container(
-                                        width: 44,
-                                        height: 6,
-                                        decoration: BoxDecoration(
-                                          color: AppThemes.color8,
-                                          borderRadius: BorderRadius.circular(3),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
+                              Image.asset(context.read<ThemeBloc>().state.themeData== AppThemes.darkTheme ? "assets/icons/db_background_common.png" : "assets/icons/db_background_common.png",
+                                  fit: BoxFit.cover),
+                              AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 10),
+                                switchInCurve: Curves.easeInOut,
+                                switchOutCurve: Curves.easeInOut,
+                                child: Builder(
+                                  builder: (context) {
+                                    return SchemaScreen(
+                                      onCreateTable: (isCreatedTable) {
+                                        //isCreateTable.value = isCreatedTable;
+                                      },
+                                      onMaxTapped: (onMax) {
+                                        _selectionMax.value = onMax!;
+                                      },
+                                      leftPanelWidth: leftPanelWidthValue
+                                    );
+                                  },
                                 ),
                               ),
                             ],
                           ),
-                        ],
-                      ),
+                        );
+                      }
                     ),
-                  );
-                }
+                  ),
+                ],
               ),
-            ),
-          ],
-        );
-      }
+              Visibility(
+                visible: !selectionMax,
+                child: ValueListenableBuilder<bool>(
+                    valueListenable: isBottomPanel,
+                    builder: (context, bottomPanelVisible, child) {
+                    return Visibility(
+                      visible: bottomPanelVisible,
+                      child: Positioned(
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        child: Column(
+                          children: [
+                            Stack(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 3.0),
+                                  child: Column(
+                                    children: [
+                                      Container(
+                                        width: double.infinity,
+                                        height: 1,
+                                        decoration: BoxDecoration(
+                                          color: AppThemes.color6,
+                                        ),
+                                      ),
+                                      Container(
+                                        width: double.infinity,
+                                        decoration: BoxDecoration(
+                                          color: AppThemes.getColor5(context),
+                                        ),
+                                        child: SingleChildScrollView(
+                                          scrollDirection: Axis.horizontal,
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.start,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                padding: const EdgeInsets.only(left:0.0, right:15.0),
+                                                child: ValueListenableBuilder<bool>(
+                                                  valueListenable: _isCreateTable,
+                                                  builder: (context, isCreateTable, child) {
+                                                    return isCreateTable? _customTableTabView(context) : _customTabView(context);
+                                                  }
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.only(top: 35.0),
+                                  child: SizedBox(
+                                    width: double.infinity,
+                                    child: ValueListenableBuilder<double>(
+                                      valueListenable: bottomPanelHeight,
+                                      builder: (context, height, child) {
+                                        if(height<0){
+                                          height=0;
+                                        }
+                                        return RepaintBoundary(
+                                          child: Container(
+                                            height: height,
+                                            child: child, // Notice: Use the 'child' here
+                                          ),
+                                        );
+                                      },
+                                      child: ValueListenableBuilder<bool>(
+                                          valueListenable: _isCreateTable,
+                                          builder: (context, isCreateTable, child) {
+                                          return ValueListenableBuilder<TabIndexData>(
+                                            valueListenable: activeIndex,
+                                            builder: (context, activeIndex, _) {
+                                              return isCreateTable? _buildBottomTableContent(activeIndex) : _buildBottomContent(activeIndex);
+                                            },
+                                          );
+                                        }
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                GestureDetector(
+                                  behavior: HitTestBehavior.translucent,
+                                  onVerticalDragUpdate: (details) {
+                                    // Update height while dragging
+                                    double newHeight = bottomPanelHeight.value - details.primaryDelta!;
+                                    newHeight = newHeight.clamp(200, MediaQuery.sizeOf(context).height - 200); // Min 100px, Max 500px
+                                    bottomPanelHeight.value = newHeight;
+                                  },
+                                  child: Align(
+                                    alignment: Alignment.topRight,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(right: 35.0),
+                                      child: MouseRegion(
+                                        cursor: SystemMouseCursors.resizeRow,
+                                        child: Container(
+                                          width: 44,
+                                          height: 6,
+                                          decoration: BoxDecoration(
+                                            color: AppThemes.color8,
+                                            borderRadius: BorderRadius.circular(3),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+                ),
+              ),
+            ],
+          );
+        }
+      ),
     );
   }
 

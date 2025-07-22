@@ -2483,16 +2483,97 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                         );
                       }
                       else {
-                        return Container();
+                        return SizedBox(
+                          width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 100.0),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                RSVGIcon(
+                                    imageName: "no_data_found",
+                                    imagePath: "svg",
+                                    width: 245,
+                                    height: 150,
+                                    color: AppThemes.color8
+                                ),
+                                const SizedBox(height: 20),
+                                RText(
+                                  text: "No Data Found",
+                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                      fontWeight: FontWeight.w400,
+                                      fontSize: 14,
+                                      color: AppThemes.color8
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
                       }
                     }
                 );
               } else {
-                return const SizedBox();
+                return SizedBox(
+                  width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
+                  child: Padding(
+                    padding: const EdgeInsets.only(top: 100.0),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        RSVGIcon(
+                            imageName: "no_data_found",
+                            imagePath: "svg",
+                            width: 245,
+                            height: 150,
+                            color: AppThemes.color8
+                        ),
+                        const SizedBox(height: 20),
+                        RText(
+                          text: "No Data Found",
+                          style: TextStyleTypography.typoNormalStyle14.copyWith(
+                              fontWeight: FontWeight.w400,
+                              fontSize: 14,
+                              color: AppThemes.color8
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
               }
             }
             else {
-              return const SizedBox();
+              return SizedBox(
+                width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 100.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      RSVGIcon(
+                          imageName: "no_data_found",
+                          imagePath: "svg",
+                          width: 245,
+                          height: 150,
+                          color: AppThemes.color8
+                      ),
+                      const SizedBox(height: 20),
+                      RText(
+                        text: "No Data Found",
+                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: AppThemes.color8
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
             }
           }
       ),

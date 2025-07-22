@@ -624,7 +624,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                 },
               );
             }
-            return const SizedBox();
+            return _NoDataFoundView();
           },
         ),
       ),
