@@ -168,13 +168,6 @@ class CustomNavigationHelper {
               var activeIndex = params['activeIndex'];
               var active_index_label = params['active_index_label'];
 
-              print("dbName:${params['dbName']}");
-              print("tableName:${params['tableName']}");
-              print("tableId:${params['tableId']}");
-              print("isBottomPanel:${params['isBottomPanel']}");
-              print("isCreateTable:${params['isCreateTable']}");
-              print("activeIndex:${params['activeIndex']}");
-              print("active_index_label:${params['active_index_label']}");
               return NewDashboard(
                 isBottomPanel: isBottomPanel,
                 routeType: "table",
@@ -220,14 +213,6 @@ class CustomNavigationHelper {
               var isCreateTable = params['isCreateTable'];
               var activeIndex = params['activeIndex'];
               var active_index_label = params['active_index_label'];
-
-              print("dbName:${params['dbName']}");
-              print("tableName:${params['tableName']}");
-              print("tableId:${params['tableId']}");
-              print("isBottomPanel:${params['isBottomPanel']}");
-              print("isCreateTable:${params['isCreateTable']}");
-              print("activeIndex:${params['activeIndex']}");
-              print("active_index_label:${params['active_index_label']}");
               return NewDashboard(
                 isBottomPanel: isBottomPanel,
                 routeType: "browser",
@@ -278,13 +263,6 @@ class CustomNavigationHelper {
               var activeIndex = params['activeIndex'];
               var active_index_label = params['active_index_label'];
 
-              print("dbName:${params['dbName']}");
-              print("tableName:${params['tableName']}");
-              print("tableId:${params['tableId']}");
-              print("isBottomPanel:${params['isBottomPanel']}");
-              print("isCreateTable:${params['isCreateTable']}");
-              print("activeIndex:${params['activeIndex']}");
-              print("active_index_label:${params['active_index_label']}");
               return NewDashboard(
                 isBottomPanel: isBottomPanel,
                 routeType: "structure",
@@ -335,13 +313,6 @@ class CustomNavigationHelper {
               var activeIndex = params['activeIndex'];
               var active_index_label = params['active_index_label'];
 
-              print("dbName:${params['dbName']}");
-              print("tableName:${params['tableName']}");
-              print("tableId:${params['tableId']}");
-              print("isBottomPanel:${params['isBottomPanel']}");
-              print("isCreateTable:${params['isCreateTable']}");
-              print("activeIndex:${params['activeIndex']}");
-              print("active_index_label:${params['active_index_label']}");
               return NewDashboard(
                 isBottomPanel: isBottomPanel,
                 routeType: "sql",
@@ -392,13 +363,6 @@ class CustomNavigationHelper {
               var activeIndex = params['activeIndex'];
               var active_index_label = params['active_index_label'];
 
-              print("dbName:${params['dbName']}");
-              print("tableName:${params['tableName']}");
-              print("tableId:${params['tableId']}");
-              print("isBottomPanel:${params['isBottomPanel']}");
-              print("isCreateTable:${params['isCreateTable']}");
-              print("activeIndex:${params['activeIndex']}");
-              print("active_index_label:${params['active_index_label']}");
               return NewDashboard(
                 isBottomPanel: isBottomPanel,
                 routeType: "search",
@@ -449,13 +413,6 @@ class CustomNavigationHelper {
               var activeIndex = params['activeIndex'];
               var active_index_label = params['active_index_label'];
 
-              print("dbName:${params['dbName']}");
-              print("tableName:${params['tableName']}");
-              print("tableId:${params['tableId']}");
-              print("isBottomPanel:${params['isBottomPanel']}");
-              print("isCreateTable:${params['isCreateTable']}");
-              print("activeIndex:${params['activeIndex']}");
-              print("active_index_label:${params['active_index_label']}");
               return  NewDashboard(
                 isBottomPanel: isBottomPanel,
                 routeType: "insert",
@@ -506,13 +463,6 @@ class CustomNavigationHelper {
               var activeIndex = params['activeIndex'];
               var active_index_label = params['active_index_label'];
 
-              print("dbName:${params['dbName']}");
-              print("tableName:${params['tableName']}");
-              print("tableId:${params['tableId']}");
-              print("isBottomPanel:${params['isBottomPanel']}");
-              print("isCreateTable:${params['isCreateTable']}");
-              print("activeIndex:${params['activeIndex']}");
-              print("active_index_label:${params['active_index_label']}");
               return  NewDashboard(
                 isBottomPanel: isBottomPanel,
                 routeType: "export",

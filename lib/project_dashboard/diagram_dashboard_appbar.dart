@@ -108,7 +108,6 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                             SizedBox(width: 60,),
                             BlocBuilder<WorkSpaceBloc, WorkSpaceState>(
                               builder: (context, workSpaceState) {
-                                print("workSpaceState.workSpaceItems:: ${workSpaceState.workSpaceItems}");
                                 if (workSpaceState.workSpaceItems != null &&
                                     workSpaceState.workSpaceItems!.isNotEmpty
                                 ) {

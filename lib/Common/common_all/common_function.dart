@@ -25,7 +25,6 @@ Future<void> setHeadersData({String? token,String? newToken,String? userId, Stri
   myMap['uuid'] = '';
   myMap['appname'] = 'cms';
   myMap['scheme'] = 'https';
-  print("xToken $xToken");
   if(xToken!=null){
 
     var jsonString = jsonEncode(xToken);

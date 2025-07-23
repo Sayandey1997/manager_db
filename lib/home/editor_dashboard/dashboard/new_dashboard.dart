@@ -495,7 +495,6 @@ class _NewDashboardState extends State<NewDashboard>
   }
   getXDBCredentials() async {
     String XDBCredentials = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
-    print("XDBCredentials::${XDBCredentials}");
     if(XDBCredentials.isEmpty){
       CustomNavigationHelper.router.go(
         CustomNavigationHelper.diagramDashboardPath,
@@ -1314,8 +1313,6 @@ class _NewDashboardState extends State<NewDashboard>
                                         activeIndex.value = TabIndexData(1,"structureEdit");
                                         tabController!.animateTo(1);
 
-                                        print("Constants.tableName::${Constants.tableName}");
-                                        print("value::${value}");
                                         if(value!=null && value.isNotEmpty && value=="structureEdit"){
                                           homeBloc.add(
                                             EditTableEvent(params: {

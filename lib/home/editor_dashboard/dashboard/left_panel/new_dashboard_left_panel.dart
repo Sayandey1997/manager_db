@@ -805,7 +805,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               _hoveredMap.putIfAbsent(table_id, () => ValueNotifier(false));
               final isHoveredNotifier = _hoveredMap[table_id]!;
               final isExpanded = states.expandedNodes[table_id] ?? false;
-              print("tablename: ${table.table_name} tableid: ${table.id}  isExpanded: $isExpanded");
+
               TextEditingController nameController = TextEditingController(text: table.table_name??"");
               return ValueListenableBuilder<bool>(
                 valueListenable: isHoveredNotifier,

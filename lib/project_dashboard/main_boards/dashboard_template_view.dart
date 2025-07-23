@@ -355,7 +355,6 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                               widget.onMenuTapped),
                           onTap: () async {
                             var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
-                            print("token $token");
                             if(token==''){
                               await setHeadersData(xToken:Constants.workspaceConnection);
                             }
