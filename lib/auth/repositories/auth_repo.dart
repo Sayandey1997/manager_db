@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/auth/model/change_password_data.dart';
-import 'package:quick_diagram/auth/model/forget_password_data.dart';
-import 'package:quick_diagram/auth/model/login_data.dart';
-import 'package:quick_diagram/auth/model/onboarding_data.dart';
-import 'package:quick_diagram/auth/model/otp_verify_data.dart';
-import 'package:quick_diagram/auth/model/signup_data.dart';
-import 'package:quick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/auth/model/change_password_data.dart';
+import 'package:kuick_diagram/auth/model/forget_password_data.dart';
+import 'package:kuick_diagram/auth/model/login_data.dart';
+import 'package:kuick_diagram/auth/model/onboarding_data.dart';
+import 'package:kuick_diagram/auth/model/otp_verify_data.dart';
+import 'package:kuick_diagram/auth/model/signup_data.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
 
 
 class AuthRepo {

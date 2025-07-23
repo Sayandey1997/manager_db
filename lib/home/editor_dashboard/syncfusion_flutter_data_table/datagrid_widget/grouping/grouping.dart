@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/callbackargs.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/callbackargs.dart';
 
 import '../helper/datagrid_configuration.dart';
 import '../sfdatagrid.dart';

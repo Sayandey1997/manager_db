@@ -4,41 +4,41 @@ import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/Common/helper/hover_builder.dart';
-import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/bloc/home_bloc.dart';
-import 'package:quick_diagram/home/bloc/home_event.dart';
-import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit, browserOperationType;
-import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
-import 'package:quick_diagram/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
-import 'package:quick_diagram/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart';
-import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view_shimmer.dart';
-import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
-import 'package:quick_diagram/home/editor_dashboard/structure_view/structure_move_column_popup.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
-import 'package:quick_diagram/home/hive_db_provider.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
-import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
-import 'package:quick_diagram/r_widget/r_checkBox.dart';
-import 'package:quick_diagram/r_widget/r_container_button.dart';
-import 'package:quick_diagram/r_widget/r_input_text.dart';
-import 'package:quick_diagram/r_widget/r_popupmenubutton.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/bloc/home_bloc.dart';
+import 'package:kuick_diagram/home/bloc/home_event.dart';
+import 'package:kuick_diagram/home/bloc/home_state.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit, browserOperationType;
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
+import 'package:kuick_diagram/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
+import 'package:kuick_diagram/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart';
+import 'package:kuick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view_shimmer.dart';
+import 'package:kuick_diagram/home/editor_dashboard/structure_view/structure_column_delete_popup.dart';
+import 'package:kuick_diagram/home/editor_dashboard/structure_view/structure_move_column_popup.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_bloc.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_state.dart';
+import 'package:kuick_diagram/r_widget/r_checkBox.dart';
+import 'package:kuick_diagram/r_widget/r_container_button.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/r_widget/r_popupmenubutton.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 import 'package:sqlparser/sqlparser.dart' as sql;
 
 
@@ -1216,31 +1216,34 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         );
                       }
                       else {
-                        return SizedBox(
-                          width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 100.0),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                RSVGIcon(
-                                    imageName: "no_data_found",
-                                    imagePath: "svg",
-                                    width: 245,
-                                    height: 150,
-                                    color: AppThemes.color8
-                                ),
-                                const SizedBox(height: 20),
-                                RText(
-                                  text: "No Data Found",
-                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 14,
+                        return SingleChildScrollView(
+                          scrollDirection: Axis.vertical,
+                          child: SizedBox(
+                            width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
+                            child: Padding(
+                              padding: const EdgeInsets.only(top: 100.0),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  RSVGIcon(
+                                      imageName: "no_data_found",
+                                      imagePath: "svg",
+                                      width: 245,
+                                      height: 150,
                                       color: AppThemes.color8
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(height: 20),
+                                  RText(
+                                    text: "No Data Found",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
+                                        color: AppThemes.color8
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         );
@@ -1248,7 +1251,42 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                     }
                 );
               } else {
-                return SizedBox(
+                return SingleChildScrollView(
+                  scrollDirection: Axis.vertical,
+                  child: SizedBox(
+                    width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 100.0),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          RSVGIcon(
+                              imageName: "no_data_found",
+                              imagePath: "svg",
+                              width: 245,
+                              height: 150,
+                              color: AppThemes.color8
+                          ),
+                          const SizedBox(height: 20),
+                          RText(
+                            text: "No Data Found",
+                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                fontWeight: FontWeight.w400,
+                                fontSize: 14,
+                                color: AppThemes.color8
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
+              }
+            } else {
+              return SingleChildScrollView(
+                scrollDirection: Axis.vertical,
+                child: SizedBox(
                   width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
                   child: Padding(
                     padding: const EdgeInsets.only(top: 100.0),
@@ -1274,35 +1312,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                         ),
                       ],
                     ),
-                  ),
-                );
-              }
-            } else {
-              return SizedBox(
-                width: MediaQuery.sizeOf(context).width-leftPanelWidth.value,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 100.0),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      RSVGIcon(
-                          imageName: "no_data_found",
-                          imagePath: "svg",
-                          width: 245,
-                          height: 150,
-                          color: AppThemes.color8
-                      ),
-                      const SizedBox(height: 20),
-                      RText(
-                        text: "No Data Found",
-                        style: TextStyleTypography.typoNormalStyle14.copyWith(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: AppThemes.color8
-                        ),
-                      ),
-                    ],
                   ),
                 ),
               );

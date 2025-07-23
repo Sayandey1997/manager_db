@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:js_interop' as js;
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -9,45 +9,45 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/Common/helper/hover_builder.dart';
-import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
-import 'package:quick_diagram/Common/helper/navigation_helper.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/bloc/home_bloc.dart';
-import 'package:quick_diagram/home/bloc/home_event.dart';
-import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/editor_dashboard/common_view/create_database_popup.dart';
-import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
-import 'package:quick_diagram/home/editor_dashboard/table_view/create_table_common_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/appbar/new_dashboard_appbar.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/bottom_panel/new_dashboard_bottombar.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/bloc/home_bloc.dart';
+import 'package:kuick_diagram/home/bloc/home_event.dart';
+import 'package:kuick_diagram/home/bloc/home_state.dart';
+import 'package:kuick_diagram/home/editor_dashboard/common_view/create_database_popup.dart';
+import 'package:kuick_diagram/home/schema_screen/schema_screen.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
+import 'package:kuick_diagram/home/editor_dashboard/search_view/model/NewDashboardSearchDataModel.dart';
+import 'package:kuick_diagram/home/editor_dashboard/table_view/create_table_common_view.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/appbar/new_dashboard_appbar.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/bottom_panel/new_dashboard_bottombar.dart';
 
-import 'package:quick_diagram/home/editor_dashboard/export_view/new_dashboard_common_export_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart';
-import 'package:quick_diagram/home/editor_dashboard/search_view/new_dashboard_common_search_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_common_table.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
-import 'package:quick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
-import 'package:quick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/model/tab_index_data.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
-import 'package:quick_diagram/home/theme/bloc/bloc.dart';
-import 'package:quick_diagram/home/theme/bloc/state.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/r_widget/r_container.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
-import 'package:quick_diagram/r_widget/r_tabbar.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/home/editor_dashboard/export_view/new_dashboard_common_export_view.dart';
+import 'package:kuick_diagram/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart';
+import 'package:kuick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
+import 'package:kuick_diagram/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart';
+import 'package:kuick_diagram/home/editor_dashboard/search_view/new_dashboard_common_search_view.dart';
+import 'package:kuick_diagram/home/editor_dashboard/structure_view/new_dashboard_common_table.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
+import 'package:kuick_diagram/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/tab_index_data.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/state.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_tabbar.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
@@ -495,7 +495,6 @@ class _NewDashboardState extends State<NewDashboard>
   }
   getXDBCredentials() async {
     String XDBCredentials = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
-    print("XDBCredentials::${XDBCredentials}");
     if(XDBCredentials.isEmpty){
       CustomNavigationHelper.router.go(
         CustomNavigationHelper.diagramDashboardPath,
@@ -1314,8 +1313,6 @@ class _NewDashboardState extends State<NewDashboard>
                                         activeIndex.value = TabIndexData(1,"structureEdit");
                                         tabController!.animateTo(1);
 
-                                        print("Constants.tableName::${Constants.tableName}");
-                                        print("value::${value}");
                                         if(value!=null && value.isNotEmpty && value=="structureEdit"){
                                           homeBloc.add(
                                             EditTableEvent(params: {

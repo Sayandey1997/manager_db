@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
-import 'package:quick_diagram/project_dashboard/diagram_dashboard_appbar.dart';
-import 'package:quick_diagram/project_dashboard/diagram_dashboard_left_panel.dart';
-import 'package:quick_diagram/project_dashboard/main_boards/project_dashboard.dart';
-import 'package:quick_diagram/r_widget/r_common_popup_text_field.dart';
-import 'package:quick_diagram/r_widget/r_container.dart';
-import 'package:quick_diagram/workspace/bloc/work_space_bloc.dart';
-import 'package:quick_diagram/workspace/bloc/work_space_event.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_bloc.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_state.dart';
+import 'package:kuick_diagram/project_dashboard/diagram_dashboard_appbar.dart';
+import 'package:kuick_diagram/project_dashboard/diagram_dashboard_left_panel.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/project_dashboard.dart';
+import 'package:kuick_diagram/r_widget/r_common_popup_text_field.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/workspace/bloc/work_space_bloc.dart';
+import 'package:kuick_diagram/workspace/bloc/work_space_event.dart';
 
 
 

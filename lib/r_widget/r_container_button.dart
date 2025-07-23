@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 
 class RContainerButton extends StatefulWidget {

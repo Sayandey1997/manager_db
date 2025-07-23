@@ -1,4 +1,4 @@
-# quick_diagram
+# kuick_diagram
 
 A new Flutter project.
 

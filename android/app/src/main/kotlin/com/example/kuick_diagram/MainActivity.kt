@@ -1,4 +1,4 @@
-package com.example.quick_diagram
+package com.example.kuick_diagram
 
 import io.flutter.embedding.android.FlutterActivity
 

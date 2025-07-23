@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart' hide DataCell, DataRow;
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
 
 
 import '../../grid_common/row_column_index.dart';

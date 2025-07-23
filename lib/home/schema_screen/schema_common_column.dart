@@ -4,16 +4,16 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/bloc/home_bloc.dart';
-import 'package:quick_diagram/home/bloc/home_event.dart';
-import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/schema_screen/model/hover_dot_model.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/bloc/home_bloc.dart';
+import 'package:kuick_diagram/home/bloc/home_event.dart';
+import 'package:kuick_diagram/home/bloc/home_state.dart';
+import 'package:kuick_diagram/home/schema_screen/model/hover_dot_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_details_model.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 
 int endSchemaIndex = -1;

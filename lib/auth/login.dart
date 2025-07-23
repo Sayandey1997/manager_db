@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
-import 'package:quick_diagram/auth/bloc/auth_event.dart';
-import 'package:quick_diagram/auth/ui/auth_common.dart';
-import 'package:quick_diagram/auth/ui/login_widget.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:kuick_diagram/auth/bloc/auth_event.dart';
+import 'package:kuick_diagram/auth/ui/auth_common.dart';
+import 'package:kuick_diagram/auth/ui/login_widget.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_bloc.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_state.dart';
 
 
 enum _CurrentState{

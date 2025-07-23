@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:quick_diagram/home/tooltip/utils/get_axis_direction.dart';
-import 'package:quick_diagram/home/tooltip/utils/get_position_dependent_offset.dart';
+import 'package:kuick_diagram/home/tooltip/utils/get_axis_direction.dart';
+import 'package:kuick_diagram/home/tooltip/utils/get_position_dependent_offset.dart';
 
 
 

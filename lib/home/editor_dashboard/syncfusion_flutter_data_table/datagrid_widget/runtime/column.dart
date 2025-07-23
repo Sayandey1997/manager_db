@@ -5,7 +5,7 @@ import 'dart:math';
 import 'package:collection/collection.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
 
 
 import '../../grid_common/enums.dart';

@@ -632,13 +632,13 @@
       "languageVersion": "3.2"
     },
     {
-      "name": "quick_diagram",
+      "name": "kuick_diagram",
       "rootUri": "../",
       "packageUri": "lib/",
       "languageVersion": "3.3"
     }
   ],
-  "generated": "2025-06-02T14:39:34.867314Z",
+  "generated": "2025-07-23T06:16:26.869829Z",
   "generator": "pub",
   "generatorVersion": "3.7.2",
   "flutterRoot": "file:///C:/Users/suman/flutter/SDK",

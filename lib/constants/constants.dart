@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:quick_diagram/home/editor_dashboard/common_view/highlight_text_controller.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/r_widget/q_otp/models/commondata.dart';
-import 'package:quick_diagram/r_widget/q_otp/models/dialog_config.dart';
-import 'package:quick_diagram/r_widget/q_otp/otp_Widget.dart';
-import 'package:quick_diagram/r_widget/r_dropdown.dart';
-import 'package:quick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/home/editor_dashboard/common_view/highlight_text_controller.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/q_otp/models/commondata.dart';
+import 'package:kuick_diagram/r_widget/q_otp/models/dialog_config.dart';
+import 'package:kuick_diagram/r_widget/q_otp/otp_Widget.dart';
+import 'package:kuick_diagram/r_widget/r_dropdown.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
 
 
 enum Environment { dev, prod }

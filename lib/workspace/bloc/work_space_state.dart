@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:quick_diagram/workspace/model/work_space_model.dart';
+import 'package:kuick_diagram/workspace/model/work_space_model.dart';
 
 
 

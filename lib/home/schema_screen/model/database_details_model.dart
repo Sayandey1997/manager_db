@@ -5,8 +5,8 @@
 import 'dart:convert';
 
 import 'package:equatable/equatable.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_table_model_class.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_details_model.dart';
 
 DatabaseDetailsModel databaseDetailsModelFromJson(String str) => DatabaseDetailsModel.fromJson(json.decode(str));
 

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:quick_diagram/Common/helper/widget_converter.dart';
-import 'package:quick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/Common/helper/widget_converter.dart';
+import 'package:kuick_diagram/constants/constants.dart';
 enum IconType{asset, network, file}
 enum ImageType{svg, png,jpeg}
 
