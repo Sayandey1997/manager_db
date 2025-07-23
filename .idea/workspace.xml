@@ -4,167 +4,16 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="favicon change">
-      <change beforePath="$PROJECT_DIR$/.dart_tool/package_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/package_config_subset" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_config_subset" afterDir="false" />
+    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="name change in pubspec">
       <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/caches/deviceStreaming.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/app/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/AndroidManifest.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/app/src/main/kotlin/com/example/quick_diagram/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/kotlin/com/example/quick_diagram/MainActivity.kt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/android/app/src/main/kotlin/com/example/quick_diagram/MainActivity.kt" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/kotlin/com/example/kuick_diagram/MainActivity.kt" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" beforeDir="false" afterPath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/build/flutter_assets/AssetManifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ios/Runner/Info.plist" beforeDir="false" afterPath="$PROJECT_DIR$/ios/Runner/Info.plist" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/Common/common_all/common_function.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Common/common_all/common_function.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Common/common_all/common_tooltip.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Common/common_all/common_tooltip.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Common/common_all/commons_button.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Common/common_all/commons_button.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Common/common_all/theme_switch.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Common/common_all/theme_switch.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/Common/helper/navigation_helper.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Common/helper/navigation_helper.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/Common/helper/widget_converter.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/Common/helper/widget_converter.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/bloc/auth_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/bloc/auth_bloc.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/bloc/auth_state.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/bloc/auth_state.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/change_password.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/change_password.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/forget_password.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/forget_password.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/login.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/login.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/otp_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/otp_page.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/repositories/auth_repo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/repositories/auth_repo.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/ui/additional_details_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/ui/additional_details_dialog.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/ui/auth_common.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/ui/auth_common.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/ui/change_password_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/ui/change_password_dialog.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/ui/forget_password_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/ui/forget_password_dialog.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/ui/login_widget.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/ui/login_widget.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/ui/otp_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/ui/otp_dialog.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/auth/ui/verify_account_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/auth/ui/verify_account_dialog.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/constants/constants.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/constants/constants.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_bloc.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_event.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_event.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_state.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_state.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/common_screen/TableDeletePopup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/common_screen/TableDeletePopup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/common_screen/create_project_popup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/common_screen/create_project_popup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/common_screen/share_project.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/common_screen/share_project.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/browser_delete_popup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/browser_delete_popup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/change_save_popup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/change_save_popup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/create_database_popup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/create_database_popup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/custom_delete_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/custom_delete_dialog.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/custom_popup_upload_query.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/custom_popup_upload_query.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/highlight_text_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/highlight_text_controller.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/rename_table_popup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/common_view/rename_table_popup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/appbar/new_dashboard_appbar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/appbar/new_dashboard_appbar.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/bottom_panel/new_dashboard_bottombar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/bottom_panel/new_dashboard_bottombar.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/model/table_model_class.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/model/table_model_class.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/new_dashboard.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/new_dashboard.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/export_view/new_dashboard_common_export_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/export_view/new_dashboard_common_export_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/dynamic_Iinsert_data_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/dynamic_Iinsert_data_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/new_dashboard_insert_view_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/new_dashboard_insert_view_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/dynamic_search_data_source.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/dynamic_search_data_source.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/dynamic_search_data_source_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/dynamic_search_data_source_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/new_dashboard_common_search_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/new_dashboard_common_search_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/new_dashboard_common_search_view_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/search_view/new_dashboard_common_search_view_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/dynamic_structure_data_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/dynamic_structure_data_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_common_table.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_common_table.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_common_table_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_common_table_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/structure_column_delete_popup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/structure_column_delete_popup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/structure_move_column_popup.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/structure_move_column_popup.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/structure_preview_sql.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/structure_preview_sql.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/grouping/grouping.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/grouping/grouping.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/callbackargs.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/callbackargs.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/datagrid_configuration.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/datagrid_configuration.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/datagrid_helper.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/datagrid_helper.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/cell_renderers.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/cell_renderers.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/widgets/cell_widget.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/widgets/cell_widget.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datapager/sfdatapager.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/datapager/sfdatapager.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/barcodes_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/barcodes_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/calendar_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/calendar_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/charts_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/charts_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/datagrid_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/datagrid_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/datapager_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/datapager_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/daterangepicker_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/daterangepicker_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/gauges_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/gauges_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/maps_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/maps_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/pdfviewer_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/pdfviewer_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/range_selector_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/range_selector_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/range_slider_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/range_slider_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/slider_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/slider_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/spark_charts_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/spark_charts_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/treemap_theme.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/syncfusion_flutter_data_table/theme/treemap_theme.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view_shimmer.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view_shimmer.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/repositories/home_repo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/repositories/home_repo.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/l_shape_arrow_painter.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/l_shape_arrow_painter.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/model/database_details_model.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/model/database_details_model.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/model/table_details_model.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/model/table_details_model.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/schema_common_column.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/schema_common_column.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/schema_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/schema_screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/theme/bloc/bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/theme/bloc/bloc.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/theme/data.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/theme/data.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/tooltip/animated_positioned_tooltip.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/tooltip/animated_positioned_tooltip.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/tooltip/just_the_tooltip.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/tooltip/just_the_tooltip.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/tooltip/models/just_the_interface.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/tooltip/models/just_the_interface.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/tooltip/positioned_tooltip.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/tooltip/positioned_tooltip.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/main.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/main.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/bloc/project_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/bloc/project_bloc.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/bloc/project_state.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/bloc/project_state.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/diagram_dashboard.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/diagram_dashboard.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/project_dashboard/diagram_dashboard_appbar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/diagram_dashboard_appbar.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/diagram_dashboard_left_panel.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/diagram_dashboard_left_panel.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/main_boards/dashboard_project_card.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/main_boards/dashboard_project_card.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/project_dashboard/main_boards/dashboard_template_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/main_boards/dashboard_template_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/main_boards/project_dashboard.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/main_boards/project_dashboard.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/main_boards/svg_icon_container.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/main_boards/svg_icon_container.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/q_otp/otp_Widget.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/q_otp/otp_Widget.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_button.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_button.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_checkBox.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_checkBox.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_column.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_column.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_common_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_common_dialog.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_common_popup_text_field.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_common_popup_text_field.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_container_button.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_container_button.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_dropdown.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_dropdown.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_image.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_image.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_input_text.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_input_text.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_popupmenubutton.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_popupmenubutton.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_radio.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_radio.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_row.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_row.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_svgicon.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_svgicon.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_switch.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_switch.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_tabbar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_tabbar.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_widget_util.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_widget_util.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/workspace/bloc/work_space_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/workspace/bloc/work_space_bloc.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/workspace/bloc/work_space_state.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/workspace/bloc/work_space_state.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/workspace/repositories/work_space_repo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/workspace/repositories/work_space_repo.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/workspace/ui/workspace_widgets/upload_image_container.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/workspace/ui/workspace_widgets/upload_image_container.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/workspace/ui/workspace_widgets/workspace_items.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/workspace/ui/workspace_widgets/workspace_items.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/workspace/ui/workspace_widgets/workspace_project_item.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/workspace/ui/workspace_widgets/workspace_project_item.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/linux/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/linux/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/linux/my_application.cc" beforeDir="false" afterPath="$PROJECT_DIR$/linux/my_application.cc" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/macos/Runner.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/macos/Runner.xcodeproj/project.pbxproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme" beforeDir="false" afterPath="$PROJECT_DIR$/macos/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/macos/Runner/Configs/AppInfo.xcconfig" beforeDir="false" afterPath="$PROJECT_DIR$/macos/Runner/Configs/AppInfo.xcconfig" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/test/widget_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/test/widget_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/web/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/web/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/web/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/windows/CMakeLists.txt" beforeDir="false" afterPath="$PROJECT_DIR$/windows/CMakeLists.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/windows/runner/Runner.rc" beforeDir="false" afterPath="$PROJECT_DIR$/windows/runner/Runner.rc" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/windows/runner/main.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/windows/runner/main.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -239,14 +88,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1742900052253</updated>
-    </task>
-    <task id="LOCAL-00016" summary="lag issue solve when change the table position in schema">
-      <option name="closed" value="true" />
-      <created>1750172725457</created>
-      <option name="number" value="00016" />
-      <option name="presentableId" value="LOCAL-00016" />
-      <option name="project" value="LOCAL" />
-      <updated>1750172725457</updated>
     </task>
     <task id="LOCAL-00017" summary="lag issue solve when change the table position in schema">
       <option name="closed" value="true" />
@@ -632,7 +473,15 @@
       <option name="project" value="LOCAL" />
       <updated>1753191260415</updated>
     </task>
-    <option name="localTasksCounter" value="65" />
+    <task id="LOCAL-00065" summary="name change in pubspec">
+      <option name="closed" value="true" />
+      <created>1753251758202</created>
+      <option name="number" value="00065" />
+      <option name="presentableId" value="LOCAL-00065" />
+      <option name="project" value="LOCAL" />
+      <updated>1753251758202</updated>
+    </task>
+    <option name="localTasksCounter" value="66" />
     <servers />
   </component>
   <component name="Vcs.Log.History.Properties">
@@ -646,7 +495,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="height witdh issue fixed and tap arrow set as per database" />
     <MESSAGE value="Interactive viewer design modification" />
     <MESSAGE value="pulling arrow creation error fixed" />
     <MESSAGE value="pulling arrow relation staying error fixed, tab hover effect in bottom panel" />
@@ -671,6 +519,7 @@
     <MESSAGE value="Common search bar implementation for database, table and column search." />
     <MESSAGE value="Horizontal scrollbar set" />
     <MESSAGE value="favicon change" />
-    <option name="LAST_COMMIT_MESSAGE" value="favicon change" />
+    <MESSAGE value="name change in pubspec" />
+    <option name="LAST_COMMIT_MESSAGE" value="name change in pubspec" />
   </component>
 </project>
