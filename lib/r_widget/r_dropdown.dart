@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/editor_dashboard/common_view/dropdownButton/DropdownButtonFormField.dart' as dropdown;
-//import 'package:quick_diagram/home/common_screen/dropdownButton/DropdownButtonFormField.dart' as dropdown;
-import 'package:quick_diagram/r_widget/r_row.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/editor_dashboard/common_view/dropdownButton/DropdownButtonFormField.dart' as dropdown;
+//import 'package:kuick_diagram/home/common_screen/dropdownButton/DropdownButtonFormField.dart' as dropdown;
+import 'package:kuick_diagram/r_widget/r_row.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 
 enum DropDownBroder { Default, UnderLine, Outline }

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/Common/helper/navigation_helper.dart';
-import 'package:quick_diagram/auth/ui/auth_common.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/r_widget/r_column.dart';
-import 'package:quick_diagram/r_widget/r_common_dialog.dart';
-import 'package:quick_diagram/r_widget/r_input_text.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/auth/ui/auth_common.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_column.dart';
+import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 
 class ForgetPasswordDialogWidget extends StatefulWidget {

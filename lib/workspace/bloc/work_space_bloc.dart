@@ -1,10 +1,10 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/workspace/bloc/work_space_event.dart';
-import 'package:quick_diagram/workspace/bloc/work_space_state.dart';
-import 'package:quick_diagram/workspace/model/work_space_model.dart';
-import 'package:quick_diagram/workspace/repositories/work_space_repo.dart';
+import 'package:kuick_diagram/workspace/bloc/work_space_event.dart';
+import 'package:kuick_diagram/workspace/bloc/work_space_state.dart';
+import 'package:kuick_diagram/workspace/model/work_space_model.dart';
+import 'package:kuick_diagram/workspace/repositories/work_space_repo.dart';
 
 
 class WorkSpaceBloc extends Bloc<WorkSpaceEvent, WorkSpaceState> {

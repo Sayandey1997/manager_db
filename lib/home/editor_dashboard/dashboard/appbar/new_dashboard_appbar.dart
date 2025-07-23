@@ -1,26 +1,26 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/Common/helper/hover_builder.dart';
-import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
-import 'package:quick_diagram/Common/helper/navigation_helper.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/Common/common_all/theme_switch.dart';
-import 'package:quick_diagram/home/bloc/home_bloc.dart';
-import 'package:quick_diagram/home/bloc/home_event.dart';
-import 'package:quick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
-import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
-import 'package:quick_diagram/home/schema_screen/schema_screen.dart';
-import 'package:quick_diagram/home/theme/bloc/bloc.dart';
-import 'package:quick_diagram/home/theme/bloc/event.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/r_widget/r_container.dart';
-import 'package:quick_diagram/r_widget/r_input_text.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/Common/common_all/theme_switch.dart';
+import 'package:kuick_diagram/home/bloc/home_bloc.dart';
+import 'package:kuick_diagram/home/bloc/home_event.dart';
+import 'package:kuick_diagram/home/editor_dashboard/common_view/change_save_popup.dart';
+import 'package:kuick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/node_tap_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:kuick_diagram/home/schema_screen/schema_screen.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/event.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 
 

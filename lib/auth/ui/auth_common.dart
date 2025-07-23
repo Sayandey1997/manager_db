@@ -3,17 +3,17 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/Common/helper/navigation_helper.dart';
-import 'package:quick_diagram/auth/bloc/auth_bloc.dart';
-import 'package:quick_diagram/auth/bloc/auth_event.dart';
-import 'package:quick_diagram/home/api_constants.dart';
-import 'package:quick_diagram/home/hive_db_provider.dart';
-import 'package:quick_diagram/home/theme/bloc/bloc.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/main.dart';
-import 'package:quick_diagram/r_widget/r_image.dart';
-import 'package:quick_diagram/util/utility.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/auth/bloc/auth_bloc.dart';
+import 'package:kuick_diagram/auth/bloc/auth_event.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/main.dart';
+import 'package:kuick_diagram/r_widget/r_image.dart';
+import 'package:kuick_diagram/util/utility.dart';
 
 
 

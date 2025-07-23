@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/home/tooltip/just_the_tooltip.dart';
-import 'package:quick_diagram/home/tooltip/models/just_the_controller.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/home/tooltip/just_the_tooltip.dart';
+import 'package:kuick_diagram/home/tooltip/models/just_the_controller.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 
 

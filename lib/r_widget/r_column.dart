@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/r_widget/r_widget_util.dart';
+import 'package:kuick_diagram/r_widget/r_widget_util.dart';
 
 
 class RColumn extends StatefulWidget {

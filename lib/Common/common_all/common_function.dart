@@ -1,16 +1,16 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/Common/helper/navigation_helper.dart';
-import 'package:quick_diagram/home/api_constants.dart';
-import 'package:quick_diagram/home/hive_db_provider.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/main.dart';
-import 'package:quick_diagram/r_widget/r_common_dialog.dart';
-import 'package:quick_diagram/r_widget/r_container.dart';
-import 'package:quick_diagram/r_widget/r_row.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/main.dart';
+import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_row.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 
 BuildContext? get ctx => CustomNavigationHelper.router.routerDelegate.navigatorKey.currentContext;
 extension StringCasingExtension on String {

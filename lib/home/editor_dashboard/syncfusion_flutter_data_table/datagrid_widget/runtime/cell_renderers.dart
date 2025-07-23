@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart' hide DataCell, DataRow;
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/grid_common/row_column_index.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/grid_common/row_column_index.dart';
 
 
 import '../grouping/grouping.dart';

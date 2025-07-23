@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/project_dashboard/main_boards/dashboard_template_view.dart';
-import 'package:quick_diagram/r_widget/r_column.dart';
-import 'package:quick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/dashboard_template_view.dart';
+import 'package:kuick_diagram/r_widget/r_column.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
 
 
 class ProjectDashboard extends StatefulWidget {

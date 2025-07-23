@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/home/tooltip/positioned_tooltip.dart';
+import 'package:kuick_diagram/home/tooltip/positioned_tooltip.dart';
 
 
 

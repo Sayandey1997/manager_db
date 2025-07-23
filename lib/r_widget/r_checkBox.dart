@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/r_widget/r_text.dart' show RText;
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart' show RText;
 import 'r_widget_util.dart';
 
 class RCheckBox extends StatefulWidget {

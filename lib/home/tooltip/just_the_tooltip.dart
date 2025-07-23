@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:quick_diagram/home/tooltip/positioned_tooltip.dart';
+import 'package:kuick_diagram/home/tooltip/positioned_tooltip.dart';
 
 
 

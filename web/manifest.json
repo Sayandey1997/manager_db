@@ -1,6 +1,6 @@
 {
-    "name": "quick_diagram",
-    "short_name": "quick_diagram",
+    "name": "kuick_diagram",
+    "short_name": "kuick_diagram",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

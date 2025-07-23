@@ -1,20 +1,20 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/Common/helper/navigation_helper.dart';
-import 'package:quick_diagram/auth/bloc/auth_event.dart';
-import 'package:quick_diagram/auth/bloc/auth_state.dart';
-import 'package:quick_diagram/auth/login.dart';
-import 'package:quick_diagram/auth/model/change_password_data.dart';
-import 'package:quick_diagram/auth/model/forget_password_data.dart';
-import 'package:quick_diagram/auth/model/login_data.dart';
-import 'package:quick_diagram/auth/model/onboarding_data.dart';
-import 'package:quick_diagram/auth/model/otp_verify_data.dart';
-import 'package:quick_diagram/auth/model/signup_data.dart';
-import 'package:quick_diagram/auth/repositories/auth_repo.dart';
-import 'package:quick_diagram/auth/ui/auth_common.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/auth/bloc/auth_event.dart';
+import 'package:kuick_diagram/auth/bloc/auth_state.dart';
+import 'package:kuick_diagram/auth/login.dart';
+import 'package:kuick_diagram/auth/model/change_password_data.dart';
+import 'package:kuick_diagram/auth/model/forget_password_data.dart';
+import 'package:kuick_diagram/auth/model/login_data.dart';
+import 'package:kuick_diagram/auth/model/onboarding_data.dart';
+import 'package:kuick_diagram/auth/model/otp_verify_data.dart';
+import 'package:kuick_diagram/auth/model/signup_data.dart';
+import 'package:kuick_diagram/auth/repositories/auth_repo.dart';
+import 'package:kuick_diagram/auth/ui/auth_common.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
 
 
 class LoginBloc extends Bloc<LoginEvent, LoginState> {

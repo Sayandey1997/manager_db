@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:quick_diagram/auth/change_password.dart';
-import 'package:quick_diagram/auth/forget_password.dart';
-import 'package:quick_diagram/auth/login.dart';
-import 'package:quick_diagram/auth/otp_page.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
-import 'package:quick_diagram/home/hive_db_provider.dart';
-import 'package:quick_diagram/project_dashboard/diagram_dashboard.dart';
+import 'package:kuick_diagram/auth/change_password.dart';
+import 'package:kuick_diagram/auth/forget_password.dart';
+import 'package:kuick_diagram/auth/login.dart';
+import 'package:kuick_diagram/auth/otp_page.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/project_dashboard/diagram_dashboard.dart';
 
 
 

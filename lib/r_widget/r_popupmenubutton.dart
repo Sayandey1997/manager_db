@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/Common/helper/hover_builder.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
 
 
 class RPopupMenuButton extends StatelessWidget {

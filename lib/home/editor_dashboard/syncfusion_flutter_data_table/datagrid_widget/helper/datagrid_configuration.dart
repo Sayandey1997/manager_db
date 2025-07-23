@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart' hide SelectionChangedCallback;
 import 'package:flutter/rendering.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/color_scheme.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/color_scheme.dart';
 import '../grouping/grouping.dart';
 import '../runtime/cell_renderers.dart';
 import '../runtime/column.dart';

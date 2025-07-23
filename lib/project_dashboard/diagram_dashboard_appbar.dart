@@ -1,23 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/Common/common_all/common_function.dart';
-import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/Common/common_all/theme_switch.dart';
-import 'package:quick_diagram/home/theme/bloc/bloc.dart';
-import 'package:quick_diagram/home/theme/bloc/event.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_bloc.dart';
-import 'package:quick_diagram/network_connectivity/connectivity_state.dart';
-import 'package:quick_diagram/r_widget/r_container.dart';
-import 'package:quick_diagram/r_widget/r_input_text.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
-import 'package:quick_diagram/r_widget/r_text.dart';
-import 'package:quick_diagram/workspace/bloc/work_space_bloc.dart';
-import 'package:quick_diagram/workspace/bloc/work_space_event.dart';
-import 'package:quick_diagram/workspace/bloc/work_space_state.dart';
-import 'package:quick_diagram/workspace/model/work_space_model.dart';
-import 'package:quick_diagram/workspace/ui/workspace_widgets/workspace_items.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/Common/common_all/theme_switch.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/event.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_bloc.dart';
+import 'package:kuick_diagram/network_connectivity/connectivity_state.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+import 'package:kuick_diagram/workspace/bloc/work_space_bloc.dart';
+import 'package:kuick_diagram/workspace/bloc/work_space_event.dart';
+import 'package:kuick_diagram/workspace/bloc/work_space_state.dart';
+import 'package:kuick_diagram/workspace/model/work_space_model.dart';
+import 'package:kuick_diagram/workspace/ui/workspace_widgets/workspace_items.dart';
 
 
 

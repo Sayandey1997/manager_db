@@ -1,7 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/theme_widget.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/theme_widget.dart';
 
 
 /// Applies a theme to descendant [SfDataGrid] widgets.

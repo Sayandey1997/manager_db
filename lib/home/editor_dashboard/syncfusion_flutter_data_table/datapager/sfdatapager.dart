@@ -6,10 +6,10 @@ import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/color_scheme.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/datapager_theme.dart';
-import 'package:quick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/theme_widget.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/localizations/global_localizations.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/color_scheme.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/datapager_theme.dart';
+import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/theme/theme_widget.dart';
 
 
 import '../datagrid_widget/sfdatagrid.dart';

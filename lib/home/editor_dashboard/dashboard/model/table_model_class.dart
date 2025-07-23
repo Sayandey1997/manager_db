@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
 
 
 class TableModelClass extends Equatable {

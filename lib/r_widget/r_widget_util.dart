@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/constants/constants.dart';
 
 
 

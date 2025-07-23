@@ -3,32 +3,32 @@ import 'dart:convert';
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/Common/helper/hover_builder.dart';
-import 'package:quick_diagram/Common/helper/mouse_scroll_behaviour.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/bloc/home_bloc.dart';
-import 'package:quick_diagram/home/bloc/home_event.dart';
-import 'package:quick_diagram/home/bloc/home_state.dart';
-import 'package:quick_diagram/home/editor_dashboard/common_view/custom_delete_dialog.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
-import 'package:quick_diagram/home/schema_screen/l_shape_arrow_painter.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_details_model.dart';
-import 'package:quick_diagram/home/schema_screen/schema_common_column.dart';
-import 'package:quick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/hover_arrow_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/node_tap_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/path_relationShip_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/position_dot_type_model.dart';
-import 'package:quick_diagram/home/schema_screen/model/selection_arrow_model.dart';
-import 'package:quick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
-import 'package:quick_diagram/home/schema_screen/model/table_position_model.dart';
-import 'package:quick_diagram/home/theme/bloc/bloc.dart';
-import 'package:quick_diagram/home/theme/data.dart';
-import 'package:quick_diagram/r_widget/r_container.dart';
-import 'package:quick_diagram/r_widget/r_container_button.dart';
-import 'package:quick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/bloc/home_bloc.dart';
+import 'package:kuick_diagram/home/bloc/home_event.dart';
+import 'package:kuick_diagram/home/bloc/home_state.dart';
+import 'package:kuick_diagram/home/editor_dashboard/common_view/custom_delete_dialog.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
+import 'package:kuick_diagram/home/schema_screen/l_shape_arrow_painter.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_details_model.dart';
+import 'package:kuick_diagram/home/schema_screen/schema_common_column.dart';
+import 'package:kuick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/hover_arrow_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/node_tap_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/path_relationShip_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/position_dot_type_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/selection_arrow_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
+import 'package:kuick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_container_button.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 
 ValueNotifier<bool> _selectionMax = ValueNotifier<bool>(false);
 TransformationController transformationController = TransformationController();
@@ -235,6 +235,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                       previous.databaseDetails != current.databaseDetails
                       || previous.isSchemaLoading != current.isSchemaLoading || previous.tablePositions!= current.tablePositions,
                   builder: (context,state) {
+                    print("state.databaseDetails:::${state.databaseDetails}");
                     if (state.isSchemaLoading == true) {
                       return Container(
                         height: MediaQuery.sizeOf(context).height,

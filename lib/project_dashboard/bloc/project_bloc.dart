@@ -1,8 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:quick_diagram/project_dashboard/bloc/project_event.dart';
-import 'package:quick_diagram/project_dashboard/bloc/project_state.dart';
+import 'package:kuick_diagram/project_dashboard/bloc/project_event.dart';
+import 'package:kuick_diagram/project_dashboard/bloc/project_state.dart';
 
 class ProjectBloc extends Bloc<ProjectEvent, ProjectState> {
 

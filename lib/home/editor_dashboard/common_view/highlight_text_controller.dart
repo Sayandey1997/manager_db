@@ -2,7 +2,7 @@
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/constants/constants.dart';
 
 
 class HighlightTextController extends TextEditingController {
@@ -155,8 +155,8 @@ if (!matched) {
 
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:quick_diagram/constants/constants.dart';
-import 'package:quick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
 
 class HighlightTextController extends TextEditingController {
   final Map<String, Color> highlightWordsAndChars;
