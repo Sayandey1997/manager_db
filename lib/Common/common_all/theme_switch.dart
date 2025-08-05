@@ -57,12 +57,12 @@ class _ThemeSwitchState extends State<ThemeSwitch> {
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(4),
-                  color: isHovered ? AppThemes.color7 : AppThemes.color6,
+                  color: isHovered ? AppThemes.color7 : ColorConstants.transparent,
                 ),
                 child: Center(
                   child: RSVGIcon(
                     imageName: !isOn ? 'moon_light' : 'moon_dark',
-                    color: AppThemes.color9,
+                    color: AppThemes.color8,
                     imagePath: "svg",
                     height: 19,
                     width: 19,

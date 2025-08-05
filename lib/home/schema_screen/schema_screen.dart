@@ -110,7 +110,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               },
                               child: selectionMax?
                               RContainer(
-                                bgColor: isHovered?AppThemes.color7:AppThemes.color4,
+                                bgColor: isHovered?AppThemes.color7:AppThemes.color5,
                                 borderRadius: 4.0,
                                 paddingLeft: 7,
                                 paddingRight: 7,
@@ -125,7 +125,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                 ),
                               ):
                               RContainer(
-                                bgColor: isHovered?AppThemes.color7:AppThemes.color4,
+                                bgColor: isHovered?AppThemes.color7:AppThemes.color5,
                                 borderRadius: 4.0,
                                 paddingLeft: 7,
                                 paddingRight: 7,
@@ -190,7 +190,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               decoration: BoxDecoration(
                                 color: isHovered
                                     ? AppThemes.blueHoverColor
-                                    : AppThemes.appBlueColor,
+                                    : AppThemes.fixColor3,
                                 border: Border.all(
                                   color: isHovered
                                       ? AppThemes.blueHoverColor
@@ -202,7 +202,7 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                               borderRadius: 4.0,
                               textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                 fontWeight: FontWeight.w400,
-                                color: AppThemes.notificationCountColor,
+                                color: AppThemes.fixColor1,
                               ),
                               onPressed: () {
                                 schemaDesignSave();

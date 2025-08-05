@@ -33,6 +33,11 @@ class AppThemes {
   static const Color lightColor9 = Color(0xFF363636);
 
   ///New colors
+  static const Color fixColor1 = Color(0xFFFFFFFF);
+  static const Color fixColor2 = Color(0xFFD3302F);
+  static const Color fixColor3 = Color(0xFF1874DA);
+  static const Color fixColor4 = Color(0xFF000000);
+
   static const Color alertColor = Color(0xFFD3302F);
   static const Color lightBlueColor = Color(0xFF53B3DD);
   static const Color appBlueColor = Color(0xFF1874DA);
