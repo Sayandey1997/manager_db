@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/bloc/home_bloc.dart';
@@ -84,7 +85,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppThemes.color2,
+        color: AppThemes.color4,
       ),
       height: double.infinity,
       width: double.infinity,
@@ -115,7 +116,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   children: [
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color5,
+                                        color: AppThemes.color2,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Row(
@@ -616,7 +617,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   maxHeight: querySectionHeights,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).colorScheme.surface,
+                                  color: AppThemes.color2,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: ScrollConfiguration(

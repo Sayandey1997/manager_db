@@ -19,25 +19,30 @@ import 'package:kuick_diagram/home/schema_screen/model/table_column_height_width
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
 import 'package:kuick_diagram/home/schema_screen/model/table_details_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 
 class ProjectState extends Equatable {
   const ProjectState({
-    this.connectLoading=false,
+    this.connectLoading= false,
+    this.connectionList= const [],
   });
 
   final bool? connectLoading;
+  final List<ConnectionData> connectionList;
 
 
 
   ProjectState copyWith(
       {
-        bool? connectLoading
+        bool? connectLoading,
+        List<ConnectionData>? connectionList
       }
       ) =>
       ProjectState(
         connectLoading: connectLoading ?? this.connectLoading,
+        connectionList: connectionList ?? this.connectionList
       );
 
   @override
-  List<Object?> get props => [connectLoading];
+  List<Object?> get props => [connectLoading,connectionList];
 }

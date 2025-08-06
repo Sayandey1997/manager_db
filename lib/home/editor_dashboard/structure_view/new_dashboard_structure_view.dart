@@ -182,9 +182,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               columnWidthMode: ColumnWidthMode.none, // must disable auto sizing
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color2,
+                                  color: AppThemes.color4,
                                   border: Border(
-                                    right: BorderSide(color:  AppThemes.color5, width: 1), // Vertical divider color
+                                    right: BorderSide(color:  AppThemes.color8, width: 1), // Vertical divider color
 
                                   ),
                                 ),
@@ -202,9 +202,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               width: 70,
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color2,
+                                  color: AppThemes.color4,
                                   border: Border(
-                                    right: BorderSide(color:  AppThemes.color5, width: 1),
+                                    right: BorderSide(color:  AppThemes.color8, width: 1),
                                   ),
                                 ),
                                 alignment: Alignment.centerLeft,
@@ -226,10 +226,10 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               columnName: name,
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color2,
+                                  color: AppThemes.color4,
                                   border: Border(
                                     right: BorderSide(
-                                      color: AppThemes.color5,
+                                      color: AppThemes.color8,
                                       width: 1,
                                     ),
                                   ),
@@ -256,9 +256,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               columnWidthMode: ColumnWidthMode.none,
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color2,
+                                  color: AppThemes.color4,
                                   border: Border(
-                                    right: BorderSide(color: AppThemes.color5, width: 1),
+                                    right: BorderSide(color: AppThemes.color8, width: 1),
                                   ),
                                 ),
                                 alignment: Alignment.centerLeft,
@@ -345,7 +345,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                     //height: MediaQuery.of(context).size.height*0.5,
                                                     width: MediaQuery.of(context).size.width,
                                                     decoration: BoxDecoration(
-                                                      color: AppThemes.color2
+                                                      color: AppThemes.color4
                                                     ),
                                                     child:Padding(
                                                       padding: const EdgeInsets.only(right:6.0),
@@ -416,7 +416,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                   Container(
                                     width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                     decoration: BoxDecoration(
-                                      color: AppThemes.color5,
+                                      color: AppThemes.color2,
                                     ),
                                     child:SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
@@ -719,6 +719,13 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                           ],
                                         ),
                                       ),
+                                    ),
+                                  ),
+                                  Container(
+                                    width: MediaQuery.of(context).size.width-leftPanelWidth.value,
+                                    height:0.5,
+                                    decoration: BoxDecoration(
+                                      color: AppThemes.color8,
                                     ),
                                   ),
                                   Container(

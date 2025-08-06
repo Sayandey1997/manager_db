@@ -84,8 +84,8 @@ class DynamicStructureDataSource extends DataGridSource {
           builder: (context, isHovered, _) {
             final cell = row.getCells()[index];
             final backgroundColor = rowIndex % 2 == 0
-                ? (isHovered ? AppThemes.color7 : AppThemes.color5)
-                : (isHovered ? AppThemes.color7 : AppThemes.color5);
+                ? (isHovered ? AppThemes.color5 : AppThemes.color2)
+                : (isHovered ? AppThemes.color5 : AppThemes.color2);
 
             if (cell.columnName == 'Checkbox') {
               return Container(
@@ -93,7 +93,7 @@ class DynamicStructureDataSource extends DataGridSource {
                 decoration: BoxDecoration(
                   color: backgroundColor,
                   border: Border(
-                    bottom: BorderSide(color: AppThemes.color1, width: 2), // Vertical divider color
+                    bottom: BorderSide(color: AppThemes.color4, width: 1), // Vertical divider color
 
                   ),
                 ),
@@ -130,7 +130,7 @@ class DynamicStructureDataSource extends DataGridSource {
                 decoration: BoxDecoration(
                   color: backgroundColor,
                   border: Border(
-                    bottom: BorderSide(color: AppThemes.color1, width: 2), // Vertical divider color
+                    bottom: BorderSide(color: AppThemes.color4, width: 1), // Vertical divider color
 
                   ),
                 ),
@@ -154,7 +154,7 @@ class DynamicStructureDataSource extends DataGridSource {
                 decoration: BoxDecoration(
                   color: backgroundColor,
                   border: Border(
-                    bottom: BorderSide(color: AppThemes.color1, width: 2), // Vertical divider color
+                    bottom: BorderSide(color: AppThemes.color4, width: 1), // Vertical divider color
 
                   ),
                 ),
@@ -407,7 +407,7 @@ class DynamicStructureDataSource extends DataGridSource {
               decoration: BoxDecoration(
                 color: backgroundColor,
                 border: Border(
-                  bottom: BorderSide(color: AppThemes.color1, width: 2),
+                  bottom: BorderSide(color: AppThemes.color4, width: 1),
                 ),
               ),
               child: Padding(

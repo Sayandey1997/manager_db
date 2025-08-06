@@ -82,7 +82,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<StructureColumnDeletePo
                               decoration: BoxDecoration(
                                 color: ColorConstants.transparent,
                                 border: Border.all(
-                                  color: isHovered? AppThemes.blueHoverColor : AppThemes.color8, // Border color
+                                  color: isHovered? AppThemes.color9 : AppThemes.color8, // Border color
                                   width: 1, // Border width
                                 ),
                                 borderRadius: BorderRadius.circular(4),
@@ -90,7 +90,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<StructureColumnDeletePo
                               borderRadius: 4.0,
                               textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                 fontWeight: FontWeight.w400,
-                                color: AppThemes.color8,
+                                color: isHovered? AppThemes.color9:AppThemes.color8,
                               ),
                               onPressed: () {
                                 widget.onCancelTap!();

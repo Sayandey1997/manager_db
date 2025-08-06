@@ -12,3 +12,10 @@ class ConnectionEvent extends ProjectEvent {
   @override
   List<Object?> get props => [params];
 }
+class GetConnectionEvent extends ProjectEvent {
+  final Map<String, dynamic> params;
+  GetConnectionEvent({required this.params});
+
+  @override
+  List<Object?> get props => [params];
+}

@@ -55,7 +55,7 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
     return RContainer(
         //height: 400,
         width: 551,
-        bgColor: AppThemes.color5,
+        bgColor: AppThemes.color2,
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(35.0),
@@ -121,7 +121,7 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                             text: "Go Back",
                             height: 30,
                             width: 95,
-                            bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                            bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.fixColor3,
                             borderRadius: 4.0,
                             isIconSvg: false,
                             svgIconLeft: Padding(
@@ -129,14 +129,14 @@ class _StructurePreviewSqlWidgetState extends State<StructurePreviewSql> {
                               child: RSVGIcon(
                                 imageName: "contact_plus",
                                 imagePath: "svg",
-                                color: AppThemes.notificationCountColor,
+                                color: AppThemes.fixColor1,
                                 height: 15,
                                 width: 15,
                               ),
                             ),
                             textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                               fontWeight: FontWeight.w400,
-                              color: AppThemes.notificationCountColor,
+                              color: AppThemes.fixColor1,
                             ),
                             onPressed: () {
                               Navigator.pop(context);

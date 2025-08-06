@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/state.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/dashboard_template_view.dart';
 import 'package:kuick_diagram/r_widget/r_column.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
@@ -8,7 +12,7 @@ class ProjectDashboard extends StatefulWidget {
   final String? createProjectValue;
   final void Function()? onNewProjectTap;
   final void Function(String menuName)? onMenuTapped;
-
+  final void Function()? onNewConnectionTap;
   final String? leftItemClickIndex;
   final void Function(String)? onSearch;
 
@@ -18,7 +22,8 @@ class ProjectDashboard extends StatefulWidget {
       this.onNewProjectTap,
       this.onMenuTapped,
       required this.leftItemClickIndex,
-      this.onSearch});
+      this.onSearch,
+      this.onNewConnectionTap});
 
   @override
   State<ProjectDashboard> createState() => _ProjectDashboardState();
@@ -37,24 +42,33 @@ class _ProjectDashboardState extends State<ProjectDashboard>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: RContainer(
-        bgColor: Theme.of(context).colorScheme.onSurface,
-        height: double.infinity,
-        width: double.infinity,
-        child: RColumn(
-          children: [
-            Expanded(
-              child: DashboardTemplateView(
-                onNewProjectTap: () {
-                  widget.onNewProjectTap!();
-                },
-                onMenuTapped: (value) {
-                  widget.onMenuTapped!(value);
-                },
-              ),
+      body: BlocBuilder<ThemeBloc, ThemeState>(
+          builder: (context, themeState) {
+          return RContainer(
+            bgColor: AppThemes.color2,
+            height: double.infinity,
+            width: double.infinity,
+            child: RColumn(
+              children: [
+                Expanded(
+                  child: DashboardTemplateView(
+                    onNewConnectionTap: (){
+                      if(widget.onNewConnectionTap!=null){
+                        widget.onNewConnectionTap!();
+                      }
+                    },
+                    onNewProjectTap: () {
+                      widget.onNewProjectTap!();
+                    },
+                    onMenuTapped: (value) {
+                      widget.onMenuTapped!(value);
+                    },
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          );
+        }
       ),
     );
   }

@@ -292,5 +292,6 @@ class RButtonConstants{
   static const double elevation = 0;
   static const double hoveredElevation = 0;
   static const double borderRadius = 8;
+  static const double borderRadius4 = 4;
   static const double borderWidth = 2;
 }
