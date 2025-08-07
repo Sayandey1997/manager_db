@@ -268,7 +268,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       decoration: BoxDecoration(
                                         color: AppThemes.color4,
                                         border: Border(
-                                          right: BorderSide(color: AppThemes.color8, width: .2), // Vertical divider color
+                                          right: BorderSide(color: AppThemes.color8, width: 1), // Vertical divider color
 
                                         ),
                                       ),
@@ -291,7 +291,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       decoration: BoxDecoration(
                                         color: AppThemes.color4,
                                         border: Border(
-                                          right: BorderSide( color: AppThemes.color8, width: .2), // Vertical divider color
+                                          right: BorderSide( color: AppThemes.color8, width: 1), // Vertical divider color
 
                                         ),
                                       ),
@@ -1217,9 +1217,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                         width: 14,
                                                                         height: 14,
                                                                         border: true,
-                                                                        selectionColor: AppThemes.appBlueColor,
-                                                                        unSelectionBorderColor: AppThemes.color8,
-                                                                        selectionTickColor: AppThemes.notificationCountColor,
+                                                                        selectionColor: AppThemes.fixColor3,
+                                                                        unSelectionBorderColor: AppThemes.color9,
+                                                                        selectionTickColor: AppThemes.fixColor1,
                                                                         label: "Check all",
                                                                         labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                           fontWeight: FontWeight.w500,
@@ -1742,7 +1742,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                 left: 8.0, top: 4.0, right: 4, bottom: 4),
                                                                             enabled: true,
                                                                             textColor: AppThemes.color9,
-                                                                            bgColor: AppThemes.color5,
+                                                                            bgColor: ColorConstants.transparent,
                                                                             isSetting: true,
                                                                             textFieldDecorationFilled: true,
                                                                             hintTextColor: AppThemes.color8,
@@ -1944,7 +1944,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                   enabled: true,
                                                                   textColor: AppThemes.color9,
-                                                                  bgColor: AppThemes.color5,
+                                                                  bgColor: ColorConstants.transparent,
                                                                   isSetting: true,
                                                                   textFieldDecorationFilled: true,
                                                                   hintTextColor: AppThemes.color8,
@@ -2016,7 +2016,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                               enabled: true,
                                                               cursorColor: AppThemes.color9,
                                                               textColor: AppThemes.color9,
-                                                              bgColor: AppThemes.color5,
+                                                              bgColor: ColorConstants.transparent,
                                                               isSetting: true,
                                                               textFieldDecorationFilled: true,
                                                               hintTextColor: AppThemes.color8,
@@ -2102,7 +2102,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
@@ -2263,7 +2263,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
@@ -2364,7 +2364,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
@@ -2468,7 +2468,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,

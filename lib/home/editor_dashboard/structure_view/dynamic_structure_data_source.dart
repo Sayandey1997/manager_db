@@ -116,7 +116,7 @@ class DynamicStructureDataSource extends DataGridSource {
                           height: 14,
                           border: true,
                           selectionColor: AppThemes.appBlueColor,
-                          unSelectionBorderColor: AppThemes.color8,
+                          unSelectionBorderColor: AppThemes.color9,
                           selectionTickColor: AppThemes.notificationCountColor,
                         ),
                       ],
@@ -140,7 +140,7 @@ class DynamicStructureDataSource extends DataGridSource {
                     text: rowIndex.toString(),
                     style: TextStyleTypography.typoNormalStyle14.copyWith(
                       fontWeight: FontWeight.w400,
-                      color: AppThemes.color8,
+                      color: AppThemes.color9,
                     ),
                   ),
                 ),
@@ -416,7 +416,7 @@ class DynamicStructureDataSource extends DataGridSource {
                   text: cell.value.toString(),
                   style: TextStyleTypography.typoNormalStyle14.copyWith(
                     fontWeight: FontWeight.w400,
-                    color: AppThemes.color8,
+                    color: AppThemes.color9,
                   ),
                 ),
               ),

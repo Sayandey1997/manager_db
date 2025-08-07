@@ -109,12 +109,12 @@ class DynamicSearchDataSource extends DataGridSource {
                       right: 10,
                       bottom: 4),
                   enabled: true,
-                  textColor: AppThemes.color8,
+                  textColor: AppThemes.color9,
                   bgColor: ColorConstants.transparent,
                   isSetting: true,
                   textFieldDecorationFilled: true,
                   hintTextColor: AppThemes.color8,
-                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                   focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                   borderType: BorderType.Default,
                   cursorColor: AppThemes.color9,
@@ -159,12 +159,12 @@ class DynamicSearchDataSource extends DataGridSource {
                             right: 10,
                             bottom: 4),
                         enabled: true,
-                        textColor: AppThemes.color8,
+                        textColor: AppThemes.color9,
                         bgColor: ColorConstants.transparent,
                         isSetting: true,
                         textFieldDecorationFilled: true,
                         hintTextColor: AppThemes.color8,
-                        borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                        borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                         focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                         borderType: BorderType.Default,
                         cursorColor: AppThemes.color9,
@@ -192,7 +192,7 @@ class DynamicSearchDataSource extends DataGridSource {
                         imagePath: "svg",
                         width: 17,
                         height: 17,
-                        color: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                        color: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                       ),
                     ),
                   ],
@@ -220,12 +220,12 @@ class DynamicSearchDataSource extends DataGridSource {
                               right: 10,
                               bottom: 4),
                           enabled: true,
-                          textColor: AppThemes.color8,
+                          textColor: AppThemes.color9,
                           bgColor: ColorConstants.transparent,
                           isSetting: true,
                           textFieldDecorationFilled: true,
                           hintTextColor: AppThemes.color8,
-                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                           borderType: BorderType.Default,
                           cursorColor: AppThemes.color9,
@@ -268,12 +268,12 @@ class DynamicSearchDataSource extends DataGridSource {
                       right: 10,
                       bottom: 4),
                   enabled: true,
-                  textColor: AppThemes.color8,
+                  textColor: AppThemes.color9,
                   bgColor: ColorConstants.transparent,
                   isSetting: true,
                   textFieldDecorationFilled: true,
                   hintTextColor: AppThemes.color8,
-                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                   focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                   borderType: BorderType.Default,
                   cursorColor: AppThemes.color9,
@@ -304,8 +304,8 @@ class DynamicSearchDataSource extends DataGridSource {
           color: backgroundColor,
           border: Border(
             bottom: BorderSide(
-              color: AppThemes.color2,
-              width: 2,
+              color: AppThemes.color4,
+              width: 1,
             ),
           ),
         ),
@@ -333,8 +333,8 @@ class DynamicSearchDataSource extends DataGridSource {
             builder: (context, isHovered, _) {
               final cell = row.getCells()[index];
               final backgroundColor = rowIndex % 2 == 0
-                  ? (isHovered ? AppThemes.color7 : AppThemes.color5)
-                  : (isHovered ? AppThemes.color7 : AppThemes.color5);
+                  ? (isHovered ? AppThemes.color5 : AppThemes.color2)
+                  : (isHovered ? AppThemes.color5 : AppThemes.color2);
 
               if (isLastCell) {
                 if (secondLastValue.toLowerCase().contains('varchar')) {
@@ -393,8 +393,8 @@ class DynamicSearchDataSource extends DataGridSource {
                       color: backgroundColor,
                       border: Border(
                         bottom: BorderSide(
-                          color: AppThemes.color2,
-                          width: 2,
+                          color: AppThemes.color4,
+                          width: 1,
                         ),
                       ),
                     ),
@@ -504,12 +504,12 @@ class DynamicSearchDataSource extends DataGridSource {
                                 width: 155,
                                 isValidationRequired: false,
                                 borderWidth: 1,
-                                textColor: AppThemes.color8,
+                                textColor: AppThemes.color9,
                                 bgColor: ColorConstants.transparent,
                                 isSetting: true,
                                 textFieldDecorationFilled: true,
                                 hintTextColor: AppThemes.color8,
-                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                                 focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                 borderType: BorderType.Default,
                                 fontWeight: FontWeight.w400,
@@ -561,8 +561,8 @@ class DynamicSearchDataSource extends DataGridSource {
                     color: backgroundColor,
                     border: Border(
                       bottom: BorderSide(
-                        color: AppThemes.color2,
-                        width: 2,
+                        color: AppThemes.color4,
+                        width: 1,
                       ),
                     ),
                   ),
@@ -672,12 +672,12 @@ class DynamicSearchDataSource extends DataGridSource {
                                 width: 155,
                                 isValidationRequired: false,
                                 borderWidth: 1,
-                                textColor: AppThemes.color8,
+                                textColor: AppThemes.color9,
                                 bgColor: ColorConstants.transparent,
                                 isSetting: true,
                                 textFieldDecorationFilled: true,
                                 hintTextColor: AppThemes.color8,
-                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                                borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                                 focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                 borderType: BorderType.Default,
                                 fontWeight: FontWeight.w400,
@@ -721,8 +721,8 @@ class DynamicSearchDataSource extends DataGridSource {
                   color: backgroundColor,
                   border: Border(
                     bottom: BorderSide(
-                      color: AppThemes.color2,
-                      width: 2,
+                      color: AppThemes.color4,
+                      width: 1,
                     ),
                   ),
                 ),
@@ -734,7 +734,7 @@ class DynamicSearchDataSource extends DataGridSource {
                         : '',
                     style: TextStyleTypography.typoNormalStyle14.copyWith(
                       fontWeight: FontWeight.w400,
-                      color: AppThemes.color8,
+                      color: AppThemes.color9,
                     ),
                     maxLines: 2,    // Allow unlimited lines
                     overflow: TextOverflow.ellipsis,

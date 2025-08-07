@@ -12,7 +12,7 @@ import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/project_dashboard/bloc/project_bloc.dart';
 import 'package:kuick_diagram/project_dashboard/bloc/project_event.dart';
 import 'package:kuick_diagram/project_dashboard/bloc/project_state.dart';
-import 'package:kuick_diagram/project_dashboard/main_boards/create_new_connection.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/connection_creation/create_new_connection.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/dashboard_project_card.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 import 'package:kuick_diagram/project_dashboard/shimmer/dashboard_shimmer.dart';

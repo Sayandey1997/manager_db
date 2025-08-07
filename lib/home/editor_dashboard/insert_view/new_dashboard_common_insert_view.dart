@@ -86,7 +86,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
     super.build(context);
     return Scaffold(
       body: Container(
-        color: AppThemes.color2,
+        color: AppThemes.color4,
         height: double.infinity,
         width: double.infinity,
         child: BlocConsumer<ConnectivityBloc, ConnectivityState>(
@@ -653,9 +653,9 @@ class _InsertDataGridItem extends StatelessWidget {
       //columnWidthMode: ColumnWidthMode.fill,
       label: Container(
         decoration: BoxDecoration(
-          color: AppThemes.color2,
+          color: AppThemes.color4,
           border: Border(
-            right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
+            right: BorderSide(color: AppThemes.color8, width: 1), // Vertical divider color
 
           ),
         ),
@@ -729,7 +729,7 @@ class _InsertDataGridItem extends StatelessWidget {
                             width: 57,
                             alignment: Alignment.center,
                             decoration: BoxDecoration(
-                              color: isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                              color: isHovered?AppThemes.blueHoverColor:AppThemes.fixColor3,
                               borderRadius: BorderRadius.circular(4),
                             ),
                             child: SizedBox(
@@ -737,7 +737,7 @@ class _InsertDataGridItem extends StatelessWidget {
                               width: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor),
+                                valueColor: AlwaysStoppedAnimation<Color>(AppThemes.fixColor1),
                               ),
                             )
                         );
@@ -750,7 +750,7 @@ class _InsertDataGridItem extends StatelessWidget {
                           text: "Go",
                           height: 30,
                           width: 57,
-                          bgColor: isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                          bgColor: isHovered?AppThemes.blueHoverColor:AppThemes.fixColor3,
                           borderRadius: 4.0,
                           isIconSvg: false,
                           svgIconLeft: const Padding(
@@ -764,7 +764,7 @@ class _InsertDataGridItem extends StatelessWidget {
                           ),
                           textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                             fontWeight: FontWeight.w400,
-                            color: AppThemes.notificationCountColor,
+                            color: AppThemes.fixColor1,
                           ),
                           onPressed: () {
 

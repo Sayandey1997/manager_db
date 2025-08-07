@@ -444,7 +444,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                             height: 14,
                                                             border: true,
                                                             selectionColor: AppThemes.appBlueColor,
-                                                            unSelectionBorderColor: AppThemes.color8,
+                                                            unSelectionBorderColor: AppThemes.color9,
                                                             selectionTickColor: AppThemes.notificationCountColor,
                                                             label: "Check all",
                                                             labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(

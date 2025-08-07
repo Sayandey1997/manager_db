@@ -6,7 +6,7 @@ import 'package:kuick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:kuick_diagram/network_connectivity/connectivity_state.dart';
 import 'package:kuick_diagram/project_dashboard/diagram_dashboard_appbar.dart';
 import 'package:kuick_diagram/project_dashboard/diagram_dashboard_left_panel.dart';
-import 'package:kuick_diagram/project_dashboard/main_boards/create_new_connection.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/connection_creation/create_new_connection.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/project_dashboard.dart';
 import 'package:kuick_diagram/r_widget/r_common_popup_text_field.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
