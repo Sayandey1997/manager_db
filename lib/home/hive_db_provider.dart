@@ -190,6 +190,58 @@ class HiveDBService {
       connection.map((c) => c.toJson()).toList(),
     );
   }
+  Future<void> updateConnection(ConnectionData updatedConnection) async {
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+
+    //Get existing connections
+    final List<dynamic> rawList = connectionData!.get(HiveConstants.connectionKey, defaultValue: []) ?? [];
+
+    //Convert raw JSON list to ConnectionData objects
+    List<ConnectionData> connectionList = rawList
+        .map((json) => ConnectionData.fromJson(Map<String, dynamic>.from(json)))
+        .toList();
+
+    //Find index and update
+    final index = connectionList.indexWhere((c) => c.connectionId == updatedConnection.connectionId);
+    if (index != -1) {
+      connectionList[index] = updatedConnection;
+    } else {
+      // Optionally, if not found, you can add it
+      connectionList.add(updatedConnection);
+    }
+
+    //Save updated list back
+    await connectionData!.put(
+      HiveConstants.connectionKey,
+      connectionList.map((c) => c.toJson()).toList(),
+    );
+  }
+  Future<void> deleteConnection(String connectionId) async {
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+
+    // Get existing connections
+    final List<dynamic> rawList =
+        connectionData!.get(HiveConstants.connectionKey, defaultValue: []) ?? [];
+
+    // Convert raw JSON list to objects
+    List<ConnectionData> connectionList = rawList
+        .map((json) => ConnectionData.fromJson(Map<String, dynamic>.from(json)))
+        .toList();
+
+    // Remove the matching connection
+    connectionList.removeWhere((c) => c.connectionId == connectionId);
+
+    // Save updated list back
+    await connectionData!.put(
+      HiveConstants.connectionKey,
+      connectionList.map((c) => c.toJson()).toList(),
+    );
+  }
+
 
   Future<List<ConnectionData>> loadConnection() async {
     if (!(connectionData != null && connectionData!.isOpen)) {

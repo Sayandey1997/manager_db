@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:http/http.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
 import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/project_dashboard/bloc/project_bloc.dart';
+import 'package:kuick_diagram/project_dashboard/bloc/project_state.dart';
 import 'package:kuick_diagram/r_widget/r_column.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_container_button.dart';
 import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 import '../../../common/helper/navigation_helper.dart';
@@ -74,7 +79,6 @@ class _DeleteConnectionCustomPopupWidgetState extends State<DeleteConnectionCust
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
                     Expanded(
-
                       child: InkWell(
                         onTap: () {
                           widget.onCancelTap!();
@@ -112,29 +116,61 @@ class _DeleteConnectionCustomPopupWidgetState extends State<DeleteConnectionCust
                       width: 12,
                     ),
                     Expanded(
-                      child: InkWell(
-                        onTap: () async{
-                          widget.onDeleteTap!();
+                      child: BlocListener<ProjectBloc, ProjectState>(
+                        listenWhen: (previous, current) => previous.connectionDeleteLoading != current.connectionDeleteLoading,
+                        listener: (context, state) {
+                          final isSuccess = state.connectionDeleteLoading ?? false;
+                          print("isSuccess::${isSuccess}");
+                          if (isSuccess==false) {
+                            showToastMessage(ctx!, true, "Connection deleted successfully");
+                            Navigator.pop(context);
+
+                          }
                         },
-                        child: HoverBuilder(
-                            builder: (isHover) {
-                              return RContainer(
-                                height: 44,
-                                width: double.infinity,
-                                alignment: Alignment.center,
-                                decoration: BoxDecoration(
-                                  color: isHover? AppThemes.blueHoverColor: AppThemes.fixColor3,
-                                  borderRadius: BorderRadius.circular(8),
-                                ),
-                                child: Align(
-                                  alignment: Alignment.center,
-                                  child: RText(
-                                    text: 'Confirm',
-                                    style: AppThemes.frontStyle14().copyWith(
-                                        color: AppThemes.fixColor1
-                                    ),
-                                  ),
-                                ),
+                        child: BlocBuilder<ProjectBloc,ProjectState>(
+                            buildWhen: (previous, current) => previous.connectionDeleteLoading != current.connectionDeleteLoading||
+                                previous.connectionList != current.connectionList,
+                            builder: (context,projectState) {
+                              return HoverBuilder(
+                                  builder: (isHovered) {
+                                    return RContainerButton(
+                                        isLoading: projectState.connectionDeleteLoading!,
+                                        loadingWidget: const SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                          ),
+                                        ),
+                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                        text: "Confirm",
+                                        height: 44,
+                                        width: double.infinity,
+                                        bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.fixColor3,
+                                        borderRadius: 4.0,
+                                        isIconSvg: false,
+                                        svgIconLeft: Padding(
+                                          padding: const EdgeInsets.only(left:5.0),
+                                          child: RSVGIcon(
+                                            imageName: "contact_plus",
+                                            imagePath: "svg",
+                                            color: AppThemes.fixColor3,
+                                            height: 15,
+                                            width: 15,
+                                          ),
+                                        ),
+                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                          fontWeight: FontWeight.w400,
+                                          color: AppThemes.fixColor1,
+                                        ),
+                                        onPressed: () {
+                                          if(widget.onDeleteTap!=null){
+                                            widget.onDeleteTap!();
+                                          }
+                                        }
+                                    );
+                                  }
                               );
                             }
                         ),

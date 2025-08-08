@@ -25,12 +25,14 @@ class ProjectState extends Equatable {
   const ProjectState({
     this.connectLoading= false,
     this.connectionList= const [],
-    this.connectionSaveLoading=false
+    this.connectionSaveLoading=false,
+    this.connectionDeleteLoading=false
   });
 
   final bool? connectLoading;
   final List<ConnectionData> connectionList;
   final bool? connectionSaveLoading;
+  final bool? connectionDeleteLoading;
 
 
 
@@ -38,15 +40,17 @@ class ProjectState extends Equatable {
       {
         bool? connectLoading,
         List<ConnectionData>? connectionList,
-        bool? connectionSaveLoading
+        bool? connectionSaveLoading,
+        bool? connectionDeleteLoading
       }
       ) =>
       ProjectState(
         connectLoading: connectLoading ?? this.connectLoading,
         connectionList: connectionList ?? this.connectionList,
-        connectionSaveLoading: connectionSaveLoading ?? this.connectionSaveLoading
+        connectionSaveLoading: connectionSaveLoading ?? this.connectionSaveLoading,
+        connectionDeleteLoading: connectionDeleteLoading ?? this.connectionDeleteLoading
       );
 
   @override
-  List<Object?> get props => [connectLoading,connectionList,connectionSaveLoading];
+  List<Object?> get props => [connectLoading,connectionList,connectionSaveLoading,connectionDeleteLoading];
 }

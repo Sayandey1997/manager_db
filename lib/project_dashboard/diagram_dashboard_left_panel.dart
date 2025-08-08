@@ -246,7 +246,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                         },
                       ),
                     ),
-                    Padding(
+                    /*Padding(
                       padding: const EdgeInsets.only(
                           left: 19.0, right: 19.0),
                       child: HoverBuilder(
@@ -341,7 +341,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                             }
                         ),
                       ),
-                    ),
+                    ),*/
                   ],
                 ),
               ),

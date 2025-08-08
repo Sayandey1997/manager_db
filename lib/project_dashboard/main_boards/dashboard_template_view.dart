@@ -266,7 +266,9 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                                                       onCancelTap: () {
                                                         CustomNavigationHelper.router.pop();
                                                       },
-                                                      onDeleteTap: () async {},
+                                                      onDeleteTap: () async {
+                                                        projectBloc!.add(DeleteConnectionEvent(connectionId: project.connectionId!));
+                                                      },
                                                       index: i,
                                                       itemId: 1,
 
