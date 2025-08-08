@@ -549,7 +549,7 @@ class _NewDashboardState extends State<NewDashboard>
                     border: Border(
                       bottom: BorderSide(
                         color: _activeIndex.index == 0
-                            ? AppThemes.appBlueColor
+                            ? AppThemes.fixColor3
                             : Colors.transparent, // fallback when not active
                         width: 2.0,
                       ),
@@ -1051,7 +1051,7 @@ class _NewDashboardState extends State<NewDashboard>
                       border: Border(
                         bottom: BorderSide(
                           color: activeIndex.index == 0
-                              ? AppThemes.appBlueColor
+                              ? AppThemes.fixColor3
                               : Colors.transparent, // fallback when not active
                           width: 2.0,
                         ),
@@ -1601,7 +1601,7 @@ class _NewDashboardState extends State<NewDashboard>
                         valueListenable: leftPanelWidth,
                         builder: (context,leftPanelWidthValue,child) {
                         return Container(
-                          color: AppThemes.color2,
+                          color: AppThemes.color4,
                           width: double.infinity,
                           height: double.infinity,
                           child: Stack(
@@ -1654,17 +1654,17 @@ class _NewDashboardState extends State<NewDashboard>
                                   padding: const EdgeInsets.only(top: 3.0),
                                   child: Column(
                                     children: [
-                                      Container(
+                                      /*Container(
                                         width: double.infinity,
                                         height: 1,
                                         decoration: BoxDecoration(
-                                          color: AppThemes.color6,
+                                          color: AppThemes.fixColor3,
                                         ),
-                                      ),
+                                      ),*/
                                       Container(
                                         width: double.infinity,
                                         decoration: BoxDecoration(
-                                          color: AppThemes.getColor5(context),
+                                          color: AppThemes.color3,
                                         ),
                                         child: SingleChildScrollView(
                                           scrollDirection: Axis.horizontal,
@@ -1689,7 +1689,7 @@ class _NewDashboardState extends State<NewDashboard>
                                   ),
                                 ),
                                 Container(
-                                  padding: const EdgeInsets.only(top: 35.0),
+                                  padding: const EdgeInsets.only(top: 34.0),
                                   child: SizedBox(
                                     width: double.infinity,
                                     child: ValueListenableBuilder<double>(
@@ -1784,7 +1784,7 @@ class _NewDashboardState extends State<NewDashboard>
         tabAlignment: TabAlignment.start,
         indicator: UnderlineTabIndicator(
           // Thin blue underline
-          borderSide: BorderSide(width: 2.0, color: AppThemes.appBlueColor,),
+          borderSide: BorderSide(width: 2.0, color: AppThemes.fixColor3,),
         ),
         onTabTap: (index) {
           if(index==0){
@@ -2302,7 +2302,7 @@ class _NewDashboardState extends State<NewDashboard>
         scrollable: true,
         tabAlignment: TabAlignment.start,
         indicator: const UnderlineTabIndicator(
-          borderSide: BorderSide(width: 2.0, color: AppThemes.appBlueColor,),
+          borderSide: BorderSide(width: 2.0, color: AppThemes.fixColor3,),
         ),
       ),
     );

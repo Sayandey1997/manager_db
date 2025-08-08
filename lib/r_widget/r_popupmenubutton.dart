@@ -23,6 +23,8 @@ class RPopupMenuButton extends StatelessWidget {
   final Clip clipBehavior;
   final AnimationStyle? popUpAnimationStyle;
   final void Function(dynamic)? onSelected;
+  final void Function()? onMenuOpened;
+  final void Function()? onMenuCancelled;
 
   const RPopupMenuButton({
     this.child,
@@ -37,6 +39,8 @@ class RPopupMenuButton extends StatelessWidget {
     this.offset = Offset.zero,
     this.shape,
     this.constraints,
+    this.onMenuOpened,
+    this.onMenuCancelled,
     this.position = PopupMenuPosition.under,
     this.clipBehavior = Clip.none,
     this.popUpAnimationStyle,
@@ -64,6 +68,8 @@ class RPopupMenuButton extends StatelessWidget {
         position: position,
         clipBehavior: clipBehavior,
         color: backgroundColor,
+        onOpened: onMenuOpened ?? () {},
+        onCanceled: onMenuCancelled ?? () {},
         popUpAnimationStyle: popUpAnimationStyle,
         padding: padding,
         tooltip: tooltip,
@@ -95,7 +101,7 @@ class HoverableMenuItem extends StatelessWidget {
     return HoverBuilder(
       builder: (isHovered) {
         return Container(
-          color: isHovered ? AppThemes.color7 : ColorConstants.transparent,
+          color: isHovered ? AppThemes.color4 : ColorConstants.transparent,
           child: child,
         );
       },

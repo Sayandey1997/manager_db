@@ -171,8 +171,9 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                                     items[index1]['title']);
                               },
                               sectionIndex: index,
-                              selectionTitle: widget.leftItemsName ??
-                                  _selectionTitle.value);
+                              selectionTitle: widget.leftItemsName==null?_selectionTitle.value:
+                              widget.leftItemsName=="New Connection"?"My Diagrams":widget.leftItemsName!
+                          );
                         },
                       ),
                     ),
@@ -239,9 +240,9 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                                     items[index1]['title']);
                               },
                               sectionIndex: index,
-                              selectionTitle:
-                              widget.leftItemsName ??
-                                  _selectionTitle.value);
+                              selectionTitle: widget.leftItemsName==null?_selectionTitle.value:
+                              widget.leftItemsName=="New Connection"?"My Diagrams":widget.leftItemsName!
+                          );
                         },
                       ),
                     ),

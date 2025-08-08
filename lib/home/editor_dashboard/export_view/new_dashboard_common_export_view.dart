@@ -151,7 +151,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
           }
         return Container(
             decoration: BoxDecoration(
-              color: AppThemes.color2,
+              color: AppThemes.color4,
             ),
             height: double.infinity,
             width: double.infinity,
@@ -165,25 +165,33 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                     children: [
                       SingleChildScrollView(
                         scrollDirection: Axis.horizontal,
-                        child: Padding(
-                          padding: const EdgeInsets.only(left:12,right:12.0, top:9),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              RText(
-                                text: "Exporting rows from \"${Constants.tableName}\" table",
-                                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 13,
-                                  color: AppThemes.color9,
-                                ),
-                              )
-                            ],
+                        child: Container(
+                          width: MediaQuery.sizeOf(context).width-Constants.editorLeftPanelWidth,
+                          decoration: BoxDecoration(
+                            color: AppThemes.color2,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.only(left:12,right:12.0, top:9,bottom: 9),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: RText(
+                                    text: "Exporting rows from \"${Constants.tableName}\" table",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 13,
+                                      color: AppThemes.color9,
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                      SizedBox(height: 12,),
+                      SizedBox(height: 1),
                       fileToExportView(),
                       formatView(),
                       rowView(),
@@ -434,7 +442,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                 enabled: true,
                                 textColor: AppThemes.color9,
                                 cursorColor: AppThemes.color9,
-                                bgColor: AppThemes.color2,
+                                bgColor: ColorConstants.transparent,
                                 textFieldDecorationFilled:true,
                                 hintTextColor: AppThemes.color8,
                                 borderColor: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
@@ -609,7 +617,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                             enabled: true,
                             textColor: AppThemes.color9,
                             cursorColor: AppThemes.color9,
-                            bgColor: AppThemes.color2,
+                            bgColor: ColorConstants.transparent,
                             textFieldDecorationFilled:true,
                             hintTextColor: AppThemes.color8,
                             borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
@@ -675,7 +683,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                             enabled: true,
                             textColor: AppThemes.color9,
                             cursorColor: AppThemes.color9,
-                            bgColor: AppThemes.color2,
+                            bgColor: ColorConstants.transparent,
                             textFieldDecorationFilled:true,
                             hintTextColor: AppThemes.color8,
                             borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
@@ -929,7 +937,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                             enabled: true,
                             textColor: AppThemes.color9,
                             cursorColor: AppThemes.color9,
-                            bgColor: AppThemes.color2,
+                            bgColor: ColorConstants.transparent,
                             textFieldDecorationFilled:true,
                             hintTextColor: AppThemes.color8,
                             borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
@@ -1082,7 +1090,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                   enabled: true,
                                   textColor: AppThemes.color9,
                                   cursorColor: AppThemes.color9,
-                                  bgColor: AppThemes.color2,
+                                  bgColor: ColorConstants.transparent,
                                   textFieldDecorationFilled:true,
                                   hintTextColor: AppThemes.color8,
                                   borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
@@ -1207,7 +1215,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                   enabled: true,
                                   textColor: AppThemes.color9,
                                   cursorColor: AppThemes.color9,
-                                  bgColor: AppThemes.color2,
+                                  bgColor: ColorConstants.transparent,
                                   textFieldDecorationFilled:true,
                                   hintTextColor: AppThemes.color8,
                                   borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
@@ -1743,7 +1751,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                 enabled: true,
                                 textColor: AppThemes.color9,
                                 cursorColor: AppThemes.color9,
-                                bgColor: AppThemes.color2,
+                                bgColor: ColorConstants.transparent,
                                 textFieldDecorationFilled:true,
                                 hintTextColor: AppThemes.color8,
                                 borderColor: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
@@ -2793,7 +2801,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         enabled: true,
                         textColor: AppThemes.color9,
                         cursorColor: AppThemes.color9,
-                        bgColor: AppThemes.color2,
+                        bgColor: ColorConstants.transparent,
                         textFieldDecorationFilled:true,
                         hintTextColor: AppThemes.color8,
                         borderColor: isHovered? AppThemes.blueHoverColor : AppThemes.color4,

@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/bloc/home_bloc.dart';
@@ -84,7 +85,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        color: AppThemes.color2,
+        color: AppThemes.color4,
       ),
       height: double.infinity,
       width: double.infinity,
@@ -115,7 +116,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   children: [
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color5,
+                                        color: AppThemes.color2,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Row(
@@ -234,14 +235,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "Select*",
                                                   height: 31,
                                                   width: 82,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     var text=QueryConstants.sqlQueryController.text;
                                                     QueryConstants.sqlQueryController.text=text+"Select *";
@@ -256,14 +261,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "Select",
                                                   height: 31,
                                                   width: 76,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     var text=QueryConstants.sqlQueryController.text;
                                                     QueryConstants.sqlQueryController.text=text+"Select";
@@ -278,14 +287,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "Insert",
                                                   height: 31,
                                                   width: 73,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     var text=QueryConstants.sqlQueryController.text;
                                                     QueryConstants.sqlQueryController.text=text+"Insert";
@@ -300,14 +313,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "Update",
                                                   height: 31,
                                                   width: 82,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     var text=QueryConstants.sqlQueryController.text;
                                                     QueryConstants.sqlQueryController.text=text+"Update";
@@ -323,14 +340,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "Delete",
                                                   height: 31,
                                                   width: 82,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     var text=QueryConstants.sqlQueryController.text;
                                                     QueryConstants.sqlQueryController.text=text+"Delete";
@@ -346,14 +367,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "Where",
                                                   height: 31,
                                                   width: 70,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     _insertText("Where");
                                                   },
@@ -367,14 +392,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "From",
                                                   height: 31,
                                                   width: 70,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     _insertText("From");
                                                   },
@@ -388,14 +417,18 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                   text: "Table",
                                                   height: 31,
                                                   width: 70,
-                                                  bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                  color: AppThemes.color5,
-                                                  borderRadius: 4.0,
+                                                  decoration: BoxDecoration(
+                                                    border: Border.all(
+                                                        color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                    ),
+                                                    borderRadius: BorderRadius.circular(4.0),
+                                                  ),
                                                   isIconSvg: false,
                                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                    fontWeight: FontWeight.w400,
-                                                    color: AppThemes.color9,
+                                                      fontWeight: FontWeight.w400,
+                                                      color:  isHover? AppThemes.color9 : AppThemes.color8
                                                   ),
+                                                  borderRadius: 4.0,
                                                   onPressed: () {
                                                     _insertText("${Constants.tableName}");
                                                   },
@@ -475,8 +508,10 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                       width: 32,
                                                       padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
                                                       decoration: BoxDecoration(
-                                                        color: isHover? AppThemes.color7 : AppThemes.color5,
-                                                        borderRadius: BorderRadius.circular(4),
+                                                        border: Border.all(
+                                                            color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                        ),
+                                                        borderRadius: BorderRadius.circular(4.0),
                                                       ),
                                                       child: RSVGIcon(
                                                         imageName: "deletes",
@@ -552,7 +587,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                         text: "Go",
                                                         height: 30,
                                                         width: 57,
-                                                        bgColor: isHovered? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                                        bgColor: isHovered? AppThemes.blueHoverColor : AppThemes.fixColor3,
                                                         borderRadius: 4.0,
                                                         isIconSvg: false,
                                                         svgIconLeft: Padding(
@@ -560,14 +595,14 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                                           child: RSVGIcon(
                                                             imageName: "contact_plus",
                                                             imagePath: "svg",
-                                                            color: AppThemes.notificationCountColor,
+                                                            color: AppThemes.fixColor1,
                                                             height: 15,
                                                             width: 15,
                                                           ),
                                                         ),
                                                         textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                             fontWeight: FontWeight.w400,
-                                                          color: AppThemes.notificationCountColor,
+                                                          color: AppThemes.fixColor1,
                                                         ),
                                                         onPressed: () {
                                                           //_validateQuery(QueryConstants.sqlQueryController.text);
@@ -616,7 +651,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   maxHeight: querySectionHeights,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: Theme.of(context).colorScheme.surface,
+                                  color: AppThemes.color2,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: ScrollConfiguration(

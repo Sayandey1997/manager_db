@@ -155,7 +155,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppThemes.color2,
+      backgroundColor: AppThemes.color4,
       body:  BlocConsumer<ConnectivityBloc, ConnectivityState>(
           listener: (context, state) {
             if (state is ConnectivityLoadSuccess) {
@@ -266,9 +266,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                     columnName: 'action',
                                     label: Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color2,
+                                        color: AppThemes.color4,
                                         border: Border(
-                                          right: BorderSide(color: AppThemes.color5, width: .2), // Vertical divider color
+                                          right: BorderSide(color: AppThemes.color8, width: 1), // Vertical divider color
 
                                         ),
                                       ),
@@ -289,9 +289,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                     columnName: name,
                                     label: Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color2,
+                                        color: AppThemes.color4,
                                         border: Border(
-                                          right: BorderSide( color: AppThemes.color5, width: .2), // Vertical divider color
+                                          right: BorderSide( color: AppThemes.color8, width: 1), // Vertical divider color
 
                                         ),
                                       ),
@@ -329,7 +329,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                   valueListenable: Constants.querySectionHeight,
                                                   builder: (context,querySectionHeights,child) {
                                                     return Container(
-                                                      height: _editQueryStatus?165+querySectionHeights: querySectionHeights-83,
+                                                      height: _editQueryStatus?162+querySectionHeights: querySectionHeights-88,
                                                       child: Column(
                                                         mainAxisAlignment: MainAxisAlignment.start,
                                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -374,34 +374,35 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           ),
                                                           Visibility(
                                                             visible:_editQueryStatus,
-                                                            replacement: Padding(
-                                                              padding: const EdgeInsets.only(top:10.0),
-                                                              child: Container(
-                                                                decoration: BoxDecoration(
-                                                                  color: AppThemes.color2,
-                                                                  borderRadius: BorderRadius.circular(0),
+                                                            replacement: Container(
+                                                              decoration: BoxDecoration(
+                                                                color: AppThemes.color2,
+                                                                borderRadius: BorderRadius.circular(0),
+                                                              ),
+                                                              child: TextField(
+                                                                controller: QueryConstants.queryController,
+                                                                maxLines: 1,
+                                                                readOnly:true,
+                                                                style: TextStyle(
+                                                                    fontSize: 13,
+                                                                    height: 2,
+                                                                    fontWeight: FontWeight.w600
                                                                 ),
-                                                                child: TextField(
-                                                                  controller: QueryConstants.queryController,
-                                                                  maxLines: 1,
-                                                                  readOnly:true,
-                                                                  style: TextStyle(
-                                                                      fontSize: 13,
-                                                                      height: 2,
-                                                                      fontWeight: FontWeight.w600
-                                                                  ),
-                                                                  decoration: InputDecoration(
-                                                                    border: InputBorder.none,
-                                                                    contentPadding: EdgeInsets.only(left: 12.0, right: 12.0, top:0, bottom: 10),
-                                                                    isDense: true,
-                                                                  ),
+                                                                decoration: InputDecoration(
+                                                                  border: InputBorder.none,
+                                                                  contentPadding: EdgeInsets.only(left: 12.0, right: 12.0, top:10, bottom: 10),
+                                                                  isDense: true,
                                                                 ),
                                                               ),
                                                             ),
-                                                            child: Padding(
-                                                              padding: const EdgeInsets.only(top:10.0),
-                                                              child: Container(
-                                                                width: MediaQuery.sizeOf(context).width,
+                                                            child: Container(
+                                                              width: MediaQuery.sizeOf(context).width,
+                                                              decoration: BoxDecoration(
+                                                                color: AppThemes.color6,
+                                                                borderRadius: BorderRadius.circular(0),
+                                                              ),
+                                                              child: Padding(
+                                                                padding: const EdgeInsets.only(top:10.0),
                                                                 child: Row(
                                                                   mainAxisAlignment: MainAxisAlignment.start,
                                                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -422,7 +423,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                   children: [
                                                                                     Container(
                                                                                       decoration: BoxDecoration(
-                                                                                        color: AppThemes.color5,
+                                                                                        color: AppThemes.color2,
                                                                                         borderRadius: BorderRadius.circular(4),
                                                                                       ),
                                                                                       child: Row(
@@ -594,35 +595,41 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                 text: "Select*",
                                                                                                 height: 31,
                                                                                                 width: 82,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                                                                   fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                  color: isHover? AppThemes.color9 :AppThemes.color8,
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   var text=QueryConstants.queryController.text;
                                                                                                   QueryConstants.queryController.text=text+"Select *";
                                                                                                 },
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                    color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return RContainerButton(
                                                                                                 text: "Select",
                                                                                                 height: 31,
                                                                                                 width: 76,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                      color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                                                                   fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                  color:  isHover? AppThemes.color9 : AppThemes.color8
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   var text=QueryConstants.queryController.text;
@@ -631,20 +638,23 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return RContainerButton(
                                                                                                 text: "Insert",
                                                                                                 height: 31,
                                                                                                 width: 73,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                      color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                                  fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                    fontWeight: FontWeight.w400,
+                                                                                                    color:  isHover? AppThemes.color9 : AppThemes.color8
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   var text=QueryConstants.queryController.text;
@@ -653,20 +663,23 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return RContainerButton(
                                                                                                 text: "Update",
                                                                                                 height: 31,
                                                                                                 width: 82,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                      color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                                  fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                    fontWeight: FontWeight.w400,
+                                                                                                    color:  isHover? AppThemes.color9 : AppThemes.color8
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   var text=QueryConstants.queryController.text;
@@ -675,7 +688,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
 
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
@@ -683,13 +696,16 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                 text: "Delete",
                                                                                                 height: 31,
                                                                                                 width: 82,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                      color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                                  fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                    fontWeight: FontWeight.w400,
+                                                                                                    color:  isHover? AppThemes.color9 : AppThemes.color8
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   var text=QueryConstants.queryController.text;
@@ -698,7 +714,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
 
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
@@ -706,13 +722,16 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                 text: "Where",
                                                                                                 height: 31,
                                                                                                 width: 70,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                      color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                                  fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                    fontWeight: FontWeight.w400,
+                                                                                                    color:  isHover? AppThemes.color9 : AppThemes.color8
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   _insertText("Where");
@@ -720,20 +739,23 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return RContainerButton(
                                                                                                 text: "From",
                                                                                                 height: 31,
                                                                                                 width: 70,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                      color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                                  fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                    fontWeight: FontWeight.w400,
+                                                                                                    color:  isHover? AppThemes.color9 : AppThemes.color8
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   _insertText("From");
@@ -741,20 +763,23 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return RContainerButton(
                                                                                                 text: "Table",
                                                                                                 height: 31,
                                                                                                 width: 70,
-                                                                                                bgColor: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                color: AppThemes.color5,
-                                                                                                borderRadius: 4.0,
+                                                                                                decoration: BoxDecoration(
+                                                                                                  border: Border.all(
+                                                                                                      color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                  ),
+                                                                                                  borderRadius: BorderRadius.circular(4.0),
+                                                                                                ),
                                                                                                 isIconSvg: false,
                                                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                                                                                  fontWeight: FontWeight.w400,
-                                                                                                  color: AppThemes.color9,
+                                                                                                    fontWeight: FontWeight.w400,
+                                                                                                    color:  isHover? AppThemes.color9 : AppThemes.color8
                                                                                                 ),
                                                                                                 onPressed: () {
                                                                                                   _insertText("${Constants.tableName}");
@@ -783,7 +808,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),*/
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
                                                                                           HoverBuilder(
                                                                                               builder: (isHover) {
                                                                                               return InkWell(
@@ -835,15 +860,17 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                     width: 32,
                                                                                                     padding: EdgeInsets.symmetric(horizontal: 5, vertical: 8),
                                                                                                     decoration: BoxDecoration(
-                                                                                                      color: isHover? AppThemes.color7 : AppThemes.color5,
-                                                                                                      borderRadius: BorderRadius.circular(4),
+                                                                                                      border: Border.all(
+                                                                                                          color: isHover? AppThemes.color9 : AppThemes.color8, width: .8
+                                                                                                      ),
+                                                                                                      borderRadius: BorderRadius.circular(4.0),
                                                                                                     ),
                                                                                                     child: RSVGIcon(
                                                                                                       imageName: "deletes",
                                                                                                       imagePath: "svg",
                                                                                                       height: 14.0,
                                                                                                       width: 12.0,
-                                                                                                      color: isHover? AppThemes.redHoverColor : AppThemes.color9, // Custom icon color
+                                                                                                      color: isHover? AppThemes.fixColor2 : AppThemes.color8, // Custom icon color
                                                                                                     ),
                                                                                                   ),
                                                                                                 ),
@@ -871,7 +898,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                               );
                                                                                             }
                                                                                           ),*/
-                                                                                          SizedBox(width: 5,),
+                                                                                          SizedBox(width: 8,),
                                                                                           BlocBuilder<HomeBloc, HomeState>(
                                                                                               buildWhen: (previous, current) =>
                                                                                               previous.isBrowseLoadingMap != current.isBrowseLoadingMap ||
@@ -903,7 +930,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                       text: "Go",
                                                                                                       height: 30,
                                                                                                       width: 57,
-                                                                                                      bgColor:  isHover? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                                                                                      bgColor:  isHover? AppThemes.blueHoverColor : AppThemes.fixColor3,
                                                                                                       borderRadius: 4.0,
                                                                                                       isIconSvg: false,
                                                                                                       svgIconLeft: Padding(
@@ -911,14 +938,14 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                                         child: RSVGIcon(
                                                                                                           imageName: "contact_plus",
                                                                                                           imagePath: "svg",
-                                                                                                          color:AppThemes.notificationCountColor,
+                                                                                                          color:AppThemes.fixColor1,
                                                                                                           height: 15,
                                                                                                           width: 15,
                                                                                                         ),
                                                                                                       ),
                                                                                                       textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                                                                           fontWeight: FontWeight.w400,
-                                                                                                          color: AppThemes.notificationCountColor
+                                                                                                          color: AppThemes.fixColor1
                                                                                                       ),
                                                                                                       onPressed: () {
                                                                                                         //_validateQuery(QueryConstants.queryController.text);
@@ -966,7 +993,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                   maxHeight: querySectionHeights,
                                                                                 ),
                                                                                 decoration: BoxDecoration(
-                                                                                  color: AppThemes.color5,
+                                                                                  color: AppThemes.color2,
                                                                                   borderRadius: BorderRadius.circular(4),
                                                                                 ),
                                                                                 child: ScrollConfiguration(
@@ -1011,7 +1038,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           Container(
                                                             width:double.infinity,
                                                             decoration: BoxDecoration(
-                                                              color: AppThemes.color6,
+                                                              color: AppThemes.color5,
                                                             ),
                                                             child: SingleChildScrollView(
                                                               scrollDirection: Axis.horizontal,
@@ -1096,7 +1123,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                     height: _bottomPanelHeight-95,
                                                     width: MediaQuery.of(context).size.width,
                                                     decoration: BoxDecoration(
-                                                      color: AppThemes.color2,
+                                                      color: AppThemes.color4,
                                                     ),
                                                     child:Padding(
                                                       padding: const EdgeInsets.only(right:6.0),
@@ -1161,7 +1188,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                           Container(
                                             width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                             decoration: BoxDecoration(
-                                              color: AppThemes.color5,
+                                              color: AppThemes.color2,
                                             ),
                                             child: ScrollConfiguration(
                                               behavior: MyCustomScrollBehavior(),
@@ -1190,9 +1217,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                         width: 14,
                                                                         height: 14,
                                                                         border: true,
-                                                                        selectionColor: AppThemes.appBlueColor,
-                                                                        unSelectionBorderColor: AppThemes.color8,
-                                                                        selectionTickColor: AppThemes.notificationCountColor,
+                                                                        selectionColor: AppThemes.fixColor3,
+                                                                        unSelectionBorderColor: AppThemes.color9,
+                                                                        selectionTickColor: AppThemes.fixColor1,
                                                                         label: "Check all",
                                                                         labelStyle: TextStyleTypography.typoNormalStyle14.copyWith(
                                                                           fontWeight: FontWeight.w500,
@@ -1551,8 +1578,15 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                           ),
                                           Container(
                                             width: MediaQuery.of(context).size.width-leftPanelWidth.value,
+                                            height:0.5,
                                             decoration: BoxDecoration(
-                                              color: AppThemes.color6,
+                                              color: AppThemes.color8,
+                                            ),
+                                          ),
+                                          Container(
+                                            width: MediaQuery.of(context).size.width-leftPanelWidth.value,
+                                            decoration: BoxDecoration(
+                                              color: AppThemes.color2,
                                             ),
                                             child: ScrollConfiguration(
                                               behavior: MyCustomScrollBehavior(),
@@ -1708,7 +1742,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                 left: 8.0, top: 4.0, right: 4, bottom: 4),
                                                                             enabled: true,
                                                                             textColor: AppThemes.color9,
-                                                                            bgColor: AppThemes.color5,
+                                                                            bgColor: ColorConstants.transparent,
                                                                             isSetting: true,
                                                                             textFieldDecorationFilled: true,
                                                                             hintTextColor: AppThemes.color8,
@@ -1910,7 +1944,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                   enabled: true,
                                                                   textColor: AppThemes.color9,
-                                                                  bgColor: AppThemes.color5,
+                                                                  bgColor: ColorConstants.transparent,
                                                                   isSetting: true,
                                                                   textFieldDecorationFilled: true,
                                                                   hintTextColor: AppThemes.color8,
@@ -1982,7 +2016,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                               enabled: true,
                                                               cursorColor: AppThemes.color9,
                                                               textColor: AppThemes.color9,
-                                                              bgColor: AppThemes.color5,
+                                                              bgColor: ColorConstants.transparent,
                                                               isSetting: true,
                                                               textFieldDecorationFilled: true,
                                                               hintTextColor: AppThemes.color8,
@@ -2068,7 +2102,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
@@ -2229,7 +2263,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
@@ -2330,7 +2364,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
@@ -2434,7 +2468,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: AppThemes.color5,
+                                                                          bgColor: ColorConstants.transparent,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,

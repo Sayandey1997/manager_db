@@ -97,7 +97,7 @@ class DynamicInsertDataSource extends DataGridSource {
                             color: AppThemes.color5,
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
-                              color: isHovered? AppThemes.blueHoverColor : AppThemes.color8,
+                              color: isHovered? AppThemes.blueHoverColor : AppThemes.color9,
                             ),
                           ),
                           padding: EdgeInsets.only(
@@ -112,7 +112,7 @@ class DynamicInsertDataSource extends DataGridSource {
                             expands: true,
                             style: TextStyle(
                               fontSize: 12,
-                              color: AppThemes.color8,
+                              color: AppThemes.color9,
                               height: 1.5,
                               fontWeight: FontWeight.w500,
                             ),
@@ -145,7 +145,7 @@ class DynamicInsertDataSource extends DataGridSource {
                               imagePath: "svg",
                               height: 16.0,
                               width: 16.0,
-                              color: isHovered? AppThemes.blueHoverColor : AppThemes.color8,
+                              color: isHovered? AppThemes.blueHoverColor : AppThemes.color9,
                             ),
                           ),
                         ),
@@ -178,12 +178,12 @@ class DynamicInsertDataSource extends DataGridSource {
                             right: 10,
                             bottom: 4),
                         enabled: true,
-                        textColor: AppThemes.color8,
+                        textColor: AppThemes.color9,
                         bgColor: ColorConstants.transparent,
                         isSetting: true,
                         textFieldDecorationFilled: true,
                         hintTextColor: AppThemes.color8,
-                        borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                        borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                         focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                         borderType: BorderType.Default,
                         cursorColor: AppThemes.color9,
@@ -212,7 +212,7 @@ class DynamicInsertDataSource extends DataGridSource {
                         imagePath: "svg",
                         width: 17,
                         height: 17,
-                        color: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                        color: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                       ),
                     ),
                   ],
@@ -240,12 +240,12 @@ class DynamicInsertDataSource extends DataGridSource {
                               right: 10,
                               bottom: 4),
                           enabled: true,
-                          textColor: AppThemes.color8,
+                          textColor: AppThemes.color9,
                           bgColor: ColorConstants.transparent,
                           isSetting: true,
                           textFieldDecorationFilled: true,
                           hintTextColor: AppThemes.color8,
-                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                           borderType: BorderType.Default,
                           cursorColor: AppThemes.color9,
@@ -290,12 +290,12 @@ class DynamicInsertDataSource extends DataGridSource {
                         right: 10,
                         bottom: 4),
                     enabled: true,
-                    textColor: AppThemes.color8,
+                    textColor: AppThemes.color9,
                     bgColor: ColorConstants.transparent,
                     isSetting: true,
                     textFieldDecorationFilled: true,
                     hintTextColor: AppThemes.color8,
-                    borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color8,
+                    borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color9,
                     focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                     borderType: BorderType.Default,
                     cursorColor: AppThemes.color9,
@@ -327,8 +327,7 @@ class DynamicInsertDataSource extends DataGridSource {
           color: backgroundColor,
           border: Border(
             bottom: BorderSide(
-              color: AppThemes.color2,
-              width: 2,
+                color: AppThemes.color4, width: 1
             ),
           ),
         ),
@@ -356,8 +355,8 @@ class DynamicInsertDataSource extends DataGridSource {
             builder: (context, isHovered, _) {
               final cell = row.getCells()[index];
               final backgroundColor = rowIndex % 2 == 0
-                  ? (isHovered ? AppThemes.color7 : AppThemes.color5)
-                  : (isHovered ? AppThemes.color7 : AppThemes.color5);
+                  ? (isHovered ? AppThemes.color5 : AppThemes.color2)
+                  : (isHovered ? AppThemes.color5 : AppThemes.color2);
 
               if (isLastCell) {
                 if (secondLastValue.toLowerCase().contains('varchar')) {
@@ -402,8 +401,8 @@ class DynamicInsertDataSource extends DataGridSource {
                   valueListenable: checkboxNotifier,
                   builder: (context, isChecked, _) {
                     final backgroundColor = rowIndex % 2 == 0
-                        ? (hoverNotifier.value ? AppThemes.color7 : AppThemes.color5)
-                        : (hoverNotifier.value ? AppThemes.color7 : AppThemes.color5);
+                        ? (hoverNotifier.value ? AppThemes.color5 : AppThemes.color2)
+                        : (hoverNotifier.value ? AppThemes.color5 : AppThemes.color2);
 
                     return Container(
                       alignment: Alignment.centerLeft,
@@ -411,8 +410,7 @@ class DynamicInsertDataSource extends DataGridSource {
                         color: backgroundColor,
                         border: Border(
                           bottom: BorderSide(
-                            color: AppThemes.color2,
-                            width: 2,
+                              color: AppThemes.color4, width: 1
                           ),
                         ),
                       ),
@@ -429,7 +427,7 @@ class DynamicInsertDataSource extends DataGridSource {
                           height: 14,
                           border: true,
                           selectionColor: AppThemes.appBlueColor,
-                          unSelectionBorderColor: AppThemes.color8,
+                          unSelectionBorderColor: AppThemes.color9,
                           selectionTickColor: AppThemes.notificationCountColor,
                         ),
                       ),
@@ -444,8 +442,7 @@ class DynamicInsertDataSource extends DataGridSource {
                   color: backgroundColor,
                   border: Border(
                     bottom: BorderSide(
-                      color:  AppThemes.color2,
-                      width: 2,
+                        color: AppThemes.color4, width: 1
                     ),
                   ),
                 ),
@@ -457,7 +454,7 @@ class DynamicInsertDataSource extends DataGridSource {
                         : '',
                     style: TextStyleTypography.typoNormalStyle14.copyWith(
                       fontWeight: FontWeight.w400,
-                      color:  AppThemes.color8,
+                      color:  AppThemes.color9,
                     ),
                     maxLines: 2,    // Allow unlimited lines
                     overflow: TextOverflow.ellipsis,

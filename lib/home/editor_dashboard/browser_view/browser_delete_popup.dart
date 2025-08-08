@@ -82,7 +82,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<BrowserDeletePopup> {
                             decoration: BoxDecoration(
                               color: ColorConstants.transparent,
                               border: Border.all(
-                                color: isHovered? AppThemes.blueHoverColor : AppThemes.color8, // Border color
+                                color: isHovered? AppThemes.color9 : AppThemes.color8, // Border color
                                 width: 1, // Border width
                               ),
                               borderRadius: BorderRadius.circular(4),
@@ -90,7 +90,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<BrowserDeletePopup> {
                             borderRadius: 4.0,
                             textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                 fontWeight: FontWeight.w400,
-                                color: AppThemes.color8,
+                                color: isHovered? AppThemes.color9:AppThemes.color8,
                             ),
                             onPressed: () {
                               widget.onCancelTap!();
@@ -127,7 +127,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<BrowserDeletePopup> {
                                   height: 44,
                                   width: 171,
                                   decoration: BoxDecoration(
-                                    color: isHovered? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                    color: isHovered? AppThemes.blueHoverColor : AppThemes.fixColor3,
                                     border: Border.all(
                                       color: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent, // Border color
                                       width: 1, // Border width
@@ -137,7 +137,7 @@ class _SelectCustomDeleteDialogWidgetState extends State<BrowserDeletePopup> {
                                   borderRadius: 4.0,
                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                     fontWeight: FontWeight.w400,
-                                    color: AppThemes.notificationCountColor,
+                                    color: AppThemes.fixColor1,
                                   ),
                                   onPressed: isLoading ? null : widget.onDeleteTap,
                                 );

@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:hive/hive.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 import 'package:path_provider/path_provider.dart';
 
 const String EDITOR_OFFLINE = 'editor_offline';
@@ -13,12 +15,16 @@ enum DbTables {
   USER_DATA,
   REM,
 }
+enum ConnectionType{
+  CONNECTION_BOX,
+}
 
 class HiveDBService {
   Box<dynamic>? allStrings;
-  Box<dynamic>? userData;
   Box<dynamic>? rem;
+  Box<dynamic>? connectionData;
   String? previewId;
+
 
   static final HiveDBService _singleton = HiveDBService._internal();
 
@@ -46,8 +52,8 @@ class HiveDBService {
       }
 
       allStrings = await Hive.openBox(DbTables.ALL_APIS.name);
-      userData = await Hive.openBox(DbTables.USER_DATA.name);
       rem = await Hive.openBox(DbTables.REM.name);
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
     } catch (e) {
       //print('####OPEN CREATE DB3#### ${e.toString()}');
     }
@@ -102,58 +108,6 @@ class HiveDBService {
     }
     await allStrings!.put(key, value);
   }
-
-  Future<void> saveStringUndoList(List<String> stringList) async {
-    var box = await Hive.openBox('stringBox');
-    await box.put('undoListKey', stringList);
-  }
-
-  Future<List<String>> getStringUndoList() async {
-    var box = await Hive.openBox('stringBox');
-    List<String>? stringList = box.get('undoListKey')?.cast<String>();
-    return stringList ?? [];
-  }
-  Future<void> saveDesktopList(List<String> stringList) async {
-    var box = await Hive.openBox('deviceBox');
-    await box.put('desktopKey', stringList);
-  }
-  Future<List<String>> getDesktopList() async {
-    var box = await Hive.openBox('deviceBox');
-    List<String>? stringList = box.get('desktopKey')?.cast<String>();
-    return stringList ?? [];
-  }
-
-  Future<void> saveTabletList(List<String> stringList) async {
-    var box = await Hive.openBox('deviceBox');
-    await box.put('tabletKey', stringList);
-  }
-  Future<List<String>> getTabletList() async {
-    var box = await Hive.openBox('deviceBox');
-    List<String>? stringList = box.get('tabletKey')?.cast<String>();
-    return stringList ?? [];
-  }
-
-  Future<void> saveMobileList(List<String> stringList) async {
-    var box = await Hive.openBox('deviceBox');
-    await box.put('mobileKey', stringList);
-  }
-  Future<List<String>> getMobileList() async {
-    var box = await Hive.openBox('deviceBox');
-    List<String>? stringList = box.get('mobileKey')?.cast<String>();
-    return stringList ?? [];
-  }
-
-  Future<void> saveStringRedoList(List<String> stringList) async {
-    var box = await Hive.openBox('stringBox');
-    await box.put('redoListKey', stringList);
-  }
-
-  Future<List<String>> getStringRedoList() async {
-    var box = await Hive.openBox('stringBox');
-    List<String>? stringList = box.get('redoListKey')?.cast<String>();
-    return stringList ?? [];
-  }
-
   Future<String?> hiveGetString(String key) async {
     dynamic data;
     try {
@@ -209,24 +163,8 @@ class HiveDBService {
     return data;
   }
 
-  Future hiveSetTemplateData(Map<String, dynamic> value) async {
-    var box = await Hive.openBox('temp_template_data');
-    await box.put('template', jsonEncode(value));
-    box.close();
-  }
 
-  Future<Map<String, dynamic>> hiveGetTemplateData() async {
-    var box = await Hive.openBox('temp_template_data');
-    Map<String, dynamic>? data = box.get('template') == null? null : jsonDecode(box.get('template'));
-    box.close();
-    return data ?? {};
-  }
 
-  Future hiveDeleteTemplateData() async {
-    var box = await Hive.openBox('temp_template_data');
-    await box.delete('template');
-    box.close();
-  }
 
   /// save dark mode
   Future hiveSetDarkMode(bool value) async {
@@ -240,5 +178,46 @@ class HiveDBService {
     bool? data = box.get('darkMode');
     // box.close();
     return data ?? true;
+  }
+
+
+  Future<void> saveConnection(List<ConnectionData> connection) async {
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+    await connectionData!.put(
+      HiveConstants.connectionKey,
+      connection.map((c) => c.toJson()).toList(),
+    );
+  }
+
+  Future<List<ConnectionData>> loadConnection() async {
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+
+    final data = connectionData!.get(HiveConstants.connectionKey, defaultValue: []);
+
+    if (data is List) {
+      return data.map<ConnectionData>((item) {
+        if (item is Map) {
+          return ConnectionData.fromJson(
+            Map<String, dynamic>.from(item),
+          );
+        }
+        return ConnectionData();
+      }).toList();
+    }
+
+    return [];
+  }
+
+
+  /// Clears all Connection
+  Future<void> clearConnection() async {
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData=await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+    await connectionData!.delete(HiveConstants.connectionKey);
   }
 }

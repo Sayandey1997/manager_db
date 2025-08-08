@@ -281,7 +281,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                         enabled: true,
                                         cursorColor: AppThemes.color9,
                                         textColor: AppThemes.color9,
-                                        bgColor: isTableNameErrorShow? ColorConstants.transparent : AppThemes.color5,
+                                        bgColor: isTableNameErrorShow? ColorConstants.transparent : ColorConstants.transparent,
                                         isSetting: true,
                                         textFieldDecorationFilled: true,
                                         hintTextColor: AppThemes.color8,
@@ -325,7 +325,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             height: 25,
                             width: 83,
                             decoration: BoxDecoration(
-                              color: AppThemes.color5,
+                              color: ColorConstants.transparent,
                               border: Border.all( color: AppThemes.color4),
                               borderRadius: BorderRadius.circular(4),
                             ),
@@ -334,106 +334,122 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
                                 ValueListenableBuilder(
-                                    valueListenable: _isEditColumnLength,
-                                    builder: (context, editValueName, child) {
-                                      return Expanded(
-                                        child: ValueListenableBuilder<int>(
-                                            valueListenable: _columnValue,
-                                            builder: (context,columnValue,child) {
-                                              columnLengthController.text=columnValue.toString();
-                                              return Visibility(
-                                                  visible: editValueName == columnValue,
-                                                  replacement: InkWell(
-                                                    onDoubleTap: () {
-                                                      _isEditColumnLength.value = columnValue;
-                                                    },
-                                                    child: HoverBuilder(
-                                                        builder: (isHovered) {
-                                                          return Container(
-                                                            decoration: BoxDecoration(
-                                                              color: AppThemes.color1,
-                                                              border: isHovered? Border.all(color: AppThemes.blueHoverColor): Border.all(color: ColorConstants.transparent),
-                                                              borderRadius: BorderRadius.only(
-                                                                topLeft: Radius.circular(4),
-                                                                bottomLeft: Radius.circular(4),
-                                                              ),
-                                                            ),
-                                                            padding: const EdgeInsets.only(left: 8.0,right: 8.0),
-                                                            child:  RText(
-                                                              text: "$columnValue",
-                                                              style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                fontWeight: FontWeight.w400,
-                                                                color: AppThemes.color9,
-                                                              ),
-                                                            ),
-                                                          );
-                                                        }
-                                                    ),
-                                                  ),
-                                                  child: SizedBox(
-                                                    height: 24,
-                                                    child: TextFormField(
-                                                      keyboardType: TextInputType.number,
-                                                      inputFormatters: [
-                                                        FilteringTextInputFormatter.allow(
-                                                          RegExp(r'^([1-9]|1[0-5])$'),
-                                                        ),
-                                                      ],
-                                                      onTapOutside: (event) async {
-                                                        final value = int.tryParse(columnLengthController.text);
-                                                        if (value != null && value >= 1 && value <= 15) {
-                                                          _isEditColumnLength.value = -1;
-                                                          _columnValue.value = value;
-                                                          _isErrorListInitialized = false;
-                                                        } else {
-                                                          showToastMessage(context, false, "Value range will be 1 to 15");
-                                                          _isEditColumnLength.value = -1;
-                                                        }
-                                                      },
-                                                      onEditingComplete: () async {
-                                                        final value = int.tryParse(columnLengthController.text);
-                                                        if (value != null && value >= 1 && value <= 15) {
-                                                          _isEditColumnLength.value = -1;
-                                                          _columnValue.value = value;
-                                                          _isErrorListInitialized = false;
-                                                        } else {
-                                                          showToastMessage(context, false, "Value range will be 1 to 15");
-                                                          _isEditColumnLength.value = -1;
-                                                        }
-                                                      },
-                                                      decoration: InputDecoration(
-                                                        contentPadding: EdgeInsets.only(left: 8),
-                                                        border: OutlineInputBorder(
-                                                          borderSide: BorderSide(color:AppThemes.color5),
-                                                          borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
-                                                        ),
-                                                        enabledBorder: OutlineInputBorder(
-                                                          borderSide: BorderSide(color:AppThemes.color4),
-                                                          borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
-                                                        ),
-                                                        focusedBorder: OutlineInputBorder(
-                                                          borderSide: BorderSide(color:AppThemes.appBlueColor),
-                                                          borderRadius:BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4)),
-                                                        ),
+                                  valueListenable: _isEditColumnLength,
+                                  builder: (context, editValueName, child) {
+                                    return Expanded(
+                                      child: ValueListenableBuilder<int>(
+                                        valueListenable: _columnValue,
+                                        builder: (context, columnValue, child) {
+                                          // ✅ Update only when necessary and after build
+                                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                                            if (columnLengthController.text != columnValue.toString()) {
+                                              columnLengthController.text = columnValue.toString();
+                                            }
+                                          });
+
+                                          return Visibility(
+                                            visible: editValueName == columnValue,
+                                            replacement: InkWell(
+                                              onDoubleTap: () {
+                                                _isEditColumnLength.value = columnValue;
+                                              },
+                                              child: HoverBuilder(
+                                                builder: (isHovered) {
+                                                  return Container(
+                                                    decoration: BoxDecoration(
+                                                      color: ColorConstants.transparent,
+                                                      border: isHovered
+                                                          ? Border.all(color: AppThemes.blueHoverColor)
+                                                          : Border.all(color: ColorConstants.transparent),
+                                                      borderRadius: const BorderRadius.only(
+                                                        topLeft: Radius.circular(4),
+                                                        bottomLeft: Radius.circular(4),
                                                       ),
-                                                      controller: columnLengthController,
+                                                    ),
+                                                    padding: const EdgeInsets.only(left: 8.0, right: 8.0),
+                                                    child: RText(
+                                                      text: "$columnValue",
                                                       style: TextStyleTypography.typoNormalStyle14.copyWith(
                                                         fontWeight: FontWeight.w400,
                                                         color: AppThemes.color9,
                                                       ),
                                                     ),
-                                                  )
-                                              );
-                                            }
-                                        ),
-                                      );
-                                    }
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                            child: SizedBox(
+                                              height: 24,
+                                              child: TextFormField(
+                                                keyboardType: TextInputType.number,
+                                                inputFormatters: [
+                                                  FilteringTextInputFormatter.allow(
+                                                    RegExp(r'^([1-9]|1[0-5])$'),
+                                                  ),
+                                                ],
+                                                onTapOutside: (event) async {
+                                                  final value = int.tryParse(columnLengthController.text);
+                                                  if (value != null && value >= 1 && value <= 15) {
+                                                    _isEditColumnLength.value = -1;
+                                                    _columnValue.value = value;
+                                                    _isErrorListInitialized = false;
+                                                  } else {
+                                                    showToastMessage(context, false, "Value range will be 1 to 15");
+                                                    _isEditColumnLength.value = -1;
+                                                  }
+                                                },
+                                                onEditingComplete: () async {
+                                                  final value = int.tryParse(columnLengthController.text);
+                                                  if (value != null && value >= 1 && value <= 15) {
+                                                    _isEditColumnLength.value = -1;
+                                                    _columnValue.value = value;
+                                                    _isErrorListInitialized = false;
+                                                  } else {
+                                                    showToastMessage(context, false, "Value range will be 1 to 15");
+                                                    _isEditColumnLength.value = -1;
+                                                  }
+                                                },
+                                                decoration: InputDecoration(
+                                                  contentPadding: const EdgeInsets.only(left: 8),
+                                                  filled: true,
+                                                  fillColor: ColorConstants.transparent,
+                                                  border: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: AppThemes.color5),
+                                                    borderRadius: const BorderRadius.only(
+                                                        topLeft: Radius.circular(4),
+                                                        bottomLeft: Radius.circular(4)),
+                                                  ),
+                                                  enabledBorder: OutlineInputBorder(
+                                                    borderSide: BorderSide(color: AppThemes.color4),
+                                                    borderRadius: const BorderRadius.only(
+                                                        topLeft: Radius.circular(4),
+                                                        bottomLeft: Radius.circular(4)),
+                                                  ),
+                                                  focusedBorder: const OutlineInputBorder(
+                                                    borderSide: BorderSide(color: AppThemes.appBlueColor),
+                                                    borderRadius: BorderRadius.only(
+                                                        topLeft: Radius.circular(4),
+                                                        bottomLeft: Radius.circular(4)),
+                                                  ),
+                                                ),
+                                                controller: columnLengthController,
+                                                style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                  fontWeight: FontWeight.w400,
+                                                  color: AppThemes.color9,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
                                 ),
                                 Container(
                                   height: 25,
                                   width: 17,
                                   decoration: BoxDecoration(
-                                    color: AppThemes.color4,
+                                    color: ColorConstants.transparent,
                                     borderRadius: const BorderRadius.only(
                                       topRight: Radius.circular(4),
                                       bottomRight: Radius.circular(4),
@@ -484,7 +500,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   text: "Go",
                                   height: 25,
                                   width: 57,
-                                  bgColor:  isHovered? AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                                  bgColor:  isHovered? AppThemes.blueHoverColor:AppThemes.fixColor3,
                                   borderRadius: 4.0,
                                   isIconSvg: false,
                                   svgIconLeft: Padding(
@@ -500,7 +516,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w400,
-                                      color: AppThemes.notificationCountColor
+                                      color: AppThemes.fixColor1
                                   ),
                                   onPressed: () {
                                     if(_formKey.currentState!.validate()){
@@ -858,8 +874,15 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 ),
                               ),
                               Container(
+                                width: double.infinity,
+                                height: 0.5,
+                                decoration: BoxDecoration(
+                                  color: AppThemes.color8,
+                                ),
+                              ),
+                              Container(
                                 width: MediaQuery.sizeOf(context).width,
-                                color: AppThemes.color5,
+                                color: ColorConstants.transparent,
                                 child: ScrollConfiguration(
                                   behavior: MyCustomScrollBehavior(),
                                   child: SingleChildScrollView(
@@ -896,7 +919,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       enabled: true,
                                                       cursorColor: AppThemes.color9,
                                                       textColor: AppThemes.color9,
-                                                      bgColor: AppThemes.color2,
+                                                      bgColor: ColorConstants.transparent,
                                                       isSetting: true,
                                                       textFieldDecorationFilled: true,
                                                       hintTextColor: AppThemes.color8,
@@ -1055,7 +1078,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                             enabled: true,
                                                             cursorColor: AppThemes.color9,
                                                             textColor: AppThemes.color9,
-                                                            bgColor: AppThemes.color2,
+                                                            bgColor: ColorConstants.transparent,
                                                             isSetting: true,
                                                             textFieldDecorationFilled: true,
                                                             hintTextColor: AppThemes.color8,
@@ -1238,7 +1261,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                             enabled: true,
                                                             cursorColor: AppThemes.color9,
                                                             textColor: AppThemes.color9,
-                                                            bgColor: AppThemes.color2,
+                                                            bgColor: ColorConstants.transparent,
                                                             isSetting: true,
                                                             textFieldDecorationFilled: true,
                                                             hintTextColor: AppThemes.color8,
@@ -1798,7 +1821,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                     text: "Save",
                                                     height: 30,
                                                     width: 68,
-                                                    bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                                    bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.fixColor3,
                                                     borderRadius: 4.0,
                                                     isIconSvg: false,
                                                     svgIconLeft: Padding(
@@ -1806,14 +1829,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       child: RSVGIcon(
                                                         imageName: "contact_plus",
                                                         imagePath: "svg",
-                                                        color: AppThemes.appBlueColor,
+                                                        color: AppThemes.fixColor3,
                                                         height: 15,
                                                         width: 15,
                                                       ),
                                                     ),
                                                     textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                       fontWeight: FontWeight.w400,
-                                                      color: AppThemes.notificationCountColor,
+                                                      color: AppThemes.fixColor1,
                                                     ),
                                                     onPressed: () {
                                                       if(_formKey.currentState!.validate()){
@@ -1968,7 +1991,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   enabled: true,
                                   cursorColor: AppThemes.color9,
                                   textColor: AppThemes.color9,
-                                  bgColor: isErrorShown? ColorConstants.transparent : AppThemes.color5,
+                                  bgColor: isErrorShown? ColorConstants.transparent : ColorConstants.transparent,
                                   isSetting: true,
                                   textFieldDecorationFilled: true,
                                   hintTextColor: AppThemes.color8,
@@ -2151,7 +2174,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 enabled: true,
                                 cursorColor: AppThemes.color9,
                                 textColor: AppThemes.color9,
-                                bgColor: AppThemes.color5,
+                                bgColor: ColorConstants.transparent,
                                 isSetting: true,
                                 textFieldDecorationFilled: true,
                                 hintTextColor: AppThemes.color8,
@@ -2270,7 +2293,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             enabled: true,
                             cursorColor: AppThemes.color9,
                             textColor: AppThemes.color9,
-                            bgColor: AppThemes.color5,
+                            bgColor: ColorConstants.transparent,
                             isSetting: true,
                             textFieldDecorationFilled: true,
                             hintTextColor: AppThemes.color8,
@@ -2385,7 +2408,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 height: 25,
                                 width:180,
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color5,
+                                  color: ColorConstants.transparent,
                                   borderRadius: BorderRadius.circular(4),
                                   border: Border.all(
                                     color: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
@@ -2651,7 +2674,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                     enabled: true,
                                     cursorColor: AppThemes.color9,
                                     textColor: AppThemes.color9,
-                                    bgColor: AppThemes.color5,
+                                    bgColor: ColorConstants.transparent,
                                     isSetting: true,
                                     textFieldDecorationFilled: true,
                                     hintTextColor: AppThemes.color8,
@@ -2815,7 +2838,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 enabled: true,
                                 cursorColor: AppThemes.color9,
                                 textColor: AppThemes.color9,
-                                bgColor: AppThemes.color5,
+                                bgColor: ColorConstants.transparent,
                                 isSetting: true,
                                 textFieldDecorationFilled: true,
                                 hintTextColor: AppThemes.color8,
@@ -2981,7 +3004,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 enabled: true,
                                 cursorColor: AppThemes.color9,
                                 textColor: AppThemes.color9,
-                                bgColor: AppThemes.color5,
+                                bgColor: ColorConstants.transparent,
                                 isSetting: true,
                                 textFieldDecorationFilled: true,
                                 hintTextColor: AppThemes.color8,
@@ -3072,7 +3095,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 height: 20,
                                 border: true,
                                 selectionColor: AppThemes.appBlueColor,
-                                unSelectionColor: AppThemes.color5,
+                                unSelectionColor: ColorConstants.transparent,
                                 unSelectionBorderColor: AppThemes.color4,
                                 selectionTickColor: AppThemes.notificationCountColor,
                               );
@@ -3204,7 +3227,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 enabled: true,
                                 cursorColor: AppThemes.color9,
                                 textColor: AppThemes.color9,
-                                bgColor: AppThemes.color5,
+                                bgColor: ColorConstants.transparent,
                                 isSetting: true,
                                 textFieldDecorationFilled: true,
                                 hintTextColor: AppThemes.color8,
@@ -3293,7 +3316,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 height: 20,
                                 border: true,
                                 selectionColor: AppThemes.appBlueColor,
-                                unSelectionColor: AppThemes.color5,
+                                unSelectionColor: ColorConstants.transparent,
                                 unSelectionBorderColor: AppThemes.color4,
                                 selectionTickColor: AppThemes.notificationCountColor,
                               );
@@ -3328,7 +3351,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                             enabled: true,
                             cursorColor: AppThemes.color9,
                             textColor: AppThemes.color9,
-                            bgColor: AppThemes.color5,
+                            bgColor: ColorConstants.transparent,
                             isSetting: true,
                             textFieldDecorationFilled: true,
                             hintTextColor: AppThemes.color8,
@@ -3400,7 +3423,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                 height: 25,
                                 width:180,
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color5,
+                                  color: ColorConstants.transparent,
                                   borderRadius: BorderRadius.circular(4),
                                   border: Border.all(
                                     color: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
@@ -3665,7 +3688,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                     enabled: true,
                                     cursorColor: AppThemes.color9,
                                     textColor: AppThemes.color9,
-                                    bgColor: AppThemes.color5,
+                                    bgColor: ColorConstants.transparent,
                                     isSetting: true,
                                     textFieldDecorationFilled: true,
                                     hintTextColor: AppThemes.color8,

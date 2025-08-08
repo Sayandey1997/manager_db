@@ -55,7 +55,7 @@ class RSVGIcon extends StatelessWidget {
         'assets/$imagePath/$imageName.jpg',
         width: width,
         height: height,
-        color: color??Theme.of(context).colorScheme.onPrimary,
+        color: color,
         fit: boxFit,
       ):
       imageType==ImageType.png?
@@ -63,7 +63,7 @@ class RSVGIcon extends StatelessWidget {
         'assets/$imagePath/$imageName.png',
         width: width,
         height: height,
-        color: color??Theme.of(context).colorScheme.onPrimary,
+        color: color,
         fit: boxFit,
       ):
       imageName!=null && imageName!=""?SvgPicture.asset(

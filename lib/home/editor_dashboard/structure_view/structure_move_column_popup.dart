@@ -53,7 +53,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
   Widget contentBox(BuildContext context) {
     return RContainer(
         width: 651,
-        bgColor: AppThemes.color5,
+        bgColor: AppThemes.color2,
         borderRadius: 4,
         child: Padding(
           padding: const EdgeInsets.all(50.0),
@@ -134,7 +134,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                 padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                                 height: 44,
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color2,
+                                  color: AppThemes.color3,
                                   border: Border.all(
                                     color: AppThemes.color4,
                                   ),
@@ -199,7 +199,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                             padding:const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                             height: 44,
                             decoration: BoxDecoration(
-                              color: AppThemes.color2,
+                              color: AppThemes.color3,
                               border: Border.all(
                                 color: AppThemes.color4,
                               ),
@@ -356,7 +356,7 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                     text: "Go",
                                     height: 30,
                                     width: 57,
-                                    bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                                    bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.fixColor3,
                                     borderRadius: 4.0,
                                     isIconSvg: false,
                                     svgIconLeft: Padding(
@@ -364,14 +364,14 @@ class _StructureMoveColumnPopupWidgetState extends State<StructureMoveColumnPopu
                                       child: RSVGIcon(
                                         imageName: "contact_plus",
                                         imagePath: "svg",
-                                        color: AppThemes.appBlueColor,
+                                        color: AppThemes.fixColor3,
                                         height: 15,
                                         width: 15,
                                       ),
                                     ),
                                     textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                         fontWeight: FontWeight.w400,
-                                      color: AppThemes.notificationCountColor,
+                                      color: AppThemes.fixColor1,
                                     ),
                                     onPressed: () {
                                       var items = itemsNotifier.value;

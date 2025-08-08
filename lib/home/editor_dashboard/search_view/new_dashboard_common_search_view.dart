@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/bloc/home_bloc.dart';
@@ -74,7 +75,7 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
 
     return Scaffold(
       body: Container(
-        color: AppThemes.color2,
+        color: AppThemes.color4,
         height: double.infinity,
         width: double.infinity,
         child: BlocConsumer<ConnectivityBloc, ConnectivityState>(
@@ -240,10 +241,10 @@ class _InsertDataGridItem extends StatelessWidget {
         columnWidthMode: isPreviousLast || isLast ? ColumnWidthMode.none : ColumnWidthMode.fill,
         label: Container(
           decoration: BoxDecoration(
-            color: AppThemes.color2,
+            color: AppThemes.color4,
             border: Border(
               right: BorderSide(
-                color: AppThemes.color5,
+                color: AppThemes.color8,
                 width: 1,
               ),
             ),
@@ -341,7 +342,7 @@ class _InsertDataGridItem extends StatelessWidget {
                           text: "Go",
                           height: 30,
                           width: 57,
-                          bgColor: isHovered? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                          bgColor: isHovered? AppThemes.blueHoverColor : AppThemes.fixColor3,
                           borderRadius: 4.0,
                           isIconSvg: false,
                           svgIconLeft: const Padding(
@@ -355,7 +356,7 @@ class _InsertDataGridItem extends StatelessWidget {
                           ),
                           textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                             fontWeight: FontWeight.w400,
-                            color: AppThemes.notificationCountColor,
+                            color: AppThemes.fixColor1,
                           ),
                           onPressed: () {
                             final homeBloc = BlocProvider.of<HomeBloc>(context, listen: false);

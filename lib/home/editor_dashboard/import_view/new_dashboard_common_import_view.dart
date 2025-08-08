@@ -105,7 +105,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
   Widget build(BuildContext context) {
     return Container(
         decoration: BoxDecoration(
-          color: AppThemes.color2,
+          color: AppThemes.color4,
         ),
         height: double.infinity,
         width: double.infinity,
@@ -119,25 +119,31 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
               children: [
                 SingleChildScrollView(
                   scrollDirection: Axis.horizontal,
-                  child: Padding(
-                    padding: const EdgeInsets.only(left:12,right:12.0, top:9),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        RText(
-                          text: "Importing into the table \"${Constants.tableName}\"",
-                          style: TextStyleTypography.typoNormalStyle14.copyWith(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 13,
-                              color: AppThemes.color9
-                          ),
-                        )
-                      ],
+                  child: Container(
+                    width: MediaQuery.sizeOf(context).width-Constants.editorLeftPanelWidth,
+                    decoration: BoxDecoration(
+                      color: AppThemes.color2,
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left:12,right:12.0, top:9,bottom: 9),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          RText(
+                            text: "Importing into the table \"${Constants.tableName}\"",
+                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                fontWeight: FontWeight.w500,
+                                fontSize: 13,
+                                color: AppThemes.color9
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),
-                SizedBox(height: 12,),
+                SizedBox(height: 1),
                 fileToImportView(),
                 partialImportView(),
                 otherOptionView(),
@@ -284,28 +290,34 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                           width: MediaQuery.of(context).size.width-leftPanelWidth.value-32,
                           height: 30,
                           decoration: BoxDecoration(
-                              color: AppThemes.color4,
+                              color:ColorConstants.transparent,
                               borderRadius: BorderRadius.circular(4),
                               border:  Border.all( color: isHovered?AppThemes.blueHoverColor:AppThemes.color4, width: .5,)
                           ),
                           child: Row(
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.only(left:18,right:18.0,top:0.0,bottom:0.0),
-                                child: RText(
-                                  text: "Choose file",
-                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                      fontWeight: FontWeight.w400,
-                                      fontSize: 14,
-                                      color: AppThemes.color9
+                              Container(
+                                decoration: BoxDecoration(
+                                  color: AppThemes.color2,
+                                    borderRadius: BorderRadius.only(topLeft: Radius.circular(4),bottomLeft: Radius.circular(4),)
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left:10,right:10.0,top:5.0,bottom:5.0),
+                                  child: RText(
+                                    text: "Choose file",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
+                                        color: AppThemes.color9
+                                    ),
                                   ),
                                 ),
                               ),
                               Expanded(
                                 child: Container(
-                                  padding: const EdgeInsets.only(left:10,right:10.0,top:5.0,bottom:5.0),
+                                  padding: const EdgeInsets.only(left:18,right:18.0,top:5.0,bottom:5.0),
                                   decoration: BoxDecoration(
-                                    color: AppThemes.color2,
+                                    color: ColorConstants.transparent,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
                                   child: ValueListenableBuilder<PlatformFile?>(
@@ -423,7 +435,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                               enabled: true,
                               color: AppThemes.color9,
                               cursorColor: AppThemes.color9,
-                              bgColor: AppThemes.color2,
+                              bgColor: ColorConstants.transparent,
                               textFieldDecorationFilled:true,
                               hintTextColor: AppThemes.color8,
                               borderColor:  isHovered? AppThemes.blueHoverColor : AppThemes.color4,
@@ -625,7 +637,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                         height: 30,
                         width: MediaQuery.of(context).size.width-leftPanelWidth.value-32,
                         decoration: BoxDecoration(
-                          color: AppThemes.color2,
+                          color:ColorConstants.transparent,
                           border: Border.all(color: isHovered? AppThemes.blueHoverColor : AppThemes.color4,),
                           borderRadius: BorderRadius.circular(4),
                         ),
@@ -896,7 +908,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                               enabled: true,
                               textColor: AppThemes.color9,
                               cursorColor: AppThemes.color9,
-                              bgColor: AppThemes.color2,
+                              bgColor: ColorConstants.transparent,
                               textFieldDecorationFilled:true,
                               hintTextColor: AppThemes.color8,
                               borderColor: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
@@ -1068,7 +1080,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                               enabled: true,
                               textColor: AppThemes.color9,
                               cursorColor: AppThemes.color9,
-                              bgColor: AppThemes.color2,
+                              bgColor: ColorConstants.transparent,
                               textFieldDecorationFilled:true,
                               hintTextColor: AppThemes.color8,
                               borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,

@@ -34,6 +34,8 @@ import 'package:kuick_diagram/home/schema_screen/model/position_dot_type_model.d
 import 'package:kuick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/table_model_class.dart';
 import 'package:kuick_diagram/home/schema_screen/model/table_position_model.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/state.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/network_connectivity/connectivity_bloc.dart';
 import 'package:kuick_diagram/network_connectivity/connectivity_state.dart';
@@ -149,112 +151,116 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
         if (state is ConnectivityLoadSuccess) {
           // isNetworkConnected = state.isConnected;
           if (state.isConnected == true) {
-            return Column(
-              children: [
-                Expanded(
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: RContainer(
-                          height: MediaQuery.of(context).size.height,
-                          bgColor: AppThemes.canvasBg,
-                          child: Column(
-                            children: [
-                              const SizedBox(
-                                height: 23,
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: AppThemes.color2,
-                                    borderRadius: BorderRadius.circular(4),
+            return BlocBuilder<ThemeBloc, ThemeState>(
+                builder: (context, themeState) {
+                return Column(
+                  children: [
+                    Expanded(
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: RContainer(
+                              height: MediaQuery.of(context).size.height,
+                              bgColor: AppThemes.color2,
+                              child: Column(
+                                children: [
+                                  const SizedBox(
+                                    height: 23,
                                   ),
-                                  padding: const EdgeInsets.symmetric(vertical: 4.0),
-                                  child: Row(
-                                    children: [
-                                      Padding(
-                                        padding: const EdgeInsets.only(left: 12.0, right: 8.0),
-                                        child: RSVGIcon(
-                                          imageName: "schema_icon",
-                                          imagePath: "svg",
-                                          height: 16.0,
-                                          width: 16.0,
-                                          color: AppThemes.color9,
-                                        ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: 11.0, right: 11.0,),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: AppThemes.color5,
+                                        borderRadius: BorderRadius.circular(4),
                                       ),
-                                      Expanded(
-                                        child: Container(
-                                          child: RText(
-                                            text: "Schema",
-                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                      padding: const EdgeInsets.symmetric(vertical: 4.0),
+                                      child: Row(
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.only(left: 12.0, right: 8.0),
+                                            child: RSVGIcon(
+                                              imageName: "schema_icon",
+                                              imagePath: "svg",
+                                              height: 16.0,
+                                              width: 16.0,
                                               color: AppThemes.color9,
-                                              fontWeight: FontWeight.w500,
-                                              fontSize: 14,
                                             ),
                                           ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 10),
-                                      InkWell(
-                                        onTap: () {
-                                          isExpanded.value = !isExpanded.value;
-                                        },
-                                        child: ValueListenableBuilder<bool>(
-                                            valueListenable: isExpanded,
-                                            builder: (context,currentValue,_) {
-                                              return Icon(
-                                                currentValue ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                                color: AppThemes.color9,
-                                                size: 24.0, // Custom arrow size
-                                              );
-                                            }
-                                        ),
-                                      ),
-                                      const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Container(
+                                              child: RText(
+                                                text: "Schema",
+                                                style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                  color: AppThemes.color9,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(width: 10),
+                                          InkWell(
+                                            onTap: () {
+                                              isExpanded.value = !isExpanded.value;
+                                            },
+                                            child: ValueListenableBuilder<bool>(
+                                                valueListenable: isExpanded,
+                                                builder: (context,currentValue,_) {
+                                                  return Icon(
+                                                    currentValue ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+                                                    color: AppThemes.color9,
+                                                    size: 24.0, // Custom arrow size
+                                                  );
+                                                }
+                                            ),
+                                          ),
+                                          const SizedBox(width: 8),
 
 
-                                    ],
+                                        ],
+                                      ),
+                                    ),
                                   ),
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 6,
-                              ),
-                              schemaExpansionTile(),
-                            ],
-                          ),
-                        ),
-                      ),
-                      MouseRegion(
-                        cursor: SystemMouseCursors.resizeColumn,
-                        child: GestureDetector(
-                          onHorizontalDragUpdate: (details) {
-                            // Update width while dragging
-                            double newWidth = leftPanelWidth.value + details.primaryDelta!;
-                            newWidth = newWidth.clamp(300, MediaQuery.sizeOf(context).width/2); // Min 100px, Max width - 100px
-                            leftPanelWidth.value = newWidth;
-                            widget.onLeftPanelWidthChanged!(leftPanelWidth.value);
-                          },
-                          child: RContainer(
-                            width:1,
-                            height: MediaQuery.of(context).size.height,
-                            bgColor: Theme.of(context).scaffoldBackgroundColor,
-                            decoration: BoxDecoration(
-                              border: Border(
-                                right: BorderSide(
-                                  color: AppThemes.color6,
-                                  width: 1,
-                                ),
+                                  const SizedBox(
+                                    height: 6,
+                                  ),
+                                  schemaExpansionTile(),
+                                ],
                               ),
                             ),
                           ),
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              ],
+                          MouseRegion(
+                            cursor: SystemMouseCursors.resizeColumn,
+                            child: GestureDetector(
+                              onHorizontalDragUpdate: (details) {
+                                // Update width while dragging
+                                double newWidth = leftPanelWidth.value + details.primaryDelta!;
+                                newWidth = newWidth.clamp(300, MediaQuery.sizeOf(context).width/2); // Min 100px, Max width - 100px
+                                leftPanelWidth.value = newWidth;
+                                widget.onLeftPanelWidthChanged!(leftPanelWidth.value);
+                              },
+                              child: RContainer(
+                                width:1,
+                                height: MediaQuery.of(context).size.height,
+                                bgColor: AppThemes.color2,
+                                decoration: BoxDecoration(
+                                  border: Border(
+                                    right: BorderSide(
+                                      color: AppThemes.color4,
+                                      width: 1,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              }
             );
           } else {
             return const SizedBox();
@@ -300,13 +306,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               svgIconLeft: RSVGIcon(
                                 imageName: "plus",
                                 imagePath: "svg",
-                                color: Theme.of(context).colorScheme.primaryFixed,
+                                color: AppThemes.color9,
                                 height: 22,
                                 width: 22,
                               ),
                               textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                 fontWeight: FontWeight.w700,
-                                color: Theme.of(context).colorScheme.primaryFixed,
+                                color: AppThemes.color9,
                               ),
                               onPressed: () {
                                 widget.onCreateDatabase!(true,"create");
@@ -488,7 +494,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                               imagePath: "svg",
                                                               height: 26.0,
                                                               width: 26.0,
-                                                              color: AppThemes.color8, // Custom icon color
+                                                              color: AppThemes.color9, // Custom icon color
                                                             ),
                                                             const SizedBox(
                                                               width: 6,
@@ -549,7 +555,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                 child: RText(
                                                                   text: "${filteredDatabases[dbIndex].dbName}",
                                                                   style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                    color: AppThemes.color8, // Custom text color
+                                                                    color: AppThemes.color9, // Custom text color
                                                                     fontWeight: FontWeight.w500,
                                                                     fontSize: 14,
                                                                   ),
@@ -571,13 +577,13 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                 svgIconLeft: RSVGIcon(
                                                                   imageName: "plus",
                                                                   imagePath: "svg",
-                                                                  color: Theme.of(context).colorScheme.primaryFixed,
+                                                                  color: AppThemes.color9,
                                                                   height: 22,
                                                                   width: 22,
                                                                 ),
                                                                 textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                                                   fontWeight: FontWeight.w700,
-                                                                  color: Theme.of(context).colorScheme.primaryFixed,
+                                                                  color: AppThemes.color9,
                                                                 ),
                                                                 onPressed: () {
                                                                   Constants.dbName = filteredDatabases[dbIndex].dbName ?? "";
@@ -603,7 +609,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                 child: RSVGIcon(
                                                                   imageName: "plus",
                                                                   imagePath: "svg",
-                                                                  color: Theme.of(context).colorScheme.primaryFixed,
+                                                                  color: AppThemes.color9,
                                                                   height: 20,
                                                                   width: 20,
                                                                 )
@@ -844,7 +850,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                 child: Container(
                                   decoration: BoxDecoration(
                                     color: isHovered || selectedTableId == table.id
-                                        ? AppThemes.color2
+                                        ? AppThemes.color5
                                         : ColorConstants.transparent,
                                     borderRadius: BorderRadius.circular(4),
                                   ),
@@ -856,7 +862,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         imagePath: "svg",
                                         height: 26.0,
                                         width: 26.0,
-                                        color: AppThemes.color8,
+                                        color: AppThemes.color9,
                                       ),
                                       const SizedBox(width: 6),
                                       Expanded(
@@ -912,7 +918,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                       child: RText(
                                                         text: table.table_name ?? "",
                                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                          color: AppThemes.color8,
+                                                          color: AppThemes.color9,
                                                           fontWeight: FontWeight.w500,
                                                           fontSize: 14,
                                                         ),
@@ -985,7 +991,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                 imagePath: "svg",
                                                 height: 6.0,
                                                 width: 6.0,
-                                                color: AppThemes.commonTableColor,
+                                                color: AppThemes.fixColor3,
                                               ),
                                             ),
                                             const SizedBox(width: 8.0),
@@ -1014,7 +1020,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               },
                                               child: Icon(
                                                 isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-                                                color: AppThemes.color8,
+                                                color: AppThemes.color9,
                                                 size: 24.0,
                                               ),
                                             ),
@@ -1192,7 +1198,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   imagePath: "svg",
                                                   height: 14.0,
                                                   width: 5.0,
-                                                  color: AppThemes.color8,
+                                                  color: AppThemes.color9,
                                                 ),
                                               ),
                                             ),
@@ -1404,7 +1410,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               child: Container(
                                 decoration: BoxDecoration(
                                   color: isHovered || isSelected
-                                      ? AppThemes.color2
+                                      ? AppThemes.color5
                                       : ColorConstants.transparent,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
@@ -1416,7 +1422,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                       imagePath: "svg",
                                       height: 25.0,
                                       width: 25.0,
-                                      color: AppThemes.color8,
+                                      color: AppThemes.color9,
                                     ),
                                     const SizedBox(width: 10),
                                     Expanded(
@@ -1424,7 +1430,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                         text:
                                         "${column.name} (${column.type ?? "type"})",
                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                          color: AppThemes.color8,
+                                          color: AppThemes.color9,
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
                                         ),
@@ -1440,14 +1446,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             imagePath: "svg",
                                             height: 24.0,
                                             width: 24.0,
-                                            color: isPrimaryKey ? AppThemes.appBlueColor:AppThemes.color8,
+                                            color: isPrimaryKey ? AppThemes.appBlueColor:AppThemes.color9,
                                           ),
                                           RSVGIcon(
                                             imageName: "star",
                                             imagePath: "svg",
                                             height: 21.0,
                                             width: 21.0,
-                                            color: AppThemes.color8,
+                                            color: AppThemes.color9,
                                           ),
                                           const SizedBox(width: 5.0),
                                           RSVGIcon(
@@ -1457,7 +1463,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             width: 14.0,
                                             color: (column.columnNull?.toLowerCase() ?? 'no') == "yes"
                                                 ? AppThemes.appBlueColor
-                                                : AppThemes.color8,
+                                                : AppThemes.color9,
                                           ),
                                           const SizedBox(width: 8.0),
                                           RPopupMenuButton(
@@ -1595,7 +1601,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                   imagePath: "svg",
                                                   height: 14.0,
                                                   width: 8.0,
-                                                  color: AppThemes.color8,
+                                                  color: AppThemes.color9,
                                                 ),
                                               ),
                                             ),
