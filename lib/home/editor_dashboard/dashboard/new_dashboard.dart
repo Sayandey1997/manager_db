@@ -118,7 +118,6 @@ class _NewDashboardState extends State<NewDashboard>
       },
     );
 
-    Constants.connectionSlug = Constants.workspaceConnection["inputData"]["user"];
 
     if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="table" && widget.isCreateTable!=null){
       isBottomPanel.value = widget.isBottomPanel!;
@@ -494,6 +493,9 @@ class _NewDashboardState extends State<NewDashboard>
     }
   }
   getXDBCredentials() async {
+    String connectionName = (await HiveDBService().hiveGetString("connection_name")) ?? '';
+    Constants.connectionSlug = connectionName;
+
     String XDBCredentials = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
     if(XDBCredentials.isEmpty){
       CustomNavigationHelper.router.go(

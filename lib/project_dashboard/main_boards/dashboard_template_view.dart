@@ -50,8 +50,6 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
     super.initState();
     projectBloc = BlocProvider.of<ProjectBloc>(context);
     projectBloc!.add(GetConnectionEvent(params: {}));
-    Constants.connectionSlug = Constants.workspaceConnection["inputData"]["user"];
-    print("connectionSlug>>>${Constants.connectionSlug}");
   }
   int getCrossAxisCount(BuildContext context) {
     double width = MediaQuery.of(context).size.width;
@@ -218,7 +216,7 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                                       onTap: () async {
                                         var inputData = project.toJson();
                                         print("inputData>>>${inputData}");
-                                        await setHeadersData(xToken: {"inputData": inputData});
+                                        await setHeadersData(xToken: {"inputData": inputData},connectionName: project.connectionName);
                                         Constants.connectionSlug = project.connectionName==null || project.connectionName==""?"connection_slug":project.connectionName??"connection_slug";
                                         CustomNavigationHelper.router.go( Uri(
                                             path: '/connection/${Constants.connectionSlug}'

@@ -19,7 +19,7 @@ extension StringCasingExtension on String {
     return this[0].toUpperCase() + substring(1);
   }
 }
-Future<void> setHeadersData({String? token,String? newToken,String? userId, String? username, Map<String, dynamic>? xToken}) async{
+Future<void> setHeadersData({String? token,String? newToken,String? userId, String? username, Map<String, dynamic>? xToken, String? connectionName}) async{
   Map<String, String> myMap = {};
   myMap['content-type'] = 'application/json;charset=UTF-8';
   myMap['uuid'] = '';
@@ -32,6 +32,7 @@ Future<void> setHeadersData({String? token,String? newToken,String? userId, Stri
 
     print(base64Encoded);
     myMap['X-DB-Credentials'] =base64Encoded??"";
+    await HiveDBService().hiveSetString("connection_name",connectionName??"connection_name");
     await HiveDBService().hiveSetString("X-DB-Credentials",base64Encoded??"");
   }
   myMap['prj'] = "";
