@@ -11,10 +11,15 @@ import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/bloc/state.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/project_dashboard/bloc/project_bloc.dart';
+import 'package:kuick_diagram/project_dashboard/bloc/project_event.dart';
+import 'package:kuick_diagram/project_dashboard/bloc/project_state.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/connection_creation/create_new_connection.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 import 'package:kuick_diagram/r_widget/r_checkBox.dart';
 import 'package:kuick_diagram/r_widget/r_container_button.dart';
 import 'package:kuick_diagram/r_widget/r_input_text.dart';
@@ -24,10 +29,11 @@ import 'package:kuick_diagram/r_widget/r_switch.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 
 class TcpIpPage extends StatefulWidget{
+  final void Function()? onPageRemoveTap;
   final GlobalKey<FormState> formKey;
   final TextEditingController connectionNameController;
   final TextEditingController formatController;
-  const TcpIpPage({super.key, required this.formKey, required this.connectionNameController, required this.formatController});
+  const TcpIpPage({super.key, required this.formKey, required this.connectionNameController, required this.formatController, this.onPageRemoveTap});
 
   @override
   State<TcpIpPage> createState() => _TcpIpPageState();
@@ -88,10 +94,12 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
   ScrollController columnHorizontalScrollController4 = ScrollController();
   ScrollController columnHorizontalScrollController5 = ScrollController();
   ScrollController columnHorizontalScrollController6 = ScrollController();
+  ProjectBloc? projectBloc;
 
   @override
   void initState() {
     super.initState();
+    projectBloc = BlocProvider.of<ProjectBloc>(context);
     isHoveredList = List.generate(3, (_) => ValueNotifier<bool>(false));
     _useSSlController.text = selectedUseSSlList.value;
     tabController = TabController(vsync: this, length: tabTitles.length);
@@ -294,44 +302,62 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                                   }
                               ),
                               SizedBox(width: 5,),
-                              HoverBuilder(
-                                  builder: (isHovered) {
-                                    return RContainerButton(
-                                        isLoading: false,
-                                        loadingWidget: const SizedBox(
-                                          height: 20,
-                                          width: 20,
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 2,
-                                            valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
-                                          ),
-                                        ),
-                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                        text: "Ok",
-                                        height: 31,
-                                        width: 72,
-                                        bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.fixColor3,
-                                        borderRadius: 4.0,
-                                        isIconSvg: false,
-                                        svgIconLeft: Padding(
-                                          padding: const EdgeInsets.only(left:5.0),
-                                          child: RSVGIcon(
-                                            imageName: "contact_plus",
-                                            imagePath: "svg",
-                                            color: AppThemes.fixColor3,
-                                            height: 15,
-                                            width: 15,
-                                          ),
-                                        ),
-                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                          color: AppThemes.fixColor1,
-                                        ),
-                                        onPressed: () {
-                                          connectionSave();
+                              BlocListener<ProjectBloc, ProjectState>(
+                                listenWhen: (previous, current) => previous.connectionSaveLoading != current.connectionSaveLoading,
+                                listener: (context, state) {
+                                  final isSuccess = state.connectionSaveLoading ?? false;
+                                  print("isSuccess::${isSuccess}");
+                                  if (isSuccess==false) {
+                                    if(widget.onPageRemoveTap!=null){
+                                      widget.onPageRemoveTap!();
+                                    }
+                                  }
+                                },
+                                child: BlocBuilder<ProjectBloc,ProjectState>(
+                                  buildWhen: (previous, current) => previous.connectionSaveLoading != current.connectionSaveLoading||
+                                    previous.connectionList != current.connectionList,
+                                  builder: (context,projectState) {
+                                    return HoverBuilder(
+                                        builder: (isHovered) {
+                                          return RContainerButton(
+                                              isLoading: projectState.connectionSaveLoading!,
+                                              loadingWidget: const SizedBox(
+                                                height: 20,
+                                                width: 20,
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 2,
+                                                  valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                                ),
+                                              ),
+                                              innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                              text: "Ok",
+                                              height: 31,
+                                              width: 72,
+                                              bgColor:  isHovered ? AppThemes.blueHoverColor : AppThemes.fixColor3,
+                                              borderRadius: 4.0,
+                                              isIconSvg: false,
+                                              svgIconLeft: Padding(
+                                                padding: const EdgeInsets.only(left:5.0),
+                                                child: RSVGIcon(
+                                                  imageName: "contact_plus",
+                                                  imagePath: "svg",
+                                                  color: AppThemes.fixColor3,
+                                                  height: 15,
+                                                  width: 15,
+                                                ),
+                                              ),
+                                              textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                                fontWeight: FontWeight.w400,
+                                                color: AppThemes.fixColor1,
+                                              ),
+                                              onPressed: () {
+                                                connectionSave();
+                                              }
+                                          );
                                         }
                                     );
                                   }
+                                ),
                               ),
                             ],
                           ),
@@ -559,7 +585,8 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                                   hintTextString: "Port",
                                   borderWidth: 1,
                                   fontWeight: FontWeight.w400,
-                                  inputType: InputType.Text,
+                                  inputType: InputType.Number,
+                                  maxLength: 500,
                                   isDropDownShow: false,
                                   inputTextSuffixShow: false,
                                   onEditingComplete: () {},
@@ -2079,10 +2106,12 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
     }
   }
 
-  void connectionSave() {
-    if(widget.formKey.currentState!.validate()) {
-      isConnectionNameErrorShow.value=false;
+  Future<void> connectionSave() async {
+    if (widget.formKey.currentState!.validate()) {
+      isConnectionNameErrorShow.value = false;
+
       final Map<String, dynamic> inputData = {
+        "connection_id": generateUniqueId(),
         "connection_name": widget.connectionNameController.text,
         "connection_method": widget.formatController.text,
         "host": hostNameController.text,
@@ -2090,24 +2119,33 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
         "user": userNameController.text,
         "password": passwordController.text,
         "database": null,
-        "connectionLimit": 0,
+        "connectionLimit": "0",
         "ssl": null,
         "multipleStatements": true,
         "charset": "utf8mb4",
         "timezone": "+05:30",
       };
 
+      // Load existing connections
+      List<ConnectionData> connectionRequests = await HiveDBService().loadConnection();
+
+      // Convert the map to a ConnectionData object
+      connectionRequests.add(ConnectionData.fromJson(inputData));
+
+      projectBloc!.add(SaveConnectionEvent(connectionList: connectionRequests));
+
       String jsonString = jsonEncode(inputData);
-      print("jsonString::${jsonString}");
-    }else{
-      if( widget.connectionNameController.text.isEmpty){
-        isConnectionNameErrorShow.value=true;
-      }else{
-        isConnectionNameErrorShow.value=false;
+      print("jsonString::$jsonString");
+    } else {
+      if (widget.connectionNameController.text.isEmpty) {
+        isConnectionNameErrorShow.value = true;
+      } else {
+        isConnectionNameErrorShow.value = false;
       }
     }
-
-
+  }
+  String generateUniqueId() {
+    return '${DateTime.now().microsecondsSinceEpoch}${DateTime.now().hashCode}';
   }
 }
 

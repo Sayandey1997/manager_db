@@ -14,10 +14,12 @@ class ConnectionModel extends Equatable {
 
   const ConnectionModel({this.inputData});
 
-  factory ConnectionModel.fromJson(Map<String, dynamic> json) => ConnectionModel(
-    inputData:
-    json["inputData"] == null ? null : ConnectionData.fromJson(json["inputData"]),
-  );
+  factory ConnectionModel.fromJson(Map<String, dynamic> json) =>
+      ConnectionModel(
+        inputData: json["inputData"] == null
+            ? null
+            : ConnectionData.fromJson(json["inputData"]),
+      );
 
   Map<String, dynamic> toJson() => {
     "inputData": inputData?.toJson(),
@@ -32,18 +34,22 @@ class ConnectionModel extends Equatable {
 }
 
 class ConnectionData extends Equatable {
+  final String? connectionName;
+  final String? connectionMethod;
   final String? host;
-  final int? port;
+  final String? port;
   final String? user;
   final String? password;
   final String? database;
-  final int? connectionLimit;
+  final String? connectionLimit;
   final dynamic ssl;
   final bool? multipleStatements;
   final String? charset;
   final String? timezone;
 
   const ConnectionData({
+    this.connectionName,
+    this.connectionMethod,
     this.host,
     this.port,
     this.user,
@@ -56,35 +62,9 @@ class ConnectionData extends Equatable {
     this.timezone,
   });
 
-  /// ✅ Mock static list for testing
-  static List<ConnectionData> connectionList = [
-    ConnectionData(
-      host: "localhost",
-      port: 3306,
-      user: "root",
-      password: "123456",
-      database: "flutter_db",
-      connectionLimit: 10,
-      ssl: null,
-      multipleStatements: true,
-      charset: "utf8mb4",
-      timezone: "+05:30",
-    ),
-    ConnectionData(
-      host: "192.168.1.100",
-      port: 3307,
-      user: "admin",
-      password: "admin123",
-      database: "test_db",
-      connectionLimit: 5,
-      ssl: null,
-      multipleStatements: false,
-      charset: "latin1",
-      timezone: "+05:30",
-    ),
-  ];
-
   factory ConnectionData.fromJson(Map<String, dynamic> json) => ConnectionData(
+    connectionName: json["connection_name"],
+    connectionMethod: json["connection_method"],
     host: json["host"],
     port: json["port"],
     user: json["user"],
@@ -98,6 +78,8 @@ class ConnectionData extends Equatable {
   );
 
   Map<String, dynamic> toJson() => {
+    "connection_name": connectionName,
+    "connection_method": connectionMethod,
     "host": host,
     "port": port,
     "user": user,
@@ -111,18 +93,22 @@ class ConnectionData extends Equatable {
   };
 
   ConnectionData copyWith({
+    String? connectionName,
+    String? connectionMethod,
     String? host,
-    int? port,
+    String? port,
     String? user,
     String? password,
     String? database,
-    int? connectionLimit,
+    String? connectionLimit,
     dynamic ssl,
     bool? multipleStatements,
     String? charset,
     String? timezone,
   }) =>
       ConnectionData(
+        connectionName: connectionName ?? this.connectionName,
+        connectionMethod: connectionMethod ?? this.connectionMethod,
         host: host ?? this.host,
         port: port ?? this.port,
         user: user ?? this.user,
@@ -137,6 +123,8 @@ class ConnectionData extends Equatable {
 
   @override
   List<Object?> get props => [
+    connectionName,
+    connectionMethod,
     host,
     port,
     user,

@@ -14,10 +14,14 @@ import 'package:kuick_diagram/project_dashboard/bloc/project_event.dart';
 import 'package:kuick_diagram/project_dashboard/bloc/project_state.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/connection_creation/create_new_connection.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/dashboard_project_card.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/delete_connection_custom_popup.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
+import 'package:kuick_diagram/project_dashboard/popup_list.dart';
 import 'package:kuick_diagram/project_dashboard/shimmer/dashboard_shimmer.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
 import 'package:kuick_diagram/r_widget/r_container_button.dart';
 import 'package:kuick_diagram/r_widget/r_dropdown.dart';
+import 'package:kuick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 
@@ -190,7 +194,7 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                       if(projectState.connectLoading==true) {
                         return DashboardShimmer();
                       }
-                      else if(projectState.connectLoading==false && projectState.connectionList!=null && projectState.connectionList.isNotEmpty) {
+                      else if(projectState.connectionList!=null && projectState.connectionList.isNotEmpty) {
                         var connectionList = projectState.connectionList;
                         return SizedBox(
                             child:GridView.builder(
@@ -210,23 +214,75 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
                                       project: project,
                                       index: index,
                                       projectList: connectionList,
-                                      popupMenuXposition: firstInRow ? 155 : 10,
+                                      popupMenuXposition: firstInRow ? 10 : 10,
                                       onTap: () async {
-                                        var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
-                                        if(token==''){
-                                          await setHeadersData(xToken:Constants.workspaceConnection);
-                                        }
-                                        Constants.connectionSlug = Constants.workspaceConnection["inputData"]["user"];
+                                        var inputData = project.toJson();
+                                        print("inputData>>>${inputData}");
+                                        await setHeadersData(xToken: {"inputData": inputData});
+                                        Constants.connectionSlug = project.connectionName==null || project.connectionName==""?"connection_slug":project.connectionName??"connection_slug";
                                         CustomNavigationHelper.router.go( Uri(
                                             path: '/connection/${Constants.connectionSlug}'
                                         ).toString(),);
                                       },
-                                      onPopMenu: [],
-                                      onPopMenuTap: [],
+                                      onPopMenu: [
+                                        for (int i = 0; i < NewConnectionPopupList.popupList.length; i++) ...[
+                                          RContainer(
+                                            paddingLeft: 21.0,
+                                            paddingTop: 9.0,
+                                            paddingBottom: 9.0,
+                                            paddingRight: 21.0,
+                                            child: Row(
+                                              children: [
+                                                RSVGIcon(
+                                                  imageName: NewConnectionPopupList.popupList[i]["icon"],
+                                                  imagePath: 'svg',
+                                                  width: 18,
+                                                  height: 18,
+                                                  color: AppThemes.color9,
+                                                ),
+                                                const RContainer(width: 6.0),
+                                                RText(
+                                                  maxLines: 1,
+                                                  text: NewConnectionPopupList.popupList[i]["name"],
+                                                  style: AppThemes.frontStyle12().copyWith(
+                                                    color: AppThemes.color9,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          )
+                                        ],
+                                      ],
+                                      onPopMenuTap: [
+                                        for (int i = 0; i <= NewConnectionPopupList.popupList.length; i++)
+                                              () async {
+                                            // print(i);
+                                            if (NewConnectionPopupList.popupList[i]["id"].toString() == "0") {
+
+                                            }
+                                            else if (NewConnectionPopupList.popupList[i]["id"].toString() == "1") {
+                                              showDialog(
+                                                  context: context,
+                                                  builder: (BuildContext context) {
+                                                    return DeleteConnectionCustomPopup(
+                                                      onCancelTap: () {
+                                                        CustomNavigationHelper.router.pop();
+                                                      },
+                                                      onDeleteTap: () async {},
+                                                      index: i,
+                                                      itemId: 1,
+
+                                                    );
+                                                  });
+                                            }
+                                          },
+                                      ],
                                     ),
                                   );
                                 })
                         );
+                      }else if(projectState.connectLoading==false){
+                        return Container();
                       }else{
                         return Padding(
                           padding: const EdgeInsets.only(top:200.0),
@@ -244,108 +300,6 @@ class _DashboardTemplateViewState extends State<DashboardTemplateView>
       ),
     );
   }
-
-
-
-  Widget _buildPopupMenuButton(
-      BuildContext context,
-      int index,
-      void Function(String menuName)? onMenuTapped) {
-    final int rowItemCount = (MediaQuery.sizeOf(context).width - 260) < 550
-        ? 1
-        : (MediaQuery.sizeOf(context).width - 260) < 850
-            ? 2
-            : 3;
-    final double cardWidth = rowItemCount == 3
-        ? (MediaQuery.sizeOf(context).width - 260) / 3.58
-        : rowItemCount == 2
-            ? (MediaQuery.sizeOf(context).width - 260) / 2.3
-            : (MediaQuery.sizeOf(context).width - 260) / 1.2;
-    // final double cardHeight = cardWidth / 1.11;
-    return  Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: RSVGIcon(
-        color: AppThemes.getTabTextColor(),
-        imageName: 'horizontal_menu',
-        imagePath: 'svg',
-        width: (cardWidth) / (12.5),
-        height: (cardWidth) / (50),
-      ),
-    );
-
-
-    /*RPopupMenuButton(
-      backgroundColor: AppThemes.getDividerColor(),
-      tooltip: "",
-      clipBehavior: Clip.none,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: RSVGIcon(
-          color: AppThemes.getTabTextColor(),
-          imageName: 'horizontal_menu',
-          imagePath: 'svg',
-          width: (cardWidth) / (12.5),
-          height: (cardWidth) / (50),
-        ),
-      ),
-      onTap: [
-        for (int i = 0; i <= NewProjectPopupList.popupList.length; i++)
-          () async {
-            if (i == 0) {
-              onMenuTapped!(NewProjectPopupList.popupList[0]["name"]);
-            } else if (i == 1) {
-              onMenuTapped!(NewProjectPopupList.popupList[1]["name"]);
-            } else if (i == 2) {
-              onMenuTapped!(NewProjectPopupList.popupList[2]["name"]);
-            } else if (i == 3) {
-              onMenuTapped!(NewProjectPopupList.popupList[3]["name"]);
-            } else if (i == 4) {
-              onMenuTapped!(NewProjectPopupList.popupList[4]["name"]);
-            } else if (i == 5) {
-              onMenuTapped!(NewProjectPopupList.popupList[5]["name"]);
-            } else if (i == 6) {
-              onMenuTapped!(NewProjectPopupList.popupList[6]["name"]);
-            }
-            else if (i == 7) {}
-            else if (i == 8) {}
-            else if (i == 9) {}
-
-          },
-      ],
-      children: [
-        for (int i = 0; i < NewProjectPopupList.popupList.length; i++) ...[
-          RContainer(
-            paddingLeft: 15.0,
-            //paddingTop: 5.0,
-            paddingRight: 15.0,
-            child: Row(
-              children: [
-                *//*RSVGIcon(
-                  imageName: NewProjectPopupList.popupList[i]["icon"],
-                  imagePath: NewProjectPopupList.popupList[i]["path"],
-                  width: NewProjectPopupList.popupList[i]["width"],
-                  height: NewProjectPopupList.popupList[i]["height"],
-                  color: Colors.white,
-                ),
-                const SizedBox(
-                  width: 7.0,
-                ),*//*
-                RText(
-                  maxLines: 1,
-                  text: NewProjectPopupList.popupList[i]["name"],
-                  style: AppThemes.frontStyle12().copyWith(
-                    color: Theme.of(context).colorScheme.onPrimary,
-                  ),
-                ),
-              ],
-            ),
-          )
-        ],
-        // QText(text: "Item $i", padding: 10),
-      ],
-    );*/
-  }
-
 
 }
 

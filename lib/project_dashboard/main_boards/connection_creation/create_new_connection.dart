@@ -340,7 +340,12 @@ class _CreateNewConnectionState extends State<CreateNewConnection> with TickerPr
                               valueListenable: selectedFormatSetsList,
                               builder: (context, _selectedFormatSetsList, child) {
                               return _selectedFormatSetsList == "Standard (TCP/IP)" ?
-                              TcpIpPage(formKey: _formKey,connectionNameController: connectionNameController,formatController: _formatController)
+                              TcpIpPage(formKey: _formKey,connectionNameController: connectionNameController,formatController: _formatController,
+                                  onPageRemoveTap:(){
+                                    if(widget.onPageRemoveTap != null) {
+                                      widget.onPageRemoveTap!();
+                                    }
+                                  })
                               : TcpIpSSHPage(formKey: _formKey, connectionNameController: connectionNameController,formatController: _formatController);
                             }
                           )

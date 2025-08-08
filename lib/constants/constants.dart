@@ -1343,4 +1343,5 @@ class HiveConstants {
   static String userId = 'userId';
   static String userName = 'username';
   static const String tempEmail = 'tempEmail';
+  static const String connectionKey = 'connections';
 }

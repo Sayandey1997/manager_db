@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 
 class ProjectEvent extends Equatable {
 
@@ -18,4 +19,11 @@ class GetConnectionEvent extends ProjectEvent {
 
   @override
   List<Object?> get props => [params];
+}
+class SaveConnectionEvent extends ProjectEvent {
+  final List<ConnectionData> connectionList;
+  SaveConnectionEvent({required this.connectionList});
+
+  @override
+  List<Object?> get props => [connectionList];
 }

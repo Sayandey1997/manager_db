@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/project_dashboard/bloc/project_event.dart';
 import 'package:kuick_diagram/project_dashboard/bloc/project_state.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
@@ -10,6 +11,7 @@ class ProjectBloc extends Bloc<ProjectEvent, ProjectState> {
   ProjectBloc() : super(const ProjectState()) {
     on<ConnectionEvent>(_onConnectionEvent);
     on<GetConnectionEvent>(_onGetConnectionEvent);
+    on<SaveConnectionEvent>(_onSaveConnectionEvent);
   }
 
 
@@ -23,37 +25,42 @@ class ProjectBloc extends Bloc<ProjectEvent, ProjectState> {
   }
 
   Future<void> _onGetConnectionEvent(GetConnectionEvent event, Emitter<ProjectState> emit) async {
-    List<ConnectionData> connectionList = [
-      ConnectionData(
-        host: "localhost",
-        port: 3306,
-        user: "root",
-        password: "123456",
-        database: "flutter_db",
-        connectionLimit: 10,
-        ssl: null,
-        multipleStatements: true,
-        charset: "utf8mb4",
-        timezone: "+05:30",
-      ),
-      ConnectionData(
-        host: "192.168.1.100",
-        port: 3307,
-        user: "admin",
-        password: "admin123",
-        database: "test_db",
-        connectionLimit: 5,
-        ssl: null,
-        multipleStatements: false,
-        charset: "latin1",
-        timezone: "+05:30",
-      ),
-    ];
     emit(state.copyWith(connectLoading: true,));
+    List<ConnectionData> connectionRequests = await HiveDBService().loadConnection();
+    if(connectionRequests.isEmpty){
+      final Map<String, dynamic> inputData = {
+        "connection_name": "biswajit",
+        "connection_method": "Standard (TCP/IP)",
+        "host": "redoq-dev-db-cluster.cluster-cs0kxsrqdtm7.ap-south-1.rds.amazonaws.com",
+        "port": "3306",
+        "user": "biswajit.0907epg",
+        "password": "YGE#GD\$#FVodjscu",
+        "database": null,
+        "connectionLimit": "0",
+        "ssl": null,
+        "multipleStatements": true,
+        "charset": "utf8mb4",
+        "timezone": "+05:30",
+      };
+      // Convert the map to a ConnectionData object
+      connectionRequests.add(ConnectionData.fromJson(inputData));
+      await HiveDBService().saveConnection(connectionRequests);
+    }
     await Future.delayed(Duration(seconds: 1)); // for example purposes
     emit(state.copyWith(
       connectLoading: false,
-      connectionList: connectionList
+      connectionList: connectionRequests
+    ));
+  }
+
+  Future<void> _onSaveConnectionEvent(SaveConnectionEvent event, Emitter<ProjectState> emit) async {
+    // Save updated list
+    await HiveDBService().saveConnection( event.connectionList);
+    emit(state.copyWith(connectionSaveLoading: true,));
+    await Future.delayed(Duration(seconds: 1)); // for example purposes
+    emit(state.copyWith(
+        connectionSaveLoading: false,
+        connectionList: event.connectionList
     ));
   }
 }
