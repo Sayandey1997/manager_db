@@ -123,6 +123,7 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
         Row(
           children: [
             Expanded(
+              flex: 7,
               child: Align(
                 alignment: Alignment.topLeft,
                 child:  ScrollConfiguration(
@@ -238,6 +239,7 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
             ),
             SizedBox(width: 5,),
             Expanded(
+              flex: 3,
               child: Align(
                 alignment: Alignment.topRight,
                 child:  ScrollConfiguration(

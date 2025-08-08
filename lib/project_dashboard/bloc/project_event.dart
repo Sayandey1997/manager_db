@@ -27,3 +27,11 @@ class SaveConnectionEvent extends ProjectEvent {
   @override
   List<Object?> get props => [connectionList];
 }
+class DeleteConnectionEvent extends ProjectEvent {
+  final String connectionId;
+
+  DeleteConnectionEvent({required this.connectionId});
+
+  @override
+  List<Object?> get props => [connectionId];
+}

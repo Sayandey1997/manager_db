@@ -34,6 +34,7 @@ class ConnectionModel extends Equatable {
 }
 
 class ConnectionData extends Equatable {
+  final String? connectionId;
   final String? connectionName;
   final String? connectionMethod;
   final String? host;
@@ -48,6 +49,7 @@ class ConnectionData extends Equatable {
   final String? timezone;
 
   const ConnectionData({
+    this.connectionId,
     this.connectionName,
     this.connectionMethod,
     this.host,
@@ -63,6 +65,7 @@ class ConnectionData extends Equatable {
   });
 
   factory ConnectionData.fromJson(Map<String, dynamic> json) => ConnectionData(
+    connectionId: json["connection_id"],
     connectionName: json["connection_name"],
     connectionMethod: json["connection_method"],
     host: json["host"],
@@ -78,6 +81,7 @@ class ConnectionData extends Equatable {
   );
 
   Map<String, dynamic> toJson() => {
+    "connection_id": connectionId,
     "connection_name": connectionName,
     "connection_method": connectionMethod,
     "host": host,
@@ -93,6 +97,7 @@ class ConnectionData extends Equatable {
   };
 
   ConnectionData copyWith({
+    String? connectionId,
     String? connectionName,
     String? connectionMethod,
     String? host,
@@ -107,6 +112,7 @@ class ConnectionData extends Equatable {
     String? timezone,
   }) =>
       ConnectionData(
+        connectionId: connectionId ?? this.connectionId,
         connectionName: connectionName ?? this.connectionName,
         connectionMethod: connectionMethod ?? this.connectionMethod,
         host: host ?? this.host,
@@ -123,6 +129,7 @@ class ConnectionData extends Equatable {
 
   @override
   List<Object?> get props => [
+    connectionId,
     connectionName,
     connectionMethod,
     host,
