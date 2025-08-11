@@ -4,6 +4,7 @@ import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/bloc/state.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/dashboard_template_view.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 import 'package:kuick_diagram/r_widget/r_column.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
 
@@ -13,6 +14,7 @@ class ProjectDashboard extends StatefulWidget {
   final void Function()? onNewProjectTap;
   final void Function(String menuName)? onMenuTapped;
   final void Function()? onNewConnectionTap;
+  final void Function(ConnectionData)? onEditConnectionTap;
   final String? leftItemClickIndex;
   final void Function(String)? onSearch;
 
@@ -23,7 +25,8 @@ class ProjectDashboard extends StatefulWidget {
       this.onMenuTapped,
       required this.leftItemClickIndex,
       this.onSearch,
-      this.onNewConnectionTap});
+      this.onNewConnectionTap,
+      this.onEditConnectionTap});
 
   @override
   State<ProjectDashboard> createState() => _ProjectDashboardState();
@@ -50,11 +53,17 @@ class _ProjectDashboardState extends State<ProjectDashboard>
             width: double.infinity,
             child: RColumn(
               children: [
+
                 Expanded(
                   child: DashboardTemplateView(
                     onNewConnectionTap: (){
                       if(widget.onNewConnectionTap!=null){
                         widget.onNewConnectionTap!();
+                      }
+                    },
+                    onEditConnectionTap: (connection){
+                      if(widget.onEditConnectionTap!=null){
+                        widget.onEditConnectionTap!(connection!);
                       }
                     },
                     onNewProjectTap: () {

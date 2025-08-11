@@ -172,7 +172,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                               },
                               sectionIndex: index,
                               selectionTitle: widget.leftItemsName==null?_selectionTitle.value:
-                              widget.leftItemsName=="New Connection"?"My Diagrams":widget.leftItemsName!
+                              widget.leftItemsName=="New Connection" || widget.leftItemsName=="Edit Connection"?"My Diagrams":widget.leftItemsName!
                           );
                         },
                       ),

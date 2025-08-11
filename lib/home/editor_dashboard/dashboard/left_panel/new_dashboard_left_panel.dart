@@ -1375,7 +1375,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               final columnId = column.id ?? "";
               final isSelected = states.selectedRowId == columnId;
               final isPrimaryKey = states.primaryKeyListMap[tableId]?.any((key) => key.id == columnId) ?? false;
-              print("isPrimaryKey:: $isPrimaryKey");
+              //print("isPrimaryKey:: $isPrimaryKey");
 
               _hoveredMap.putIfAbsent(columnId, () => ValueNotifier(false));
               final isHoveredNotifier = _hoveredMap[columnId]!;

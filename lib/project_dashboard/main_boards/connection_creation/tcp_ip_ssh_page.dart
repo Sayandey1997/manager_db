@@ -14,6 +14,7 @@ import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/bloc/state.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/connection_creation/create_new_connection.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 import 'package:kuick_diagram/r_widget/r_checkBox.dart';
 import 'package:kuick_diagram/r_widget/r_container_button.dart';
 import 'package:kuick_diagram/r_widget/r_input_text.dart';
@@ -27,7 +28,10 @@ class TcpIpSSHPage extends StatefulWidget{
   final GlobalKey<FormState> formKey;
   final TextEditingController connectionNameController;
   final TextEditingController formatController;
-  const TcpIpSSHPage({super.key, required this.formKey, required this.connectionNameController, required this.formatController});
+  final ConnectionData? connectionData;
+  final String? type;
+  const TcpIpSSHPage({super.key, required this.formKey, required this.connectionNameController, required this.formatController,
+     this.connectionData,this.type});
 
   @override
   State<TcpIpSSHPage> createState() => _TcpIpPageState();
@@ -295,7 +299,9 @@ class _TcpIpPageState extends State<TcpIpSSHPage> with TickerProviderStateMixin 
                                       fontWeight: FontWeight.w400,
                                       color: isHovered? AppThemes.color9:AppThemes.color8,
                                     ),
-                                    onPressed: (){},
+                                    onPressed: (){
+
+                                    },
                                   );
                                 }
                             ),

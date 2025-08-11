@@ -7,6 +7,7 @@ import 'package:kuick_diagram/network_connectivity/connectivity_state.dart';
 import 'package:kuick_diagram/project_dashboard/diagram_dashboard_appbar.dart';
 import 'package:kuick_diagram/project_dashboard/diagram_dashboard_left_panel.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/connection_creation/create_new_connection.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_model.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/project_dashboard.dart';
 import 'package:kuick_diagram/r_widget/r_common_popup_text_field.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
@@ -38,7 +39,7 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
   ValueNotifier<int> leftItemClickIndex = ValueNotifier<int>(0);
   ValueNotifier<String> leftItemSection = ValueNotifier<String>("Main Boards");
   ValueNotifier<String> leftItemName = ValueNotifier<String>("My Diagrams");
-
+  ValueNotifier<ConnectionData> connectionData = ValueNotifier<ConnectionData>(const ConnectionData());
   ValueNotifier<bool> isEditRoles = ValueNotifier<bool>(false);
   ValueNotifier<bool> isAddMember = ValueNotifier<bool>(false);
   OverlayEntry? _profileOverlayEntry;
@@ -184,17 +185,17 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
   Widget _bodyWidget(String leftItemsName, VoidCallback onNewProjectTap) {
     return Expanded(
         flex: 1,
-        child: ValueListenableBuilder<String>(
-          valueListenable: leftItemName,
-          builder: (context, leftItemsName, child) {
-
+        child: ValueListenableBuilder2<String, ConnectionData>(
+          first: leftItemName,
+          second: connectionData,
+          builder: (context, leftItemsName, connection, child) {
+            print("leftItemsName:::${leftItemsName}");
             return  AnimatedSwitcher(
               duration: const Duration(milliseconds: 500),
               switchInCurve: Curves.easeInOut,
               switchOutCurve: Curves.easeInOut,
               child: Builder(
-                key: ValueKey(
-                    leftItemsName), // Ensure proper animation when switching
+                key: ValueKey(leftItemsName), // Ensure proper animation when switching
                 builder: (context) {
                   if (leftItemsName == 'My Diagrams') {
                     return ProjectDashboard(
@@ -209,10 +210,24 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
                         print("onNewConnectionTap::");
                         leftItemName.value="New Connection";
                       },
+                      onEditConnectionTap: (connection){
+                        leftItemName.value="Edit Connection";
+                        connectionData.value=connection;
+                      },
                     );
                   }
                   if (leftItemsName == 'New Connection') {
                     return CreateNewConnection(
+                      type:"create",
+                      onPageRemoveTap: (){
+                        leftItemName.value="My Diagrams";
+                      },
+                    );
+                  }
+                  if (leftItemsName == 'Edit Connection') {
+                    return CreateNewConnection(
+                      type:"edit",
+                      connectionData: connection,
                       onPageRemoveTap: (){
                         leftItemName.value="My Diagrams";
                       },

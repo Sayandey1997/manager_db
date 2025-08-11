@@ -1,8 +1,8 @@
 class Urls {
   //static String baseUrl = "https://sankar.kuickstudio.dinetestapi.com/";
 
-  static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging
-  //static String baseUrl = "https://achyut.kuickstudio.dinetestapi.com/"; //achyut
+  //static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging
+  static String baseUrl = "https://achyut.kuickstudio.dinetestapi.com/"; //achyut
 
 }
 class ApiKeys {
@@ -15,6 +15,9 @@ class ApiKeys {
   static const String registration = 'api/redoqcms/user/register';
   static const String forgotPassword = 'api/redoqcms/user/forgotpassword';
   static const String onboarding = 'api/redoqcms/user/onboarding';
+
+
+  static const String testConnection = 'api/kuickdiagram/check-connection';
 
   static const String showDatabasesSchemaDetails = 'api/kuickdiagram/db/relation';
   static const String showDatabasesDetails = 'api/kuickdiagram/db/describe';

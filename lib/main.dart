@@ -12,6 +12,7 @@ import 'package:kuick_diagram/auth/bloc/auth_bloc.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/api_constants.dart';
 import 'package:kuick_diagram/home/bloc/home_bloc.dart';
+import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/bloc/event.dart';
@@ -36,6 +37,7 @@ Future<void> main() async {
   await HiveDBService().open();
   var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
   Constants.connectionToken=token;
+  isBottomPanel.value=false;
   Map<String, String> myMap = {};
   myMap['content-type'] = 'application/json;charset=UTF-8';
   myMap['uuid'] = '';

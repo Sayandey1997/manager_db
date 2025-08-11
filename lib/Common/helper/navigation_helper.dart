@@ -155,9 +155,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/table',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -177,7 +175,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -201,9 +198,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/browser',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -221,7 +216,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -250,9 +244,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/structure',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -271,7 +263,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -300,9 +291,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/sql',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -321,7 +310,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -350,9 +338,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/search',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -371,7 +357,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -400,9 +385,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/insert',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -421,7 +404,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -450,9 +432,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/export',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -471,7 +451,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -500,9 +479,7 @@ class CustomNavigationHelper {
           parentNavigatorKey: rootNavigatorKey,
           path: '/connection/:connectionSlug/import',
           builder: (context, state) {
-            print("state.extra: ${state.extra}");
             if (state.extra != null) {
-              print("state.extra>>>> ${state.extra}");
               final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
               var dbName = params['dbName'];
               var dbId = params['dbId'];
@@ -528,7 +505,6 @@ class CustomNavigationHelper {
               );
             }
             else {
-              print("state.extra:>>>11 ${state.extra}");
               var baseUri = Uri.base.toString();
               // Parse the Uri
               Uri uri = Uri.parse(baseUri);
@@ -537,8 +513,6 @@ class CustomNavigationHelper {
               var dbId = uri.queryParameters['dbId']??"db:$db";
               String? table = uri.queryParameters['table'];
               var tableId = uri.queryParameters['tableId']??"db:$db-table:$table";
-              print('db: $db');
-              print('table: $table');
               return NewDashboard(
                 dbName: db,
                 dbId: dbId,
