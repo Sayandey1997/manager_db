@@ -2,9 +2,11 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 class HoverBuilder extends StatefulWidget {
+  final MouseCursor? cursor;
   const HoverBuilder({
     required this.builder,
     super.key,
+    this.cursor,
   });
 
   final Widget Function(bool isHovered) builder;
@@ -19,7 +21,7 @@ class _HoverBuilderState extends State<HoverBuilder> {
   @override
   Widget build(BuildContext context) {
     return MouseRegion(
-      cursor: SystemMouseCursors.click,
+      cursor: widget.cursor ?? SystemMouseCursors.click,
       onEnter: (PointerEnterEvent event) => _onHoverChanged(enabled: true),
       onExit: (PointerExitEvent event) => _onHoverChanged(enabled: false),
       child: widget.builder(_isHovered),

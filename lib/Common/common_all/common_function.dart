@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/api_constants.dart';
 import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/user_role_data_model.dart';
 import 'package:kuick_diagram/main.dart';
 import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
@@ -18,6 +20,18 @@ extension StringCasingExtension on String {
     if (isEmpty) return '';
     return this[0].toUpperCase() + substring(1);
   }
+}
+UserRoleData?  findUserRole(String selectedName, List<UserRoleData> userRoleList) {
+  for (UserRoleData data in userRoleList) {
+    if (data.roleName == selectedName) {
+      return data;
+    }
+  }
+  return null;
+}
+Future<void> setUserDetails(Map<String, dynamic> userdata) async {
+  Map<String, dynamic> userMap =userdata;
+  await HiveDBService().hiveUserDataSet(HiveConstants.userData, userMap);
 }
 Future<void> setHeadersData({String? token,String? newToken,String? userId, String? username, Map<String, dynamic>? xToken, String? connectionName}) async{
   Map<String, String> myMap = {};

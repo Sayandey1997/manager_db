@@ -25,7 +25,7 @@ class RCommonDialog extends StatelessWidget {
     return Dialog(
       alignment: Alignment.center,
       child: RContainer(
-        height: 236,
+        height: 240,
         width: 400,
         padding: 24,
         decoration: BoxDecoration(
@@ -102,35 +102,77 @@ class RCommonDialog extends StatelessWidget {
     );
   }
 }
-
+enum ButtonType{fill,outline}
 class CommonButton extends StatelessWidget {
   final double height;
   final double width;
   final String text;
   final Color color;
   final Color textColor;
+  final Color? borderColor;
   final VoidCallback? onTap;
+  final String? imageName;
+  final String? imagePath;
+  final IconType iconType ;
+  final ButtonType buttonType;
+  final BoxDecoration? decoration;
+  final TextStyle? textStyle;
 
-  const CommonButton({super.key, this.height = 40,  this.width = 170, required this.text, this.color = ColorConstants.white, this.textColor=ColorConstants.black11,this.onTap});
+  const CommonButton({super.key,this.height = 44,  this.width = 170, required this.text,
+    this.color = ColorConstants.white, this.textColor=ColorConstants.black11,this.onTap,
+    this.imageName, this.imagePath,  this.iconType= IconType. asset,this.buttonType=ButtonType.fill,
+    this.borderColor, this.decoration, this.textStyle});
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Container(
-        alignment: Alignment.center,
-        decoration: containerDecoration(
-          bgColor: color,
-        ),
-        height: height,
-        width: width,
-        child: RText(
-          text: text,
-          style: AppThemes.frontStyle14(),
-          color: textColor,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
+    return Builder(
+        builder: (context) {
+          return InkWell(
+            onTap: onTap,
+            child: Container(
+              alignment: Alignment.center,
+              decoration: decoration??
+                  (buttonType==ButtonType.fill?
+                  containerDecoration(
+                    bgColor: color,
+                  ):
+                  containerDecoration(
+                      bgColor: color,
+                      borderColor:borderColor??Colors.transparent,
+                      hasOutline:borderColor!=null
+                  )),
+              height: height,
+              width: width,
+              child: Visibility(
+                visible: imageName!=null,
+                replacement: btnTitle(),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    RContainer(
+                      marginRight: 8,
+                      child: RSVGIcon(
+                        iconType: iconType,
+                        imageName: imageName,
+                        imagePath:imagePath,
+                        color: textColor,
+                      ),
+                    ),
+                    btnTitle(),
+                  ],
+                ),
+              ),
+            ),
+          );
+        }
+    );
+  }
+  RText btnTitle() {
+    return RText(
+      text: text,
+      style: textStyle??AppThemes.frontStyle14(),
+      color: textColor,
+      fontWeight: FontWeight.w500,
     );
   }
 }

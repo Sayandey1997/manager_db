@@ -11,8 +11,7 @@ import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_mod
 import 'package:kuick_diagram/project_dashboard/main_boards/project_dashboard.dart';
 import 'package:kuick_diagram/r_widget/r_common_popup_text_field.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
-import 'package:kuick_diagram/workspace/bloc/work_space_bloc.dart';
-import 'package:kuick_diagram/workspace/bloc/work_space_event.dart';
+
 
 
 
@@ -60,16 +59,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
 
   @override
   void initState() {
-    var workSpaceBloc = BlocProvider.of<WorkSpaceBloc>(context);
-    /*workSpaceBloc.add(OnWorkSpaceEvent(
-      userDetails: {"email": "asd@yopmail.com", "password": "123456","isRemember":true},
-      params: {
-        "inputData": {
-          "username": "asd@yopmail.com",
-          "password": "123456"
-        }
-      }
-    ));*/
     super.initState();
   }
   @override

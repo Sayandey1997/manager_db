@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:kuick_diagram/auth/change_password.dart';
-import 'package:kuick_diagram/auth/forget_password.dart';
-import 'package:kuick_diagram/auth/login.dart';
-import 'package:kuick_diagram/auth/otp_page.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
 import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home/auth/change_password.dart';
+import 'package:kuick_diagram/home/auth/forget_password.dart';
+import 'package:kuick_diagram/home/auth/login.dart';
+import 'package:kuick_diagram/home/auth/otp_page.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
 import 'package:kuick_diagram/project_dashboard/diagram_dashboard.dart';
 
 
@@ -21,14 +24,16 @@ class CustomNavigationHelper {
   static final GlobalKey<NavigatorState> rootNavigatorKey =
       GlobalKey<NavigatorState>();
 
-  static const String loginPath = '/signin';
+
+
   static const String signupPath = '/signup';
   static const String otpPath = '/otp';
-  static const String forgotPasswordPath = '/forgotpassword';
   static const String changePasswordPath = '/changepassword';
+  static const String loginPath = '/signin';
+  static const String forgotPasswordPath = '/forgotpassword';
   static const String diagramDashboardPath = '/diagramdashboard';
   static const String diagramEditorPath = '/diagrameditor';
-
+  static const String editorViewPath = '/editor';
 
 
   factory CustomNavigationHelper() {
@@ -40,17 +45,21 @@ class CustomNavigationHelper {
     String token = (await HiveDBService().hiveGetString('token')) ?? '';
     return token;
   }
+  Future<String> getISLogin() async {
+    String isLogin = (await HiveDBService().hiveGetString(HiveConstants.isLogin)) ?? '';
+    //print("isLogin::: $isLogin");
+    return isLogin;
+  }
   static Future<void> initialize() async {
-    print("initialize::::");
+    print("initialize route");
     var token = await _instance.getToken();
-    //print('token in helper:::: $token +++++ ${token.length}');
-    //var routerConfigVal = loginPath;
-    var routerConfigVal = diagramDashboardPath;
-    if (token.isEmpty) {
-      //routerConfigVal = loginPath;
+    var isLogin = await _instance.getISLogin();
+    // print('token in helper:::: $token +++++ ${token.length}');
+    var routerConfigVal = loginPath;
+    if (isLogin.isNotEmpty&&token.isNotEmpty) {
       routerConfigVal = diagramDashboardPath;
     } else {
-      routerConfigVal = diagramDashboardPath;
+      routerConfigVal = loginPath;
     }
     router = GoRouter(
       navigatorKey: rootNavigatorKey,
@@ -59,13 +68,61 @@ class CustomNavigationHelper {
       routes: <RouteBase>[
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
-          path: changePasswordPath,
+          path: '${CustomNavigationHelper.editorViewPath}/:id/:pageId',
           pageBuilder: (context, state) {
-            final bool? isSignup = state.extra as bool?;
+            ProjectInfoDataStore().setProjectInfoData(ProjectInfoData(projectId:  ApiConstants.projectId,projectName: ApiConstants.projectName));
+            if(!checkEmpty(ApiConstants.usrId)){
+              ProjectInfoDataStore().setProjectInfoData(ProjectInfoData(userId:ApiConstants.usrId.toString()));
+            }
             return getPage(
-              child: ChangePasswordPage(isSignup:isSignup??true,),
+              child: DiagramDashboard(),
               state: state,
             );
+          },
+        ),
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: loginPath,
+          pageBuilder: (context, state) {
+            final bool? isLogin = state.extra as bool?;
+            return getPage(
+              child: LoginPage(isLogin: isLogin ?? true),
+              state: state,
+            );
+          },
+        ),
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: signupPath,
+          pageBuilder: (context, state) {
+            final bool? isLogin = state.extra as bool?;
+            return getPage(
+              child: LoginPage(isLogin: isLogin ?? false),
+              state: state,
+            );
+          },
+        ),
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: forgotPasswordPath,
+          pageBuilder: (context, state) {
+            if (state.extra != null) {
+              final Map<String, dynamic> params =
+              state.extra as Map<String, dynamic>;
+              return getPage(
+                child: ForgetPasswordPage(
+                  email: params['emailId'] ?? '',
+                ),
+                state: state,
+              );
+            } else {
+              return getPage(
+                child: ForgetPasswordPage(
+                  email: '',
+                ),
+                state: state,
+              );
+            }
           },
         ),
         GoRoute(
@@ -87,44 +144,12 @@ class CustomNavigationHelper {
         ),
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
-          path: signupPath,
+          path: changePasswordPath,
           pageBuilder: (context, state) {
-            final bool? isLogin = state.extra as bool?;
+            final bool? isSignup = state.extra as bool?;
             return getPage(
-              child: LoginPage(isLogin: isLogin ?? false),
-              state: state,
-            );
-          },
-        ),
-        GoRoute(
-          parentNavigatorKey: rootNavigatorKey,
-          path: forgotPasswordPath,
-          pageBuilder: (context, state) {
-            if (state.extra != null) {
-              final Map<String, dynamic> params = state.extra as Map<String, dynamic>;
-              return getPage(
-                child: ForgetPasswordPage(
-                  email: params['emailId'] ?? '',
-                ),
-                state: state,
-              );
-            } else {
-              return getPage(
-                child: ForgetPasswordPage(
-                  email: '',
-                ),
-                state: state,
-              );
-            }
-          },
-        ),
-        GoRoute(
-          parentNavigatorKey: rootNavigatorKey,
-          path: loginPath,
-          pageBuilder: (context, state) {
-            final bool? isLogin = state.extra as bool?;
-            return getPage(
-              child: LoginPage(isLogin: isLogin ?? true),
+              canPop: false,
+              child: ChangePasswordPage(isSignup:isSignup??true,),
               state: state,
             );
           },
@@ -531,12 +556,14 @@ class CustomNavigationHelper {
     );
   }
 
-
   static Page getPage({
     required Widget child,
     required GoRouterState state,
+    bool? canPop,
   }) {
     return MaterialPage(
+      onPopInvoked: (didPop, result) => canPop,
+      canPop: canPop??true,
       key: state.pageKey,
       child: child,
     );

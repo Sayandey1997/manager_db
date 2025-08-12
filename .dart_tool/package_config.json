@@ -20,6 +20,12 @@
       "languageVersion": "3.4"
     },
     {
+      "name": "basics",
+      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/basics-0.10.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.17"
+    },
+    {
       "name": "bloc",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/bloc-8.1.4",
       "packageUri": "lib/",
@@ -638,7 +644,7 @@
       "languageVersion": "3.3"
     }
   ],
-  "generated": "2025-07-23T06:16:26.869829Z",
+  "generated": "2025-08-12T13:34:19.760136Z",
   "generator": "pub",
   "generatorVersion": "3.7.2",
   "flutterRoot": "file:///C:/Users/suman/flutter/SDK",

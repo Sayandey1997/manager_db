@@ -13,11 +13,7 @@ import 'package:kuick_diagram/r_widget/r_container.dart';
 import 'package:kuick_diagram/r_widget/r_input_text.dart';
 import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
-import 'package:kuick_diagram/workspace/bloc/work_space_bloc.dart';
-import 'package:kuick_diagram/workspace/bloc/work_space_event.dart';
-import 'package:kuick_diagram/workspace/bloc/work_space_state.dart';
-import 'package:kuick_diagram/workspace/model/work_space_model.dart';
-import 'package:kuick_diagram/workspace/ui/workspace_widgets/workspace_items.dart';
+
 
 
 
@@ -42,15 +38,12 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
   List<String> items = ["Item 1"];
   var userName;
   String currentWorkspaceName = "D D";
-  WorkSpaceBloc? workSpaceBloc;
   ScrollController _scrollController= new ScrollController();
 
 
   @override
   void initState() {
     super.initState();
-    workSpaceBloc = BlocProvider.of<WorkSpaceBloc>(context);
-
   }
 
   @override
@@ -105,79 +98,6 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
                                   color: Theme.of(context).colorScheme.onPrimary,
                                 )),
                             RText(text: "Database Manager", style: TextStyleTypography.typoBoldStyle16.copyWith(fontStyle: FontStyle.italic), color: Theme.of(context).colorScheme.onPrimary),
-                            SizedBox(width: 60,),
-                            BlocBuilder<WorkSpaceBloc, WorkSpaceState>(
-                              builder: (context, workSpaceState) {
-                                if (workSpaceState.workSpaceItems != null &&
-                                    workSpaceState.workSpaceItems!.isNotEmpty
-                                ) {
-                                  return MouseRegion(
-                                    cursor: SystemMouseCursors.click,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        // workspaceBloc?.add(FetchWorkspaceEvent());
-                                        workSpaceList(workSpaceState.workSpaceItems);
-                                        // debugPrint('===========>>>>>>>${state.items.first.workspaceName ?? 'hello'}');
-                                      },
-                                      child: RContainer(
-                                        //height: widget.appbar_height,
-                                        child: Row(
-                                          children: [
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  left: 10.0, right: 10.0),
-                                              child: SizedBox(
-                                                width: 70,
-                                                height: 34,
-                                                child: Row(
-                                                  children: [
-                                                    Container(
-                                                      height: 34,
-                                                      width: 34,
-                                                      decoration: BoxDecoration(
-                                                        borderRadius:
-                                                        BorderRadius.circular(4),
-                                                        color:
-                                                        ColorConstants.information0,
-                                                      ),
-                                                      child: Align(
-                                                          alignment: Alignment.center,
-                                                          child: Text(
-                                                            nameHeading(workSpaceState.workSpaceItems!.first.cmsWorkspaceName.toString()),
-                                                            style: TextStyle(
-                                                              color: ColorConstants.white,
-                                                              fontWeight: FontWeight.w600,
-                                                              fontSize: 14,
-                                                            ),
-                                                          )
-                                                      ),
-                                                    ),
-                                                    SizedBox(
-                                                      width: 10,
-                                                    ),
-                                                    RSVGIcon(
-                                                      imageName: 'down_arrow',
-                                                      imagePath: 'SVG',
-                                                      height: 24,
-                                                      width: 24,
-                                                      color: AppThemes.getShadowColor(),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ),
-                                  );
-
-                                } else {
-                                  return const SizedBox();
-                                }
-
-                              },
-                            )
                           ],
                         ),
                       ),
@@ -401,127 +321,5 @@ class _DiagramDashboardAppbarPanelState extends State<DiagramDashboardAppbarPane
     }
     return ans;
   }
-  workSpaceList(List<Workspace>? workspace) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return Stack(
-          children: [
-            Positioned.fill(
-              child: GestureDetector(
-                onTap: () {
-                  Navigator.of(context).pop();
-                },
-                child: Container(
-                  color: Colors.black.withOpacity(0.0),
-                ),
-              ),
-            ),
-            Positioned(
-              top: 60,
-              left: 270,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  double hgt = constraints.maxHeight.clamp(236.0, 695.0);
 
-                  return Container(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 21, vertical: 21),
-                    width: 310,
-                    height: workspace!.length * 74 + 108 > hgt ? hgt : workspace.length * 74 + 108,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      color: AppThemes.getCardColor(),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Flexible(
-                          child: MouseRegion(
-                            cursor: SystemMouseCursors.click,
-                            child: Scrollbar(
-                              controller:_scrollController,
-                              child: ListView.separated(
-                                controller:_scrollController,
-                                separatorBuilder: (context, index) =>
-                                    Divider(
-                                      color: AppThemes.getDividerColor(),
-                                    ),
-                                itemCount: workspace!.length,
-                                itemBuilder: (context, index) {
-                                  return MouseRegion(
-                                    cursor: SystemMouseCursors.click,
-                                    child: GestureDetector(
-                                      onTap: () {
-                                        workSpaceBloc?.add(
-                                            WorkspaceUpdatesEvent(index: index));
-                                        Navigator.of(context).pop();
-                                      },
-                                      child: Container(
-                                        color: Colors.transparent,
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(
-                                              right: 10.0,
-                                              top: 10,
-                                              bottom: 10),
-                                          child: WorkspaceItems(
-                                            name: workspace[index].cmsWorkspaceName ?? '',
-                                            index: index,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ),
-                        ),
-                        Divider(
-                          color: AppThemes.getDividerColor(),
-                        ),
-                        const SizedBox(height: 10),
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'Have another agency?',
-                              style: TextStyle(
-                                fontSize: 14,
-                                fontWeight: FontWeight.w400,
-                                color: AppThemes.getShadowColor(),
-                              ),
-                            ),
-                            MouseRegion(
-                              cursor: SystemMouseCursors.click,
-                              child: GestureDetector(
-                                onTap: () {
-                                  //Navigator.of(context).pop();
-                                  //workSpace();
-                                },
-                                child: const Text(
-                                  'Create workspace',
-                                  style: TextStyle(
-                                    decoration: TextDecoration.underline,
-                                    decorationColor: Color(0xFF77B4F7),
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                    color: Color(0xFF77B4F7),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
 }
