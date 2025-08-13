@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:website_builder/core/common/commonwidget/steps.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/core/r_widgets/r_text.dart';
-import 'package:website_builder/features/auth/ui/auth_common.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_widgets/Branding.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_widgets/CreatePage.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_widgets/SetUpProject.dart';
-import 'package:website_builder/features/theme/data.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
+import 'package:kuick_diagram/Common/common_all/steps.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/Branding.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/CreatePage.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/SetUpProject.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+
+import '../../../../home/auth/ui/auth_common.dart';
+
 
 
 class ProjectHeadInfoStep extends StatefulWidget {

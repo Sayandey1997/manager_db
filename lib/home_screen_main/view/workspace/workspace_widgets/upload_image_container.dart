@@ -2,13 +2,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/q_editor/helper/dottedBorder.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/features/theme/data.dart';
-
-import '../../../../../../core/q_editor/helper/hoverbuilder.dart';
-import '../../../../../../core/r_widgets/r_svgicon.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/helper/dottedBorder.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import '../../file_upload/bloc/file_upload_bloc.dart';
 import '../../file_upload/bloc/file_upload_state.dart';
 

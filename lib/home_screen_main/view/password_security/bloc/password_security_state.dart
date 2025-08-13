@@ -1,4 +1,4 @@
-import 'package:website_builder/features/select_template/home_screen_main/view/password_security/model/password_security_resp_model.dart';
+import 'package:kuick_diagram/home_screen_main/view/password_security/model/password_security_resp_model.dart';
 
 abstract class PasswordSecurityState{}
 

@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace_team/team_resp_model.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace_team/team_resp_model.dart';
+
 
 abstract class TeamState extends Equatable {
   @override

@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/email_preferences/repositories/email_preferences_repo.dart';
-import '../../../../../../core/common/common_functions.dart';
-import '../../../../../auth/ui/auth_common.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home_screen_main/view/email_preferences/repositories/email_preferences_repo.dart';
+import '../../../../home/auth/ui/auth_common.dart';
 import 'email_preferences_event.dart';
 import 'email_preferences_state.dart';
 

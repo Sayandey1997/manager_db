@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
+import 'package:kuick_diagram/Common/common_all/nameBatch.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 
-import '../../../../../../core/common/commonwidget/nameBatch.dart';
-import '../../../../../../core/r_widgets/r_svgicon.dart';
-import '../../../../../theme/data.dart';
 
 class WorkspaceHoverRow extends StatefulWidget {
   final String currentWorkspaceName;

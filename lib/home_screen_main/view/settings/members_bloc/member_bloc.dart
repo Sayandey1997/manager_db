@@ -1,7 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/members_bloc/member_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/members_bloc/member_repo.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/members_bloc/member_state.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/members_bloc/member_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/members_bloc/member_repo.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/members_bloc/member_state.dart';
+
 
 class MembersBloc extends Bloc<MembersEvent, MembersState> {
   final MembersRepository repository;

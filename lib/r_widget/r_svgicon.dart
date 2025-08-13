@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:kuick_diagram/Common/helper/widget_converter.dart';
 import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/r_widget/r_image.dart';
 enum IconType{asset, network, file}
 enum ImageType{svg, png,jpeg}
 
@@ -42,13 +43,14 @@ class RSVGIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     String url=getDarkLightModeUrl(context: context,url:imageName);
     return Visibility(
-      visible: iconType==IconType.asset,
-      replacement:Image.network(
-        url,
-        fit: boxFit ,
+      //visible: iconType==IconType.asset,
+      visible: getIconType(url: url, iconType: iconType) == IconType.asset,
+      replacement:RImageNetwork(url: url,
+        fit: boxFit,
         color: color,
         alignment: alignment,
-        matchTextDirection: matchTextDirection,
+        width: width,
+        height: height,
       ),
       child:imageType==ImageType.jpeg?
       Image.asset(

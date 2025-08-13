@@ -9,11 +9,13 @@ import 'package:kuick_diagram/r_widget/q_otp/models/dialog_config.dart';
 import 'package:kuick_diagram/r_widget/q_otp/otp_Widget.dart';
 import 'package:kuick_diagram/r_widget/r_dropdown.dart';
 import 'package:kuick_diagram/r_widget/r_input_text.dart';
+part 'type_defs.dart';
 
 
 enum Environment { dev, prod,showcase }
 
 class Constants {
+  static double editorLeftPanel = 283.0;
   static Environment environment = Environment.showcase;
   static double dividerHeightSmall = 10.0;
   static double buttonHeightMobile = 40;
@@ -51,7 +53,7 @@ class Constants {
   static const String mapApiKey = 'AIzaSyAilt_8cTAaLj51xHphaKPx_27jrrcrTAw';
   static GlobalKey<FormState> formKey = GlobalKey();
   static ValueNotifier<bool> slideCheckValues = ValueNotifier(false);
-
+  static bool isCameBackFromPreviewSection = false;
 
 
   static List<String> multiWidgets = ["QMainCanvas","QNSection","QColumn","QDiv","QShimmer","QGrid",
@@ -1149,7 +1151,11 @@ class QAlertDialogConstant {
   static double alertDialogBorderRadius = 5;
 }
 
+class Config {
 
+  /// cacheDuration
+  static const Duration cacheDuration = Duration(hours: 1);
+}
 
 class SettingConstants {
   static bool passLoading = false;

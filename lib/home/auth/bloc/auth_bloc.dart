@@ -255,7 +255,8 @@ class OnBoardingBloc extends Bloc<OnboardingEvent, OnBoardingState> {
               case 5||6||7||8||9:
                 Navigator.of(globalContext, rootNavigator: true).popUntil((route) => route.isFirst);
                 await HiveDBService().hiveSetString(HiveConstants.isLogin,"true");
-                CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
+                //CustomNavigationHelper.router.go(CustomNavigationHelper.diagramDashboardPath);
+                CustomNavigationHelper.router.go(CustomNavigationHelper.dashboardPath);
                 break;
               default:
                 CustomNavigationHelper.router.go(CustomNavigationHelper.loginPath);

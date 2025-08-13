@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_column.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/project_overview_templateview.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/new_home/new_home_appbar_panel.dart';
-import 'package:website_builder/features/select_template/models/get_project_response.dart';
-import 'package:website_builder/features/theme/data.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/project_overview_templateview.dart';
+import 'package:kuick_diagram/r_widget/r_column.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+
 
 
 

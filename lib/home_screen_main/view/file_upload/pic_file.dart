@@ -100,10 +100,10 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as img;
 
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_event.dart';
-
 import 'dart:html' as html;
+
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_event.dart';
 
 class PicFileResult {
   final bool? status;

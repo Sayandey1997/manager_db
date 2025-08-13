@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import 'package:website_builder/package/eyedrop_picker/utils.dart';
-import '../../../../core/common/commonwidget/nameBatch.dart';
-import '../../../../core/common/constants/constants.dart';
-import '../../../../core/r_widgets/r_container.dart';
-import '../../../../core/r_widgets/r_dropdown.dart';
-import '../../../../core/r_widgets/r_row.dart';
-import '../../../../core/r_widgets/r_svgicon.dart';
-import '../../../../core/r_widgets/r_text.dart';
-import '../../../theme/data.dart';
-import '../../utils/title_utils.dart';
+import 'package:kuick_diagram/Common/common_all/nameBatch.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/utils/title_utils.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart' show RContainer;
+import 'package:kuick_diagram/r_widget/r_dropdown.dart';
+import 'package:kuick_diagram/r_widget/r_row.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+
 
 class UserItemCard extends StatefulWidget {
   final String fullName;

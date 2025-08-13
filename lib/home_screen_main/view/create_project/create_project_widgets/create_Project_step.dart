@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/core/r_widgets/r_text.dart';
-import 'package:website_builder/features/auth/ui/auth_common.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/create_project_widgets/create_project.dart';
-import 'package:website_builder/features/select_template/models/search_invite_member.dart';
-import 'package:website_builder/features/theme/data.dart';
-
-import '../../../../../../core/common/commonwidget/steps.dart';
+import 'package:kuick_diagram/Common/common_all/steps.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/search_invite_member.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/create_project_widgets/create_project.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+import '../../../../home/auth/ui/auth_common.dart';
 import 'add_domain.dart';
 import 'invite_member.dart';
 

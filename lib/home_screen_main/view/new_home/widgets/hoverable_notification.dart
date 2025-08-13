@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 
-import '../../../../../../core/r_widgets/r_container.dart';
-import '../../../../../../core/r_widgets/r_svgicon.dart';
-import '../../../../../theme/data.dart';
 
 class HoverableNotification extends StatefulWidget {
   final Color bgColor;

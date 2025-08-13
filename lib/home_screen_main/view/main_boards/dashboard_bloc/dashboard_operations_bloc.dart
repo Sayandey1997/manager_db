@@ -2,11 +2,10 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/core/extensions/extensions.dart';
-
-import '../../../../../../hive_db_provider.dart';
-import '../../../../../auth/ui/auth_common.dart';
-import '../../../../models/get_project_response.dart';
+import 'package:kuick_diagram/extensions/extensions.dart';
+import 'package:kuick_diagram/home/auth/ui/auth_common.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
 import '../../create_project/add_project_repo.dart';
 
 part 'dashboard_operations_event.dart';

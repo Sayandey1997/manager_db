@@ -1,13 +1,14 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/commonwidget/no_data_found.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/core/r_widgets/r_dropdown.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import 'package:website_builder/features/theme/data.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/project_dashboard/main_boards/dashboard_template_view.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_dropdown.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+
 
 import '../account_setting/bloc/notification_bloc.dart';
 

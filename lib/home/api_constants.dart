@@ -21,6 +21,11 @@ class Urls {
   //static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging
   static String baseUrl = "https://achyut.kuickstudio.dinetestapi.com/"; //achyut
 
+
+  static String posbaseUrl_ = "https://naushad.posservice.dinetestapi.com";
+  static String FILE_UPLOAD_DRIVE = "$posbaseUrl_/api/";
+  static String IMAGE_URL = "https://filecdn.dinetest.com/";
+
 }
 class ApiKeys {
   static const String workspaceLogin = 'api/redoqcms/user/check-login';
@@ -128,6 +133,17 @@ class ApiKeys {
   static const String updateProjectAccess = 'api/redoqcms/update-project-access';
   static const String deleteProjectAccess = 'api/redoqcms/delete-acccess';
 
+  //pages
+  static const String pages = 'api/redoqcms/get-page';
+  static const String addPage = 'api/redoqcms/create-page';
+  static const String duplicatePage = 'api/redoqcms/duplicate-page';
+
+  static const String editPage = 'api/redoqcms/edit-page';
+  static const String deletePage = 'api/redoqcms/delete-page';
+  static const String pageSettings = 'api/redoqcms/get-setting';
+  static const String editPageSettings = 'api/redoqcms/edit-setting';
+  static const String createPageCache = 'api/redoqcms/cache';
+
 }
 class ApiHeaders {
   static Map<String, String> headers = {};
@@ -138,7 +154,25 @@ class ApiHeaders {
     var digest = Hmac(sha1, utf8.encode(enviroment == "DEVELOPMENT" ? fhsecretDevDesktop : '')).convert(utf8.encode(requestDataModel));
     return digest;
   }
+  static Map<String, String> posHeader = {
+    "apptech": "fpos",
+    "x-app": "POSWEB",
+    "prd": "6183526",
+    "appname": "Pos",
+    "ssip": "mysql_dine_server_uk",
+    "usrId": "8008460141",
+    "wrl": "www.system.dinetest.com",
+    "content-type": "application/json",
+    "str": "3108",
+    "token":
+    "eyJpdiI6Im9ZYjdBc2MwSmdGVjFtT1dOZVFUY3c9PSIsInZhbHVlIjoiZ1dENk5VZ0tqa0o5ajNYTWZqQ0ZKSjl0TkUzR2ZxNHRFbGNzU0h1OURzQ1FLTHF1aS9UWUJoc3lFRDJleVdSTG9UQnBmdGxhUmRLOUpZOUNwZ3hLOUJUSEt4VUtjd2ZtTFJsT25HcGdBTzJ6OFBuSklpUlY1enVKd2Z1alp1cXciLCJtYWMiOiJhOWFkNTY3NGM2ZDJhZWYzYjMwMzdhNmYwOWUxMmYwMWQwZTI0OTAxN2Y0ZjU0N2QwODE1NGE0Nzk2MTgxYTU4In0=",
+    "ccid": "eyJpdiI6IjJ6eEM5VGJEaWhjaGJHOWpyd0pDRUE9PSIsInZhbHVlIjoiYkNFU2YveEtQRmRRUW9RWXZ6U2xpZz09IiwibWFjIjoiNmFiNTJjODg4OGEwZmNjYTE3M2IzOTYzZGE5M2MwNTRhMWM3NWFlYjE0OGU4MTNiZjIyNzE2MTIwMjAzOTA0MSJ9",
+    "os": "Web",
+    "av": "10.0.12",
+    "x-token": "59240b5b2645408e54dea4b33f9c2f3c78b28eef"
+  };
 }
+
 class ApiConstants {
   static String? origin = 'https://staging.flutter.pos.redoq.com';
   static String? token = '';

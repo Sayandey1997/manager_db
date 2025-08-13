@@ -1,23 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_common_dialog.dart';
-import 'package:website_builder/core/r_widgets/r_dropdown.dart';
-import 'package:website_builder/core/r_widgets/r_input_text.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/core/r_widgets/r_text.dart';
-import 'package:website_builder/features/auth/ui/auth_common.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/pic_file.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_state.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_widgets/upload_image_container.dart';
-import 'package:website_builder/features/theme/data.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-
-import '../../../../models/get_workspace_response.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/auth/ui/auth_common.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_workspace_response.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/pic_file.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_state.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_widgets/upload_image_container.dart';
+import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
+import 'package:kuick_diagram/r_widget/r_dropdown.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+import '../../../../r_widget/r_input_text.dart';
 import '../../file_upload/bloc/file_upload_event.dart';
 
 class SetupWorkspace extends StatefulWidget {

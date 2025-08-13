@@ -2,14 +2,15 @@ import 'dart:convert';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/add_project_repo.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/invite_member_bloc/invite_member_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/invite_member_bloc/invite_member_state.dart';
-import 'package:website_builder/features/select_template/models/add_invite_user_data_model.dart';
-import 'package:website_builder/features/select_template/models/search_invite_member.dart';
-import 'package:website_builder/features/select_template/models/user_role_data_model.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home_screen_main/models/add_invite_user_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/search_invite_member.dart';
+import 'package:kuick_diagram/home_screen_main/models/user_role_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/add_project_repo.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/invite_member_bloc/invite_member_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/invite_member_bloc/invite_member_state.dart';
+
 
 class InviteMemberBloc extends Bloc<InviteMemberEvent, InviteMemberState> {
   final ProjectRepo? pageRepo;

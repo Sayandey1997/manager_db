@@ -1,7 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/account_setting/model/notification_model.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/account_setting/repo/notification_repo.dart';
+import 'package:kuick_diagram/home_screen_main/view/account_setting/model/notification_model.dart';
+import 'package:kuick_diagram/home_screen_main/view/account_setting/repo/notification_repo.dart';
+
 
 part 'notification_event.dart';
 part 'notification_state.dart';

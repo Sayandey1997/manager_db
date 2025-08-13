@@ -1,8 +1,9 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:website_builder/data/data_sources/http_source.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace_team/team_resp_model.dart';
-import '../../../../../core/common/constants/api_constants.dart';
+import 'package:kuick_diagram/data/data_sources/http_source.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace_team/team_resp_model.dart';
+
 
 class TeamRepository {
   TeamRepository._();

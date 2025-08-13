@@ -1,10 +1,9 @@
-/*
 import 'dart:convert';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:hive/hive.dart';
 import 'package:http/http.dart' as http;
-import 'package:website_builder/core/common/constants/config.dart';
-import '../../widgets/widgets.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/widgets/widgets.dart';
 import '../model/model.dart';
 
 /// HTTP service
@@ -142,4 +141,4 @@ class HttpService {
       responseString: response.body,
     );
   }
-}*/
+}

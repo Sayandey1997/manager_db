@@ -1,14 +1,16 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/features/auth/ui/auth_common.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_state.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_bloc/setup_project_repo.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
-import 'package:website_builder/features/select_template/models/get_create_setup_project_response.dart';
-import 'package:website_builder/features/select_template/models/platform_type_data_model.dart';
-import 'package:website_builder/features/select_template/models/prfLangType_datamodel.dart';
-import 'package:website_builder/features/select_template/models/project_setup_type.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_create_setup_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/platform_type_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/prfLangType_datamodel.dart';
+import 'package:kuick_diagram/home_screen_main/models/project_setup_type.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_state.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_bloc/setup_project_repo.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
+
+import '../../../../home/auth/ui/auth_common.dart';
+
 
 
 class ProjectSetupBloc extends Bloc<ProjectSetupEvent, ProjectSetupState> {

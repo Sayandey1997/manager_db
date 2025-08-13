@@ -9,12 +9,13 @@ import 'package:kuick_diagram/home/auth/bloc/auth_event.dart';
 import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
 import 'package:kuick_diagram/main.dart';
-import 'package:kuick_diagram/project_dashboard/main_boards/model/project_response_model.dart';
+//import 'package:kuick_diagram/project_dashboard/main_boards/model/project_response_model.dart';
 import 'package:kuick_diagram/r_widget/r_image.dart';
 import 'package:kuick_diagram/r_widget/r_input_text.dart';
 import 'package:kuick_diagram/r_widget/r_input_text_new.dart';
-import 'package:kuick_diagram/util/utility.dart';
+
 
 final BuildContext globalContext=CustomNavigationHelper.rootNavigatorKey.currentState!.context;
 

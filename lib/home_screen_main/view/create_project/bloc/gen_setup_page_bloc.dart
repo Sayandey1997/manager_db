@@ -1,11 +1,10 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-
-import '../../../../../../core/common/common_functions.dart';
-import '../../../../../../data/model/general_setup_model.dart';
-import '../../../../models/platform_type_data_model.dart';
-import '../../../../models/prfLangType_datamodel.dart';
-import '../../../../models/project_setup_type.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/data/model/general_setup_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/platform_type_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/prfLangType_datamodel.dart';
+import 'package:kuick_diagram/home_screen_main/models/project_setup_type.dart';
 import '../../project_head_info/project_head_info_bloc/setup_project_repo.dart';
 import '../add_project_repo.dart';
 

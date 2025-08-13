@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import 'package:website_builder/core/common/constants/api_constants.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/members_bloc/member_repo_model.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/members_bloc/member_repo_model.dart';
 
-import '../../../../../../core/common/common_functions.dart';
-import '../../../../../auth/ui/auth_common.dart';
+import '../../../../home/auth/ui/auth_common.dart';
 
 class MembersRepository {
   Future<MembersResponse> fetchMembers({

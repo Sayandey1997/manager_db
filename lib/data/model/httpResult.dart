@@ -1,4 +1,3 @@
-/*
 // import 'dart:convert' as convert;
 // import 'package:equatable/equatable.dart';
 // import 'package:flutter/foundation.dart';
@@ -113,4 +112,3 @@ class HttpResult extends Equatable {
     return toJson.toString();
   }
 }
-*/

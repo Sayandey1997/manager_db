@@ -1,23 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/r_widgets/r_column.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/core/r_widgets/r_input_text.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import 'package:website_builder/features/theme/data.dart';
-
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/utils/Textfield_utils.dart';
+import 'package:kuick_diagram/home_screen_main/utils/button_utils.dart';
+import 'package:kuick_diagram/home_screen_main/utils/title_utils.dart';
+import 'package:kuick_diagram/r_widget/r_column.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import '../../../../../common/helper/navigation_helper.dart';
-import '../../../../../core/common/constants/api_constants.dart';
-import '../../../../../core/common/constants/constants.dart';
-import '../../../../../hive_db_provider.dart';
-import '../../../../auth/ui/auth_common.dart';
-import '../../../models/get_project_response.dart';
-import '../../../utils/Textfield_utils.dart';
-import '../../../utils/button_utils.dart';
-import '../../../utils/title_utils.dart';
+import '../../../home/auth/ui/auth_common.dart';
+import '../../../r_widget/r_input_text.dart';
 import '../home_screen_main.dart';
 import '../main_boards/dashboard_bloc/dashboard_bloc.dart';
 import '../main_boards/dashboard_bloc/dashboard_event.dart';
@@ -929,6 +928,8 @@ Future<void> onMyDesignTemplateClick(Project project, BuildContext context) asyn
   // ProjectInfoData? data = ProjectInfoDataStore().getProjectInfoData();
   Constants.isCameBackFromPreviewSection = false;
   EasyLoading.dismiss();
+  print("pageId:${ApiConstants.pageId}");
+  print("projectId:${ApiConstants.projectId}");
   CustomNavigationHelper.router.go('${CustomNavigationHelper.editorViewPath}/${ApiConstants.projectId}/${ApiConstants.pageId}',
       extra: {'id': ApiConstants.projectId, 'pageId': ApiConstants.pageId});
 }

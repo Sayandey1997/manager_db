@@ -9,6 +9,7 @@ import 'package:kuick_diagram/home/auth/login.dart';
 import 'package:kuick_diagram/home/auth/otp_page.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home_screen_main/view/home_screen_main.dart' show HomeScreenMain;
 import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
 import 'package:kuick_diagram/project_dashboard/diagram_dashboard.dart';
 
@@ -34,6 +35,7 @@ class CustomNavigationHelper {
   static const String diagramDashboardPath = '/diagramdashboard';
   static const String diagramEditorPath = '/diagrameditor';
   static const String editorViewPath = '/editor';
+  static const String dashboardPath = '/dashboard';
 
 
   factory CustomNavigationHelper() {
@@ -57,7 +59,8 @@ class CustomNavigationHelper {
     // print('token in helper:::: $token +++++ ${token.length}');
     var routerConfigVal = loginPath;
     if (isLogin.isNotEmpty&&token.isNotEmpty) {
-      routerConfigVal = diagramDashboardPath;
+      routerConfigVal = dashboardPath;
+      //routerConfigVal = diagramDashboardPath;
     } else {
       routerConfigVal = loginPath;
     }
@@ -66,6 +69,39 @@ class CustomNavigationHelper {
       initialLocation: routerConfigVal,
       debugLogDiagnostics: true,
       routes: <RouteBase>[
+        /*GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: '${CustomNavigationHelper.editorViewPath}/:id/:pageId',
+          pageBuilder: (context, state) {
+            ProjectInfoDataStore().setProjectInfoData(ProjectInfoData(projectId:  ApiConstants.projectId,projectName: ApiConstants.projectName));
+            if(!checkEmpty(ApiConstants.usrId)){
+              ProjectInfoDataStore().setProjectInfoData(ProjectInfoData(userId:ApiConstants.usrId.toString()));
+            }
+            return getPage(
+              child: EditorView(
+                productId: ApiConstants.projectId,
+                pageId: ApiConstants.pageId,
+              ),
+              state: state,
+            );
+          },
+        ),*/
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: dashboardPath,
+          pageBuilder: (context, state) {
+            authEmailId.value =  "";
+            bool isLoadedData=false;
+            if(state.extra != null&& state.extra is bool){
+              isLoadedData= state.extra as bool;
+            }
+            return getPage(
+              canPop: false,
+              child:  HomeScreenMain(isLoaded: isLoadedData),
+              state: state,
+            );
+          },
+        ),
         GoRoute(
           parentNavigatorKey: rootNavigatorKey,
           path: '${CustomNavigationHelper.editorViewPath}/:id/:pageId',

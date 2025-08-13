@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace_team/team_repo.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace_team/team_repo.dart';
 import 'team_event.dart';
 import 'team_state.dart';
 

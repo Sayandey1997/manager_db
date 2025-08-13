@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/analytics_bloc/analytics_model.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/analytics_bloc/analytics_model.dart';
 
 import 'analytics_repo.dart';
 

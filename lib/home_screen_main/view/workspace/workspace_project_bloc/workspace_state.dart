@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/models/get_workspace_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_workspace_response.dart';
+
 
 class WorkspaceState extends Equatable {
   final List<Workspace> items;

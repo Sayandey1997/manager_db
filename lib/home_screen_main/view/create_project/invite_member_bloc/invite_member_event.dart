@@ -1,4 +1,4 @@
-import 'package:website_builder/features/select_template/models/search_invite_member.dart';
+import 'package:kuick_diagram/home_screen_main/models/search_invite_member.dart';
 
 abstract class InviteMemberEvent {}
 class InviteMemberSearchEvent extends InviteMemberEvent {

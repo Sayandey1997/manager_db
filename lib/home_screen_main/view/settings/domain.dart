@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:website_builder/core/r_widgets/r_column.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/core/r_widgets/r_input_text.dart';
-import 'package:website_builder/core/r_widgets/r_row.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/seo.dart';
-import 'package:website_builder/features/select_template/models/get_project_response.dart';
-import 'package:website_builder/features/select_template/utils/top_aligned_textarea.dart';
-import 'package:website_builder/features/theme/data.dart';
-import '../../../utils/Textfield_utils.dart';
-import '../../../utils/button_utils.dart';
-import '../../../utils/title_utils.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/utils/Textfield_utils.dart';
+import 'package:kuick_diagram/home_screen_main/utils/button_utils.dart';
+import 'package:kuick_diagram/home_screen_main/utils/title_utils.dart';
+import 'package:kuick_diagram/home_screen_main/utils/top_aligned_textarea.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/seo.dart';
+import 'package:kuick_diagram/r_widget/r_column.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_row.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import '../../../r_widget/r_input_text.dart';
 import '../../shimmer/domain_shimmer.dart';
 
 class Domain extends StatefulWidget {

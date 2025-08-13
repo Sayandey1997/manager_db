@@ -40,7 +40,7 @@ import 'workspace/workspace_project_bloc/workspace_bloc.dart';
 import 'workspace/workspace_project_bloc/workspace_event.dart';
 
 ValueNotifier<String> leftItemName = ValueNotifier<String>("All Projects");
-
+var currentPlatform = "Desktop";
 class HomeScreenMain extends StatefulWidget {
   final bool isLoaded;
   const HomeScreenMain({super.key, this.isLoaded = false});

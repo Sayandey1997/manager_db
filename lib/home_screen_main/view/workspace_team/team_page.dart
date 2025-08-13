@@ -1,21 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/r_widgets/r_column.dart';
-import 'package:website_builder/core/r_widgets/r_popupmenubutton.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace_team/team_resp_model.dart';
-import 'package:website_builder/features/select_template/utils/common_header.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace_team/team_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace_team/team_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace_team/team_state.dart';
-import 'package:website_builder/features/theme/data.dart';
-import '../../../../../core/common/commonwidget/nameBatch.dart';
-import '../../../../../core/common/constants/constants.dart';
-import '../../../../../core/r_widgets/r_svgicon.dart';
-import '../../../../../core/r_widgets/r_text.dart';
-import '../../../../editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import '../../../models/get_project_response.dart';
-import '../../../template/del_custom_popup.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/common_all/nameBatch.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/utils/common_header.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace_team/team_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace_team/team_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace_team/team_resp_model.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace_team/team_state.dart';
+import 'package:kuick_diagram/r_widget/r_column.dart';
+import 'package:kuick_diagram/r_widget/r_popupmenubutton.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
 import '../../shimmer/team_shimmer.dart';
 
 class TeamPage extends StatefulWidget {

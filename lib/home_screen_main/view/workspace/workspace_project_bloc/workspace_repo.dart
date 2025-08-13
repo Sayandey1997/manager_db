@@ -2,10 +2,11 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/common/constants/api_constants.dart';
-import 'package:website_builder/features/select_template/models/get_workspace_response.dart';
-import 'package:website_builder/features/select_template/models/get_workspacetype_data_model.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_workspace_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_workspacetype_data_model.dart';
+
 
 class WorkspaceRepo {
   Future<WorkspaceTypeDataModel?> getWorkspaceType() async {

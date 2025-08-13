@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_common_dialog.dart';
-import 'package:website_builder/core/r_widgets/r_input_text.dart';
-import 'package:website_builder/features/auth/ui/auth_common.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectBloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectEvent.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
-import 'package:website_builder/features/theme/data.dart';
-import 'package:website_builder/hive_db_provider.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/auth/ui/auth_common.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectBloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectEvent.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
+import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/r_widget/r_input_text_new.dart';
+
 
 class CreateProjectDialog extends StatefulWidget {
   final bool? isWelcomePopup;
@@ -101,7 +103,7 @@ class _CreateProjectDialogState extends State<CreateProjectDialog> {
             );
           }),
           HoverBuilder(builder: (isHover) {
-            return RInputText(
+            return RInputTextNew(
               minLines: 6,
               maxLines: 6,
               labelText: "Description",

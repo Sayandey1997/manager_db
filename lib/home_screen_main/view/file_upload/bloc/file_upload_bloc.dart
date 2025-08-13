@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_state.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/file_upload_repo.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_state.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/file_upload_repo.dart';
 
 class FileUploadBloc extends Bloc<FileUploadEvent, FileUploadState> {
   final FileUploadRepo? fileUploadRepo;

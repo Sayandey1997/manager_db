@@ -1,9 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_locales/flutter_locales.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/state.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/bloc/editor_view_bloc/bloc.dart';
+import 'package:kuick_diagram/home_screen_main/bloc/editor_view_bloc/event.dart';
 import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/utils/button_utils.dart';
+import 'package:kuick_diagram/home_screen_main/utils/title_utils.dart';
 import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectBloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectEvent.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/widgets/hoverable_search_btn.dart';
+import 'package:kuick_diagram/home_screen_main/view/template/my_design_file_view.dart';
+import 'package:kuick_diagram/home_screen_main/view/template/trash_view.dart';
+import 'package:kuick_diagram/r_widget/r_column.dart';
+import 'package:kuick_diagram/r_widget/r_input_text_new.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import '../../../r_widget/r_input_text.dart';
 import 'dashboard_bloc/dashboard_operations_bloc.dart';
 
 class Dashboard extends StatefulWidget {
@@ -62,7 +79,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin, Wi
   @override
   Widget build(BuildContext context) {
 
-    widgetNodes = null;
+    //widgetNodes = null;
     context.read<EditorViewBloc>().add(UpdateEditorViewEvent(selectedChildOption: '1920x1080', selectedParentOption: 'Desktop'));
 
     return BlocBuilder<ThemeBloc, ThemeState>(builder: (context, themeState) {
@@ -374,7 +391,7 @@ class _DashboardState extends State<Dashboard> with TickerProviderStateMixin, Wi
 
         return ClipRRect(
           borderRadius: BorderRadius.circular(4),
-          child: RInputText(
+          child: RInputTextNew(
             maxLength: 100,
             focusNode: _searchNode,
             labelText: '',

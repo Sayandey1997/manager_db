@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/members_bloc/member_repo_model.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/members_bloc/member_repo_model.dart';
 
 abstract class MembersState extends Equatable {
   @override

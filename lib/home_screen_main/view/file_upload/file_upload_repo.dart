@@ -1,13 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:dineordercc_flutter_2/modules/common_all/common_widgets/driveFileUpload/model/uploadFileInfoResponse.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/file_upload/model/etag_data.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/file_upload/model/upload_compleate_response.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/file_upload/model/upload_file_info_response.dart';
 import 'package:mime/mime.dart';
-import 'package:website_builder/api_offline/file_upload/model/etag_data.dart';
-import 'package:website_builder/core/common/constants/api_constants.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/file_upload/model/upload_compleate_response.dart';
+
 
 class FileUploadRepo {
   static int MAX_CHUNK_SIZE = 10000000;

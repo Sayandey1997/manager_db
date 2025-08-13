@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/data/model/general_setup_model.dart';
-import 'package:website_builder/features/select_template/models/get_project_response.dart';
+import 'package:kuick_diagram/data/model/general_setup_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/platform_type_data_model.dart';
 
-import '../../../../models/platform_type_data_model.dart';
 
 class ProjectState extends Equatable {
   final bool isLoading;

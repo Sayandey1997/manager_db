@@ -2,14 +2,15 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/common/constants/api_constants.dart';
-import 'package:website_builder/data/model/general_setup_model.dart';
-import 'package:website_builder/features/select_template/models/get_delete_response.dart';
-import 'package:website_builder/features/select_template/models/get_edit_response.dart';
-import 'package:website_builder/features/select_template/models/get_project_response.dart';
-import 'package:website_builder/features/select_template/models/invite_user_data_model.dart';
-import 'package:website_builder/features/select_template/models/search_invite_member.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/data/model/general_setup_model.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_delete_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_edit_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/invite_user_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/search_invite_member.dart' show SearchInviteMemberDataModel, SearchUser;
+
 
 
 class ProjectRepo {

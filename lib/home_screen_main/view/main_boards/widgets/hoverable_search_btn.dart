@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_locales/flutter_locales.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/dashboard_bloc/dashboard_operations_bloc.dart';
-
-import '../../../../../../core/r_widgets/r_input_text.dart';
-import '../../../../../../core/r_widgets/r_svgicon.dart';
-import '../../../../../editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import '../../../../../theme/bloc/bloc.dart';
-import '../../../../../theme/bloc/state.dart';
-import '../../../../../theme/data.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/state.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/dashboard_bloc/dashboard_operations_bloc.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'bloc/searchbutton_bloc.dart';
 
 class HoverableSearchButton extends StatefulWidget {
@@ -99,7 +98,7 @@ class _HoverableSearchButtonState extends State<HoverableSearchButton> {
                   fontSize: 12,
                   verticalGap: 14,
                   cornerRadius: 4,
-                  hintTextString: Locales.string(context, "Search"),
+                  hintTextString: "Search",
                   borderWidth: isHovered ? 2 : 0,
                   // focusColor: iconColor,
                   fontWeight: FontWeight.w400,

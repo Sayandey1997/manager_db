@@ -2,22 +2,21 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/extensions/extensions.dart';
-import 'package:website_builder/core/r_widgets/r_common_dialog.dart';
-import 'package:website_builder/core/r_widgets/r_input_text.dart';
-import 'package:website_builder/core/r_widgets/r_row.dart';
-import 'package:website_builder/features/auth/ui/auth_common.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectBloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectEvent.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
-import 'package:website_builder/features/theme/data.dart';
-
-import '../../../../../../core/common/constants/constants.dart';
-import '../../../../../../hive_db_provider.dart';
-import '../../../../models/search_invite_member.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/extensions/extensions.dart';
+import 'package:kuick_diagram/home/auth/ui/auth_common.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/models/search_invite_member.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectBloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
+import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
+import 'package:kuick_diagram/r_widget/r_input_text.dart';
+import 'package:kuick_diagram/r_widget/r_row.dart';
 import '../../main_boards/dashboard_bloc/dashboard_operations_bloc.dart';
+import '../bloc/projectEvent.dart';
 import '../invite_member_bloc/invite_member_bloc.dart';
 import '../invite_member_bloc/invite_member_event.dart';
 

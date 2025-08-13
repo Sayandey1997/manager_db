@@ -1,20 +1,19 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:website_builder/core/extensions/extensions.dart';
-import 'package:website_builder/features/auth/ui/auth_common.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/add_project_repo.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectEvent.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectState.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_event.dart';
-import 'package:website_builder/features/select_template/models/add_domain_data_model.dart';
-import 'package:website_builder/features/select_template/models/create_prj_data_model.dart';
-import 'package:website_builder/features/select_template/models/get_project_response.dart';
-import 'package:website_builder/hive_db_provider.dart';
-
-import '../../../../../../core/common/common_functions.dart';
-import '../../../../models/prfLangType_datamodel.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/extensions/extensions.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home_screen_main/models/add_domain_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/create_prj_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/models/prfLangType_datamodel.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/add_project_repo.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectEvent.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectState.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/create_project_widgets/create_Project_step.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_event.dart';
+import '../../../../home/auth/ui/auth_common.dart';
 import '../../project_head_info/project_head_info_bloc/setup_project_repo.dart';
 
 class GetProjectBloc extends Bloc<ProjectEvent, ProjectState> {

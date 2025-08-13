@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/settings/members_widget.dart';
-import 'package:website_builder/features/select_template/models/get_project_response.dart';
-import 'package:website_builder/features/select_template/utils/title_utils.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
+import 'package:kuick_diagram/home_screen_main/utils/title_utils.dart';
+import 'package:kuick_diagram/home_screen_main/view/settings/members_widget.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+
 
 class Members extends StatefulWidget {
 final int? projectId;

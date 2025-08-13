@@ -5,31 +5,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_locales/flutter_locales.dart';
-import 'package:website_builder/common/mouse_scroll_behaviour.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/common/commonwidget/nameBatch.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_column.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/core/r_widgets/r_row.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/core/r_widgets/r_text.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/dashboard_bloc/dashboard_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/dashboard_bloc/dashboard_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/new_home/widgets/hoverable_notification.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/new_home/widgets/menu_item.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/new_home/widgets/workspace_hover_row.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/notifications/notification.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workSpace_dialog/workspace_list_dialog.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_state.dart';
-import 'package:website_builder/features/theme/bloc/bloc.dart';
-import 'package:website_builder/features/theme/bloc/state.dart';
-import 'package:website_builder/features/theme/data.dart';
-import 'package:website_builder/hive_db_provider.dart';
-import '../../../../auth/model/login_data.dart';
-import '../../../utils/title_utils.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
+import 'package:kuick_diagram/home/theme/bloc/state.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/utils/title_utils.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/dashboard_bloc/dashboard_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/dashboard_bloc/dashboard_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/new_home/widgets/hoverable_notification.dart';
+import 'package:kuick_diagram/home_screen_main/view/new_home/widgets/menu_item.dart';
+import 'package:kuick_diagram/home_screen_main/view/new_home/widgets/workspace_hover_row.dart';
+import 'package:kuick_diagram/home_screen_main/view/notifications/notification.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workSpace_dialog/workspace_list_dialog.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_state.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_row.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+
+import '../../../home/auth/model/login_data.dart';
+
 
 class NewHomeAppbarPanel extends StatefulWidget implements PreferredSizeWidget {
   final bool isLoaded;
@@ -295,10 +295,9 @@ class _NewHomeAppbarPanelState extends State<NewHomeAppbarPanel> {
                                 iconName: "sign_out",
                                 text: "Sign Out",
                                 onTap: () {
-                                  Navigator.pop(dialogContext);
                                   doLogout(
                                       context,
-                                      context.localeString('are_you_sure'),
+                                      "Are you sure?",
                                       "1");
                                 }),
 

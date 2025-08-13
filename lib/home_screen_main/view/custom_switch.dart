@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/features/select_template/hover_builder.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
 
-import '../../../theme/data.dart';
 
 class CustomSwitch extends StatefulWidget {
   final bool value;

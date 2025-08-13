@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/file_upload/model/upload_compleate_response.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/file_upload/model/upload_compleate_response.dart';
+
 
  class FileUploadState extends Equatable {
   final bool isLoading;

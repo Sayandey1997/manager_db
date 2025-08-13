@@ -1,10 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/password_security/bloc/password_security_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/password_security/repositories/password_security_repo.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/password_security/bloc/password_security_state.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home_screen_main/view/password_security/bloc/password_security_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/password_security/bloc/password_security_state.dart';
+import 'package:kuick_diagram/home_screen_main/view/password_security/repositories/password_security_repo.dart';
 
-import '../../../../../auth/ui/auth_common.dart';
+import '../../../../home/auth/ui/auth_common.dart';
+
 
 class PasswordSecurityBloc extends Bloc<PasswordSecurityEvent, PasswordSecurityState> {
   final PasswordSecurityRepository repository;

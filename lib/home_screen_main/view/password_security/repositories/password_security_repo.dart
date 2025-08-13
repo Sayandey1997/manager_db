@@ -2,9 +2,10 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/password_security/model/password_security_resp_model.dart';
-import '../../../../../../core/common/constants/api_constants.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home_screen_main/view/password_security/model/password_security_resp_model.dart';
+
 
 class PasswordSecurityRepository {
   PasswordSecurityRepository._();

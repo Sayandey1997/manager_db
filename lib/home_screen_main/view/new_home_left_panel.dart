@@ -1,23 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/common/helper/navigation_helper.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/common/commonwidget/nameBatch.dart';
-import 'package:website_builder/core/common/constants/api_constants.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/core/r_widgets/r_row.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/core/r_widgets/r_text.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/home_screen_main.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/dashboard_bloc/dashboard_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/dashboard_bloc/dashboard_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/dashboard_bloc/dashboard_state.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_project_bloc/workspace_state.dart';
-import '../../../auth/ui/auth_common.dart';
-import '../../../theme/data.dart';
-import '../../utils/title_utils.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/common_all/nameBatch.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/utils/title_utils.dart';
+import 'package:kuick_diagram/home_screen_main/view/home_screen_main.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/dashboard_bloc/dashboard_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/dashboard_bloc/dashboard_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/dashboard_bloc/dashboard_state.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_project_bloc/workspace_state.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_row.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+
+import '../../home/auth/ui/auth_common.dart';
+
 
 enum LeftMenuType {
   mainBoards,

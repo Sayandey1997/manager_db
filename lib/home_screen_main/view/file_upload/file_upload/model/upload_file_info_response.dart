@@ -1,4 +1,5 @@
 import 'package:file_picker/file_picker.dart';
+import 'package:image_picker/image_picker.dart';
 
 class UploadFileInfoResponse {
   late final String status;
@@ -75,7 +76,7 @@ class UploadIOSFileInfo {
   late final String name;
   //late final String uploadUrl;
   late final String uploadId;
-  //late final XFile mediaFile;
+  late final XFile mediaFile;
 
   UploadIOSFileInfo({
     required this.status,
@@ -83,7 +84,7 @@ class UploadIOSFileInfo {
     required this.name,
     //required this.uploadUrl,
     required this.uploadId,
-    //required this.mediaFile,
+    required this.mediaFile,
 
   });
 

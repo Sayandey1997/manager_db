@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
-import '../../../../../../core/common/constants/api_constants.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+
 import 'analytics_model.dart';
 
 class AnalyticsRepository {

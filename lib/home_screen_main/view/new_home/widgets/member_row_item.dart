@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
 
-import '../../../../../../core/r_widgets/r_container.dart';
-import '../../../../../theme/data.dart';
 
 class MemberRowItem extends StatefulWidget {
   final List<Widget> children;

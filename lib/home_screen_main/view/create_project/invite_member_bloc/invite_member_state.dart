@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/models/search_invite_member.dart';
-import 'package:website_builder/features/select_template/models/user_role_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/search_invite_member.dart';
+import 'package:kuick_diagram/home_screen_main/models/user_role_data_model.dart';
 
  class InviteMemberState  extends Equatable {
   final bool? isLoading;

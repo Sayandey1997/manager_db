@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
-import 'package:website_builder/features/select_template/models/platform_type_data_model.dart';
+import 'package:kuick_diagram/home_screen_main/models/platform_type_data_model.dart';
+
 
 class ProjectSetupState extends Equatable {
   final String currentProjectSetupName;

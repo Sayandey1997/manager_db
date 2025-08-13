@@ -1,12 +1,11 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/q_editor/helper/dottedBorder.dart';
-import 'package:website_builder/core/r_widgets/r_common_dialog.dart';
-import 'package:website_builder/core/r_widgets/r_text.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
-import 'package:website_builder/features/theme/data.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/helper/dottedBorder.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+
 
 /// create Project Dialog Domain step 3
 

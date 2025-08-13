@@ -2,21 +2,22 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/r_widgets/r_common_dialog.dart';
-import 'package:website_builder/core/r_widgets/r_row.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/bloc/file_upload_state.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/file_upload/pic_file.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_bloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/workspace/workspace_widgets/upload_image_container.dart';
-import 'package:website_builder/features/theme/data.dart';
-import 'package:website_builder/hive_db_provider.dart';
-import 'package:website_builder/features/editor/view/mobile_responsive/mobile_responsive_right_panel.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/hover_builder.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_state.dart';
+import 'package:kuick_diagram/home_screen_main/view/file_upload/pic_file.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_bloc/project_head_info_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/project_head_info/project_head_info_widgets/project_head_info_step.dart';
+import 'package:kuick_diagram/home_screen_main/view/workspace/workspace_widgets/upload_image_container.dart';
+import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
+import 'package:kuick_diagram/r_widget/r_row.dart';
+
 
 class BrandingDialog extends StatefulWidget {
   final bool isWelcomePopup;

@@ -1,34 +1,32 @@
-
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:website_builder/common/helper/navigation_helper.dart';
-import 'package:website_builder/core/common/common_functions.dart';
-import 'package:website_builder/core/common/constants/api_constants.dart';
-import 'package:website_builder/core/common/constants/constants.dart';
-import 'package:website_builder/core/q_editor/preview/viewer_page.dart';
-import 'package:website_builder/core/r_widgets/r_button.dart';
-import 'package:website_builder/core/r_widgets/r_container.dart';
-import 'package:website_builder/core/r_widgets/r_popupmenubutton.dart';
-import 'package:website_builder/core/r_widgets/r_svgicon.dart';
-import 'package:website_builder/core/r_widgets/r_text.dart';
-import 'package:website_builder/features/editor/bloc/editor_view_bloc/bloc.dart';
-import 'package:website_builder/features/editor/bloc/editor_view_bloc/event.dart';
-import 'package:website_builder/features/editor/view/left_sidebar/create_section/model/popup_list.dart';
-import 'package:website_builder/features/editor/view/left_sidebar/pages/bloc/page_settings_bloc.dart';
-import 'package:website_builder/features/editor/view/left_sidebar/pages/bloc/page_settings_event.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectBloc.dart';
-import 'package:website_builder/features/select_template/home_screen_main/view/create_project/bloc/projectEvent.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/Common/helper/navigation_helper.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/api_constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart' show HiveDBService;
+import 'package:kuick_diagram/home/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/bloc/editor_view_bloc/bloc.dart';
+import 'package:kuick_diagram/home_screen_main/bloc/editor_view_bloc/event.dart';
+import 'package:kuick_diagram/home_screen_main/models/get_project_response.dart';
 
-import 'package:website_builder/features/select_template/home_screen_main/view/main_boards/template_card_widget.dart';
-import 'package:website_builder/features/select_template/models/get_project_response.dart';
-import 'package:website_builder/features/select_template/template/custom_popup_project.dart';
-import 'package:website_builder/features/select_template/template/trash_custom_popup.dart';
-import 'package:website_builder/hive_db_provider.dart';
-import 'package:website_builder/main.dart';
-import 'package:website_builder/features/theme/data.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectBloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/create_project/bloc/projectEvent.dart';
+import 'package:kuick_diagram/home_screen_main/view/main_boards/template_card_widget.dart';
+import 'package:kuick_diagram/home_screen_main/view/pages/bloc/page_settings_bloc.dart';
+import 'package:kuick_diagram/home_screen_main/view/pages/bloc/page_settings_event.dart';
+import 'package:kuick_diagram/home_screen_main/view/template/custom_popup_project.dart';
+import 'package:kuick_diagram/home_screen_main/view/template/trash_custom_popup.dart';
+import 'package:kuick_diagram/main.dart';
+import 'package:kuick_diagram/project_dashboard/popup_list.dart';
+import 'package:kuick_diagram/r_widget/r_button.dart';
+import 'package:kuick_diagram/r_widget/r_container.dart';
+import 'package:kuick_diagram/r_widget/r_popupmenubutton.dart';
+import 'package:kuick_diagram/r_widget/r_svgicon.dart';
+import 'package:kuick_diagram/r_widget/r_text.dart';
+
 
 class ProjectOverviewTemplateView extends StatefulWidget {
 
@@ -56,7 +54,7 @@ class _ProjectOverviewTemplateViewState extends State<ProjectOverviewTemplateVie
 
   @override
   Widget build(BuildContext context) {
-    widgetNodes = null;
+    //widgetNodes = null;
     // rowCell="4";
     // columnCell = "4";
     // header_Height = "90";
