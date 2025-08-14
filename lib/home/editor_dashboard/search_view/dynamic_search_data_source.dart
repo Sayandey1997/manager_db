@@ -333,8 +333,8 @@ class DynamicSearchDataSource extends DataGridSource {
             builder: (context, isHovered, _) {
               final cell = row.getCells()[index];
               final backgroundColor = rowIndex % 2 == 0
-                  ? (isHovered ? AppThemes.color5 : AppThemes.color2)
-                  : (isHovered ? AppThemes.color5 : AppThemes.color2);
+                  ? (isHovered ? AppThemes.color5 : AppThemes.color3)
+                  : (isHovered ? AppThemes.color5 : AppThemes.color3);
 
               if (isLastCell) {
                 if (secondLastValue.toLowerCase().contains('varchar')) {
@@ -404,7 +404,7 @@ class DynamicSearchDataSource extends DataGridSource {
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 160),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                          backgroundColor:AppThemes.canvasBg,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4.0),
                             side: BorderSide(
@@ -572,7 +572,7 @@ class DynamicSearchDataSource extends DataGridSource {
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 160),
                         padding: EdgeInsets.zero,
-                        backgroundColor:AppThemes.color5,
+                        backgroundColor:AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(

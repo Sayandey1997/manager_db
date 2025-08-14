@@ -58,6 +58,7 @@ class HomeRepo {
       //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showDatabasesDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
       DatabaseDetailsModel dataModel = DatabaseDetailsModel.fromJson(jsonDecode(response.body));
+      print("getDBDetails==>>> ${response.body}""");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
 
         if(dataModel.data!= null && dataModel.data!.dbName != null && dataModel.data!.id != null){

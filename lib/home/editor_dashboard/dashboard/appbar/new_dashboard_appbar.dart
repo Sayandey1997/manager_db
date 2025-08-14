@@ -73,7 +73,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
             color: AppThemes.color1,
             border: Border(
               bottom: BorderSide(
-                color: AppThemes.color5,
+                color: AppThemes.color4,
                 width: 1.0, // thickness of the border
               ),
             ),
@@ -356,7 +356,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                                           imagePath: "svg",
                                           height: 8.0,
                                           width: 10.0,
-                                          color:AppThemes.color9,
+                                          color:AppThemes.color8,
                                         ),
                                       ],
                                     ),

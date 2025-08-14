@@ -193,7 +193,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          color: AppThemes.color2,
+          color: AppThemes.canvasBg,
         ),
         height: double.infinity,
         width: double.infinity,
@@ -1024,7 +1024,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                         //offset: Offset(0.0, 45),
                         padding: EdgeInsets.zero,
-                        backgroundColor:AppThemes.color5,
+                        backgroundColor:AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -1402,7 +1402,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                       constraints: BoxConstraints.tightFor(width: 180),
                                       padding: EdgeInsets.zero,
                                       offset: Offset(9, 5),
-                                      backgroundColor: AppThemes.color5,
+                                      backgroundColor:AppThemes.canvasBg,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(4.0),
                                         side: BorderSide(
@@ -1502,7 +1502,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                           tooltip: "",
                           constraints: BoxConstraints.tightFor(width: 180),
                           padding: EdgeInsets.zero,
-                          backgroundColor: AppThemes.color5,
+                          backgroundColor:AppThemes.canvasBg,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4.0),
                             side: BorderSide(
@@ -1664,7 +1664,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                             tooltip: "",
                             constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                             padding: EdgeInsets.zero,
-                            backgroundColor: AppThemes.color5,
+                            backgroundColor:AppThemes.canvasBg,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(4.0),
                               side: BorderSide(
@@ -1822,7 +1822,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         tooltip: "",
                         constraints: const BoxConstraints.tightFor(width: 125),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor:AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -2201,7 +2201,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                                         constraints: BoxConstraints.tightFor(width: 180),
                                         padding: EdgeInsets.zero,
                                         offset: Offset(9, 5),
-                                        backgroundColor: AppThemes.color5,
+                                        backgroundColor:AppThemes.canvasBg,
                                         shape: RoundedRectangleBorder(
                                           borderRadius: BorderRadius.circular(4.0),
                                           side: BorderSide(
@@ -2301,7 +2301,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                             tooltip: "",
                             constraints: const BoxConstraints.tightFor(width: 180),
                             padding: EdgeInsets.zero,
-                            backgroundColor: AppThemes.color5,
+                            backgroundColor:AppThemes.canvasBg,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(4.0),
                               side: BorderSide(
@@ -2439,7 +2439,7 @@ class _NewDashboardCommonTableViewState extends State<NewDashboardCommonTableVie
                         tooltip: "",
                         constraints: const BoxConstraints.tightFor(width: 125),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor:AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                         ),

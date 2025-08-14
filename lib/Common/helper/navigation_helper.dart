@@ -34,7 +34,7 @@ class CustomNavigationHelper {
   static const String forgotPasswordPath = '/forgotpassword';
   static const String diagramDashboardPath = '/diagramdashboard';
   static const String diagramEditorPath = '/diagrameditor';
-  static const String editorViewPath = '/editor';
+  static const String editorViewPath = '/dashboard';
   static const String dashboardPath = '/dashboard';
 
 

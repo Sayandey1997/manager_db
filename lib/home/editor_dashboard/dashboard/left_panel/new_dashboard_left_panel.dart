@@ -161,7 +161,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           Expanded(
                             child: RContainer(
                               height: MediaQuery.of(context).size.height,
-                              bgColor: AppThemes.color2,
+                              bgColor: AppThemes.color1,
                               child: Column(
                                 children: [
                                   const SizedBox(
@@ -243,11 +243,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               child: RContainer(
                                 width:1,
                                 height: MediaQuery.of(context).size.height,
-                                bgColor: AppThemes.color2,
+                                bgColor: AppThemes.color1,
                                 decoration: BoxDecoration(
                                   border: Border(
                                     right: BorderSide(
-                                      color: AppThemes.color4,
+                                      color: AppThemes.color7,
                                       width: 1,
                                     ),
                                   ),
@@ -1031,7 +1031,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               offset: Offset(22, -4),
                                               position:PopupMenuPosition.over,
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.color5,
+                                              backgroundColor: AppThemes.canvasBg,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(4.0),
                                                 side: BorderSide(
@@ -1472,7 +1472,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             offset: Offset(22, -4),
                                             position:PopupMenuPosition.over,
                                             padding: EdgeInsets.zero,
-                                            backgroundColor: AppThemes.color5,
+                                            backgroundColor: AppThemes.canvasBg,
                                             shape: RoundedRectangleBorder(
                                               borderRadius: BorderRadius.circular(4.0),
                                               side: BorderSide(
@@ -1750,7 +1750,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               constraints: BoxConstraints.tightFor(width: 159),
                                               offset: Offset(10, 0),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.getCardColor(),
+                                              backgroundColor: AppThemes.canvasBg,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(4.0),
                                               ),
@@ -2034,7 +2034,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                     constraints: BoxConstraints.tightFor(width: 159),
                                                                     offset: Offset(10, 0),
                                                                     padding: EdgeInsets.zero,
-                                                                    backgroundColor: AppThemes.getCardColor(),
+                                                                   backgroundColor: AppThemes.canvasBg,
                                                                     shape: RoundedRectangleBorder(
                                                                       borderRadius: BorderRadius.circular(4.0),
                                                                     ),

@@ -436,7 +436,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
       Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
       Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
-
+      print("databaseDetailsModel::${databaseDetailsModel.status}");
       if (databaseDetailsModel.status == "success") {
         if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
           var dbId = databaseDetailsModel.data!.id;
@@ -453,30 +453,35 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
 
           if (tablePositions != null && tablePositions.isNotEmpty) {
-            for (int i = 0; i < tablePositions.length; i++) {
-              var tablePositionModel = tablePositions[i];
-              currentPositions.putIfAbsent(tablePositionModel.dbId ?? "", () => []);
-              TablePositionModel newTablePositionModel = TablePositionModel(
-                positionOffset: Offset(
-                  tablePositionModel.positionOffset!.dx ?? 0.0,
-                  tablePositionModel.positionOffset!.dy ?? 0.0,
-                ),
-                tableId: tablePositionModel.tableId ?? "",
-                dbId: tablePositionModel.dbId ?? "",
-                tableName: tablePositionModel.tableName ?? "",
-              );
+            if(tablePositions.isNotEmpty){
+              for (int i = 0; i < tablePositions.length; i++) {
+                var tablePositionModel = tablePositions[i];
+                currentPositions.putIfAbsent(tablePositionModel.dbId ?? "", () => []);
+                TablePositionModel newTablePositionModel = TablePositionModel(
+                  positionOffset: Offset(
+                    tablePositionModel.positionOffset!.dx ?? 0.0,
+                    tablePositionModel.positionOffset!.dy ?? 0.0,
+                  ),
+                  tableId: tablePositionModel.tableId ?? "",
+                  dbId: tablePositionModel.dbId ?? "",
+                  tableName: tablePositionModel.tableName ?? "",
+                );
 
-              currentPositions[tablePositionModel.dbId]!.add(newTablePositionModel);
+                currentPositions[tablePositionModel.dbId]!.add(newTablePositionModel);
 
-              var tableId = tablePositionModel.tableId;
-              TableColumnHeightWidthModel tableColumnHeightWidthModel =
-              TableColumnHeightWidthModel(
-                tableColumnHeightWidth: const Size(202, 202),
-                tableId: tableId ?? "",
-                dbId: dbId ?? "",
-              );
-              tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+                var tableId = tablePositionModel.tableId;
+                TableColumnHeightWidthModel tableColumnHeightWidthModel =
+                TableColumnHeightWidthModel(
+                  tableColumnHeightWidth: const Size(202, 202),
+                  tableId: tableId ?? "",
+                  dbId: dbId ?? "",
+                );
+                tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+              }
+            }else{
+
             }
+
 
             initialTablePositions = initialCurrentPositions;
             initialTablePositions = currentPositions;

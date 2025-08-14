@@ -75,7 +75,7 @@ class _NewDashboardCommonSearchViewState extends State<NewDashboardCommonSearchV
 
     return Scaffold(
       body: Container(
-        color: AppThemes.color4,
+        color: AppThemes.color5,
         height: double.infinity,
         width: double.infinity,
         child: BlocConsumer<ConnectivityBloc, ConnectivityState>(
@@ -241,10 +241,10 @@ class _InsertDataGridItem extends StatelessWidget {
         columnWidthMode: isPreviousLast || isLast ? ColumnWidthMode.none : ColumnWidthMode.fill,
         label: Container(
           decoration: BoxDecoration(
-            color: AppThemes.color4,
+            color: AppThemes.color1,
             border: Border(
               right: BorderSide(
-                color: AppThemes.color8,
+                color: AppThemes.color4,
                 width: 1,
               ),
             ),

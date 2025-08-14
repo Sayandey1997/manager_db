@@ -94,7 +94,7 @@ class DynamicInsertDataSource extends DataGridSource {
                         child: Container(
                           height: 25,
                           decoration: BoxDecoration(
-                            color: AppThemes.color5,
+                            color: ColorConstants.transparent,
                             borderRadius: BorderRadius.circular(4),
                             border: Border.all(
                               color: isHovered? AppThemes.blueHoverColor : AppThemes.color9,
@@ -355,8 +355,8 @@ class DynamicInsertDataSource extends DataGridSource {
             builder: (context, isHovered, _) {
               final cell = row.getCells()[index];
               final backgroundColor = rowIndex % 2 == 0
-                  ? (isHovered ? AppThemes.color5 : AppThemes.color2)
-                  : (isHovered ? AppThemes.color5 : AppThemes.color2);
+                  ? (isHovered ? AppThemes.color5 : AppThemes.color3)
+                  : (isHovered ? AppThemes.color5 : AppThemes.color3);
 
               if (isLastCell) {
                 if (secondLastValue.toLowerCase().contains('varchar')) {
@@ -401,8 +401,8 @@ class DynamicInsertDataSource extends DataGridSource {
                   valueListenable: checkboxNotifier,
                   builder: (context, isChecked, _) {
                     final backgroundColor = rowIndex % 2 == 0
-                        ? (hoverNotifier.value ? AppThemes.color5 : AppThemes.color2)
-                        : (hoverNotifier.value ? AppThemes.color5 : AppThemes.color2);
+                        ? (hoverNotifier.value ? AppThemes.color5 : AppThemes.color3)
+                        : (hoverNotifier.value ? AppThemes.color5 : AppThemes.color3);
 
                     return Container(
                       alignment: Alignment.centerLeft,

@@ -576,7 +576,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'Browse',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _activeIndex.index == 0
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -631,7 +631,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'Structure',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _activeIndex.index ==1
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -686,7 +686,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'SQL',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _activeIndex.index ==2
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -741,7 +741,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'Search',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _activeIndex.index ==3
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -796,7 +796,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'Insert',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _activeIndex.index ==4
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -851,7 +851,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'Export',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _activeIndex.index ==5
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -906,7 +906,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'Import',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: _activeIndex.index ==6
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -1078,7 +1078,7 @@ class _NewDashboardState extends State<NewDashboard>
                         RText(
                           text: 'Table',
                           style: TextStyleTypography.typoSemiBoldStyle14.copyWith(
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w500,
                               color: activeIndex.index ==0
                                   ? AppThemes.color9
                                   : AppThemes.color8
@@ -1603,7 +1603,7 @@ class _NewDashboardState extends State<NewDashboard>
                         valueListenable: leftPanelWidth,
                         builder: (context,leftPanelWidthValue,child) {
                         return Container(
-                          color: AppThemes.color4,
+                          color: AppThemes.color5,
                           width: double.infinity,
                           height: double.infinity,
                           child: Stack(
@@ -1666,7 +1666,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       Container(
                                         width: double.infinity,
                                         decoration: BoxDecoration(
-                                          color: AppThemes.color3,
+                                          color: AppThemes.color2,
                                         ),
                                         child: SingleChildScrollView(
                                           scrollDirection: Axis.horizontal,

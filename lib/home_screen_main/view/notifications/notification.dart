@@ -5,11 +5,10 @@ import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/project_dashboard/main_boards/dashboard_template_view.dart';
+import 'package:kuick_diagram/r_widget/r_common_dialog.dart';
 import 'package:kuick_diagram/r_widget/r_container.dart';
 import 'package:kuick_diagram/r_widget/r_dropdown.dart';
 import 'package:kuick_diagram/r_widget/r_svgicon.dart';
-
-
 import '../account_setting/bloc/notification_bloc.dart';
 
 
@@ -20,13 +19,13 @@ class NotificationsPopup extends StatefulWidget {
   State<NotificationsPopup> createState() => _NotificationsPopupState();
 }
 
+
 class _NotificationsPopupState extends State<NotificationsPopup> {
   String showFilterNotification = 'viewAll';
 
   @override
   void initState() {
     super.initState();
-    // Fetch notifications after the first frame
     WidgetsBinding.instance.addPostFrameCallback((_) {
       context.read<NotificationBloc>().add(GetNotificationEvent());
     });
@@ -45,9 +44,9 @@ class _NotificationsPopupState extends State<NotificationsPopup> {
     String? selectedValue = showFilterNotification == 'viewAll'
         ? filterList[0]
         : filterList.firstWhere(
-            (item) => item.toLowerCase() == showFilterNotification,
-            orElse: () => filterList[0],
-          );
+          (item) => item.toLowerCase() == showFilterNotification,
+      orElse: () => filterList[0],
+    );
 
     return Dialog(
       shape: RoundedRectangleBorder(
@@ -55,7 +54,7 @@ class _NotificationsPopupState extends State<NotificationsPopup> {
       ),
       child: Container(
         color: AppThemes.color1,
-        height: 718,
+        height: MediaQuery.of(context).size.height * 0.8,
         width: 396,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -63,9 +62,9 @@ class _NotificationsPopupState extends State<NotificationsPopup> {
             Container(
               color: AppThemes.color1,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 14.4, vertical:1),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
                       children: [
@@ -77,86 +76,77 @@ class _NotificationsPopupState extends State<NotificationsPopup> {
                           ),
                         ),
                         SizedBox(width: 10.0),
-                        RDropdown(
-                          hintStyle: AppThemes.frontStyle12(color: AppThemes.color8),
-                          itemTextStyle: AppThemes.frontStyle12(color: AppThemes.color9),
-                          defaultTextColor: AppThemes.color9,
-                          borderColor: AppThemes.color5,
-                          isSelectedEnable: true,
-                          alignment: Alignment.centerLeft,
-                          /*hintStyle: TextStyleTypography.typoSemiBoldStyle12.copyWith(
-                            color: AppThemes.color8,
-                            fontWeight: FontWeight.w500,
-                          ),*/
-                          marginTop: 5,
-                          dropdownBorderRadius: 4,
-                          isNotification: true,
-                          itemHoverColor: AppThemes.color7,
-                          activeColor: AppThemes.color4,
-                          menuItemColor: AppThemes.color5,
-                          itemBorderColor: AppThemes.color4,
-                          bgColor: AppThemes.color3,
-                         // height: Constants.widgetHeight,
-                          itemBorderWidth: 1,
-                          hasBorder: true,
-                          dropdownPadding: const EdgeInsets.only(top: 3, bottom: 3, left: 1, right: 1),
-                          isDashboard: true,
-                          showCheckIcon: false,
-                          cornerRadius: 4,
-                          height: 44,
-                          iconWidth: 23,
-                          padding: const EdgeInsets.only(left: 8.0),
-                          margin: 0.0,
-                          hintPadding: const EdgeInsets.only(left: 8.0),
-                         // dropdownMargin: const EdgeInsets.only(top: 15, bottom: 15),
-                          width: 80,
-                          itemHeight: 30,
-                          hint: selectedValue,
-                          style: TextStyleTypography.typoSemiBoldStyle12.copyWith(
-                            color: AppThemes.color9,
-                            fontWeight: FontWeight.w500,
-                          ),
-                          selectedValue: selectedValue,
-                          items: filterList,
-                          icon: Container(
-                            margin: EdgeInsets.zero,
-                            child: RSVGIcon(
-                              imageName: "down_arrow",
-                              imagePath: "svg",
-                              width: 30,
-                              height: 30,
-                              color: AppThemes.color8,
-                            ),
-                          ),
-                          expandIcon:
-                          Container(
-                            margin: EdgeInsets.zero,
-                            child: RSVGIcon(
-                              imageName: "direction_up",
-                              imagePath: "svg",
-                              width: 20,
-                              height: 20,
-                              color: AppThemes.color8,
-                            ),
-                          ),
-                          itemAsString: (item) => item,
-                          onChanged: (value) {
-                            setState(() {
-                              if (value == "Mentions") {
-                                showFilterNotification = 'mentions';
-                              } else if (value == "Archive") {
-                                showFilterNotification = 'archive';
-                              } else if (value == "Info") {
-                                showFilterNotification = 'info';
-                              } else if (value == "Warning") {
-                                showFilterNotification = 'warning';
-                              } else if (value == "Critical") {
-                                showFilterNotification = 'critical';
-                              } else {
-                                showFilterNotification = 'viewAll';
-                              }
-                            });
-                          },
+                        HoverBuilder(
+                          builder: (onHover) {
+                            return Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                RDropdown<String>(
+                                  dropdownMargin: const EdgeInsets.only(top: 5),
+                                  itemHoverColor: AppThemes.color7,
+                                  menuItemColor: AppThemes.color5,
+                                  itemBorderColor: Colors.transparent /*AppThemes.color4*/,
+                                  marginTop: 5,
+                                  dropdownPadding: EdgeInsets.only(top: 5, bottom: 5),
+                                  borderType: DropDownBroder.Default,
+                                  isDashboard: true,
+                                  showCheckIcon: false,
+                                  height: 41,
+                                  width: 90,
+                                  bgColor: onHover? AppThemes.color5: Colors.transparent,
+                                  cornerRadius: 4,
+                                  iconWidth: 17,
+                                  padding: const EdgeInsets.only(left: 14.0),
+                                  margin: 0.0,
+                                  hintPadding: const EdgeInsets.only(left: 14.0),
+                                  alignment: Alignment.centerLeft,
+                                  expandIcon:
+                                  RSVGIcon(
+                                    imageName: "direction_up",
+                                    imagePath: "svg",
+                                    width: 20,
+                                    height: 20,
+                                    color: AppThemes.color8,
+                                  ),
+                                  icon: RSVGIcon(
+                                    imageName: "down_arrow",
+                                    imagePath: "svg",
+                                    width: 20,
+                                    height: 20,
+                                    color: AppThemes.color8,
+                                  ),
+                                  borderColor: Colors.transparent /*AppThemes.color5,*/,
+                                  activeColor: AppThemes.color4,
+                                  isSelectedEnable: true,
+                                  itemAsString: (item) => item,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      if (value == "Mentions") {
+                                        showFilterNotification = 'mentions';
+                                      } else if (value == "Archive") {
+                                        showFilterNotification = 'archive';
+                                      } else if (value == "Info") {
+                                        showFilterNotification = 'info';
+                                      } else if (value == "Warning") {
+                                        showFilterNotification = 'warning';
+                                      } else if (value == "Critical") {
+                                        showFilterNotification = 'critical';
+                                      } else {
+                                        showFilterNotification = 'viewAll';
+                                      }
+                                    });
+                                  },
+                                  items: filterList,
+                                  style: AppThemes.frontStyle12(color: AppThemes.color8),
+                                  hintStyle: AppThemes.frontStyle12(color: AppThemes.color8),
+                                  itemTextStyle: AppThemes.frontStyle12(color: AppThemes.color9),
+                                  defaultTextColor: AppThemes.color9,
+                                  hint: selectedValue,
+                                  selectedValue: selectedValue,
+                                ),
+                              ],
+                            );
+                          }
                         ),
                       ],
                     ),
@@ -194,15 +184,20 @@ class _NotificationsPopupState extends State<NotificationsPopup> {
                     final filteredNotifications = (showFilterNotification == 'viewAll')
                         ? state.data
                         : state.data
-                            .where((notification) => notification.type == showFilterNotification)
-                            .toList();
+                        .where((notification) => notification.type == showFilterNotification)
+                        .toList();
 
-                    return (filteredNotifications.isNotEmpty)? ListView.builder(
+                    return (filteredNotifications.isNotEmpty)?
+                    ListView.builder(
                       itemCount: filteredNotifications.length,
                       itemBuilder: (context, index) {
+                        final notif = filteredNotifications[index];
                         return NotificationItem(
-                          title: filteredNotifications[index].title,
-                          time: filteredNotifications[index].readAt ?? '',
+                          index: index,
+                          title: notif.title,
+                          subtitle: filteredNotifications[index].message,
+                          time: notif.readAt ?? '',
+                          isRead: notif.isRead,
                         );
                       },
                     ) : NoDataFounds();
@@ -229,6 +224,7 @@ class NotificationItem extends StatelessWidget {
   final String imgUrl;
   final List<Widget>? actions;
   final bool isRead;
+  final int index;
 
   const NotificationItem({
     super.key,
@@ -237,7 +233,10 @@ class NotificationItem extends StatelessWidget {
     required this.time,
     this.imgUrl = "https://images.pexels.com/photos/64221/flower-sunflower-karnataka-india-64221.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
     this.actions,
-    this.isRead = true,
+    /*this.isRead = true,*/
+    required this.isRead,
+    required this.index,
+
   });
 
   @override
@@ -247,19 +246,19 @@ class NotificationItem extends StatelessWidget {
         HoverBuilder(builder: (isHovered) {
           return Container(
             decoration: BoxDecoration(
-              border: Border(
+
+              border: index == 0
+                  ? null
+                  : Border(
                 top: BorderSide(
-                  color: AppThemes.color7,
+                  color: AppThemes.color4,
                   width: 0.90,
                 ),
               ),
+
               color: !isRead
-                  ? isHovered
-                      ? AppThemes.color1
-                      : AppThemes.color5
-                  : isHovered
-                      ? AppThemes.color6
-                      : AppThemes.color2,
+                  ? (isHovered ? AppThemes.color5 : AppThemes.color1)
+                  : (isHovered ? AppThemes.color6 : AppThemes.color2),
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14.4, vertical: 14.4),
@@ -270,22 +269,27 @@ class NotificationItem extends StatelessWidget {
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      ClipOval(
-                        child: RContainer(
-                          bgColor: AppThemes.getCardColor(),
-                          child: CachedNetworkImage(
-                            imageUrl: imgUrl,
-                            width: 28.0,
-                            height: 28.0,
-                            fit: BoxFit.cover,
+                      Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                        ClipOval(
+                          child: RContainer(
+                            bgColor: AppThemes.getCardColor(),
+                            child: CachedNetworkImage(
+                              imageUrl: imgUrl,
+                              width: 28.0,
+                              height: 28.0,
+                              fit: BoxFit.cover,
+                            ),
                           ),
-                        ),
+                        ),]
                       ),
                     ],
                   ),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    spacing: 5,
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 2,
                     children: [
                       // Row(
                       //   children: [
@@ -294,11 +298,12 @@ class NotificationItem extends StatelessWidget {
                       // ),
                       SizedBox(
                         width: 300.60,
-                        child: Text.rich(
+                        child:
+                        Text.rich(
                           TextSpan(
                             children: [
                               TextSpan(
-                                text: 'Lex Murphy',
+                                text: subtitle,
                                 style: TextStyle(
                                   color: AppThemes.getIconColor(),
                                   fontSize: 12.60,
@@ -306,7 +311,7 @@ class NotificationItem extends StatelessWidget {
                                   height: 1.43,
                                 ),
                               ),
-                              TextSpan(
+                             /* TextSpan(
                                 text: ' requested access to ',
                                 style: TextStyle(
                                   color: AppThemes.getIconColor(),
@@ -332,7 +337,7 @@ class NotificationItem extends StatelessWidget {
                                   fontWeight: FontWeight.w500,
                                   height: 1.43,
                                 ),
-                              ),
+                              ),*/
                             ],
                           ),
                         ),
@@ -340,15 +345,52 @@ class NotificationItem extends StatelessWidget {
                       SizedBox(
                         child: actions != null
                             ? Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: actions!,
-                              )
+                          mainAxisSize: MainAxisSize.min,
+                          children: actions!,
+                        )
                             : null,
                       ),
                       Row(
                         children: [
-                          if (subtitle != null) Text(subtitle!),
-                          SizedBox(height: 8.0),
+                          if (!isRead)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 5),
+                              child: Row(
+                                children: [
+                                  HoverBuilder(
+                                    builder: (isHover) {
+                                      return CommonButton(
+                                      onTap: () {},
+                                        text: "Approve",
+                                        width: 73.8,
+                                        height: 25.2,
+                                        color: isHover ? AppThemes.blueHoverColor : AppThemes.fixColor3,
+                                        textColor: AppThemes.fixColor1,
+                                      );
+                                    }
+                                  ),
+                                  SizedBox(width: 14.4),
+                                  HoverBuilder(
+                                    builder: (isHover) {
+                                      return CommonButton(
+                                        onTap: () {},
+                                        text: "Decline",
+                                        width: 73.8,
+                                        height: 25.2,
+                                        color: Colors.transparent,
+                                        textColor: isHover ? AppThemes.color9 : AppThemes.color8,
+                                        borderColor: isHover ? AppThemes.color9 : AppThemes.color8,
+                                        buttonType: ButtonType.outline,
+                                      );
+                                    }
+                                  ),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+
+                      if (time.isNotEmpty)
                           Text(time,
                               style: TextStyle(
                                 color: AppThemes.getShadowColor(),
@@ -357,33 +399,31 @@ class NotificationItem extends StatelessWidget {
                       ),
                     ],
                   ),
-                ],
               ),
-            ),
-          );
+            );
         }),
         !isRead
             ? Positioned(
-                top: 7,
-                left: 7,
-                child: Container(
-                  width: 7.20,
-                  height: 7.20,
-                  decoration: ShapeDecoration(
-                    color: Color(0xFF90CDF4),
-                    shape: OvalBorder(
-                      side: BorderSide(width: 0.90, color: Color(0xFF4299E1)),
-                    ),
-                  ),
-                ),
-              )
+          top: 7,
+          left: 7,
+          child: Container(
+            width: 7.20,
+            height: 7.20,
+            decoration: ShapeDecoration(
+              color: Color(0xFF90CDF4),
+              shape: OvalBorder(
+                side: BorderSide(width: 0.90, color: Color(0xFF4299E1)),
+              ),
+            ),
+          ),
+        )
             : SizedBox.shrink(),
       ],
     );
   }
 }
 
-              
+
 /* 
                   return ListView(
                     shrinkWrap: true,

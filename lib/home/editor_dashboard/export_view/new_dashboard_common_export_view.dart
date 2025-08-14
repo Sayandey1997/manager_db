@@ -68,6 +68,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
     'koit-8r',
     'utf-8',
   ];
+  ValueNotifier<String> selectedFormatSetsList = ValueNotifier<String>("SQL");
   final TextEditingController _formatController = TextEditingController();
   final TextEditingController _noOfRowsController = TextEditingController();
   final TextEditingController _rowBeginAtController = TextEditingController();
@@ -151,7 +152,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
           }
         return Container(
             decoration: BoxDecoration(
-              color: AppThemes.color4,
+              color: AppThemes.color5,
             ),
             height: double.infinity,
             width: double.infinity,
@@ -168,7 +169,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         child: Container(
                           width: MediaQuery.sizeOf(context).width-Constants.editorLeftPanelWidth,
                           decoration: BoxDecoration(
-                            color: AppThemes.color2,
+                            color: AppThemes.color1,
                           ),
                           child: Padding(
                             padding: const EdgeInsets.only(left:12,right:12.0, top:9,bottom: 9),
@@ -365,130 +366,122 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
           ),
         ),
         Container(
-          width: double.infinity,
-          decoration: BoxDecoration(
-            color: AppThemes.color5,
-            borderRadius: BorderRadius.circular(0),
-          ),
-          child: SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Padding(
-                    padding: const EdgeInsets.only(left:16.0,top:14.0,bottom:14.0),
-                    child: RPopupMenuButton(
-                      tooltip: "",
-                      constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
-                      padding: EdgeInsets.zero,
-                      backgroundColor: AppThemes.color5,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(4.0),
-                        side: BorderSide(
-                          color: AppThemes.color4, width: 0.8,
+          width: (MediaQuery.sizeOf(context).width-leftPanelWidth.value-32)/2,
+          padding: const EdgeInsets.only(left: 16.0,bottom: 15.0),
+          child: RPopupMenuButton(
+            tooltip: "",
+            constraints: BoxConstraints.tightFor(width: (MediaQuery.sizeOf(context).width-leftPanelWidth.value-64)/2),
+            padding: EdgeInsets.zero,
+            backgroundColor: AppThemes.canvasBg,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(4.0),
+              side: BorderSide(
+                color: AppThemes.color4, width: 0.8,
+              ),
+            ),
+            children: List.generate(formatSets.length, (idx) {
+              final item = formatSets[idx];
+              return ValueListenableBuilder<String>(
+                  valueListenable: selectedFormatSetsList,
+                  builder: (context, _selectedFormatSetsList, child) {
+                    final isSelected = item == _selectedFormatSetsList;
+                    return Container(
+                      width: double.infinity,
+                      color: isSelected ? AppThemes.color7 : ColorConstants.transparent,
+                      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+                      child: ScrollConfiguration(
+                        behavior: MyCustomScrollBehavior(),
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: [
+                              Text(
+                                item,
+                                style: TextStyle(
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w400,
+                                    color: AppThemes.color9
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                      children: List.generate(formatSets.length, (idx) {
-                        final item = formatSets[idx];
-                        //final isSelected = item['label'] == state.editStructureModelClassList[i].columnDefault;
+                    );
+                  }
+              );
+            }),
+            onTap: List.generate(formatSets.length, (selectedIndex) {
+              final item = formatSets[selectedIndex];
+              return () {
+                _formatController.text=item;
+                selectedFormatSetsList.value= item;
+              };
+            }),
+            child: HoverBuilder(
+                builder: (isHovered) {
+                  return IgnorePointer(
+                      ignoring: true,
+                      child: RInputText(
+                        readOnly: true,
+                        maxLines: 1,
+                        isDense: true,
+                        controller:_formatController,
+                        labelText: '',
+                        isEndContainerShow: true,
+                        height: 30,
+                        width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
+                        isValidationRequired: false,
+                        contentPadding: const EdgeInsets.only(
+                            left: 10.0, top: 4.0, right: 0, bottom: 4),
+                        enabled: true,
+                        color: AppThemes.color9,
+                        cursorColor: AppThemes.color9,
+                        bgColor: AppThemes.canvasBg,
+                        textFieldDecorationFilled:true,
+                        hintTextColor: AppThemes.color8,
+                        borderColor:  isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
+                        focusColor: AppThemes.color4,
+                        borderType: BorderType.Default,
+                        isSetting: true,
+                        fontSize: 14,
+                        verticalGap: 14,
+                        cornerRadius: 4,
+                        hintTextString: "",
+                        borderWidth: 1,
+                        fontWeight: FontWeight.w400,
+                        inputType: InputType.Text,
+                        isDropDownShow: true,
+                        inputTextSuffixShow: false,
+                        suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
+                        suffixIcon: Padding(
+                          padding: EdgeInsets.only(left: 0.0, right: 10.0),
+                          child: InkWell(
+                            onTap:(){
 
-                        return Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-                          child: ScrollConfiguration(
-                            behavior: MyCustomScrollBehavior(),
-                            child: SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                children: [
-                                  Text(
-                                    item,
-                                    style: TextStyle(
-                                        fontSize: 10,
-                                        fontWeight: FontWeight.w400,
-                                        color: AppThemes.color9
-                                    ),
-                                  ),
-                                ],
-                              ),
+                            },
+                            child: RSVGIcon(
+                              imageName: "arrow_down",
+                              imagePath: "svg",
+                              height: 16.0,
+                              width: 16.0,
+                              color:AppThemes.color9,
                             ),
                           ),
-                        );
-                      }),
-                      onTap: List.generate(formatSets.length, (selectedIndex) {
-                        final item = formatSets[selectedIndex];
-                        return () {
-                          _formatController.text = item;
+                        ),
+                        onChange: (val) {
 
-                        };
-                      }),
-                      child: HoverBuilder(
-                        builder: (isHovered) {
-                          return IgnorePointer(
-                              ignoring: true,
-                              child: RInputText(
-                                readOnly: true,
-                                isDense: false,
-                                maxLines: 1,
-                                controller: _formatController,
-                                labelText: '',
-                                isEndContainerShow: true,
-                                height: 30,
-                                width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
-                                isValidationRequired: false,
-                                contentPadding: const EdgeInsets.only(
-                                    left: 10.0, top: 4.0, right: 0, bottom: 4),
-                                enabled: true,
-                                textColor: AppThemes.color9,
-                                cursorColor: AppThemes.color9,
-                                bgColor: ColorConstants.transparent,
-                                textFieldDecorationFilled:true,
-                                hintTextColor: AppThemes.color8,
-                                borderColor: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
-                                borderType: BorderType.Default,
-                                isSetting: true,
-                                fontSize: 14,
-                                verticalGap: 14,
-                                cornerRadius: 4,
-                                hintTextString: "",
-                                borderWidth: 1,
-                                fontWeight: FontWeight.w400,
-                                inputType: InputType.Text,
-                                isDropDownShow: true,
-                                inputTextSuffixShow: false,
-                                suffixBoxContraints: const BoxConstraints(minWidth: 16, minHeight: 30),
-                                suffixIcon: Padding(
-                                  padding: EdgeInsets.only(left: 0.0, right: 10.0),
-                                  child: InkWell(
-                                    onTap:(){
+                        },
+                        onTab: (){
 
-                                    },
-                                    child: RSVGIcon(
-                                      imageName: "arrow_down",
-                                      imagePath: "svg",
-                                      height: 16.0,
-                                      width: 16.0,
-                                      color: AppThemes.color9,
-                                    ),
-                                  ),
-                                ),
-                                onChange: (val) {
-
-                                },
-                                onTab: (){
-
-                                },
-                              )
-                          );
-                        }
-                      ),
-                    )
-                )
-              ],
+                        },
+                      )
+                  );
+                }
             ),
           ),
-        )
+        ),
+
       ],
     );
   }
@@ -576,138 +569,158 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                     );
                   }
                 ),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left:16,right:16.0,top:20.0),
-                        child: RText(
-                          text: "Number of Rows",
-                          style: TextStyleTypography.typoNormalStyle14.copyWith(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 13,
-                              color: AppThemes.color9
+                SizedBox(height: 20,),
+                Row(
+                  children: [
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(left:16,right:16.0),
+                                child: RText(
+                                  text: "Number of Rows",
+                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 13,
+                                      color: AppThemes.color9
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ),
-                ValueListenableBuilder<String>(
-                    valueListenable: _selectedRowOption,
-                    builder: (context,selectedOptions,child){
-                    return Padding(
-                      padding: const EdgeInsets.only(left:16.0,top:10.0,bottom:0.0),
-                      child: HoverBuilder(
-                        builder: (isHovered) {
-                          return RInputText(
-                            controller: _noOfRowsController,
-                            labelText: '',
-                            maxLines: 1,
-                            isDense: false,
-                            isEndContainerShow: true,
-                            //readOnly: selectedOptions=="Dump all rows"?true:false,
-                            height: 30,
-                            width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
-                            contentPadding: const EdgeInsets.only(
-                                left: 10.0, top: 4.0, right: 10, bottom: 4),
-                            enabled: true,
-                            textColor: AppThemes.color9,
-                            cursorColor: AppThemes.color9,
-                            bgColor: ColorConstants.transparent,
-                            textFieldDecorationFilled:true,
-                            hintTextColor: AppThemes.color8,
-                            borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
-                            borderType: BorderType.Default,
-                            isSetting: true,
-                            fontSize: 14,
-                            verticalGap: 14,
-                            cornerRadius: 4,
-                            hintTextString: "",
-                            borderWidth: 1,
-                            maxLength: 200,
-                            fontWeight: FontWeight.w400,
-                            inputType: InputType.Number,
-                            isDropDownShow: true,
-                            inputTextSuffixShow: false,
-                            onEditingComplete: () {},
-                            onValued: (val) {},
-                            onChange: (String value) async {},
-                          );
-                        }
-                      ),
-                    );
-                  }
-                ),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(left:16,right:16.0,top:20.0),
-                        child: RText(
-                          text: "Row to begin at:",
-                          style: TextStyleTypography.typoNormalStyle14.copyWith(
-                              fontWeight: FontWeight.w500,
-                              fontSize: 13,
-                              color: AppThemes.color9
+                        ValueListenableBuilder<String>(
+                            valueListenable: _selectedRowOption,
+                            builder: (context,selectedOptions,child){
+                              return  Container(
+                                width: (MediaQuery.sizeOf(context).width-leftPanelWidth.value-32)/2,
+                                padding: const EdgeInsets.only(left:16.0,top:10.0,bottom:0.0),
+                                child: HoverBuilder(
+                                    builder: (isHovered) {
+                                      return RInputText(
+                                        controller: _noOfRowsController,
+                                        labelText: '',
+                                        maxLines: 1,
+                                        isDense: false,
+                                        isEndContainerShow: true,
+                                        //readOnly: selectedOptions=="Dump all rows"?true:false,
+                                        height: 30,
+                                        contentPadding: const EdgeInsets.only(
+                                            left: 10.0, top: 4.0, right: 10, bottom: 4),
+                                        enabled: true,
+                                        textColor: AppThemes.color9,
+                                        cursorColor: AppThemes.color9,
+                                        bgColor: AppThemes.canvasBg,
+                                        textFieldDecorationFilled:true,
+                                        hintTextColor: AppThemes.color8,
+                                        borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
+                                        borderType: BorderType.Default,
+                                        isSetting: true,
+                                        fontSize: 14,
+                                        verticalGap: 14,
+                                        cornerRadius: 4,
+                                        hintTextString: "",
+                                        borderWidth: 1,
+                                        maxLength: 200,
+                                        fontWeight: FontWeight.w400,
+                                        inputType: InputType.Number,
+                                        isDropDownShow: true,
+                                        inputTextSuffixShow: false,
+                                        onEditingComplete: () {},
+                                        onValued: (val) {},
+                                        onChange: (String value) async {},
+                                      );
+                                    }
+                                ),
+                              );
+                            }
+                        ),
+                      ],
+                    ),
+                    SizedBox(width: 16,),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(left:16,right:16.0),
+                                child: RText(
+                                  text: "Row to begin at:",
+                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 13,
+                                      color: AppThemes.color9
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                    ],
-                  ),
+                        ValueListenableBuilder<String>(
+                            valueListenable: _selectedRowOption,
+                            builder: (context,selectedOptions,child){
+                              return  Container(
+                                width: (MediaQuery.sizeOf(context).width-leftPanelWidth.value-32)/2,
+                                padding: const EdgeInsets.only(left:16.0,top:10.0,bottom:0.0),
+                                child: HoverBuilder(
+                                    builder: (isHovered) {
+                                      return RInputText(
+                                        controller: _rowBeginAtController,
+                                        labelText: '',
+                                        maxLines: 1,
+                                        isDense: false,
+                                        //readOnly: selectedOptions=="Dump all rows"?true:false,
+                                        isEndContainerShow: true,
+                                        height: 30,
+                                        contentPadding: const EdgeInsets.only(
+                                            left: 10.0, top: 4.0, right: 10, bottom: 4),
+                                        enabled: true,
+                                        textColor: AppThemes.color9,
+                                        cursorColor: AppThemes.color9,
+                                        bgColor: AppThemes.canvasBg,
+                                        textFieldDecorationFilled:true,
+                                        hintTextColor: AppThemes.color8,
+                                        borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
+                                        borderType: BorderType.Default,
+                                        isSetting: true,
+                                        fontSize: 14,
+                                        verticalGap: 14,
+                                        cornerRadius: 4,
+                                        hintTextString: "",
+                                        borderWidth: 1,
+                                        fontWeight: FontWeight.w400,
+                                        inputType: InputType.Number,
+                                        maxLength: 200,
+                                        isDropDownShow: true,
+                                        inputTextSuffixShow: false,
+                                        onEditingComplete: () {},
+                                        onValued: (val) {},
+                                        onChange: (String value) async {},
+                                      );
+                                    }
+                                ),
+                              );
+                            }
+                        )
+                      ],
+                    ),
+
+                  ],
                 ),
-                ValueListenableBuilder<String>(
-                    valueListenable: _selectedRowOption,
-                    builder: (context,selectedOptions,child){
-                    return Padding(
-                      padding: const EdgeInsets.only(left:16.0,top:10.0,bottom:14.0),
-                      child: HoverBuilder(
-                        builder: (isHovered) {
-                          return RInputText(
-                            controller: _rowBeginAtController,
-                            labelText: '',
-                            maxLines: 1,
-                            isDense: false,
-                            //readOnly: selectedOptions=="Dump all rows"?true:false,
-                            isEndContainerShow: true,
-                            height: 30,
-                            width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
-                            contentPadding: const EdgeInsets.only(
-                                left: 10.0, top: 4.0, right: 10, bottom: 4),
-                            enabled: true,
-                            textColor: AppThemes.color9,
-                            cursorColor: AppThemes.color9,
-                            bgColor: ColorConstants.transparent,
-                            textFieldDecorationFilled:true,
-                            hintTextColor: AppThemes.color8,
-                            borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
-                            borderType: BorderType.Default,
-                            isSetting: true,
-                            fontSize: 14,
-                            verticalGap: 14,
-                            cornerRadius: 4,
-                            hintTextString: "",
-                            borderWidth: 1,
-                            fontWeight: FontWeight.w400,
-                            inputType: InputType.Number,
-                            maxLength: 200,
-                            isDropDownShow: true,
-                            inputTextSuffixShow: false,
-                            onEditingComplete: () {},
-                            onValued: (val) {},
-                            onChange: (String value) async {},
-                          );
-                        }
-                      ),
-                    );
-                  }
-                )
+
               ],
             ),
           ),
@@ -937,10 +950,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                             enabled: true,
                             textColor: AppThemes.color9,
                             cursorColor: AppThemes.color9,
-                            bgColor: ColorConstants.transparent,
+                            bgColor: AppThemes.canvasBg,
                             textFieldDecorationFilled:true,
                             hintTextColor: AppThemes.color8,
-                            borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
+                            borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
                             borderType: BorderType.Default,
                             isSetting: true,
                             fontSize: 12,
@@ -1030,7 +1043,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 158),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor: AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -1090,10 +1103,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                   enabled: true,
                                   textColor: AppThemes.color9,
                                   cursorColor: AppThemes.color9,
-                                  bgColor: ColorConstants.transparent,
+                                  bgColor: AppThemes.canvasBg,
                                   textFieldDecorationFilled:true,
                                   hintTextColor: AppThemes.color8,
-                                  borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
+                                  borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
                                   borderType: BorderType.Default,
                                   isSetting: true,
                                   fontSize: 12,
@@ -1154,7 +1167,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 132),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor: AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -1215,10 +1228,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                   enabled: true,
                                   textColor: AppThemes.color9,
                                   cursorColor: AppThemes.color9,
-                                  bgColor: ColorConstants.transparent,
+                                  bgColor: AppThemes.canvasBg,
                                   textFieldDecorationFilled:true,
                                   hintTextColor: AppThemes.color8,
-                                  borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
+                                  borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
                                   borderType: BorderType.Default,
                                   isSetting: true,
                                   fontSize: 12,
@@ -1357,14 +1370,14 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                 Padding(
                   padding: const EdgeInsets.only(left:16,right:16.0,top:14.0,bottom: 14.0),
                   child: Container(
-                    width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,
+                    width: (MediaQuery.of(context).size.width-leftPanelWidth.value-32.5),
                     decoration: BoxDecoration(
                       color: AppThemes.color6,
                       borderRadius: BorderRadius.circular(4),
-                      border: Border.all(
+                     /* border: Border.all(
                           color: AppThemes.color4,
                           width: 1
-                      ),
+                      ),*/
                     ),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
@@ -1391,22 +1404,22 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                 isDense: false,
                                 isEndContainerShow: true,
                                 height: 30,
-                                width: MediaQuery.of(context).size.width-leftPanelWidth.value-68,
+                                width: (MediaQuery.of(context).size.width-leftPanelWidth.value-68)/2,
                                 contentPadding: const EdgeInsets.only(
                                     left: 10.0, top: 4.0, right: 10, bottom: 4),
                                 enabled: true,
                                 textColor: AppThemes.color9,
                                 cursorColor: AppThemes.color9,
-                                bgColor: AppThemes.color2,
+                                bgColor: AppThemes.canvasBg,
                                 textFieldDecorationFilled:true,
                                 hintTextColor: AppThemes.color8,
-                                borderColor: isHovered?AppThemes.blueHoverColor:AppThemes.color4,
+                                borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
                                 borderType: BorderType.Default,
                                 isSetting: true,
                                 fontSize: 14,
                                 verticalGap: 14,
                                 cornerRadius: 4,
-                                hintTextString: "",
+                                hintTextString: "Comment",
                                 borderWidth: 1,
                                 fontWeight: FontWeight.w400,
                                 inputType: InputType.Text,
@@ -1689,9 +1702,9 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                   padding: const EdgeInsets.only(left:16.0,top:10.0),
                   child: RPopupMenuButton(
                     tooltip: "",
-                    constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
+                    constraints: BoxConstraints.tightFor(width: (MediaQuery.of(context).size.width-leftPanelWidth.value-32)/2+5,),
                     padding: EdgeInsets.zero,
-                    backgroundColor: AppThemes.color5,
+                    backgroundColor: AppThemes.canvasBg,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(4.0),
                       side: BorderSide(
@@ -1744,17 +1757,17 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                 labelText: '',
                                 isEndContainerShow: true,
                                 height: 30,
-                                width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
+                                width: (MediaQuery.of(context).size.width-leftPanelWidth.value-32)/2,
                                 isValidationRequired: false,
                                 contentPadding: const EdgeInsets.only(
                                     left: 10.0, top: 4.0, right: 0, bottom: 4),
                                 enabled: true,
                                 textColor: AppThemes.color9,
                                 cursorColor: AppThemes.color9,
-                                bgColor: ColorConstants.transparent,
+                                bgColor: AppThemes.canvasBg,
                                 textFieldDecorationFilled:true,
                                 hintTextColor: AppThemes.color8,
-                                borderColor: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
+                                borderColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                 borderType: BorderType.Default,
                                 isSetting: true,
                                 fontSize: 14,
@@ -2057,10 +2070,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
             decoration: BoxDecoration(
               color: AppThemes.color6,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(
+              /*border: Border.all(
                   color: AppThemes.color4,
                   width: 1
-              ),
+              ),*/
             ),
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -2221,10 +2234,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
             decoration: BoxDecoration(
               color: AppThemes.color6,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(
+              /*border: Border.all(
                   color: AppThemes.color4,
                   width: 1
-              ),
+              ),*/
             ),
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -2605,10 +2618,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
             decoration: BoxDecoration(
               color: AppThemes.color6,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(
+              /*border: Border.all(
                   color: AppThemes.color4,
                   width: 1
-              ),
+              ),*/
             ),
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -2739,9 +2752,9 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
           padding: const EdgeInsets.only(left:16.0,top:10.0),
           child: RPopupMenuButton(
             tooltip: "",
-            constraints: BoxConstraints.tightFor(width: MediaQuery.of(context).size.width-leftPanelWidth.value-32.5,),
+            constraints: BoxConstraints.tightFor(width: (MediaQuery.of(context).size.width-leftPanelWidth.value-32)/2+5),
             padding: EdgeInsets.zero,
-            backgroundColor: AppThemes.color5,
+            backgroundColor: AppThemes.canvasBg,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(4.0),
               side: BorderSide(
@@ -2794,17 +2807,17 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                         labelText: '',
                         isEndContainerShow: true,
                         height: 30,
-                        width: MediaQuery.of(context).size.width-leftPanelWidth.value-37.5,
+                        width: (MediaQuery.of(context).size.width-leftPanelWidth.value-32)/2,
                         isValidationRequired: false,
                         contentPadding: const EdgeInsets.only(
                             left: 10.0, top: 4.0, right: 0, bottom: 4),
                         enabled: true,
                         textColor: AppThemes.color9,
                         cursorColor: AppThemes.color9,
-                        bgColor: ColorConstants.transparent,
+                        bgColor: AppThemes.canvasBg,
                         textFieldDecorationFilled:true,
                         hintTextColor: AppThemes.color8,
-                        borderColor: isHovered? AppThemes.blueHoverColor : AppThemes.color4,
+                        borderColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                         borderType: BorderType.Default,
                         isSetting: true,
                         fontSize: 14,
@@ -2871,10 +2884,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
             decoration: BoxDecoration(
               color: AppThemes.color6,
               borderRadius: BorderRadius.circular(4),
-              border: Border.all(
+              /*border: Border.all(
                   color: AppThemes.color4,
                   width: 1
-              ),
+              ),*/
             ),
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -3069,10 +3082,10 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
             builder: (isHovered) {
               return Container(
                 height: 30,
-                width: MediaQuery.of(context).size.width-leftPanelWidth.value-32,
+                width: (MediaQuery.of(context).size.width-leftPanelWidth.value-32)/2,
                 decoration: BoxDecoration(
-                  color: AppThemes.color2,
-                  border: Border.all(color: isHovered? AppThemes.blueHoverColor : AppThemes.color4,),
+                  color: AppThemes.canvasBg,
+                  border: Border.all(color: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent),
                   borderRadius: BorderRadius.circular(4),
                 ),
                 child: Row(

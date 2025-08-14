@@ -116,7 +116,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   children: [
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color2,
+                                        color: AppThemes.canvasBg,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Row(
@@ -651,7 +651,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   maxHeight: querySectionHeights,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color2,
+                                  color: AppThemes.canvasBg,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: ScrollConfiguration(
