@@ -255,7 +255,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(dotPositionsNotifierState: event.dotPositionsNotifierList));
   }
   FutureOr<void> _onDotPanEndNotifier(DotPanEndNotifierEvent event, Emitter<HomeState> emit) async{
-    print("event.dotPanEndNotifierList::${event.dotPanEndNotifierList}");
     emit(state.copyWith(dotPanEndNotifierState: event.dotPanEndNotifierList));
   }
   FutureOr<void> _onDotPanStartNotifier(DotPanStartNotifierEvent event, Emitter<HomeState> emit) async{
@@ -436,7 +435,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
       Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
       Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
-      print("databaseDetailsModel::${databaseDetailsModel.status}");
       if (databaseDetailsModel.status == "success") {
         if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
           var dbId = databaseDetailsModel.data!.id;
@@ -551,8 +549,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
             initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-            print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
-          }else{
+          }
+          else{
             initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
           }
@@ -608,7 +606,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
             initialDotPanEndNotifierState=initialPanEndNotifierState;
 
-          }else{
+          }
+          else{
             initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialDotPanEndNotifierState=initialPanEndNotifierState;
           }
@@ -627,13 +626,81 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               ));
         }
         else{
-          _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+          var dbId = Constants.schemaDbId;
+          transformationController.value = Matrix4.identity();
+          currentPositions.putIfAbsent(dbId??"", () => []);
+          initialTablePositions.putIfAbsent(dbId??"", () => []);
+          initialTablePositions= initialCurrentPositions;
+          initialTablePositions=currentPositions;
+
+          initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+          initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+          initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+          initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+          liveTableOffsets.clear();
+          liveTablePositions.value = [];
+          dotPositionsNotifier.value = [];
+          dotPanEndNotifier.value = [];
+
+          emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+              tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+              dotPanEndNotifierState: []
+          ));
         }
-      }else{
-        _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+      }
+      else{
+        var dbId = Constants.schemaDbId;
+        transformationController.value = Matrix4.identity();
+        currentPositions.putIfAbsent(dbId??"", () => []);
+        initialTablePositions.putIfAbsent(dbId??"", () => []);
+        initialTablePositions= initialCurrentPositions;
+        initialTablePositions=currentPositions;
+
+        initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+        initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+        initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+        initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+        liveTableOffsets.clear();
+        liveTablePositions.value = [];
+        dotPositionsNotifier.value = [];
+        dotPanEndNotifier.value = [];
+
+        emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+            tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+            dotPanEndNotifierState: []
+        ));
       }
     } catch (e) {
-      _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+      Map<String, List<TablePositionModel>> currentPositions  = {};
+      Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+      Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+      Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+      var dbId = Constants.schemaDbId;
+      transformationController.value = Matrix4.identity();
+      currentPositions.putIfAbsent(dbId??"", () => []);
+      initialTablePositions.putIfAbsent(dbId??"", () => []);
+      initialTablePositions= initialCurrentPositions;
+      initialTablePositions=currentPositions;
+
+      initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+      initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+      initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+      initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+      liveTableOffsets.clear();
+      liveTablePositions.value = [];
+      dotPositionsNotifier.value = [];
+      dotPanEndNotifier.value = [];
+
+      emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+          tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+          dotPanEndNotifierState: []
+      ));
     }
 
   }
@@ -1306,24 +1373,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
           _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
 
-         /* List<TableDetails>? updatedTables;
-          final databaseDetails = state.databaseDetails;
-          if (databaseDetails != null && databaseDetails.tables != null) {
-            for (int i = 0; i < databaseDetails.tables!.length; i++) {
-              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
-                final updatedTable = databaseDetails.tables![i].copyWith(
-                  columns: newColumnModel.data!.columns ?? [],
-                  indexes: newColumnModel.data!.indexes ?? [],
-                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
-                );
-
-                updatedTables = List.from(databaseDetails.tables!);
-                updatedTables[i] = updatedTable;
-
-                break;
-              }
-            }
-          }*/
 
           List<List<NodeTapModel?>> updatedNodeAllTapNotifier = [];
           List<List<PositionDotTypeModel>> positionDotTypeModelListList=[];
@@ -1520,15 +1569,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             ));
           }
 
-
-
-
-          /*emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
-              structureListMap:_columnListMap,
-              columnListMap: _columnListMap,
-              indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
-              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)
-          ));*/
 
         }else{
           Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);

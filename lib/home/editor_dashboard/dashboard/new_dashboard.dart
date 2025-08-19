@@ -195,7 +195,6 @@ class _NewDashboardState extends State<NewDashboard>
       BlocProvider.of<HomeBloc>(context).add(AddNewTable(tableModelClass));
     }
 
-    print("widget.routeType:${widget.routeType} widget.index: ${widget.activeIndex}");
 
     if(widget.isBottomPanel!=null && widget.routeType!=null && widget.routeType=="browser"){
       isBottomPanel.value = widget.isBottomPanel!;

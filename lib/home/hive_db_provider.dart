@@ -96,7 +96,6 @@ class HiveDBService {
   }
 
   Future<String?> hiveGetString(String key) async {
-    print("key:::${key}");
     dynamic data;
     try {
       if (!(allStrings != null && allStrings!.isOpen)) {
@@ -389,7 +388,7 @@ class HiveDBService {
       }
     } catch (e) {
       if (kDebugMode) {
-        print('ERROR USER DATA GET: ${e.toString()}');
+
       }
     }
     return data;

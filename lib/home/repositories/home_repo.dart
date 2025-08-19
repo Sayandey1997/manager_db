@@ -35,7 +35,6 @@ class HomeRepo {
       myMap['content-type'] = 'application/json;charset=UTF-8';
       //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showDatabasesSchemaDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
-      print("getDBSchemaDetails==>>> ${response.body}");
 
       SchemaDesignModel dataModel = SchemaDesignModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -45,7 +44,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return SchemaDesignModel.fromJson({});
     }
@@ -58,7 +56,6 @@ class HomeRepo {
       //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showDatabasesDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
       DatabaseDetailsModel dataModel = DatabaseDetailsModel.fromJson(jsonDecode(response.body));
-      print("getDBDetails==>>> ${response.body}""");
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
 
         if(dataModel.data!= null && dataModel.data!.dbName != null && dataModel.data!.id != null){
@@ -71,7 +68,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return DatabaseDetailsModel.fromJson({});
     }
@@ -90,14 +86,12 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return NewDatabaseModel.fromJson({});
     }
   }
   Future<CreateDBModel> createDatabase(Map<String, dynamic> params) async {
     try {
-      print("params::${ jsonEncode(params)}");
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
@@ -111,14 +105,12 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return CreateDBModel.fromJson({});
     }
   }
   Future<DeleteTableModel> dropTable(Map<String, dynamic> params) async {
     try {
-      print("params::${ jsonEncode(params)}");
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
@@ -132,14 +124,12 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return DeleteTableModel.fromJson({});
     }
   }
   Future<CopyTableModel> copyTable(Map<String, dynamic> params) async {
     try {
-      print("params::${ jsonEncode(params)}");
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';

@@ -235,7 +235,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                       previous.databaseDetails != current.databaseDetails
                       || previous.isSchemaLoading != current.isSchemaLoading || previous.tablePositions!= current.tablePositions,
                   builder: (context,state) {
-                    print("state.databaseDetails:::${state.databaseDetails}");
                     if (state.isSchemaLoading == true) {
                       return Container(
                         height: MediaQuery.sizeOf(context).height,
@@ -618,7 +617,8 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                         (index) {
                                       final schema =  state.databaseDetails!.tables![index];
                                       final GlobalKey _schemaColumnKey = GlobalKey();
-                                      return ValueListenableBuilder<Offset>(
+                                      return liveTableOffsets[schema.id] != null?
+                                        ValueListenableBuilder<Offset>(
                                           valueListenable: liveTableOffsets[schema.id]!,
                                           builder: (context, offset, child) {
                                             return Positioned(
@@ -931,7 +931,9 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                               ),
                                             ),
                                           )
-                                      );
+                                      )
+                                          :
+                                        Container();
                                     },
                                   ),
                                 ],

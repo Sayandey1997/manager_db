@@ -129,7 +129,6 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
 
     //print("getPreferencesdfd::${await HiveDBService().hiveGetString('userName')}");
     String loggedInUserName = await HiveDBService().hiveGetString(HiveConstants.userName)??"Profile name";
-    print("loggedInUserName::$loggedInUserName");
     _profileName.value=loggedInUserName;
   }
 

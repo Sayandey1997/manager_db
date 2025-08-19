@@ -120,7 +120,6 @@ String getDeviceType({required String parent}) {
   return deviceType;
 }
 void openPageSettings(BuildContext context, bool isManageSettings, int? cmsProjectId, String? cmsPageId) {
-  print("openPageSettings");
   List<TextEditingController>? controllers = [];
   showDialog(
     context: context,

@@ -112,7 +112,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
                                   doLogout(context, "Are you sure?", "1");
                                 },
                                 onTapped: (index,sectionName, itemName) {
-                                  debugPrint('##### $itemName');
                                   leftItemClickIndex.value = index;
                                   leftItemSection.value = sectionName;
                                   leftItemName.value = itemName;
@@ -178,7 +177,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
           first: leftItemName,
           second: connectionData,
           builder: (context, leftItemsName, connection, child) {
-            print("leftItemsName:::${leftItemsName}");
             return  AnimatedSwitcher(
               duration: const Duration(milliseconds: 500),
               switchInCurve: Curves.easeInOut,
@@ -196,7 +194,6 @@ class _DiagramDashboardWidgetState extends State<DiagramDashboard> with TickerPr
                       leftItemClickIndex: leftItemsName,
                       onSearch: (value){},
                       onNewConnectionTap: (){
-                        print("onNewConnectionTap::");
                         leftItemName.value="New Connection";
                       },
                       onEditConnectionTap: (connection){
