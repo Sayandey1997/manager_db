@@ -897,100 +897,90 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
 
-        var queryType = "";
-        if(queryType=="insert" || queryType=="update"){
-          add(
-            BrowseDataEvent(params: {
-              "inputData": {
-                "db_name": Constants.dbName,
-                "table_name": browseDataModel.table,
-                "table_id": browseDataModel.table_id,
-                "limit": "25",
-                "page": "1",
-                "custom_query":
-                "Select * From ${browseDataModel.table};",
-              }
-            }),
-          );
-        }
-        else if(queryType=="create" || queryType=="delete"){
-          dbNameClick.value=false;
-          isBottomPanel.value = false;
-          final newUrl = Uri(
-            path: '/connection/${Constants.connectionSlug}',
-          ).toString();
-          Future.delayed(Duration(milliseconds: 1), () {
-            web.window.history.pushState(
-              {}.jsify(),
-              '',
-              newUrl,
-            );
-          });
-          add(DatabaseListEvent(params: const {}));
-        }
-        else{
-          Constants.dbName = browseDataModel.db??Constants.dbName;
-          Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
-          Constants.tableName = browseDataModel.table??Constants.tableName;
-          Constants.tableId = browseDataModel.table_id??Constants.tableId;
-          QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
+        var queryType = browseDataModel.query_type?.toLowerCase() ?? "";
+        Constants.dbName = browseDataModel.db??Constants.dbName;
+        Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
+        Constants.tableName = browseDataModel.table??Constants.tableName;
+        Constants.tableId = browseDataModel.table_id??Constants.tableId;
+        QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
 
-          Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
-          _browseDataMap[Constants.tableId] = browseDataModel;
+        Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
+        _browseDataMap[Constants.tableId] = browseDataModel;
 
-          final Map<String, dynamic> params = {
-            "inputData": {
-              "db_name": Constants.dbName,
-              "table_name": Constants.tableName,
-              "table_id": Constants.tableId,
-            }
-          };
+        add(SelectNewTableEvent(
+            selectedTable: Tables(
+              id: Constants.tableId,
+              table_name: Constants.tableName,
+            )
+        ),
+        );
 
-          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-          _isStructureLoadingMap[Constants.tableId] = true;
-          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
-
-          NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
-          if (newColumnModel.status == "success") {
-            Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
-            _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
-
-            Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
-            _indexListMap[Constants.tableId] = newColumnModel.data!.indexes??[];
-
-            Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
-            _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
-            Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-            _isStructureLoadingMap[Constants.tableId] = false;
-
-            List<TableDetails>? updatedTables;
-            final databaseDetails = state.databaseDetails;
-            if (databaseDetails != null && databaseDetails.tables != null) {
-              for (int i = 0; i < databaseDetails.tables!.length; i++) {
-                if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
-                  final updatedTable = databaseDetails.tables![i].copyWith(
-                    columns: newColumnModel.data!.columns ?? [],
-                    indexes: newColumnModel.data!.indexes ?? [],
-                    primaryKeys: newColumnModel.data!.primaryKeys ?? [],
-                  );
-
-                  updatedTables = List.from(databaseDetails.tables!);
-                  updatedTables[i] = updatedTable;
-
-                  break;
-                }
-              }
-            }
-
-
-            emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
-                databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
-
-          }else{
-            Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-            _isStructureLoadingMap[Constants.tableId] = false;
-            emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
           }
+        };
+
+        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+        _isStructureLoadingMap[Constants.tableId] = true;
+        //emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+          _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
+
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[Constants.tableId] = newColumnModel.data!.indexes??[];
+
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
+
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
+
+                break;
+              }
+            }
+          }
+          await Future.delayed(Duration(seconds: 1));
+
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
+
+        }else{
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        }
+
+        final Map<String, dynamic> param = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId
+          }
+        };
+
+        NewTableModelClass newTableModelClass = await _homeRepo.getTable(param);
+        if (newTableModelClass.status == "success") {
+          Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+          _tableListMap[Constants.dbId] = newTableModelClass.data??[];
+          emit(state.copyWith(tableListMap: _tableListMap ));
         }
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);

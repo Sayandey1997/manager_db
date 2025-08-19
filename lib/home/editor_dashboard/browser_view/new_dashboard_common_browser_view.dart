@@ -113,7 +113,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   @override
   void initState() {
     super.initState();
-    Constants.querySectionHeight = ValueNotifier<double>(200);
+    editQueryStatus.value=false;
+    Constants.querySectionHeight.value=200;
     // Update the line count on initial load
     lineCountNotifier.value = _calculateLines();
     QueryConstants.queryController.addListener(() {
