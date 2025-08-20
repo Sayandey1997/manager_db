@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
+import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/bloc/state.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
@@ -44,6 +47,7 @@ class _ProjectDashboardState extends State<ProjectDashboard>
 
   @override
   Widget build(BuildContext context) {
+    checkToken();
     return Scaffold(
       body: BlocBuilder<ThemeBloc, ThemeState>(
           builder: (context, themeState) {
@@ -80,6 +84,16 @@ class _ProjectDashboardState extends State<ProjectDashboard>
         }
       ),
     );
+  }
+
+  Future<void> checkToken() async {
+    final loggedInUserId = await HiveDBService().hiveGetString(HiveConstants.userId);
+    final workspaceId = await HiveDBService().hiveGetString(HiveConstants.currentWorkspaceId);
+
+    if (loggedInUserId == null || loggedInUserId.isEmpty || workspaceId == null || workspaceId.isEmpty) {
+      doLogout(ctx!, "Invalid Token!", "2");
+    }
+
   }
 }
 

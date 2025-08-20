@@ -40,6 +40,8 @@ class HiveDBService {
         Hive.init(directory.path);
       }
 
+
+
       allStrings = await Hive.openBox(DbTables.ALL_APIS.name);
       rem = await Hive.openBox(DbTables.REM.name);
       userData = await Hive.openBox(DbTables.USER_DATA.name);
@@ -55,9 +57,7 @@ class HiveDBService {
     } catch (e) {}
   }
 
-  String _getUserConnectionKey(String userId) {
-    return '${HiveConstants.connectionKey}_$userId';
-  }
+
 
   Future clearAll() async {
     try {
@@ -152,103 +152,6 @@ class HiveDBService {
   }
 
   /// =========================================================
-  /// Connection methods (per user)
-  /*Future<void> saveConnection(List<ConnectionData> connection) async {
-    final userId = await _getLoggedInUserId();
-    if (userId == null) return;
-
-    if (!(connectionData != null && connectionData!.isOpen)) {
-      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
-    }
-    await connectionData!.put(
-      _getUserConnectionKey(userId),
-      connection.map((c) => c.toJson()).toList(),
-    );
-  }
-
-  Future<void> updateConnection(ConnectionData updatedConnection) async {
-    final userId = await _getLoggedInUserId();
-    if (userId == null) return;
-
-    if (!(connectionData != null && connectionData!.isOpen)) {
-      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
-    }
-
-    final List<dynamic> rawList =
-        connectionData!.get(_getUserConnectionKey(userId), defaultValue: []) ?? [];
-
-    List<ConnectionData> connectionList = rawList
-        .map((json) => ConnectionData.fromJson(Map<String, dynamic>.from(json)))
-        .toList();
-
-    final index = connectionList.indexWhere((c) => c.connectionId == updatedConnection.connectionId);
-    if (index != -1) {
-      connectionList[index] = updatedConnection;
-    } else {
-      connectionList.add(updatedConnection);
-    }
-
-    await connectionData!.put(
-      _getUserConnectionKey(userId),
-      connectionList.map((c) => c.toJson()).toList(),
-    );
-  }
-
-  Future<void> deleteConnection(String connectionId) async {
-    final userId = await _getLoggedInUserId();
-    if (userId == null) return;
-
-    if (!(connectionData != null && connectionData!.isOpen)) {
-      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
-    }
-
-    final List<dynamic> rawList =
-        connectionData!.get(_getUserConnectionKey(userId), defaultValue: []) ?? [];
-
-    List<ConnectionData> connectionList = rawList
-        .map((json) => ConnectionData.fromJson(Map<String, dynamic>.from(json)))
-        .toList();
-
-    connectionList.removeWhere((c) => c.connectionId == connectionId);
-
-    await connectionData!.put(
-      _getUserConnectionKey(userId),
-      connectionList.map((c) => c.toJson()).toList(),
-    );
-  }
-
-  Future<List<ConnectionData>> loadConnection() async {
-    final userId = await _getLoggedInUserId();
-    if (userId == null) return [];
-
-    if (!(connectionData != null && connectionData!.isOpen)) {
-      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
-    }
-
-    final data = connectionData!.get(_getUserConnectionKey(userId), defaultValue: []);
-
-    if (data is List) {
-      return data.map<ConnectionData>((item) {
-        if (item is Map) {
-          return ConnectionData.fromJson(Map<String, dynamic>.from(item));
-        }
-        return ConnectionData();
-      }).toList();
-    }
-
-    return [];
-  }
-
-  Future<void> clearConnection() async {
-    final userId = await _getLoggedInUserId();
-    if (userId == null) return;
-
-    if (!(connectionData != null && connectionData!.isOpen)) {
-      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
-    }
-    await connectionData!.delete(_getUserConnectionKey(userId));
-  }*/
-
   /// Get loggedInUserId from Hive
   Future<String?> _getLoggedInUserId() async {
     final loggedInUserId = await hiveGetString(HiveConstants.userId);

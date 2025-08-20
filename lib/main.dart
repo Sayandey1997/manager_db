@@ -67,6 +67,7 @@ Future<void> main() async {
   }
 
   await HiveDBService().open();
+
   var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
   Constants.connectionToken=token;
   isBottomPanel.value=false;

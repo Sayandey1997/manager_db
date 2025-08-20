@@ -12,8 +12,8 @@ class Urls {
   static const String showcaseBaseUrl = 'https://showcase.kuickstudio.dinetestapi.com/';
   static String sankarBaseUrl = "https://sankar.kuickstudio.dinetestapi.com/";
   static String achyutBaseUrl = "https://achyut.kuickstudio.dinetestapi.com/";
-  static String darshitaBaseUrl = "https://darshita.kuickstudio.dinetestapi.com/";
-
+  //static String darshitaBaseUrl = "https://darshita.kuickstudio.dinetestapi.com/";
+  static String darshitaBaseUrl = "https://showcase.kuickstudio.dinetestapi.com/";
   static String baseUrl_ =  (Constants.environment == Environment.showcase)? showcaseBaseUrl :(Constants.environment == Environment.prod) ? prodBaseUrl : stgBaseUrl;
 
   static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging

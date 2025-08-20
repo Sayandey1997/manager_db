@@ -3,10 +3,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
 import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
+import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/home/theme/bloc/bloc.dart';
 import 'package:kuick_diagram/home/theme/bloc/state.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
@@ -56,6 +58,7 @@ class _CreateNewConnectionState extends State<CreateNewConnection> with TickerPr
 
   @override
   Widget build(BuildContext context) {
+    checkToken();
     return BlocBuilder<ThemeBloc, ThemeState>(
         builder: (context, themeState) {
         return Container(
@@ -380,7 +383,15 @@ class _CreateNewConnectionState extends State<CreateNewConnection> with TickerPr
       }
     );
   }
+  Future<void> checkToken() async {
+    final loggedInUserId = await HiveDBService().hiveGetString(HiveConstants.userId);
+    final workspaceId = await HiveDBService().hiveGetString(HiveConstants.currentWorkspaceId);
 
+    if (loggedInUserId == null || loggedInUserId.isEmpty || workspaceId == null || workspaceId.isEmpty) {
+      doLogout(ctx!, "Invalid Token!", "2");
+    }
+
+  }
 }
 
 class ValueListenableBuilder2<A, B> extends StatelessWidget {
@@ -409,6 +420,7 @@ class ValueListenableBuilder2<A, B> extends StatelessWidget {
       },
     );
   }
+
 }
 
 
