@@ -123,14 +123,14 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                                         }
                                       }));
                                       Navigator.pop(context);
-                                      CustomNavigationHelper.router.go(
+                                      CustomNavigationHelper.router.pushReplacement(
                                         CustomNavigationHelper.diagramDashboardPath,
                                       );
                                     },
                                     onOKTap: () {
                                       initialPositions = currentPositions;
                                       schemaDesignSave();
-                                      CustomNavigationHelper.router.go(
+                                      CustomNavigationHelper.router.pushReplacement(
                                         CustomNavigationHelper.diagramDashboardPath,
                                       );
                                     },
@@ -138,7 +138,7 @@ class _NewDashboardAppbarState extends State<NewDashboardAppbar> {
                                 },
                               );
                             } else {
-                              CustomNavigationHelper.router.go(
+                              CustomNavigationHelper.router.pushReplacement(
                                 CustomNavigationHelper.diagramDashboardPath,
                               );
                             }

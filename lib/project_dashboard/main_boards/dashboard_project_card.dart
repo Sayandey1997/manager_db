@@ -168,13 +168,11 @@ class _DashboardProjectCardState extends State<DashboardProjectCard> {
                 ),
               ),
             },
-            // ✅ Bottom Blue Gradient Overlay
-            // ✅ Blue gradient background exactly like the screenshot
             isHover?Positioned(
               left: 0,
               right: 0,
               bottom: 0,
-              height: widget.projectCardHeight, // adjust based on your card height
+              height: 400,//widget.projectCardHeight, // adjust based on your card height
               child: Container(
                 decoration: BoxDecoration(
                   gradient: RadialGradient(

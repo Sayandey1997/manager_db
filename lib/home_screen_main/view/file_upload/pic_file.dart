@@ -100,7 +100,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image/image.dart' as img;
 
-import 'dart:html' as html;
+//import 'dart:html' as html;
 
 import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_bloc.dart';
 import 'package:kuick_diagram/home_screen_main/view/file_upload/bloc/file_upload_event.dart';
@@ -122,7 +122,7 @@ img.Image? _decodeImage(Uint8List bytes) {
 }
 
 /// Returns image dimensions on Web using dart:html
-Future<Size> getImageSizeFromBytes(Uint8List bytes) async {
+/*Future<Size> getImageSizeFromBytes(Uint8List bytes) async {
   final completer = Completer<Size>();
   final blob = html.Blob([bytes]);
   final url = html.Url.createObjectUrlFromBlob(blob);
@@ -141,6 +141,20 @@ Future<Size> getImageSizeFromBytes(Uint8List bytes) async {
   image.src = url;
 
   return completer.future;
+}*/
+Future<Size> getImageSizeFromBytes(Uint8List bytes) async {
+  try {
+    final decodedImage = img.decodeImage(bytes);
+    if (decodedImage == null) {
+      throw Exception("Invalid image");
+    }
+    return Size(
+      decodedImage.width.toDouble(),
+      decodedImage.height.toDouble(),
+    );
+  } catch (e) {
+    throw Exception("Failed to decode image: $e");
+  }
 }
 
 Future<PicFileResult> pickFiles({
@@ -196,7 +210,8 @@ Future<PicFileResult> pickFiles({
       } catch (_) {
         return const PicFileResult(status: false, msg: "File is not a valid image.");
       }
-    } else {
+    }
+    else {
       final decodedImage = await decodeImageInIsolate(bytes);
       if (decodedImage == null) {
         return const PicFileResult(status: false, msg: "File is not a valid image.");

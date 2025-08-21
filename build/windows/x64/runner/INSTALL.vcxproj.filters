@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <CustomBuild Include="C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\CMakeFiles\f10f2d7eeb9fd757e4294f85c84d4ce8\INSTALL_force.rule">
+    <CustomBuild Include="C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\CMakeFiles\8611c9c6ebec850ade2099c272ef19f6\INSTALL_force.rule">
       <Filter>CMake Rules</Filter>
     </CustomBuild>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="CMake Rules">
-      <UniqueIdentifier>{F32AB958-F77D-3A62-8246-B396ED7F31AA}</UniqueIdentifier>
+      <UniqueIdentifier>{3F9439A4-A94B-388E-AE43-1D6859301274}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:ui';
-import 'dart:js_interop' as js;
+//import 'dart:js_interop' as js;
+import 'package:flutter/foundation.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
-import 'package:web/web.dart' as web;
+//import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kuick_diagram/constants/constants.dart';
@@ -39,6 +40,8 @@ import 'package:kuick_diagram/home/schema_screen/model/table_column_height_width
 import 'package:kuick_diagram/home/schema_screen/model/table_details_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:kuick_diagram/home/schema_screen/schema_screen.dart';
+
+import '../../Common/helper/navigation_history/nav_history.dart';
 
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
@@ -2622,13 +2625,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               final newUrl = Uri(
                 path: '/connection/${Constants.connectionSlug}',
               ).toString();
-              Future.delayed(Duration(milliseconds: 1), () {
-                web.window.history.pushState(
-                  {}.jsify(),
-                  '',
-                  newUrl,
-                );
+              Future.delayed(const Duration(milliseconds: 50), () {
+                final data = {};
+                pushHistoryState(data, '', newUrl);
               });
+             /* Future.delayed(Duration(milliseconds: 1), () {
+                if(kIsWeb){
+                  web.window.history.pushState(
+                    {}.jsify(),
+                    '',
+                    newUrl,
+                  );
+                }
+
+              });*/
               isBottomPanel.value=false;
 
               emit(state.copyWith(isSchemaSaveLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
@@ -3141,22 +3151,39 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       'table': Constants.tableName,
                     },
                   ).toString();
-                  Future.delayed(Duration(milliseconds: 100), () {
-                    web.window.history.pushState(
-                      {
-                        'dbName': Constants.dbName,
-                        'dbId': Constants.dbId,
-                        'tableName': Constants.tableName,
-                        'tableId': Constants.tableId,
-                        'isBottomPanel': true,
-                        'isCreateTable': false,
-                        'activeIndex': 0,
-                        'active_index_label': "",
-                      }.jsify(),
-                      '',
-                      newUrl,
-                    );
+                  Future.delayed(const Duration(milliseconds: 50), () {
+                    final data = {
+                      'dbName': Constants.dbName,
+                      'dbId': Constants.dbId,
+                      'tableName': Constants.tableName,
+                      'tableId': Constants.tableId,
+                      'isBottomPanel': true,
+                      'isCreateTable': false,
+                      'activeIndex': 0,
+                      'active_index_label': "",
+                    };
+
+                    pushHistoryState(data, '', newUrl);
                   });
+                  /*if(kIsWeb){
+                    Future.delayed(Duration(milliseconds: 100), () {
+                      web.window.history.pushState(
+                        {
+                          'dbName': Constants.dbName,
+                          'dbId': Constants.dbId,
+                          'tableName': Constants.tableName,
+                          'tableId': Constants.tableId,
+                          'isBottomPanel': true,
+                          'isCreateTable': false,
+                          'activeIndex': 0,
+                          'active_index_label': "",
+                        }.jsify(),
+                        '',
+                        newUrl,
+                      );
+                    });
+                  }
+*/
 
 
                   print("Matched table index: $i");

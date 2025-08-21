@@ -1,6 +1,6 @@
-^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\QUICK_DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\EEA7BF218D28B71F1CB521BB82D4A38A\FLUTTER_WINDOWS.DLL.RULE
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\KUICK_DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\97C01C66ACE238A1658FD4CFFA80E336\FLUTTER_WINDOWS.DLL.RULE
 setlocal
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E env FLUTTER_ROOT=C:\Users\suman\flutter\SDK PROJECT_DIR=C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram FLUTTER_ROOT=C:\Users\suman\flutter\SDK FLUTTER_EPHEMERAL_DIR=C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\windows\flutter\ephemeral PROJECT_DIR=C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram FLUTTER_TARGET=C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\lib\main.dart DART_DEFINES=Zmx1dHRlci5pbnNwZWN0b3Iuc3RydWN0dXJlZEVycm9ycz10cnVl DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\.dart_tool\package_config.json C:/Users/suman/flutter/SDK/packages/flutter_tools/bin/tool_backend.bat windows-x64 Debug
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -E env FLUTTER_ROOT=C:\Users\suman\flutter\SDK PROJECT_DIR=C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram FLUTTER_ROOT=C:\Users\suman\flutter\SDK FLUTTER_EPHEMERAL_DIR=C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\windows\flutter\ephemeral PROJECT_DIR=C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram FLUTTER_TARGET=C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\lib\main.dart DART_DEFINES=Zmx1dHRlci5pbnNwZWN0b3Iuc3RydWN0dXJlZEVycm9ycz10cnVl DART_OBFUSCATION=false TRACK_WIDGET_CREATION=true TREE_SHAKE_ICONS=false PACKAGE_CONFIG=C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\.dart_tool\package_config.json C:/Users/suman/flutter/SDK/packages/flutter_tools/bin/tool_backend.bat windows-x64 Debug
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
@@ -8,7 +8,7 @@ endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
-^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\QUICK_DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\FCCBDFE357FEBDD5DE3B6F54860AF43B\FLUTTER_ASSEMBLE.RULE
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\KUICK_DIAGRAM\BUILD\WINDOWS\X64\CMAKEFILES\0873BABB16356F16B3087575B85CAD2A\FLUTTER_ASSEMBLE.RULE
 setlocal
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
@@ -16,9 +16,9 @@ endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
 exit /b %1
 :cmDone
 if %errorlevel% neq 0 goto :VCEnd
-^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\QUICK_DIAGRAM\WINDOWS\FLUTTER\CMAKELISTS.TXT
+^C:\USERS\SUMAN\FLUTTER\PROJECTS\NEW-QUICK-DIAGRAM\KUICK_DIAGRAM\WINDOWS\FLUTTER\CMAKELISTS.TXT
 setlocal
-"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/windows -BC:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/build/windows/x64 --check-stamp-file C:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/build/windows/x64/flutter/CMakeFiles/generate.stamp
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/windows -BC:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64 --check-stamp-file C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/flutter/CMakeFiles/generate.stamp
 if %errorlevel% neq 0 goto :cmEnd
 :cmEnd
 endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone

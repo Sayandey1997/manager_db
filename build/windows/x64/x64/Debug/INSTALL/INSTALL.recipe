@@ -2,25 +2,28 @@
 <Project>
   <ProjectOutputs>
     <ProjectOutput>
-      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\x64\Debug\ZERO_CHECK</FullPath>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\x64\Debug\ZERO_CHECK</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\flutter\x64\Debug\flutter_assemble</FullPath>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\flutter\x64\Debug\flutter_assemble</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\plugins\connectivity_plus\Debug\connectivity_plus_plugin.dll</FullPath>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\plugins\connectivity_plus\Debug\connectivity_plus_plugin.dll</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\plugins\url_launcher_windows\Debug\url_launcher_windows_plugin.dll</FullPath>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\plugins\file_selector_windows\Debug\file_selector_windows_plugin.dll</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\runner\Debug\quick_diagram.exe</FullPath>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\plugins\url_launcher_windows\Debug\url_launcher_windows_plugin.dll</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\x64\Debug\ALL_BUILD</FullPath>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\runner\Debug\kuick_diagram.exe</FullPath>
     </ProjectOutput>
     <ProjectOutput>
-      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\quick_diagram\build\windows\x64\x64\Debug\INSTALL</FullPath>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\x64\Debug\ALL_BUILD</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\x64\Debug\INSTALL</FullPath>
     </ProjectOutput>
   </ProjectOutputs>
   <ContentFiles />

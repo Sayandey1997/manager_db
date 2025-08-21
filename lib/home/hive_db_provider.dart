@@ -151,7 +151,6 @@ class HiveDBService {
     return data ?? true;
   }
 
-  /// =========================================================
   /// Get loggedInUserId from Hive
   Future<String?> _getLoggedInUserId() async {
     final loggedInUserId = await hiveGetString(HiveConstants.userId);
@@ -270,7 +269,6 @@ class HiveDBService {
     await connectionData!.delete(_getUserWorkspaceConnectionKey(userId, workspaceId));
   }
 
-  /// =========================================================
 
   // get and set for login
   Future<void> hiveUserDataSet(String key, Map<String, dynamic> value) async {

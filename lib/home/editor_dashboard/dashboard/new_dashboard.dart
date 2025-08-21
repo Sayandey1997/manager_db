@@ -1,8 +1,9 @@
 import 'dart:async';
-import 'dart:js_interop' as js;
+//import 'dart:js_interop' as js;
 import 'package:kuick_diagram/Common/common_all/common_function.dart';
+
 import 'package:kuick_diagram/home/hive_db_provider.dart';
-import 'package:web/web.dart' as web;
+//import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -49,6 +50,7 @@ import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_tabbar.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 
+import '../../../Common/helper/navigation_history/nav_history.dart';
 import '../syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 
 ValueNotifier<double> bottomPanelHeight = ValueNotifier<double>(200);
@@ -1251,62 +1253,39 @@ class _NewDashboardState extends State<NewDashboard>
                                         ).toString();
 
                                         Future.delayed(const Duration(milliseconds: 50), () {
-                                          /*CustomNavigationHelper.router.go(
-                                            Uri(
-                                              path: '/connection/${Constants.connectionSlug}/table',
-                                              queryParameters: {
-                                                'db': dbname,
-                                              },
-                                            ).toString(),
-                                            extra: {
-                                              'dbName': dbname,
-                                              'dbId': dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': true,
-                                              'isCreateTable': false,
-                                              'activeIndex': activeIndex.value.index,
-                                              'active_index_label': activeIndex.value.label,
-                                            },
-                                          );*/
+                                          final data = {
+                                            'dbName': dbname,
+                                            'dbId': dbId,
+                                            'tableName': Constants.tableName,
+                                            'tableId': Constants.tableId,
+                                            'isBottomPanel': true,
+                                            'isCreateTable': false,
+                                            'activeIndex': activeIndex.value.index,
+                                            'active_index_label': activeIndex.value.label,
+                                          };
 
-                                          web.window.history.pushState(
-                                            {
-                                              'dbName': dbname,
-                                              'dbId': dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': true,
-                                              'isCreateTable': false,
-                                              'activeIndex': activeIndex.value.index,
-                                              'active_index_label': activeIndex.value.label,
-                                            }.jsify(),
-                                            '',
-                                            newUrl,
-                                          );
+                                          pushHistoryState(data, '', newUrl);
                                         });
 
-
-
-
-
-
-                                        /*showDialog(
-                                          barrierDismissible: false,
-                                          context: context,
-                                          builder: (BuildContext context) {
-                                            return CreateTablePopup(
-                                              node: node,
-                                              tableType: tableType,
-                                              onTap: (value) {
-                                                if(value=="created"){
-                                                  activeIndex.value = TabIndexData(0,"");
-                                                  tabController!.animateTo(activeIndex.value.index);
-                                                }
-                                              },
+                                        /*Future.delayed(const Duration(milliseconds: 50), () {
+                                          if (kIsWeb){
+                                            web.window.history.pushState(
+                                              {
+                                                'dbName': dbname,
+                                                'dbId': dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': activeIndex.value.index,
+                                                'active_index_label': activeIndex.value.label,
+                                              }.jsify(),
+                                              '',
+                                              newUrl,
                                             );
-                                          },
-                                        );*/
+                                          }
+
+                                        });*/
                                       },
                                       onTableEditTapped:(value){
                                         isBottomPanel.value = true;
@@ -1333,25 +1312,42 @@ class _NewDashboardState extends State<NewDashboard>
                                             'table': Constants.tableName,
                                           },
                                         ).toString();
-
-
-
                                         Future.delayed(const Duration(milliseconds: 50), () {
-                                          web.window.history.pushState(
-                                            {
-                                              'dbName': Constants.dbName,
-                                              'dbId': Constants.dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': true,
-                                              'isCreateTable': false,
-                                              'activeIndex': 1,
-                                              'active_index_label': "structureEdit",
-                                            }.jsify(),
-                                            '',
-                                            newUrl,
-                                          );
+                                          final data = {
+                                            'dbName': Constants.dbName,
+                                            'dbId': Constants.dbId,
+                                            'tableName': Constants.tableName,
+                                            'tableId': Constants.tableId,
+                                            'isBottomPanel': true,
+                                            'isCreateTable': false,
+                                            'activeIndex': 1,
+                                            'active_index_label': "structureEdit",
+                                          };
+
+                                          pushHistoryState(data, '', newUrl);
                                         });
+
+
+
+                                       /* Future.delayed(const Duration(milliseconds: 50), () {
+                                          if (kIsWeb){
+                                            web.window.history.pushState(
+                                              {
+                                                'dbName': Constants.dbName,
+                                                'dbId': Constants.dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': 1,
+                                                'active_index_label': "structureEdit",
+                                              }.jsify(),
+                                              '',
+                                              newUrl,
+                                            );
+                                          }
+
+                                        });*/
                                       } ,
                                       onTableMenuItemTapped: (value) {
                                         if(value!=null && value.isNotEmpty && value=="browserEdit"){
@@ -1439,46 +1435,39 @@ class _NewDashboardState extends State<NewDashboard>
                                           },
                                         ).toString();
 
-
-
                                         Future.delayed(const Duration(milliseconds: 50), () {
-                                          web.window.history.pushState(
-                                            {
-                                              'dbName': Constants.dbName,
-                                              'dbId': Constants.dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': true,
-                                              'isCreateTable': false,
-                                              'activeIndex': 1,
-                                              'active_index_label': "structureEdit",
-                                            }.jsify(),
-                                            '',
-                                            newUrl,
-                                          );
+                                          final data = {
+                                            'dbName': Constants.dbName,
+                                            'dbId': Constants.dbId,
+                                            'tableName': Constants.tableName,
+                                            'tableId': Constants.tableId,
+                                            'isBottomPanel': true,
+                                            'isCreateTable': false,
+                                            'activeIndex': 1,
+                                            'active_index_label': "structureEdit",
+                                          };
+
+                                          pushHistoryState(data, '', newUrl);
                                         });
 
+                                        /*Future.delayed(const Duration(milliseconds: 50), () {
+                                          if (kIsWeb){
+                                            web.window.history.pushState(
+                                              {
+                                                'dbName': Constants.dbName,
+                                                'dbId': Constants.dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': 1,
+                                                'active_index_label': "structureEdit",
+                                              }.jsify(),
+                                              '',
+                                              newUrl,
+                                            );
+                                          }
 
-                                       /* Future.delayed(const Duration(milliseconds: 50), () {
-                                          CustomNavigationHelper.router.go(
-                                            Uri(
-                                              path: '/connection/${Constants.connectionSlug}/structure',
-                                              queryParameters: {
-                                                'db': Constants.dbName,
-                                                'table': Constants.tableName,
-                                              },
-                                            ).toString(),
-                                            extra: {
-                                              'dbName': Constants.dbName,
-                                              'dbId': Constants.dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': true,
-                                              'isCreateTable': false,
-                                              'activeIndex': 1,
-                                              'active_index_label': "structureEdit",
-                                            },
-                                          );
                                         });*/
 
 
@@ -1500,43 +1489,37 @@ class _NewDashboardState extends State<NewDashboard>
                                           },
                                         ).toString();
                                         Future.delayed(const Duration(milliseconds: 50), () {
-                                          web.window.history.pushState(
-                                            {
-                                              'dbName': Constants.dbName,
-                                              'dbId': Constants.dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': true,
-                                              'isCreateTable': false,
-                                              'activeIndex': 0,
-                                              'active_index_label': "leftPanel",
-                                            }.jsify(),
-                                            '',
-                                            newUrl,
-                                          );
+                                          final data = {
+                                            'dbName': Constants.dbName,
+                                            'dbId': Constants.dbId,
+                                            'tableName': Constants.tableName,
+                                            'tableId': Constants.tableId,
+                                            'isBottomPanel': true,
+                                            'isCreateTable': false,
+                                            'activeIndex': 0,
+                                            'active_index_label': "leftPanel",
+                                          };
+
+                                          pushHistoryState(data, '', newUrl);
                                         });
-
-
                                         /*Future.delayed(const Duration(milliseconds: 50), () {
-                                          CustomNavigationHelper.router.go(
-                                            Uri(
-                                              path: '/connection/${Constants.connectionSlug}/browser',
-                                              queryParameters: {
-                                                'db': Constants.dbName,
-                                                'table': Constants.tableName,
-                                              },
-                                            ).toString(),
-                                            extra: {
-                                              'dbName': Constants.dbName,
-                                              'dbId': Constants.dbId,
-                                              'tableName': Constants.tableName,
-                                              'tableId': Constants.tableId,
-                                              'isBottomPanel': true,
-                                              'isCreateTable': false,
-                                              'activeIndex': 0,
-                                              'active_index_label': "leftPanel",
-                                            },
-                                          );
+                                          if(kIsWeb){
+                                            web.window.history.pushState(
+                                              {
+                                                'dbName': Constants.dbName,
+                                                'dbId': Constants.dbId,
+                                                'tableName': Constants.tableName,
+                                                'tableId': Constants.tableId,
+                                                'isBottomPanel': true,
+                                                'isCreateTable': false,
+                                                'activeIndex': 0,
+                                                'active_index_label': "leftPanel",
+                                              }.jsify(),
+                                              '',
+                                              newUrl,
+                                            );
+                                          }
+
                                         });*/
 
                                       },
@@ -1811,58 +1794,8 @@ class _NewDashboardState extends State<NewDashboard>
                 'table': Constants.tableName,
               },
             ).toString();
-
             Future.delayed(const Duration(milliseconds: 50), () {
-              web.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 0,
-                  'active_index_label': "",
-                }.jsify(),
-                '',
-                newUrl,
-              );
-            });
-
-            /*final newUrl = Uri(
-              path: '/connection/${Constants.connectionSlug}/browser',
-              queryParameters: {
-                'db': Constants.dbName,
-                'table': Constants.tableName,
-              },
-            ).toString();
-            Future.delayed(const Duration(milliseconds: 50), () {
-              html.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 0,
-                  'active_index_label': "",
-                },
-                '',
-                newUrl,
-              );
-            });
-*/
-
-           /* CustomNavigationHelper.router.go(
-              Uri(
-                path: '/connection/${Constants.connectionSlug}/browser',
-                queryParameters: {
-                  'db': Constants.dbName,
-                  'table': Constants.tableName,
-                },
-              ).toString(),
-              extra: {
+              final data = {
                 'dbName': Constants.dbName,
                 'dbId': Constants.dbId,
                 'tableName': Constants.tableName,
@@ -1871,8 +1804,31 @@ class _NewDashboardState extends State<NewDashboard>
                 'isCreateTable': false,
                 'activeIndex': 0,
                 'active_index_label': "",
-              },
-            );*/
+              };
+
+              pushHistoryState(data, '', newUrl);
+            });
+
+            /*Future.delayed(const Duration(milliseconds: 50), () {
+              if(kIsWeb){
+                web.window.history.pushState(
+                  {
+                    'dbName': Constants.dbName,
+                    'dbId': Constants.dbId,
+                    'tableName': Constants.tableName,
+                    'tableId': Constants.tableId,
+                    'isBottomPanel': true,
+                    'isCreateTable': false,
+                    'activeIndex': 0,
+                    'active_index_label': "",
+                  }.jsify(),
+                  '',
+                  newUrl,
+                );
+              }
+
+            });
+*/
           }
           else if(index==1){
             tabController!.animateTo(1);
@@ -1896,32 +1852,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 50), () {
-              web.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 1,
-                  'active_index_label': "",
-                }.jsify(),
-                '',
-                newUrl,
-              );
-            });
-
-
-           /* CustomNavigationHelper.router.go(
-              Uri(
-                path: '/connection/${Constants.connectionSlug}/structure',
-                queryParameters: {
-                  'db': Constants.dbName,
-                  'table': Constants.tableName,
-                },
-              ).toString(),
-              extra: {
+              final data = {
                 'dbName': Constants.dbName,
                 'dbId': Constants.dbId,
                 'tableName': Constants.tableName,
@@ -1930,8 +1861,29 @@ class _NewDashboardState extends State<NewDashboard>
                 'isCreateTable': false,
                 'activeIndex': 1,
                 'active_index_label': "",
-              },
-            );*/
+              };
+
+              pushHistoryState(data, '', newUrl);
+            });
+           /* Future.delayed(const Duration(milliseconds: 50), () {
+              if(kIsWeb){
+                web.window.history.pushState(
+                  {
+                    'dbName': Constants.dbName,
+                    'dbId': Constants.dbId,
+                    'tableName': Constants.tableName,
+                    'tableId': Constants.tableId,
+                    'isBottomPanel': true,
+                    'isCreateTable': false,
+                    'activeIndex': 1,
+                    'active_index_label': "",
+                  }.jsify(),
+                  '',
+                  newUrl,
+                );
+              }
+
+            });*/
           }
           else if(index==2){
             tabController!.animateTo(2);
@@ -1943,31 +1895,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 50), () {
-              web.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 2,
-                  'active_index_label': "",
-                }.jsify(),
-                '',
-                newUrl,
-              );
-            });
-
-           /* CustomNavigationHelper.router.go(
-              Uri(
-                path: '/connection/${Constants.connectionSlug}/sql',
-                queryParameters: {
-                  'db': Constants.dbName,
-                  'table': Constants.tableName,
-                },
-              ).toString(),
-              extra: {
+              final data = {
                 'dbName': Constants.dbName,
                 'dbId': Constants.dbId,
                 'tableName': Constants.tableName,
@@ -1976,8 +1904,29 @@ class _NewDashboardState extends State<NewDashboard>
                 'isCreateTable': false,
                 'activeIndex': 2,
                 'active_index_label': "",
-              },
-            );*/
+              };
+
+              pushHistoryState(data, '', newUrl);
+            });
+            /*Future.delayed(const Duration(milliseconds: 50), () {
+              if(kIsWeb){
+                web.window.history.pushState(
+                  {
+                    'dbName': Constants.dbName,
+                    'dbId': Constants.dbId,
+                    'tableName': Constants.tableName,
+                    'tableId': Constants.tableId,
+                    'isBottomPanel': true,
+                    'isCreateTable': false,
+                    'activeIndex': 2,
+                    'active_index_label': "",
+                  }.jsify(),
+                  '',
+                  newUrl,
+                );
+              }
+
+            });*/
           }
           else if(index==3){
             tabController!.animateTo(3);
@@ -2002,31 +1951,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 50), () {
-              web.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 3,
-                  'active_index_label': "",
-                }.jsify(),
-                '',
-                newUrl,
-              );
-            });
-
-           /* CustomNavigationHelper.router.go(
-              Uri(
-                path: '/connection/${Constants.connectionSlug}/search',
-                queryParameters: {
-                  'db': Constants.dbName,
-                  'table': Constants.tableName,
-                },
-              ).toString(),
-              extra: {
+              final data = {
                 'dbName': Constants.dbName,
                 'dbId': Constants.dbId,
                 'tableName': Constants.tableName,
@@ -2035,8 +1960,30 @@ class _NewDashboardState extends State<NewDashboard>
                 'isCreateTable': false,
                 'activeIndex': 3,
                 'active_index_label': "",
-              },
-            );*/
+              };
+
+              pushHistoryState(data, '', newUrl);
+            });
+           /* Future.delayed(const Duration(milliseconds: 50), () {
+              if(kIsWeb){
+                web.window.history.pushState(
+                  {
+                    'dbName': Constants.dbName,
+                    'dbId': Constants.dbId,
+                    'tableName': Constants.tableName,
+                    'tableId': Constants.tableId,
+                    'isBottomPanel': true,
+                    'isCreateTable': false,
+                    'activeIndex': 3,
+                    'active_index_label': "",
+                  }.jsify(),
+                  '',
+                  newUrl,
+                );
+              }
+
+            });*/
+
           }
           else if(index==4){
             tabController!.animateTo(4);
@@ -2060,30 +2007,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 50), () {
-              web.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 4,
-                  'active_index_label': "",
-                }.jsify(),
-                '',
-                newUrl,
-              );
-            });
-           /* CustomNavigationHelper.router.go(
-              Uri(
-                path: '/connection/${Constants.connectionSlug}/insert',
-                queryParameters: {
-                  'db': Constants.dbName,
-                  'table': Constants.tableName,
-                },
-              ).toString(),
-              extra: {
+              final data = {
                 'dbName': Constants.dbName,
                 'dbId': Constants.dbId,
                 'tableName': Constants.tableName,
@@ -2092,8 +2016,29 @@ class _NewDashboardState extends State<NewDashboard>
                 'isCreateTable': false,
                 'activeIndex': 4,
                 'active_index_label': "",
-              },
-            );*/
+              };
+
+              pushHistoryState(data, '', newUrl);
+            });
+           /* Future.delayed(const Duration(milliseconds: 50), () {
+              if(kIsWeb){
+                web.window.history.pushState(
+                  {
+                    'dbName': Constants.dbName,
+                    'dbId': Constants.dbId,
+                    'tableName': Constants.tableName,
+                    'tableId': Constants.tableId,
+                    'isBottomPanel': true,
+                    'isCreateTable': false,
+                    'activeIndex': 4,
+                    'active_index_label': "",
+                  }.jsify(),
+                  '',
+                  newUrl,
+                );
+              }
+
+            });*/
           }
           else if(index==5){
             tabController!.animateTo(5);
@@ -2105,30 +2050,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 50), () {
-              web.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 5,
-                  'active_index_label': "",
-                }.jsify(),
-                '',
-                newUrl,
-              );
-            });
-           /* CustomNavigationHelper.router.go(
-              Uri(
-                path: '/connection/${Constants.connectionSlug}/export',
-                queryParameters: {
-                  'db': Constants.dbName,
-                  'table': Constants.tableName,
-                },
-              ).toString(),
-              extra: {
+              final data = {
                 'dbName': Constants.dbName,
                 'dbId': Constants.dbId,
                 'tableName': Constants.tableName,
@@ -2137,8 +2059,29 @@ class _NewDashboardState extends State<NewDashboard>
                 'isCreateTable': false,
                 'activeIndex': 5,
                 'active_index_label': "",
-              },
-            );*/
+              };
+
+              pushHistoryState(data, '', newUrl);
+            });
+           /* Future.delayed(const Duration(milliseconds: 50), () {
+              if(kIsWeb){
+                web.window.history.pushState(
+                  {
+                    'dbName': Constants.dbName,
+                    'dbId': Constants.dbId,
+                    'tableName': Constants.tableName,
+                    'tableId': Constants.tableId,
+                    'isBottomPanel': true,
+                    'isCreateTable': false,
+                    'activeIndex': 5,
+                    'active_index_label': "",
+                  }.jsify(),
+                  '',
+                  newUrl,
+                );
+              }
+
+            });*/
           }
           else if(index==6){
             tabController!.animateTo(6);
@@ -2150,31 +2093,7 @@ class _NewDashboardState extends State<NewDashboard>
               },
             ).toString();
             Future.delayed(const Duration(milliseconds: 50), () {
-              web.window.history.pushState(
-                {
-                  'dbName': Constants.dbName,
-                  'dbId': Constants.dbId,
-                  'tableName': Constants.tableName,
-                  'tableId': Constants.tableId,
-                  'isBottomPanel': true,
-                  'isCreateTable': false,
-                  'activeIndex': 6,
-                  'active_index_label': "",
-                }.jsify(),
-                '',
-                newUrl,
-              );
-            });
-
-           /* CustomNavigationHelper.router.go(
-              Uri(
-                path: '/connection/${Constants.connectionSlug}/import',
-                queryParameters: {
-                  'db': Constants.dbName,
-                  'table': Constants.tableName,
-                },
-              ).toString(),
-              extra: {
+              final data = {
                 'dbName': Constants.dbName,
                 'dbId': Constants.dbId,
                 'tableName': Constants.tableName,
@@ -2183,8 +2102,29 @@ class _NewDashboardState extends State<NewDashboard>
                 'isCreateTable': false,
                 'activeIndex': 6,
                 'active_index_label': "",
-              },
-            );*/
+              };
+
+              pushHistoryState(data, '', newUrl);
+            });
+            /*Future.delayed(const Duration(milliseconds: 50), () {
+              if(kIsWeb){
+                web.window.history.pushState(
+                  {
+                    'dbName': Constants.dbName,
+                    'dbId': Constants.dbId,
+                    'tableName': Constants.tableName,
+                    'tableId': Constants.tableId,
+                    'isBottomPanel': true,
+                    'isCreateTable': false,
+                    'activeIndex': 6,
+                    'active_index_label': "",
+                  }.jsify(),
+                  '',
+                  newUrl,
+                );
+              }
+
+            });*/
           }
         }
       ),
@@ -2339,6 +2279,20 @@ class _NewDashboardState extends State<NewDashboard>
                       },
                     ).toString();
                     Future.delayed(const Duration(milliseconds: 50), () {
+                      final data = {
+                        'dbName': Constants.dbName,
+                        'dbId': Constants.dbId,
+                        'tableName': Constants.tableName,
+                        'tableId': Constants.tableId,
+                        'isBottomPanel': true,
+                        'isCreateTable': false,
+                        'activeIndex': 1,
+                        'active_index_label': "",
+                      };
+
+                      pushHistoryState(data, '', newUrl);
+                    });
+                   /* Future.delayed(const Duration(milliseconds: 50), () {
                       web.window.history.pushState(
                         {
                           'dbName': Constants.dbName,
@@ -2353,7 +2307,7 @@ class _NewDashboardState extends State<NewDashboard>
                         '',
                         newUrl,
                       );
-                    });
+                    });*/
                   }
               );
             default:

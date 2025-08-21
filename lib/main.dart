@@ -59,6 +59,7 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 String staticConfig = "";
 Future<void> main() async {
   usePathUrlStrategy(); // for # remove
+  await HiveDBService().open();
   await CustomNavigationHelper.initialize();
 
   WidgetsFlutterBinding.ensureInitialized();
@@ -66,7 +67,7 @@ Future<void> main() async {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   }
 
-  await HiveDBService().open();
+
 
   var token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';
   Constants.connectionToken=token;
@@ -100,7 +101,7 @@ class MyApp extends StatefulWidget {
   final FileUploadRepo? fileUploadRepo;
   final AnalyticsRepository? analyticsRepo;
 
-  const MyApp({Key? key,required this.pageRepository, this.workspaceRepository, this.setupProjectRepository, this.projectRepo, this.fileUploadRepo, this.analyticsRepo}) : super(key: key);
+  const MyApp({Key? key, this.pageRepository, this.workspaceRepository, this.setupProjectRepository, this.projectRepo, this.fileUploadRepo, this.analyticsRepo}) : super(key: key);
   @override
   State<MyApp> createState() => _MyAppState();
 }

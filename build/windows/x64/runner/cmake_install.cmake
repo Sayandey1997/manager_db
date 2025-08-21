@@ -1,8 +1,8 @@
-# Install script for directory: C:/Users/suman/flutter/projects/new-quick-diagram/quick_diagram/windows/runner
+# Install script for directory: C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/windows/runner
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
-  set(CMAKE_INSTALL_PREFIX "$<TARGET_FILE_DIR:quick_diagram>")
+  set(CMAKE_INSTALL_PREFIX "$<TARGET_FILE_DIR:kuick_diagram>")
 endif()
 string(REGEX REPLACE "/$" "" CMAKE_INSTALL_PREFIX "${CMAKE_INSTALL_PREFIX}")
 
