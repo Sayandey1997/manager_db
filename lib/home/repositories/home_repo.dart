@@ -11,6 +11,7 @@ import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browse_da
 import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/DeleteTableModel.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/create_db_model.dart';
+import 'package:kuick_diagram/home/editor_dashboard/export_view/export_dump_file/export_dump_file.dart';
 import 'package:kuick_diagram/home/editor_dashboard/structure_view/model/structure_data_update_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/copy_table_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_table_dropdown_value.dart';
@@ -23,6 +24,7 @@ import 'package:kuick_diagram/home/editor_dashboard/table_view/model/rename_tabl
 import 'package:kuick_diagram/home/hive_db_provider.dart';
 import 'package:kuick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/schema_design_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/set_table_position_model.dart';
 
 import '../editor_dashboard/structure_view/structure_move_column_popup.dart';
 
@@ -46,6 +48,25 @@ class HomeRepo {
     } catch (e) {
       showToastMessage(ctx!, false, "Something went wrong!");
       return SchemaDesignModel.fromJson({});
+    }
+  }
+  Future<SetTablePositionModel> setTablePositions(Map<String, dynamic> params) async {
+    try {
+      print("params::${ jsonEncode(params)}");
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      //ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.setTablePositions), headers: ApiHeaders.headers, body: jsonEncode(params));
+      SetTablePositionModel dataModel = SetTablePositionModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return dataModel;
+      } else {
+        return dataModel;
+      }
+    } catch (e) {
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return SetTablePositionModel.fromJson({});
     }
   }
   Future<DatabaseDetailsModel> getDBDetails(Map<String, dynamic> params) async {
@@ -399,6 +420,22 @@ class HomeRepo {
       print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowseDataModel.fromJson({});
+    }
+  }
+
+  Future<void> exportDatabase(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      //ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.databaseExport), headers: ApiHeaders.headers, body: jsonEncode(params));
+      if (response.statusCode == 200) {
+        final bytes = response.bodyBytes;
+        dumpFileDownload(bytes);
+      }
+    } catch (e) {
+      showToastMessage(ctx!, false, "Something went wrong!");
     }
   }
 

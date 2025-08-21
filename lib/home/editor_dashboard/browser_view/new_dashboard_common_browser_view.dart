@@ -1548,27 +1548,40 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         Padding(
                                                           padding: const EdgeInsets.only(top:3.0),
                                                           child: InkWell(
-                                                            onTap: (){},
-                                                            child: RSVGIcon(
-                                                                imageName: "export",
-                                                                imagePath: "svg",
-                                                                width: 12,
-                                                                height: 12,
-                                                                color: AppThemes.color9
+                                                            onTap: (){
+                                                                homeBloc.add(ExportDatabaseEvent(
+                                                                    params: {
+                                                                      "inputData": {
+                                                                        "db_name": Constants.dbName,
+                                                                        "export_format": "sql"
+                                                                      }
+
+                                                                    }
+                                                                )
+                                                              );
+                                                            },
+                                                            child: Row(
+                                                              children: [
+                                                                RSVGIcon(
+                                                                    imageName: "export",
+                                                                    imagePath: "svg",
+                                                                    width: 12,
+                                                                    height: 12,
+                                                                    color: AppThemes.color9
+                                                                ),
+                                                                SizedBox(width:5),
+                                                                RText(text: "Export",
+                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                      fontWeight: FontWeight.w500,
+                                                                      fontSize: 13,
+                                                                      color: AppThemes.color9
+                                                                  ),
+                                                                ),
+                                                              ],
                                                             ),
                                                           ),
                                                         ),
-                                                        SizedBox(width:5),
-                                                        InkWell(
-                                                          onTap: (){},
-                                                          child: RText(text: "Export",
-                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                fontWeight: FontWeight.w500,
-                                                                fontSize: 13,
-                                                                color: AppThemes.color9
-                                                            ),
-                                                          ),
-                                                        ),
+
                                                         SizedBox(width:14),
 
                                                       ],

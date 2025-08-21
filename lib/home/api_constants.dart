@@ -41,6 +41,7 @@ class ApiKeys {
   static const String testConnection = 'api/kuickdiagram/check-connection';
 
   static const String showDatabasesSchemaDetails = 'api/kuickdiagram/db/relation';
+  static const String setTablePositions = 'api/kuickdiagram/set-table-position';
   static const String showDatabasesDetails = 'api/kuickdiagram/db/describe';
   static const String showDatabases = 'api/kuickdiagram/db/show-databases';
   static const String createTables = 'api/kuickdiagram/create/table';
@@ -141,6 +142,9 @@ class ApiKeys {
   static const String pageSettings = 'api/redoqcms/get-setting';
   static const String editPageSettings = 'api/redoqcms/edit-setting';
   static const String createPageCache = 'api/redoqcms/cache';
+
+  //export
+  static const String databaseExport = 'api/kuickdiagram/database/export';
 
 }
 class ApiHeaders {

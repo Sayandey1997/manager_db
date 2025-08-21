@@ -275,6 +275,12 @@ class DatabaseDetailsEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class DatabaseDetailsRefreshEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  DatabaseDetailsRefreshEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 class SchemaLoadingEvent extends HomeEvent{
   final bool? isSchemaLoading;
   SchemaLoadingEvent(this.isSchemaLoading);
@@ -522,6 +528,17 @@ class NewDashboardColumnInsertListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
-
+class SchemaTablePositionEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  SchemaTablePositionEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class ExportDatabaseEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ExportDatabaseEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 
 
