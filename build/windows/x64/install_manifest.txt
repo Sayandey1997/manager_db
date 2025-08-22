@@ -42,6 +42,7 @@ C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x6
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/assets/image/login_bg.png
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/assets/image/qr_code_image.png
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/assets/login_pic.png
+C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/assets/luancher.png
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/assets/no_results.png
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/assets/svg/9_dot_menu.svg
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/assets/svg/add.svg

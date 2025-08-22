@@ -540,5 +540,10 @@ class ExportDatabaseEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
-
+class ExportTableEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ExportTableEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 

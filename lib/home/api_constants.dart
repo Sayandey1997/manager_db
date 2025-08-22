@@ -145,6 +145,7 @@ class ApiKeys {
 
   //export
   static const String databaseExport = 'api/kuickdiagram/database/export';
+  static const String tableExport = 'https://achyut.kuickstudio.dinetestapi.com/api/kuickdiagram/table/export';
 
 }
 class ApiHeaders {

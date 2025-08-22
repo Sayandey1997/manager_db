@@ -423,7 +423,7 @@ class HomeRepo {
     }
   }
 
-  Future<void> exportDatabase(Map<String, dynamic> params) async {
+  Future<bool> exportDatabase(Map<String, dynamic> params) async {
     try {
       Map<String, String> myMap = {};
       // Using the square brackets operator
@@ -432,12 +432,35 @@ class HomeRepo {
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.databaseExport), headers: ApiHeaders.headers, body: jsonEncode(params));
       if (response.statusCode == 200) {
         final bytes = response.bodyBytes;
-        dumpFileDownload(bytes);
+        dumpFileDownload(bytes: bytes,tableName: Constants.tableName,formatType: "sql");
+        return false;
+      } else {
+        return false;
       }
     } catch (e) {
       showToastMessage(ctx!, false, "Something went wrong!");
+      return false;
     }
   }
+  Future<bool> exportTable(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      //ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(ApiKeys.tableExport), headers: ApiHeaders.headers, body: jsonEncode(params));
+      if (response.statusCode == 200) {
+        dumpFileDownloadHex(hexString: response.body,tableName: Constants.tableName);
+        return false;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return false;
+    }
+  }
+
 
   Future<String> getXDBCredentials() async {
     String token = (await HiveDBService().hiveGetString("X-DB-Credentials")) ?? '';

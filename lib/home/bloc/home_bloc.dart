@@ -124,6 +124,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<SearchDataEvent>(_onSearchDataEvent);
 
     on<ExportDatabaseEvent>(_onExportDatabaseEvent); //ExportDatabaseEvent
+    on<ExportTableEvent>(_onExportTableEvent);//ExportTableEvent
   }
 
 
@@ -1247,8 +1248,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (browseDataModel.status == "success") {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
 
         var queryType = browseDataModel.query_type?.toLowerCase() ?? "";
+        if (queryType == "drop" || queryType == "delete") {
+          isBottomPanel.value=false;
+          return 0;
+        }
         Constants.dbName = browseDataModel.db??Constants.dbName;
         Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
@@ -1286,11 +1292,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               )
           );
         }
-
-
-        Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-        _isStructureLoadingMap[Constants.tableId] = true;
-        //emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
 
         NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
         if (newColumnModel.status == "success") {
@@ -1369,6 +1370,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
       if (browseDataModel.status == "success") {
+        var queryType = browseDataModel.query_type?.toLowerCase() ?? "";
+        if (queryType == "drop" || queryType == "delete") {
+          isBottomPanel.value=false;
+          return 0;
+        }
+
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[Constants.tableId] = false;
         Constants.dbName = browseDataModel.db??Constants.dbName;
         Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
@@ -1378,6 +1387,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
         _browseDataMap[Constants.tableId] = browseDataModel;
 
+        add(SelectNewTableEvent(
+            selectedTable: Tables(
+              id: Constants.tableId,
+              table_name: Constants.tableName,
+            )
+        ),
+        );
+
         final Map<String, dynamic> params = {
           "inputData": {
             "db_name": Constants.dbName,
@@ -1385,13 +1402,24 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             "table_id": Constants.tableId,
           }
         };
+        if(Constants.schemaDbName!="dbName"){
+          add(
+              DatabaseDetailsRefreshEvent(
+                  params: {
+                    "inputData": {
+                      "db_name": Constants.schemaDbName,
+                      "db_id": Constants.schemaDbId
+                    }
+                  }
+              )
+          );
+        }
+
         Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
         _isStructureEditErrorMap[Constants.tableId] = false;
-        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[Constants.tableId] = false;
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[Constants.tableId] = true;
-        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap,isBrowseLoadingMap: _isBrowseLoadingMap));
 
         NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
         if (newColumnModel.status == "success") {
@@ -1434,6 +1462,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
         }
 
+        final Map<String, dynamic> param = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId
+          }
+        };
+
+        NewTableModelClass newTableModelClass = await _homeRepo.getTable(param);
+        if (newTableModelClass.status == "success") {
+          Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+          _tableListMap[Constants.dbId] = newTableModelClass.data??[];
+          emit(state.copyWith(tableListMap: _tableListMap ));
+        }
+
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
@@ -1449,17 +1491,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(bottomPanelHeight: event.height));
   }
   Future<void> _onNewDashboardInsertListEvent(NewDashboardInsertListEvent event, Emitter<HomeState> emit) async {
-    // 1️⃣ Emit loading=true and clear old data
     emit(state.copyWith(
       isInsertDataLoading: true,
     ));
 
-    // 2️⃣ Simulate fetch (or perform actual fetch here)
     final newList = event.params; // your fetched data
 
     await Future.delayed(Duration(seconds: 1)); // for example purposes
 
-    // 3️⃣ Emit loading=false and updated data
     emit(state.copyWith(
       isInsertDataLoading: false,
       newDashboardInsertModelList: newList,
@@ -3687,7 +3726,16 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   }
 
   Future<void> _onExportDatabaseEvent(ExportDatabaseEvent event, Emitter<HomeState> emit) async {
-    await _homeRepo.exportDatabase(event.params);
+    emit(state.copyWith(isExportLoading: true));
+    bool status = await _homeRepo.exportDatabase(event.params);
+    emit(state.copyWith(isExportLoading: status));
+
+  }
+
+  Future<void> _onExportTableEvent(ExportTableEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(isExportLoading: true));
+    bool status = await _homeRepo.exportTable(event.params);
+    emit(state.copyWith(isExportLoading: status));
   }
 }
 

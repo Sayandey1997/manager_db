@@ -84,7 +84,8 @@ class HomeState extends Equatable {
     this.renameTableLoading=false,
     this.tableDeleteLoading=false,
     this.isCreateTableError=true,
-    this.isDbCreateErrorLoading=true
+    this.isDbCreateErrorLoading=true,
+    this.isExportLoading=false
 
   });
 
@@ -171,6 +172,8 @@ class HomeState extends Equatable {
 
   final double bottomPanelHeight;
 
+  final bool isExportLoading;
+
 
   HomeState copyWith(
           {
@@ -237,7 +240,8 @@ class HomeState extends Equatable {
           bool? isDbCreateLoading,
           bool? renameTableLoading,
           bool? tableDeleteLoading,
-          bool? isDbCreateErrorLoading
+          bool? isDbCreateErrorLoading,
+          bool? isExportLoading
           }
       ) =>
       HomeState(
@@ -304,7 +308,8 @@ class HomeState extends Equatable {
           renameTableLoading: renameTableLoading?? this.renameTableLoading,
           tableDeleteLoading: tableDeleteLoading?? this.tableDeleteLoading,
           isCreateTableError: isCreateTableError?? this.isCreateTableError,
-          isDbCreateErrorLoading: isDbCreateErrorLoading?? this.isDbCreateErrorLoading
+          isDbCreateErrorLoading: isDbCreateErrorLoading?? this.isDbCreateErrorLoading,
+          isExportLoading: isExportLoading?? this.isExportLoading,
       );
 
   @override
@@ -321,6 +326,6 @@ class HomeState extends Equatable {
     isStructurePreviewLoadingMap, newDashboardSearchModelList, isSearchDataLoading,isEditStructurePreviewErrorMap,
     isEditStructurePreviewLoadingMap,databaseDetails,isSchemaLoading,isSchemaSaveLoading,isCreateTableLoading,
     isCreateTableQueryLoading,isCreateTableErrorQueryLoading, isDbCreateLoading, renameTableLoading, tableDeleteLoading,
-    isCreateTableError,isDbCreateErrorLoading
+    isCreateTableError,isDbCreateErrorLoading,isExportLoading
   ];
 }

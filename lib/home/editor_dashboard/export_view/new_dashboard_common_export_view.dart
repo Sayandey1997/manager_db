@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kuick_diagram/Common/common_all/common_function.dart';
 import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
@@ -33,10 +34,13 @@ class NewDashboardCommonExportView extends StatefulWidget implements PreferredSi
 }
 
 class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportView> {
-  List<String> formatSets = [
+  /*List<String> formatSets = [
     'SQL',
     'CSV',
     'JSON'
+  ];*/
+  List<String> formatSets = [
+    'SQL'
   ];
   List<String> functionDumpingData = [
     'INSERT',
@@ -116,6 +120,8 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
 
   final ValueNotifier<int> _maxLengthQuery = ValueNotifier<int>(5000);
 
+  late HomeBloc homeBloc;
+
   @override
   void initState() {
     super.initState();
@@ -126,7 +132,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
     _outputCompatibilityController.text="NONE";
     _compressionController.text="NONE";
     _charSetFileController.text="utf-8";
-
+    homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
   }
 
   void _increment() {
@@ -223,31 +229,65 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
                                 SizedBox(width: 5,),
-                                HoverBuilder(
-                                  builder: (isHovered) {
-                                    return RContainerButton(
-                                      innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                      text: "Export",
-                                      height: 31,
-                                      width: 78,
-                                      bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
-                                      borderRadius: 4.0,
-                                      isIconSvg: false,
-                                      svgIconLeft: Padding(
-                                        padding: const EdgeInsets.only(left:5.0),
-                                        child: RSVGIcon(
-                                          imageName: "contact_plus",
-                                          imagePath: "svg",
-                                          color:AppThemes.notificationCountColor,
-                                          height: 15,
-                                          width: 15,
-                                        ),
-                                      ),
-                                      textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                          fontWeight: FontWeight.w400,
-                                        color:AppThemes.notificationCountColor,
-                                      ),
-                                      onPressed: () {},
+                                BlocBuilder<HomeBloc, HomeState>(
+                                    buildWhen: (previous, current) =>
+                                    previous.isExportLoading != current.isExportLoading ,
+                                    builder: (context, state) {
+                                      final isLoading = state.isExportLoading ?? false;
+                                    return HoverBuilder(
+                                      builder: (isHovered) {
+                                        return RContainerButton(
+                                          isLoading: isLoading,
+                                          loadingWidget: const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor),
+                                            ),
+                                          ),
+                                          innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                          text: "Export",
+                                          height: 31,
+                                          width: 78,
+                                          bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                                          borderRadius: 4.0,
+                                          isIconSvg: false,
+                                          svgIconLeft: Padding(
+                                            padding: const EdgeInsets.only(left:5.0),
+                                            child: RSVGIcon(
+                                              imageName: "contact_plus",
+                                              imagePath: "svg",
+                                              color:AppThemes.notificationCountColor,
+                                              height: 15,
+                                              width: 15,
+                                            ),
+                                          ),
+                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                              fontWeight: FontWeight.w400,
+                                            color:AppThemes.notificationCountColor,
+                                          ),
+                                          onPressed: () {
+                                            if(_formatController.text.toLowerCase()=="sql"){
+                                              homeBloc.add(ExportTableEvent(
+                                                  params: {
+                                                    "inputData": {
+                                                      "db_name": Constants.dbName,
+                                                      "tableName": Constants.tableName,
+                                                      "format": _formatController.text.toLowerCase(),
+                                                      "compress": false
+                                                    }
+
+                                                  }
+                                              ));
+                                            }
+                                            else{
+                                              showToastMessage(context, false, "Only SQL format is supported");
+                                            }
+
+                                          },
+                                        );
+                                      }
                                     );
                                   }
                                 ),
@@ -312,29 +352,32 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                   );
                 }
             ),
-            ValueListenableBuilder<String>(
+            /*ValueListenableBuilder<String>(
                 valueListenable: _exportMethodOption,
                 builder: (context,selectedOptions,child){
                   return Padding(
                       padding: const EdgeInsets.only(left: 16, right: 16.0, top: 14.0,bottom: 15.0),
-                      child: RRadio(title: "Custom - display all possible options",
-                        selectedOption: _exportMethodOption,
-                        textStyle: TextStyleTypography.typoNormalStyle14
-                            .copyWith(fontWeight: FontWeight.w400),
-                        checkColor: AppThemes.appBlueColor,
-                        selectedBorderColor:AppThemes.color9,
-                        unSelectedBorderColor: AppThemes.color8,
-                        width: 16,
-                        height: 16,
-                        radioBorderWidth: 2,
-                        titleGap: 10,
-                        boxShape: BoxShape.circle,
-                        borderRadius: BorderRadius.circular(4),
-                        textColor: selectedOptions=="Custom - display all possible options"?AppThemes.color9:AppThemes.color8,
+                      child: IgnorePointer( // disables interaction
+                        ignoring: true,
+                        child: RRadio(title: "Custom - display all possible options",
+                          selectedOption: _exportMethodOption,
+                          textStyle: TextStyleTypography.typoNormalStyle14
+                              .copyWith(fontWeight: FontWeight.w400),
+                          checkColor: AppThemes.appBlueColor,
+                          selectedBorderColor:AppThemes.color9,
+                          unSelectedBorderColor: AppThemes.color8,
+                          width: 16,
+                          height: 16,
+                          radioBorderWidth: 2,
+                          titleGap: 10,
+                          boxShape: BoxShape.circle,
+                          borderRadius: BorderRadius.circular(4),
+                          textColor: selectedOptions=="Custom - display all possible options"?AppThemes.color9:AppThemes.color8,
+                        ),
                       )
                   );
                 }
-            ),
+            ),*/
           ],
         ),
       ),
@@ -546,29 +589,32 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                     );
                   }
                 ),
-                ValueListenableBuilder<String>(
+                /*ValueListenableBuilder<String>(
                   valueListenable: _selectedRowOption,
                   builder: (context,selectedOptions,child){
                     return Padding(
                       padding: const EdgeInsets.only(left: 16, right: 16.0, top: 14.0,bottom: 15.0),
-                      child: RRadio(title: "Dump Some row(s)",
-                        selectedOption: _selectedRowOption,
-                        textStyle: TextStyleTypography.typoNormalStyle14
-                            .copyWith(fontWeight: FontWeight.w400),
-                        checkColor: AppThemes.appBlueColor,
-                        selectedBorderColor:AppThemes.color9,
-                        unSelectedBorderColor: AppThemes.color8,
-                        width: 16,
-                        height: 16,
-                        radioBorderWidth: 2,
-                        titleGap: 10,
-                        boxShape: BoxShape.circle,
-                        borderRadius: BorderRadius.circular(4),
-                        textColor: selectedOptions=="Dump Some row(s)"?AppThemes.color9:AppThemes.color8,
+                      child: IgnorePointer( // disables interaction
+                        ignoring: true,
+                        child: RRadio(title: "Dump Some row(s)",
+                          selectedOption: _selectedRowOption,
+                          textStyle: TextStyleTypography.typoNormalStyle14
+                              .copyWith(fontWeight: FontWeight.w400),
+                          checkColor: AppThemes.appBlueColor,
+                          selectedBorderColor:AppThemes.color9,
+                          unSelectedBorderColor: AppThemes.color8,
+                          width: 16,
+                          height: 16,
+                          radioBorderWidth: 2,
+                          titleGap: 10,
+                          boxShape: BoxShape.circle,
+                          borderRadius: BorderRadius.circular(4),
+                          textColor: selectedOptions=="Dump Some row(s)"?AppThemes.color9:AppThemes.color8,
+                        ),
                       )
                     );
                   }
-                ),
+                ),*/
                 SizedBox(height: 20,),
                 Row(
                   children: [
@@ -610,14 +656,14 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                         maxLines: 1,
                                         isDense: false,
                                         isEndContainerShow: true,
-                                        //readOnly: selectedOptions=="Dump all rows"?true:false,
+                                        readOnly: selectedOptions=="Dump all rows"?true:false,
                                         height: 30,
                                         contentPadding: const EdgeInsets.only(
                                             left: 10.0, top: 4.0, right: 10, bottom: 4),
                                         enabled: true,
                                         textColor: AppThemes.color9,
                                         cursorColor: AppThemes.color9,
-                                        bgColor: AppThemes.canvasBg,
+                                        bgColor: selectedOptions=="Dump all rows"?AppThemes.color6:AppThemes.canvasBg,
                                         textFieldDecorationFilled:true,
                                         hintTextColor: AppThemes.color8,
                                         borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
@@ -682,7 +728,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                         labelText: '',
                                         maxLines: 1,
                                         isDense: false,
-                                        //readOnly: selectedOptions=="Dump all rows"?true:false,
+                                        readOnly: selectedOptions=="Dump all rows"?true:false,
                                         isEndContainerShow: true,
                                         height: 30,
                                         contentPadding: const EdgeInsets.only(
@@ -690,7 +736,7 @@ class _NewDashboardCommonExportViewState extends State<NewDashboardCommonExportV
                                         enabled: true,
                                         textColor: AppThemes.color9,
                                         cursorColor: AppThemes.color9,
-                                        bgColor: AppThemes.canvasBg,
+                                        bgColor: selectedOptions=="Dump all rows"?AppThemes.color6:AppThemes.canvasBg,
                                         textFieldDecorationFilled:true,
                                         hintTextColor: AppThemes.color8,
                                         borderColor: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent,
