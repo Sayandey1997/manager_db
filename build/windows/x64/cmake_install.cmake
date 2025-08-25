@@ -49,6 +49,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/desktop_drop/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/file_selector_windows/cmake_install.cmake")
 endif()
 
@@ -162,7 +167,7 @@ endif()
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Runtime" OR NOT CMAKE_INSTALL_COMPONENT)
   if(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Dd][Ee][Bb][Uu][Gg])$")
     list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-     "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/connectivity_plus_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/file_selector_windows_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/url_launcher_windows_plugin.dll")
+     "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/connectivity_plus_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/desktop_drop_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/file_selector_windows_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/url_launcher_windows_plugin.dll")
     if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
       message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
     endif()
@@ -171,12 +176,13 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Runtime" OR NOT CMAKE_INSTALL_COMPONENT)
     endif()
     file(INSTALL DESTINATION "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug" TYPE FILE FILES
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/connectivity_plus/Debug/connectivity_plus_plugin.dll"
+      "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/desktop_drop/Debug/desktop_drop_plugin.dll"
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/file_selector_windows/Debug/file_selector_windows_plugin.dll"
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/url_launcher_windows/Debug/url_launcher_windows_plugin.dll"
       )
   elseif(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Pp][Rr][Oo][Ff][Ii][Ll][Ee])$")
     list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-     "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile/connectivity_plus_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile/file_selector_windows_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile/url_launcher_windows_plugin.dll")
+     "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile/connectivity_plus_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile/desktop_drop_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile/file_selector_windows_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile/url_launcher_windows_plugin.dll")
     if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
       message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
     endif()
@@ -185,12 +191,13 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Runtime" OR NOT CMAKE_INSTALL_COMPONENT)
     endif()
     file(INSTALL DESTINATION "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Profile" TYPE FILE FILES
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/connectivity_plus/Profile/connectivity_plus_plugin.dll"
+      "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/desktop_drop/Profile/desktop_drop_plugin.dll"
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/file_selector_windows/Profile/file_selector_windows_plugin.dll"
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/url_launcher_windows/Profile/url_launcher_windows_plugin.dll"
       )
   elseif(CMAKE_INSTALL_CONFIG_NAME MATCHES "^([Rr][Ee][Ll][Ee][Aa][Ss][Ee])$")
     list(APPEND CMAKE_ABSOLUTE_DESTINATION_FILES
-     "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release/connectivity_plus_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release/file_selector_windows_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release/url_launcher_windows_plugin.dll")
+     "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release/connectivity_plus_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release/desktop_drop_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release/file_selector_windows_plugin.dll;C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release/url_launcher_windows_plugin.dll")
     if(CMAKE_WARN_ON_ABSOLUTE_INSTALL_DESTINATION)
       message(WARNING "ABSOLUTE path INSTALL DESTINATION : ${CMAKE_ABSOLUTE_DESTINATION_FILES}")
     endif()
@@ -199,6 +206,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Runtime" OR NOT CMAKE_INSTALL_COMPONENT)
     endif()
     file(INSTALL DESTINATION "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Release" TYPE FILE FILES
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/connectivity_plus/Release/connectivity_plus_plugin.dll"
+      "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/desktop_drop/Release/desktop_drop_plugin.dll"
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/file_selector_windows/Release/file_selector_windows_plugin.dll"
       "C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/plugins/url_launcher_windows/Release/url_launcher_windows_plugin.dll"
       )

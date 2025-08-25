@@ -65,8 +65,8 @@ class Datum {
 }
 
 class PositionOffset {
-  int? dx;
-  int? dy;
+  double? dx;
+  double? dy;
 
   PositionOffset({
     this.dx,

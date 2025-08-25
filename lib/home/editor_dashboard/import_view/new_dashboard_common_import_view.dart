@@ -1,12 +1,18 @@
+import 'package:desktop_drop/desktop_drop.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dropzone/flutter_dropzone.dart';
 import 'package:kuick_diagram/Common/common_all/common_function.dart';
 import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
+import 'package:kuick_diagram/home/bloc/home_bloc.dart';
+import 'package:kuick_diagram/home/bloc/home_event.dart';
+import 'package:kuick_diagram/home/bloc/home_state.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/r_widget/r_container_button.dart';
@@ -29,7 +35,7 @@ class NewDashboardCommonImportView extends StatefulWidget implements PreferredSi
 
 class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportView> {
   List<String> characterSets = [
-    'iso-8859-6',
+    /*'iso-8859-6',
     'iso-8859-7',
     'iso-8859-8',
     'iso-8859-9',
@@ -48,14 +54,14 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
     'big5',
     'gb2312',
     'utf-16',
-    'utf8',
+    'utf8',*/
     'utf-8',
   ];
   ValueNotifier<String> selectedCharacterSetsList = ValueNotifier<String>("utf-8");
   List<String> formatSets = [
-    'SQL',
-    'CSV',
-    'JSON'
+    'SQL'
+    /*'CSV',
+    'JSON'*/
   ];
   ValueNotifier<String> selectedFormatSetsList = ValueNotifier<String>("SQL");
   List<String> formatCompatibility = [
@@ -81,6 +87,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
   ValueNotifier<PlatformFile?> selectedFile = ValueNotifier<PlatformFile?>(null);
   late DropzoneViewController dropzoneController;
   ValueNotifier<bool> isHighlighted = ValueNotifier<bool>(false);
+  late HomeBloc homeBloc;
 
   @override
   void initState() {
@@ -88,6 +95,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
     _charSetController.text="utf-8";
     _formatController.text = "SQL";
     _formatCompatibilityController.text="NONE";
+    homeBloc= BlocProvider.of<HomeBloc>(context,listen: false);
 
   }
   void _increment() {
@@ -146,10 +154,10 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                 ),
                 SizedBox(height: 1),
                 fileToImportView(),
-                partialImportView(),
-                otherOptionView(),
+                //partialImportView(),
+                //otherOptionView(),
                 formatView(),
-                formalSpecificview(),
+                //formalSpecificview(),
                 Align(
                   alignment: Alignment.topRight,
                   child: Padding(
@@ -161,33 +169,94 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           SizedBox(width: 5,),
-                          HoverBuilder(
-                            builder: (isHovered) {
-                              return RContainerButton(
-                                innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                text: "Import",
-                                height: 31,
-                                width: 78,
-                                bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
-                                borderRadius: 4.0,
-                                isIconSvg: false,
-                                svgIconLeft: Padding(
-                                  padding: const EdgeInsets.only(left:5.0),
-                                  child: RSVGIcon(
-                                    imageName: "contact_plus",
-                                    imagePath: "svg",
-                                    color:AppThemes.notificationCountColor,
-                                    height: 15,
-                                    width: 15,
-                                  ),
-                                ),
-                                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: AppThemes.notificationCountColor
-                                ),
-                                onPressed: () {},
-                              );
-                            }
+                          BlocBuilder<HomeBloc, HomeState>(
+                              buildWhen: (previous, current) =>
+                              previous.isTableImportLoading != current.isTableImportLoading ,
+                              builder: (context, state) {
+                                final isLoading = state.isTableImportLoading ?? false;
+                                return HoverBuilder(
+                                    builder: (isHovered) {
+                                      return RContainerButton(
+                                        isLoading: isLoading,
+                                        loadingWidget: const SizedBox(
+                                          height: 20,
+                                          width: 20,
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 2,
+                                            valueColor: AlwaysStoppedAnimation<Color>(AppThemes.notificationCountColor),
+                                          ),
+                                        ),
+                                        innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                        text: "Import",
+                                        height: 31,
+                                        width: 78,
+                                        bgColor:  isHovered?AppThemes.blueHoverColor:AppThemes.appBlueColor,
+                                        borderRadius: 4.0,
+                                        isIconSvg: false,
+                                        svgIconLeft: Padding(
+                                          padding: const EdgeInsets.only(left:5.0),
+                                          child: RSVGIcon(
+                                            imageName: "contact_plus",
+                                            imagePath: "svg",
+                                            color:AppThemes.notificationCountColor,
+                                            height: 15,
+                                            width: 15,
+                                          ),
+                                        ),
+                                        textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                          fontWeight: FontWeight.w400,
+                                          color:AppThemes.notificationCountColor,
+                                        ),
+                                        onPressed: () {
+                                          if(_formatController.text.toLowerCase()=="sql"){
+                                            if(selectedFile.value!=null){
+                                              final input = _fileUploadController.text.trim();
+
+                                              if (input.isEmpty) {
+                                                showToastMessage(context, false, "Please select or paste a file path/URL");
+                                                return;
+                                              }
+                                              if (input.startsWith("http://") || input.startsWith("https://")) {
+                                                print("User entered a URL: $input");
+                                                showToastMessage(context, false, "Import from URL not implemented yet.");
+                                                return;
+                                              }
+                                              if(kIsWeb){
+                                                homeBloc.add(
+                                                  ImportTableEvent(
+                                                    params: {
+                                                      'db_name': Constants.dbName,
+                                                    },
+                                                    fileBytes: selectedFile.value!.bytes!,
+                                                    fileName: selectedFile.value!.name,
+                                                  ),
+                                                );
+                                              }else{
+                                                homeBloc.add(
+                                                  ImportTableEvent(
+                                                    params: {
+                                                      'db_name': Constants.dbName,
+                                                    },
+                                                    filePath: selectedFile.value!.path??"",
+                                                    fileName: selectedFile.value!.name,
+                                                  ),
+                                                );
+                                              }
+
+                                            }else{
+                                              showToastMessage(context, false, "Please select a file");
+                                            }
+
+                                          }
+                                          else{
+                                            showToastMessage(context, false, "Only SQL format is supported");
+                                          }
+
+                                        },
+                                      );
+                                    }
+                                );
+                              }
                           ),
                           SizedBox(width: 16,),
                         ],
@@ -279,8 +348,65 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                     ),
                   ),
                 ),
-
-                Container(
+                Padding(
+                  padding: const EdgeInsets.only(left:16,top: 12),
+                  child: InkWell(
+                    onTap: (){
+                      _pickFile();
+                    },
+                    child: HoverBuilder(
+                        builder: (isHovered) {
+                          return Container(
+                            width: (MediaQuery.of(context).size.width-leftPanelWidth.value-64)/2,
+                            height: 30,
+                            decoration: BoxDecoration(
+                                color: AppThemes.color4,
+                                borderRadius: BorderRadius.circular(4),
+                                border:  Border.all( color: isHovered?AppThemes.blueHoverColor:ColorConstants.transparent, width: .5,)
+                            ),
+                            child: Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(left:18,right:18.0,top:0.0,bottom:0.0),
+                                  child: RText(
+                                    text: "Choose file",
+                                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                        fontWeight: FontWeight.w400,
+                                        fontSize: 14,
+                                        color: AppThemes.color9
+                                    ),
+                                  ),
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    padding: const EdgeInsets.only(left:10,right:10.0,top:5.0,bottom:5.0),
+                                    decoration: BoxDecoration(
+                                      color: AppThemes.canvasBg,
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: ValueListenableBuilder<PlatformFile?>(
+                                      valueListenable: selectedFile,
+                                      builder: (context, file, _) {
+                                        return RText(
+                                          text: file != null ? file.name : "No file chosen",
+                                          style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                              fontWeight: FontWeight.w400,
+                                              fontSize: 14,
+                                              color: AppThemes.color8
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                )
+                              ],
+                            ),
+                          );
+                        }
+                    ),
+                  ),
+                ),
+               /* Container(
                   width: (MediaQuery.sizeOf(context).width-leftPanelWidth.value-32)/2,
                   padding: const EdgeInsets.only(left:16,top: 12),
                   child: HoverBuilder(
@@ -336,7 +462,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                                             contentPadding: const EdgeInsets.only(left: 8),
                                             filled: true,
                                             fillColor: AppThemes.canvasBg,
-                                            hintText: "Paste Image URL",
+                                            hintText: "Paste URL",
                                             hintStyle: TextStyleTypography.typoNormalStyle12.copyWith(
                                               fontWeight: FontWeight.w400,
                                               color: AppThemes.color8, // lighter color for hint
@@ -370,7 +496,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                       );
                     }
                   ),
-                ),
+                ),*/
                 Padding(
                   padding: const EdgeInsets.only(left:16,right:16.0,top:28.0),
                   child: RText(
@@ -517,7 +643,8 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
           child: IgnorePointer(
             // This allows taps to pass through when not dragging
             ignoring: !isHighlighted.value,
-            child: DropzoneView(
+            child: kIsWeb?
+            DropzoneView(
               operation: DragOperation.copy,
               onCreated: (controller) => dropzoneController = controller,
               onHover: () {
@@ -539,6 +666,35 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
                 final bytes = await dropzoneController.getFileData(file);
                 _handleSelectedFile(PlatformFile(name: name, size: bytes.length, bytes: bytes));
               },
+            ):
+            DropTarget(
+              onDragEntered: (details) => isHighlighted.value = true,
+              onDragExited: (details) => isHighlighted.value = false,
+              onDragDone: (details) async {
+                isHighlighted.value = false;
+
+                for (final file in details.files) {
+                  final name = file.name;
+                  final extension = name.split('.').last.toLowerCase();
+
+                  const allowedExtensions = ['sql', 'zip', 'gz', 'bz2'];
+                  if (!allowedExtensions.contains(extension)) {
+                    showToastMessage(context, false,
+                        'Unsupported file type "$extension". Allowed: .sql, .zip, .gz, .bz2');
+                    continue;
+                  }
+                  final size = await file.length();
+                  // Desktop/mobile: use file.path and size
+                  _handleSelectedFile(PlatformFile(
+                    name: name,
+                    size: size,
+                    path: file.path,
+                  ));
+                }
+              }, child:Center(
+                child: Text(""),
+              ),
+             
             ),
           ),
         ),
@@ -1191,6 +1347,7 @@ class _NewDashboardCommonImportViewState extends State<NewDashboardCommonImportV
   void _handleSelectedFile(PlatformFile file) {
     if (file.size <= 300 * 1024 * 1024) { // 300MB
       selectedFile.value = file;
+      _fileUploadController.text = file.name;
     } else {
       showToastMessage(context, false,"File size should be less than 300MB");
     }

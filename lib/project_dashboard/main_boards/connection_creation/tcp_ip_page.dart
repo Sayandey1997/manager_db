@@ -128,8 +128,8 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _customTabView(context),
-        SizedBox(height: 30,),
+       /* _customTabView(context),
+        SizedBox(height: 30,),*/
         getTabBody(),
         SizedBox(height:48,),
         Row(
@@ -152,7 +152,7 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            HoverBuilder(
+                            /*HoverBuilder(
                                 builder: (isHovered) {
                                   return RContainerButton(
                                     isLoading: false,
@@ -196,7 +196,7 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                                   );
                                 }
                             ),
-                            SizedBox(width: 10,),
+                            SizedBox(width: 10,),*/
                             BlocListener<ProjectBloc, ProjectState>(
                               listenWhen: (previous, current) => previous.connectionTestErrorLoading != current.connectionTestErrorLoading,
                               listener: (context, state) {

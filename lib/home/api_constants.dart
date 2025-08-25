@@ -143,9 +143,13 @@ class ApiKeys {
   static const String editPageSettings = 'api/redoqcms/edit-setting';
   static const String createPageCache = 'api/redoqcms/cache';
 
-  //export
+  //export and import
   static const String databaseExport = 'api/kuickdiagram/database/export';
-  static const String tableExport = 'https://achyut.kuickstudio.dinetestapi.com/api/kuickdiagram/table/export';
+  static const String tableExport = 'https://staging.kuickstudio.dinetestapi.com/api/kuickdiagram/table/export';
+  static const String tableImport = 'https://staging.kuickstudio.dinetestapi.com/api/kuickdiagram/database/import';
+
+  // table relation and arrow create/delete
+  static const String tableArrowCreation = 'api/kuickdiagram/tables-relation-action';
 
 }
 class ApiHeaders {

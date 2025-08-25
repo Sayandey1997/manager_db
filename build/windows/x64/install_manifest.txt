@@ -1,6 +1,7 @@
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/icudtl.dat
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/flutter_windows.dll
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/connectivity_plus_plugin.dll
+C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/desktop_drop_plugin.dll
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/file_selector_windows_plugin.dll
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/url_launcher_windows_plugin.dll
 C:/Users/suman/flutter/projects/new-quick-diagram/kuick_diagram/build/windows/x64/runner/Debug/data/flutter_assets/AssetManifest.bin

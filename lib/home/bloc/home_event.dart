@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
@@ -545,5 +547,23 @@ class ExportTableEvent extends HomeEvent{
   ExportTableEvent({required this.params});
   @override
   List<Object?> get props => [params];
+}
+class ImportTableEvent extends HomeEvent{
+  final Map<String, String> params;
+  final String? filePath;
+  final Uint8List? fileBytes;
+  final String? fileName;
+
+  ImportTableEvent({required this.params, this.filePath, this.fileBytes, this.fileName});
+  @override
+  List<Object?> get props => [params,filePath,fileBytes,fileName];
+}
+
+class ArrowCreationEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  final Completer<bool> completer;
+  ArrowCreationEvent({required this.params,required this.completer});
+  @override
+  List<Object?> get props => [params,completer];
 }
 

@@ -1,4 +1,6 @@
 import 'dart:convert';
+import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/http.dart';
 import 'package:kuick_diagram/Common/common_all/common_function.dart';
@@ -22,6 +24,7 @@ import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_tabl
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_table_preview_query.dart';
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/rename_table_model.dart';
 import 'package:kuick_diagram/home/hive_db_provider.dart';
+import 'package:kuick_diagram/home/schema_screen/model/arrow_creation_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/schema_design_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/set_table_position_model.dart';
@@ -450,12 +453,96 @@ class HomeRepo {
       //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(ApiKeys.tableExport), headers: ApiHeaders.headers, body: jsonEncode(params));
       if (response.statusCode == 200) {
-        dumpFileDownloadHex(hexString: response.body,tableName: Constants.tableName);
+        final bytes = response.bodyBytes;
+        dumpFileDownload(bytes: bytes,tableName: Constants.tableName,formatType: "sql");
+
         return false;
       } else {
         return false;
       }
     } catch (e) {
+      showToastMessage(ctx!, false, "Something went wrong!");
+      return false;
+    }
+  }
+  Future<bool> importTable({
+    Map<String, String>? params,
+    String? filePath,            // used on Mobile/Desktop
+    Uint8List? fileBytes,        // used on Web
+    String? fileName,            // used on Web
+  }) async {
+    try {
+      var request = http.MultipartRequest(
+        'POST',
+        Uri.parse(ApiKeys.tableImport),
+      );
+
+      // add text fields
+      request.fields.addAll(params!);
+
+
+      if (kIsWeb) {
+        if (fileBytes == null || fileName == null) {
+          throw Exception("On Web, fileBytes and fileName must be provided");
+        }
+        request.files.add(http.MultipartFile.fromBytes(
+          'databaseFile',
+          fileBytes,
+          filename: fileName,
+        ));
+      } else {
+        if (filePath == null) {
+          throw Exception("On Mobile/Desktop, filePath must be provided");
+        }
+        request.files.add(await http.MultipartFile.fromPath(
+          'databaseFile',
+          filePath,
+        ));
+      }
+
+      var headers = Map<String, String>.from(ApiHeaders.headers);
+      headers.remove('content-type');
+      request.headers.addAll(headers);
+
+      http.StreamedResponse response = await request.send();
+
+      if (response.statusCode == 200) {
+        final body = await response.stream.bytesToString();
+        final json = jsonDecode(body);
+        final status = json['status'];
+        final msg = json['msg'];
+        if (status == "success") {
+          showToastMessage(ctx!, true, msg);
+          return false;
+        } else {
+          showToastMessage(ctx!, false, msg);
+          return false;
+        }
+      } else {
+        showToastMessage(ctx!, false, "Something went wrong.");
+        return false;
+      }
+    } catch (e, st) {
+      showToastMessage(ctx!, false, "Something went wrong.");
+      return false;
+    }
+  }
+
+  Future<bool> createArrow(Map<String, dynamic> params) async {
+    try {
+      Map<String, String> myMap = {};
+      // Using the square brackets operator
+      myMap['content-type'] = 'application/json;charset=UTF-8';
+      //ApiHeaders.headers = myMap;
+      Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.tableArrowCreation), headers: ApiHeaders.headers, body: jsonEncode(params));
+      ArrowCreationModel dataModel = ArrowCreationModel.fromJson(jsonDecode(response.body));
+      if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
+        return true;
+      } else {
+        return false;
+      }
+    } catch (e) {
+      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return false;
     }

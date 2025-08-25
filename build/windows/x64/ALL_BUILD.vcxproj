@@ -144,6 +144,10 @@ if %errorlevel% neq 0 goto :VCEnd</Command>
       <Project>{82159038-FB93-3D09-A029-4FFE9797C09C}</Project>
       <Name>connectivity_plus_plugin</Name>
     </ProjectReference>
+    <ProjectReference Include="C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\plugins\desktop_drop\desktop_drop_plugin.vcxproj">
+      <Project>{D0C9CCBA-607A-3698-909C-26438D07489D}</Project>
+      <Name>desktop_drop_plugin</Name>
+    </ProjectReference>
     <ProjectReference Include="C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram\build\windows\x64\plugins\file_selector_windows\file_selector_windows_plugin.vcxproj">
       <Project>{3EEB67E3-EE43-333D-9331-DBCF0C914547}</Project>
       <Name>file_selector_windows_plugin</Name>

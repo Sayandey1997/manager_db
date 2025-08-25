@@ -128,6 +128,12 @@
       "languageVersion": "2.17"
     },
     {
+      "name": "desktop_drop",
+      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/desktop_drop-0.6.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.4"
+    },
+    {
       "name": "encrypt",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/encrypt-5.0.3",
       "packageUri": "lib/",
@@ -680,6 +686,12 @@
       "languageVersion": "2.17"
     },
     {
+      "name": "universal_platform",
+      "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/universal_platform-1.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "2.12"
+    },
+    {
       "name": "url_launcher",
       "rootUri": "file:///C:/Users/suman/AppData/Local/Pub/Cache/hosted/pub.dev/url_launcher-6.3.1",
       "packageUri": "lib/",
@@ -800,7 +812,7 @@
       "languageVersion": "3.3"
     }
   ],
-  "generated": "2025-08-22T07:55:19.942083Z",
+  "generated": "2025-08-24T12:26:21.900985Z",
   "generator": "pub",
   "generatorVersion": "3.7.2",
   "flutterRoot": "file:///C:/Users/suman/flutter/SDK",

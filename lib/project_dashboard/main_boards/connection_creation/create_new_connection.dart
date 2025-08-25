@@ -36,9 +36,12 @@ class _CreateNewConnectionState extends State<CreateNewConnection> with TickerPr
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _formatController = TextEditingController();
   ValueNotifier<String> selectedFormatSetsList = ValueNotifier<String>("Standard (TCP/IP)");
-  List<String> formatSets = [
+  /*List<String> formatSets = [
     'Standard (TCP/IP)',
     'Standard TCP/IP over SSH',
+  ];*/
+  List<String> formatSets = [
+    'Standard (TCP/IP)'
   ];
 
   TextEditingController connectionNameController = TextEditingController();

@@ -25,6 +25,7 @@ import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_tabl
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_table_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_table_preview_query.dart';
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/rename_table_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/arrow_creation_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
@@ -125,6 +126,9 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
     on<ExportDatabaseEvent>(_onExportDatabaseEvent); //ExportDatabaseEvent
     on<ExportTableEvent>(_onExportTableEvent);//ExportTableEvent
+    on<ImportTableEvent>(_onImportTableEvent);
+
+    on<ArrowCreationEvent>(_onArrowCreationEvent);
   }
 
 
@@ -577,7 +581,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelList.add(
@@ -589,7 +593,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -600,7 +604,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                         leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                         rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                        relation: pullArrow[i].pullEnd?.relation??"1:1",
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
                         tableId: pullArrow[i].pullEnd?.tableId??"",
                         columnId: pullArrow[i].pullEnd?.columnId??"",
                         tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -888,7 +892,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelList.add(
@@ -900,7 +904,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -911,7 +915,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                         leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                         rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                        relation: pullArrow[i].pullEnd?.relation??"1:1",
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
                         tableId: pullArrow[i].pullEnd?.tableId??"",
                         columnId: pullArrow[i].pullEnd?.columnId??"",
                         tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -941,6 +945,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
             dotPositionsNotifier.value=positionDotTypeModelListList;
             dotPanEndNotifier.value=dotPanEndModelList;
+
 
             emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
                 tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: updatedNodeAllTapNotifier??[],
@@ -1884,7 +1889,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
               initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
               initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-              print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
             }else{
               initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
               initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -1901,7 +1905,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelList.add(
@@ -1913,7 +1917,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -1924,7 +1928,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                         leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                         rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                        relation: pullArrow[i].pullEnd?.relation??"1:1",
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
                         tableId: pullArrow[i].pullEnd?.tableId??"",
                         columnId: pullArrow[i].pullEnd?.columnId??"",
                         tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -2492,7 +2496,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
             initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-            print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
           } else{
             initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -2509,7 +2512,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                       tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                       columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                      relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                      relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                   )
               );
               positionDotTypeModelList.add(
@@ -2521,7 +2524,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                       tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                       columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                      relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                      relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                   )
               );
               positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -2532,7 +2535,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                       leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                       rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                      relation: pullArrow[i].pullEnd?.relation??"1:1",
+                      relation: pullArrow[i].pullEnd?.relation??"1:N",
                       tableId: pullArrow[i].pullEnd?.tableId??"",
                       columnId: pullArrow[i].pullEnd?.columnId??"",
                       tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -2716,7 +2719,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
               }else{
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -2733,7 +2735,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelList.add(
@@ -2745,7 +2747,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -2756,7 +2758,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                           leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                           rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                          relation: pullArrow[i].pullEnd?.relation??"1:1",
+                          relation: pullArrow[i].pullEnd?.relation??"1:N",
                           tableId: pullArrow[i].pullEnd?.tableId??"",
                           columnId: pullArrow[i].pullEnd?.columnId??"",
                           tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -2952,7 +2954,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
               }else{
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -2969,7 +2970,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelList.add(
@@ -2981,7 +2982,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -2992,7 +2993,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                           leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                           rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                          relation: pullArrow[i].pullEnd?.relation??"1:1",
+                          relation: pullArrow[i].pullEnd?.relation??"1:N",
                           tableId: pullArrow[i].pullEnd?.tableId??"",
                           columnId: pullArrow[i].pullEnd?.columnId??"",
                           tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -3203,7 +3204,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
               }else{
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -3220,7 +3220,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelList.add(
@@ -3232,7 +3232,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -3243,7 +3243,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                           leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                           rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                          relation: pullArrow[i].pullEnd?.relation??"1:1",
+                          relation: pullArrow[i].pullEnd?.relation??"1:N",
                           tableId: pullArrow[i].pullEnd?.tableId??"",
                           columnId: pullArrow[i].pullEnd?.columnId??"",
                           tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -3464,7 +3464,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelList.add(
@@ -3476,7 +3476,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -3487,7 +3487,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                         leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                         rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                        relation: pullArrow[i].pullEnd?.relation??"1:1",
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
                         tableId: pullArrow[i].pullEnd?.tableId??"",
                         columnId: pullArrow[i].pullEnd?.columnId??"",
                         tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -3736,6 +3736,33 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(isExportLoading: true));
     bool status = await _homeRepo.exportTable(event.params);
     emit(state.copyWith(isExportLoading: status));
+  }
+  Future<void> _onImportTableEvent(ImportTableEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(isTableImportLoading: true));
+    bool status = await _homeRepo.importTable(params:event.params,filePath:event.filePath,fileBytes:event.fileBytes,fileName:event.fileName);
+    emit(state.copyWith(isTableImportLoading: status));
+    final Map<String, dynamic> param = {
+      "inputData": {
+        "db_name": Constants.dbName,
+        "db_id": Constants.dbId
+      }
+    };
+    NewTableModelClass newTableModelClass = await _homeRepo.getTable(param);
+    if (newTableModelClass.status == "success") {
+      Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+      _tableListMap[Constants.dbId] = newTableModelClass.data??[];
+      emit(state.copyWith(tableListMap: _tableListMap ));
+    }
+
+  }
+
+  Future<void> _onArrowCreationEvent(ArrowCreationEvent event, Emitter<HomeState> emit) async {
+    try {
+      bool status = await _homeRepo.createArrow(event.params);
+      event.completer.complete(status);
+    } catch (e) {
+      event.completer.completeError(e);
+    }
   }
 }
 
