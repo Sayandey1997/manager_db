@@ -284,10 +284,10 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                           key: ValueKey("${state.databaseDetails!.id}_${state.databaseDetails!.tables!.length}"),
                           clipBehavior: Clip.hardEdge,
                           panAxis: PanAxis.free,
-                          boundaryMargin: EdgeInsets.zero, // Important for large child size
+                          boundaryMargin: EdgeInsets.zero,
                           constrained: false, // Important for large child size
                           maxScale: 3.0,
-                          minScale: 0.5,
+                          minScale: 0.1,
                           trackpadScrollCausesScale: true,
                           transformationController: transformationController,
                           child:  ValueListenableBuilder<List<TablePositionModel>>(
@@ -395,7 +395,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                                                     var tapModelList = state.nodeTapModelWithRelationPath[index];
                                                                     if (tapModelList.first != null) {
                                                                       savedRelation = tapModelList.first!.relation;
-                                                                      print('savedRelation: $savedRelation');
                                                                     }
                                                                   }
                                                                   return CustomPaint(
@@ -623,7 +622,6 @@ class _SchemaScreenState extends State<SchemaScreen> with TickerProviderStateMix
                                         ValueListenableBuilder<Offset>(
                                           valueListenable: liveTableOffsets[schema.id]!,
                                           builder: (context, offset, child) {
-                                            print("offset:: ${schema.id}");
                                             return Positioned(
                                               left: offset.dx,
                                               top: offset.dy,

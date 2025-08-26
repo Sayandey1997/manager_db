@@ -114,7 +114,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   void initState() {
     super.initState();
     editQueryStatus.value=false;
-    Constants.querySectionHeight.value=200;
+    //Constants.querySectionHeight.value=200;
     // Update the line count on initial load
     lineCountNotifier.value = _calculateLines();
     QueryConstants.queryController.addListener(() {
@@ -329,8 +329,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               return ValueListenableBuilder<double>(
                                                   valueListenable: Constants.querySectionHeight,
                                                   builder: (context,querySectionHeights,child) {
+                                                    print("querySectionHeights::$querySectionHeights");
                                                     return Container(
-                                                      height: _editQueryStatus?162+querySectionHeights: querySectionHeights-88,
+                                                      height: _editQueryStatus?175+querySectionHeights: 135,
                                                       child: Column(
                                                         mainAxisAlignment: MainAxisAlignment.start,
                                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1080,7 +1081,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     InkWell(
                                                                       onTap:(){
                                                                         editQueryStatus.value=true;
-                                                                        Constants.querySectionHeight.value=200;
+                                                                        //Constants.querySectionHeight.value=200;
                                                                       },
                                                                       child: RText(text: "Edit",
                                                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
@@ -1130,6 +1131,10 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                       padding: const EdgeInsets.only(right:6.0),
                                                       child: RepaintBoundary(
                                                         child: SfDataGrid(
+                                                          allowEditing: true,
+                                                          selectionMode: SelectionMode.single,
+                                                          navigationMode: GridNavigationMode.cell,
+                                                          editingGestureType: EditingGestureType.doubleTap,
                                                           showVerticalScrollbar: true,
                                                           showHorizontalScrollbar: true,
                                                           source: dataSource,

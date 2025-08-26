@@ -48,23 +48,14 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
     });
 
     on<FetchWorkspaceEvent>((event, emit) async {
-      print('Detect');
       emit(state.copyWith(isLoading: true));
       try {
         // EasyLoading.show();
         GetWorkspaceResponse? data = await _workspaceRepo.getWorkspace();
         if (data?.status.toString().toLowerCase() == "success") {
-          print('Detect222');
           int currentWorkspaceId = int.tryParse(await HiveDBService().hiveGetString(HiveConstants.currentWorkspaceId) ?? '0') ?? 0;
-          // EasyLoading.dismiss();
-          print('Detect333');
-
           final items = data?.workspace;
-          print('Detect444');
-
           if (currentWorkspaceId != 0 && items != null) {
-            print('Detect555');
-
             List<Workspace> list = List.from(items);
             // Try to find the workspace without falling back to blank Workspace
             final Workspace? selectedItem = list.firstWhereOrNull(

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -169,7 +171,21 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
 
                                                       ),
                                                       onChanged: (value) {
-                                                        //_validateQuery(value);
+                                                        double basePadding = 22;
+                                                        int lineCount = '\n'.allMatches(value).length + 1;
+                                                        double lineHeight = 14 * 2; // fontSize * height
+                                                        double calculatedHeight = (lineCount * lineHeight) + basePadding;
+
+                                                        double newHeight = math.max(200, calculatedHeight);
+
+                                                        // If user dragged manually, only allow auto-grow (not shrink)
+                                                        if (isManuallyResized) {
+                                                          if (newHeight > Constants.querySectionHeight.value) {
+                                                            Constants.querySectionHeight.value = newHeight;
+                                                          }
+                                                        } else {
+                                                          Constants.querySectionHeight.value = newHeight;
+                                                        }
                                                       },
                                                       cursorColor: AppThemes.color9,
                                                     ),

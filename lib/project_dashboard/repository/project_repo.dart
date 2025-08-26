@@ -11,11 +11,9 @@ import 'package:kuick_diagram/project_dashboard/main_boards/model/connection_mod
 class ProjectRepo {
   Future<ConnectionData> testConnections(Map<String, dynamic> params) async {
     try {
-      print("ApiHeaders.headers:::${ApiHeaders.headers}");
       params={
         "inputData": params
       };
-      print("params:::${params}");
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
@@ -25,7 +23,7 @@ class ProjectRepo {
       //ApiHeaders.headers = myMap;
       print("mymap:::${myMap}");
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.testConnection), headers: myMap, body: jsonEncode(params));
-      print("getDBSchemaDetails==>>> ${response.body}");
+
 
       ConnectionData dataModel = ConnectionData.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {

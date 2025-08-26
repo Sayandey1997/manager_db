@@ -5,52 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="table export">
-      <change afterPath="$PROJECT_DIR$/lib/home/schema_screen/model/arrow_creation_model.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/dartpad/web_plugin_registrant.dart" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/dartpad/web_plugin_registrant.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/package_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_config.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.dart_tool/package_config_subset" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_config_subset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.flutter-plugins" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Flutter_Plugins.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java" beforeDir="false" afterPath="$PROJECT_DIR$/android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" beforeDir="false" afterPath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/flutter_assets/NOTICES" beforeDir="false" afterPath="$PROJECT_DIR$/build/flutter_assets/NOTICES" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/flutter_assets/shaders/ink_sparkle.frag" beforeDir="false" afterPath="$PROJECT_DIR$/build/flutter_assets/shaders/ink_sparkle.frag" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/ALL_BUILD.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/ALL_BUILD.vcxproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/CMakeCache.txt" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/CMakeCache.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/CMakeFiles/TargetDirectories.txt" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/CMakeFiles/TargetDirectories.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/CMakeFiles/generate.stamp.list" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/CMakeFiles/generate.stamp.list" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/ZERO_CHECK.vcxproj" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/ZERO_CHECK.vcxproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/cmake_install.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/cmake_install.cmake" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/install_manifest.txt" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/install_manifest.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/runner/Debug/data/flutter_assets/NOTICES" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/runner/Debug/data/flutter_assets/NOTICES" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/runner/Debug/data/flutter_assets/NOTICES.Z" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/runner/Debug/data/flutter_assets/NOTICES.Z" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/runner/Debug/data/flutter_assets/kernel_blob.bin" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/runner/Debug/data/flutter_assets/kernel_blob.bin" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/runner/runner.sln" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/runner/runner.sln" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/x64/Debug/ALL_BUILD/ALL_BUILD.recipe" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/x64/Debug/ALL_BUILD/ALL_BUILD.recipe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/x64/Debug/INSTALL/INSTALL.recipe" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/x64/Debug/INSTALL/INSTALL.recipe" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/x64/Debug/ZERO_CHECK/ZERO_CHECK.tlog/CustomBuild.read.1.tlog" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/x64/Debug/ZERO_CHECK/ZERO_CHECK.tlog/CustomBuild.read.1.tlog" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/build/windows/x64/x64/Debug/ZERO_CHECK/ZERO_CHECK.tlog/CustomBuild.write.1.tlog" beforeDir="false" afterPath="$PROJECT_DIR$/build/windows/x64/x64/Debug/ZERO_CHECK/ZERO_CHECK.tlog/CustomBuild.write.1.tlog" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/api_constants.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/api_constants.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_bloc.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_event.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_event.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_state.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_state.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/import_view/new_dashboard_common_import_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/repositories/home_repo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/repositories/home_repo.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/l_shape_arrow_painter.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/l_shape_arrow_painter.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/model/set_table_position_model.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/model/set_table_position_model.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/new_dashboard.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/new_dashboard.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/schema_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/schema_screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/main_boards/connection_creation/create_new_connection.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/main_boards/connection_creation/create_new_connection.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/main_boards/connection_creation/tcp_ip_page.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/main_boards/connection_creation/tcp_ip_page.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/linux/flutter/generated_plugin_registrant.cc" beforeDir="false" afterPath="$PROJECT_DIR$/linux/flutter/generated_plugin_registrant.cc" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/linux/flutter/generated_plugins.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/linux/flutter/generated_plugins.cmake" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/macos/Flutter/GeneratedPluginRegistrant.swift" beforeDir="false" afterPath="$PROJECT_DIR$/macos/Flutter/GeneratedPluginRegistrant.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/pubspec.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/windows/flutter/generated_plugin_registrant.cc" beforeDir="false" afterPath="$PROJECT_DIR$/windows/flutter/generated_plugin_registrant.cc" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/windows/flutter/generated_plugins.cmake" beforeDir="false" afterPath="$PROJECT_DIR$/windows/flutter/generated_plugins.cmake" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/repository/project_repo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/repository/project_repo.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -127,14 +91,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1742900052253</updated>
-    </task>
-    <task id="LOCAL-00034" summary="Create table data process">
-      <option name="closed" value="true" />
-      <created>1751541309333</created>
-      <option name="number" value="00034" />
-      <option name="presentableId" value="LOCAL-00034" />
-      <option name="project" value="LOCAL" />
-      <updated>1751541309333</updated>
     </task>
     <task id="LOCAL-00035" summary="Create table data process and api implementation">
       <option name="closed" value="true" />
@@ -520,7 +476,15 @@
       <option name="project" value="LOCAL" />
       <updated>1755878109284</updated>
     </task>
-    <option name="localTasksCounter" value="83" />
+    <task id="LOCAL-00083" summary="table export">
+      <option name="closed" value="true" />
+      <created>1756138797759</created>
+      <option name="number" value="00083" />
+      <option name="presentableId" value="LOCAL-00083" />
+      <option name="project" value="LOCAL" />
+      <updated>1756138797759</updated>
+    </task>
+    <option name="localTasksCounter" value="84" />
     <servers />
   </component>
   <component name="Vcs.Log.History.Properties">

@@ -3753,6 +3753,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       _tableListMap[Constants.dbId] = newTableModelClass.data??[];
       emit(state.copyWith(tableListMap: _tableListMap ));
     }
+    if(Constants.schemaDbName!="dbName"){
+      add(
+          DatabaseDetailsRefreshEvent(
+              params: {
+                "inputData": {
+                  "db_name": Constants.schemaDbName,
+                  "db_id": Constants.schemaDbId
+                }
+              }
+          )
+      );
+    }
+
+
 
   }
 
