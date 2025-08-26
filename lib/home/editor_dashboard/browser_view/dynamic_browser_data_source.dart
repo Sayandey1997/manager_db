@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,6 +11,7 @@ import 'package:kuick_diagram/home/bloc/home_event.dart';
 import 'package:kuick_diagram/home/bloc/home_state.dart';
 import 'package:kuick_diagram/Common/common_all/common_tooltip.dart';
 import 'package:kuick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
@@ -33,7 +36,8 @@ class DynamicDataSource extends DataGridSource {
   final ValueNotifier<bool> checkAll;
   List<DataGridRow> _rows = [];
   Map<DataGridRow, bool> _rowChecked = {};
-
+  final Map<String, TextEditingController> _controllers = {};
+  final Map<String, FocusNode> _focusNodes = {};
 
 
   // Controller to manage tooltips
@@ -72,7 +76,7 @@ class DynamicDataSource extends DataGridSource {
 
   Map<DataGridRow, bool> get rowChecked => _rowChecked;
 
-  @override
+ /* @override
   DataGridRowAdapter buildRow(DataGridRow row) {
     final rowIndex = _rows.indexOf(row) + 1;
     final isChecked = _rowChecked[row] ?? false;
@@ -95,21 +99,227 @@ class DynamicDataSource extends DataGridSource {
                 return _buildActionCell(row, isChecked, backgroundColor, index);
               }
 
-              return Container(
-                alignment: Alignment.centerLeft,
-                decoration: BoxDecoration(
-                  color: backgroundColor,
-                  border: Border(
-                      bottom: BorderSide(color: AppThemes.color4, width: 1)),
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: RText(
-                  text: cell.value?.toString() ?? '',
-                  style: TextStyleTypography.typoNormalStyle14.copyWith(
-                    fontWeight: FontWeight.w400,
-                    color: AppThemes.color9,
+              return GestureDetector(
+                onDoubleTap: (){
+
+                },
+                child: Container(
+                  alignment: Alignment.centerLeft,
+                  decoration: BoxDecoration(
+                    color: backgroundColor,
+                    border: Border(
+                        bottom: BorderSide(color: AppThemes.color4, width: 1)),
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: RText(
+                    text: cell.value?.toString() ?? '',
+                    style: TextStyleTypography.typoNormalStyle14.copyWith(
+                      fontWeight: FontWeight.w400,
+                      color: AppThemes.color9,
+                    ),
                   ),
                 ),
+              );
+            },
+          ),
+        );
+      }),
+    );
+  }*/
+
+  @override
+  DataGridRowAdapter buildRow(DataGridRow row) {
+    final rowIndex = _rows.indexOf(row) + 1;
+    final isChecked = _rowChecked[row] ?? false;
+    final hoverNotifier = ValueNotifier<bool>(false);
+
+    // track which cell is being edited in this row
+    final ValueNotifier<int?> editingCellIndex = ValueNotifier<int?>(null);
+
+    return DataGridRowAdapter(
+      cells: List.generate(row.getCells().length, (index) {
+        return MouseRegion(
+          onEnter: (_) => hoverNotifier.value = true,
+          onExit: (_) => hoverNotifier.value = false,
+          child: ValueListenableBuilder<bool>(
+            valueListenable: hoverNotifier,
+            builder: (context, isHovered, _) {
+              final cell = row.getCells()[index];
+              final backgroundColor = rowIndex % 2 == 0
+                  ? (isHovered ? AppThemes.color5 : AppThemes.color3)
+                  : (isHovered ? AppThemes.color5 : AppThemes.color3);
+
+              if (cell.columnName == 'action') {
+                return _buildActionCell(row, isChecked, backgroundColor, index);
+              }
+
+              return ValueListenableBuilder<int?>(
+                valueListenable: editingCellIndex,
+                builder: (context, editingIndex, __) {
+                  final isEditing = editingIndex == index;
+
+                  if (isEditing) {
+                    final key = '${rowIndex}_$index';
+
+                    final controller = _controllers.putIfAbsent(
+                      key, () => TextEditingController(
+                        text: cell.value?.toString() ?? '',
+                      ),
+                    );
+
+                    final focusNode = _focusNodes.putIfAbsent(
+                      key, () => FocusNode(),
+                    );
+
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      if (focusNode.canRequestFocus) {
+                        focusNode.requestFocus();
+                      }
+                    });
+
+                    return Container(
+                      alignment: Alignment.centerLeft,
+                      decoration: BoxDecoration(
+                        color: backgroundColor,
+                        border: Border.all(color: AppThemes.fixColor3, width: 1),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: TextField(
+                        controller: controller,
+                        focusNode: focusNode,
+                        onSubmitted: (newValue) async {
+                          row.getCells()[index] = DataGridCell<Object>(
+                            columnName: cell.columnName,
+                            value: newValue,
+                          );
+
+                          final processedRow = {
+                            for (final c in row.getCells())
+                              if (c.columnName != 'action') c.columnName: c.value
+                          };
+
+                          final homeBloc =
+                          BlocProvider.of<HomeBloc>(context, listen: false);
+                          final homeState = homeBloc.state;
+                          final primaryKeyList =
+                          List<PrimaryKeys>.from(homeState.primaryKeyListMap[
+                          Constants.tableId] ??
+                              []);
+                          final primaryKeyColumn = primaryKeyList.isNotEmpty
+                              ? primaryKeyList[0].columnName
+                              : "";
+                          final processedTableRecords = [processedRow];
+
+                          final completer = Completer<bool>();
+                          homeBloc.add(BrowserCellEditEvent(params: {
+                            "inputData": {
+                              "db_name": Constants.dbName,
+                              "table_name": Constants.tableName,
+                              "table_id": Constants.tableId,
+                              "action_type": "edit",
+                              "primary_key_column": primaryKeyColumn,
+                              "table_records": processedTableRecords
+                            }
+                          }, completer: completer));
+                          bool status = await completer.future;
+                          if (status) {
+
+                            final filteredBrowseDataNotifierLists =
+                            List<BrowseData>.from(
+                              filteredBrowseDataNotifier.value ?? [],
+                            );
+                            final primaryKeyList = List<PrimaryKeys>.from(
+                              homeState.primaryKeyListMap[Constants.tableId] ?? [],
+                            );
+                            final primaryKeyColumn =
+                            primaryKeyList.isNotEmpty ? primaryKeyList[0].columnName : "";
+                            final primaryKeyValue = row
+                                .getCells()
+                                .firstWhere((c) => c.columnName == primaryKeyColumn)
+                                .value;
+                            print("primaryKeyValue $primaryKeyValue");
+
+                            final rowIndex = filteredBrowseDataNotifierLists.indexWhere(
+                                  (data) => data.toJson()[primaryKeyColumn] == primaryKeyValue,
+                            );
+                            print("rowIndex $rowIndex");
+                            if (rowIndex != -1) {
+                              // Example: update the row at that index
+                              final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
+                              updatedRow.toJson()[cell.columnName] = newValue;
+
+                              filteredBrowseDataNotifierLists[rowIndex] = updatedRow;
+                              filteredBrowseDataNotifier.value = filteredBrowseDataNotifierLists;
+
+                              print("Updated row at index $rowIndex");
+                            }
+
+
+
+
+
+                            row.getCells()[index] = DataGridCell<Object>(
+                              columnName: cell.columnName,
+                              value: newValue,
+                            );
+
+                            final rowIndexInSource = _rows.indexOf(row);
+                            _rows[rowIndexInSource] =
+                                DataGridRow(cells: row.getCells());
+                            notifyListeners();
+                          }
+
+                          // cleanup controller + focusNode
+                          _controllers.remove(key);
+                          _focusNodes.remove(key);
+
+                          editingCellIndex.value = null;
+                        },
+                        onTapOutside: (_) {
+                          editingCellIndex.value = null;
+
+                          final key = '${rowIndex}_$index';
+                          _controllers.remove(key);
+                          _focusNodes.remove(key);
+                        },
+                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          fontWeight: FontWeight.w400,
+                          color: AppThemes.color9,
+                        ),
+                        decoration: const InputDecoration(
+                          isDense: true,
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.zero,
+                        ),
+                      ),
+                    );
+                  }
+
+                  // Normal cell (view mode)
+                  return GestureDetector(
+                    onDoubleTap: () {
+                      editingCellIndex.value = index;
+                    },
+                    child: Container(
+                      alignment: Alignment.centerLeft,
+                      decoration: BoxDecoration(
+                        color: backgroundColor,
+                        border: Border(
+                          bottom:
+                          BorderSide(color: AppThemes.color4, width: 1),
+                        ),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: RText(
+                        text: cell.value?.toString() ?? '',
+                        style: TextStyleTypography.typoNormalStyle14.copyWith(
+                          fontWeight: FontWeight.w400,
+                          color: AppThemes.color9,
+                        ),
+                      ),
+                    ),
+                  );
+                },
               );
             },
           ),

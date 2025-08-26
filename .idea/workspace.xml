@@ -9,12 +9,11 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" beforeDir="false" afterPath="$PROJECT_DIR$/build/f872507f30e2ff2523f0f1d19160266e.cache.dill.track.dill" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_bloc.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/bloc/home_event.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/bloc/home_event.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/new_dashboard.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/new_dashboard.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/query_view/new_dashboard_common_query_section.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/schema_screen/schema_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/schema_screen/schema_screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home_screen_main/view/workspace/workspace_project_bloc/workspace_bloc.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/project_dashboard/repository/project_repo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/project_dashboard/repository/project_repo.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -91,14 +90,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1742900052253</updated>
-    </task>
-    <task id="LOCAL-00035" summary="Create table data process and api implementation">
-      <option name="closed" value="true" />
-      <created>1751554940386</created>
-      <option name="number" value="00035" />
-      <option name="presentableId" value="LOCAL-00035" />
-      <option name="project" value="LOCAL" />
-      <updated>1751554940386</updated>
     </task>
     <task id="LOCAL-00036" summary="Create table data process and api implementation">
       <option name="closed" value="true" />
@@ -484,7 +475,15 @@
       <option name="project" value="LOCAL" />
       <updated>1756138797759</updated>
     </task>
-    <option name="localTasksCounter" value="84" />
+    <task id="LOCAL-00084" summary="table export">
+      <option name="closed" value="true" />
+      <created>1756204371987</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
+      <option name="project" value="LOCAL" />
+      <updated>1756204371987</updated>
+    </task>
+    <option name="localTasksCounter" value="85" />
     <servers />
   </component>
   <component name="Vcs.Log.History.Properties">

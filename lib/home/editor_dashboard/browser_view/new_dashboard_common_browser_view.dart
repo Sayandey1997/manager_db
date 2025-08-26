@@ -40,7 +40,7 @@ import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 import 'package:sqlparser/sqlparser.dart' as sql;
 
-
+ValueNotifier<List<BrowseData>> filteredBrowseDataNotifier = ValueNotifier<List<BrowseData>>([]);
 ValueNotifier<bool> editQueryStatus = ValueNotifier<bool>(false);
 class NewDashboardCommonBrowse extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
@@ -74,7 +74,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   List<GridColumn> columns = [];
   List<BrowseData> lastBrowserSearchData=[];
   List<BrowseData> browserData = [];
-  ValueNotifier<List<BrowseData>> filteredBrowseDataNotifier = ValueNotifier<List<BrowseData>>([]);
+
   bool _searchListenerAttached = false;
   List<Index> lastIndexListMap=[];
   List<int> limitList = [25, 50, 100, 250, 500];
@@ -134,7 +134,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   void dispose() {
     QueryConstants.queryController.text="Select * From ${Constants.tableName};";
     searchController.removeListener(_filterSearchResults);  // Clean up listener
-    filteredBrowseDataNotifier.dispose();
+    //filteredBrowseDataNotifier.dispose();
     super.dispose();
   }
 
@@ -1131,10 +1131,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                       padding: const EdgeInsets.only(right:6.0),
                                                       child: RepaintBoundary(
                                                         child: SfDataGrid(
-                                                          allowEditing: true,
-                                                          selectionMode: SelectionMode.single,
-                                                          navigationMode: GridNavigationMode.cell,
-                                                          editingGestureType: EditingGestureType.doubleTap,
                                                           showVerticalScrollbar: true,
                                                           showHorizontalScrollbar: true,
                                                           source: dataSource,

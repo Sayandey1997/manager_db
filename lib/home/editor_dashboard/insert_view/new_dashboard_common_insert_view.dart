@@ -800,7 +800,7 @@ class _InsertDataGridItem extends StatelessWidget {
 
 
                             final processedTableRecords = [processedTableRecord];
-
+                            print("allProcessedRecords $processedTableRecords");
 
                             homeBloc.add(BrowserEditEvent(params: {
                               "inputData": {

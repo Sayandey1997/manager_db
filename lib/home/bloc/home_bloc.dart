@@ -97,6 +97,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<NewDashboardInsertListUpdateEvent>(_onNewDashboardInsertListUpdateEvent);
     on<NewDashboardColumnInsertListEvent>(_onNewDashboardColumnInsertListEvent);
     on<BrowserEditEvent>(_onBrowserEditEvent);
+    on<BrowserCellEditEvent>(_onBrowserCellEditEvent);
     on<BrowserDeleteEvent>(_onNewDashboardBrowserDeleteEvent);
     on<AddNewTable>(_onAddNewTable);
     on<UpdateNewTable>(_onUpdateNewTable);
@@ -1566,6 +1567,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
     }
   }
+  Future<void> _onBrowserCellEditEvent(BrowserCellEditEvent event, Emitter<HomeState> emit) async {
+
+    try {
+      BrowserDataUpdateModel browserDataUpdateModel = await _homeRepo.getBrowseDataUpdate(event.params);
+      if (browserDataUpdateModel.status == "success") {
+        event.completer.complete(true);
+      }else{
+        event.completer.complete(false);
+      }
+    } catch (e) {
+      event.completer.completeError(e);
+    }
+  }
+
   Future<void> _onNewDashboardBrowserDeleteEvent(BrowserDeleteEvent event, Emitter<HomeState> emit) async {
     try {
       Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);

@@ -390,6 +390,13 @@ class BrowserEditEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class BrowserCellEditEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  final Completer<bool> completer;
+  BrowserCellEditEvent({required this.params, required this.completer});
+  @override
+  List<Object?> get props => [params, completer];
+}
 
 class BrowserDeleteEvent extends HomeEvent{
   final Map<String, dynamic> params;

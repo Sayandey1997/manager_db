@@ -83,7 +83,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   final Map<String, ValueNotifier<bool>> _hoveredMap = {};
   final ValueNotifier<String> _isEditName = ValueNotifier<String>("");
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-
+  final FocusNode _editFocusNode = FocusNode();
   @override
   void initState() {
     super.initState();
@@ -871,6 +871,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             ValueListenableBuilder(
                                                 valueListenable: _isEditName,
                                                 builder: (context, editValueName, child) {
+                                                  final isEditing = editValueName == table.table_name;
+                                                  if (isEditing) {
+                                                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                      if (_editFocusNode.canRequestFocus) {
+                                                        _editFocusNode.requestFocus();
+                                                      }
+                                                    });
+                                                  }
                                                 return Flexible(
                                                   child: Visibility(
                                                     visible: editValueName == table.table_name,
@@ -928,6 +936,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     child: SizedBox(
                                                       height: 24,
                                                       child: TextFormField(
+                                                        focusNode: _editFocusNode,
                                                         onTapOutside: (event) async {
                                                           _isEditName.value = "";
                                                           context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
