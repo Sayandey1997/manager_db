@@ -20,8 +20,6 @@ class ProjectRepo {
       var jsonString = jsonEncode(params);
       String base64Encoded = base64Encode(utf8.encode(jsonString));
       myMap['X-DB-Credentials'] =base64Encoded??"";
-      //ApiHeaders.headers = myMap;
-      print("mymap:::${myMap}");
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.testConnection), headers: myMap, body: jsonEncode(params));
 
 

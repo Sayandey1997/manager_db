@@ -1277,7 +1277,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     homeState.columnListMap[Constants.tableId] ?? [],
                                                                   );
 
-                                                                  // ✅ Correctly group inserts per row
                                                                   final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
 
                                                                   for (final browseData in selectedData) {
@@ -1361,7 +1360,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     homeState.columnListMap[Constants.tableId] ?? [],
                                                                   );
 
-                                                                  // ✅ Correctly group inserts per row
                                                                   final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
 
                                                                   for (final browseData in selectedData) {
