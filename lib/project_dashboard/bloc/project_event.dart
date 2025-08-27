@@ -35,3 +35,22 @@ class DeleteConnectionEvent extends ProjectEvent {
   @override
   List<Object?> get props => [connectionId];
 }
+class EditConnectionEvent extends ProjectEvent {
+  final String connectionId;
+  final ConnectionData updatedParams;
+
+  EditConnectionEvent({
+    required this.connectionId,
+    required this.updatedParams,
+  });
+
+  @override
+  List<Object?> get props => [connectionId, updatedParams];
+}
+class TestingConnectionEvent extends ProjectEvent {
+  final Map<String, dynamic> connectionParams;
+  TestingConnectionEvent({required this.connectionParams});
+
+  @override
+  List<Object?> get props => [connectionParams];
+}

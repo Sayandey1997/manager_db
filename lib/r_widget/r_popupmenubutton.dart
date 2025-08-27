@@ -25,6 +25,7 @@ class RPopupMenuButton extends StatelessWidget {
   final void Function(dynamic)? onSelected;
   final void Function()? onMenuOpened;
   final void Function()? onMenuCancelled;
+  final MouseCursor? mouseCursor;
 
   const RPopupMenuButton({
     this.child,
@@ -48,6 +49,7 @@ class RPopupMenuButton extends StatelessWidget {
     this.backgroundColor ,
     this.menuItemHeight = QInputTextConstant.popupMenuItemHeight,
     super.key,
+    this.mouseCursor,
   });
 
   @override
@@ -77,6 +79,7 @@ class RPopupMenuButton extends StatelessWidget {
         itemBuilder: (BuildContext context) => [
           for (int i = 0; i < children.length; i++)
             PopupMenuItem(
+              mouseCursor: mouseCursor,
               padding: EdgeInsets.zero,
               onTap: (onTap != null && i < onTap!.length) ? onTap![i] : null,
               height: menuItemHeight ?? QInputTextConstant.popupMenuItemHeight,

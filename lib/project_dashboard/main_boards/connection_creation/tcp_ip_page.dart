@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:kuick_diagram/Common/common_all/common_function.dart';
 import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
@@ -33,7 +34,11 @@ class TcpIpPage extends StatefulWidget{
   final GlobalKey<FormState> formKey;
   final TextEditingController connectionNameController;
   final TextEditingController formatController;
-  const TcpIpPage({super.key, required this.formKey, required this.connectionNameController, required this.formatController, this.onPageRemoveTap});
+  final ConnectionData? connectionData;
+  final String type;
+  const TcpIpPage({super.key, required this.formKey, required this.connectionNameController, required this.formatController,
+    this.onPageRemoveTap, this.connectionData,
+    required this.type});
 
   @override
   State<TcpIpPage> createState() => _TcpIpPageState();
@@ -101,6 +106,13 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
     super.initState();
     projectBloc = BlocProvider.of<ProjectBloc>(context);
     isHoveredList = List.generate(3, (_) => ValueNotifier<bool>(false));
+    if(widget.type!=null && widget.type=="edit" && widget.connectionData!=null){
+      hostNameController.text=widget.connectionData!.host??"";
+      portNameController.text=widget.connectionData!.port??"";
+      userNameController.text=widget.connectionData!.user??"";
+      passwordController.text=widget.connectionData!.password??"";
+      schemaNameController.text=widget.connectionData!.schemaName??"";
+    }
     _useSSlController.text = selectedUseSSlList.value;
     tabController = TabController(vsync: this, length: tabTitles.length);
     tabController?.addListener(() {
@@ -116,8 +128,8 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _customTabView(context),
-        SizedBox(height: 30,),
+       /* _customTabView(context),
+        SizedBox(height: 30,),*/
         getTabBody(),
         SizedBox(height:48,),
         Row(
@@ -140,7 +152,7 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                           mainAxisAlignment: MainAxisAlignment.start,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            HoverBuilder(
+                            /*HoverBuilder(
                                 builder: (isHovered) {
                                   return RContainerButton(
                                     isLoading: false,
@@ -184,50 +196,63 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                                   );
                                 }
                             ),
-                            SizedBox(width: 10,),
-                            HoverBuilder(
-                                builder: (isHovered) {
-                                  return RContainerButton(
-                                    isLoading: false,
-                                    loadingWidget: const SizedBox(
-                                      height: 20,
-                                      width: 20,
-                                      child: CircularProgressIndicator(
-                                        strokeWidth: 2,
-                                        valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
-                                      ),
-                                    ),
-                                    innerPadding: EdgeInsets.only(left: 10,right: 10),
-                                    text: "Test Connection",
-                                    height: 31,
-                                    width: 224,
-                                    decoration: BoxDecoration(
-                                      color: ColorConstants.transparent,
-                                      border: Border.all(
-                                        color: isHovered? AppThemes.color9 : AppThemes.color8,
-                                        width: 1, // Border width
-                                      ),
-                                      borderRadius: BorderRadius.circular(4),
-                                    ),
-                                    borderRadius: 4.0,
-                                    isIconSvg: false,
-                                    svgIconLeft: Padding(
-                                      padding: const EdgeInsets.only(left:5.0),
-                                      child: RSVGIcon(
-                                        imageName: "contact_plus",
-                                        imagePath: "svg",
-                                        color: AppThemes.color8,
-                                        height: 15,
-                                        width: 15,
-                                      ),
-                                    ),
-                                    textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                      fontWeight: FontWeight.w400,
-                                      color: isHovered? AppThemes.color9:AppThemes.color8,
-                                    ),
-                                    onPressed: (){},
+                            SizedBox(width: 10,),*/
+                            BlocListener<ProjectBloc, ProjectState>(
+                              listenWhen: (previous, current) => previous.connectionTestErrorLoading != current.connectionTestErrorLoading,
+                              listener: (context, state) {
+
+                              },
+                              child: BlocBuilder<ProjectBloc,ProjectState>(
+                                  buildWhen: (previous, current) => previous.connectionTestLoading != current.connectionTestLoading,
+                                  builder: (context,projectState) {
+                                    return HoverBuilder(
+                                        builder: (isHovered) {
+                                          return RContainerButton(
+                                            isLoading: projectState.connectionTestLoading!,
+                                          loadingWidget: const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
+                                            ),
+                                          ),
+                                          innerPadding: EdgeInsets.only(left: 10,right: 10),
+                                          text: "Test Connection",
+                                          height: 31,
+                                          width: 224,
+                                          decoration: BoxDecoration(
+                                            color: ColorConstants.transparent,
+                                            border: Border.all(
+                                              color: isHovered? AppThemes.color9 : AppThemes.color8,
+                                              width: 1, // Border width
+                                            ),
+                                            borderRadius: BorderRadius.circular(4),
+                                          ),
+                                          borderRadius: 4.0,
+                                          isIconSvg: false,
+                                          svgIconLeft: Padding(
+                                            padding: const EdgeInsets.only(left:5.0),
+                                            child: RSVGIcon(
+                                              imageName: "contact_plus",
+                                              imagePath: "svg",
+                                              color: AppThemes.color8,
+                                              height: 15,
+                                              width: 15,
+                                            ),
+                                          ),
+                                          textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                                            fontWeight: FontWeight.w400,
+                                            color: isHovered? AppThemes.color9:AppThemes.color8,
+                                          ),
+                                          onPressed: (){
+                                            connectionTest();
+                                          },
+                                        );
+                                      }
                                   );
                                 }
+                              ),
                             ),
                           ],
                         ),
@@ -299,7 +324,11 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                                         fontWeight: FontWeight.w400,
                                         color: isHovered? AppThemes.color9:AppThemes.color8,
                                       ),
-                                      onPressed: (){},
+                                      onPressed: (){
+                                        if(widget.onPageRemoveTap!=null){
+                                          widget.onPageRemoveTap!();
+                                        }
+                                      },
                                     );
                                   }
                               ),
@@ -353,6 +382,8 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                                                 color: AppThemes.fixColor1,
                                               ),
                                               onPressed: () {
+                                                widget.type!=null &&widget.type=="edit"?
+                                                connectionUpdate():
                                                 connectionSave();
                                               }
                                           );
@@ -806,7 +837,9 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
                             fontWeight: FontWeight.w400,
                             color: isHovered? AppThemes.color9:AppThemes.color8,
                           ),
-                          onPressed: (){},
+                          onPressed: (){
+                            passwordController.text="";
+                          },
                         );
                       }
                   )
@@ -2107,11 +2140,14 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
       }
     }
   }
+  String generateUniqueId() {
+    return '${DateTime.now().microsecondsSinceEpoch}${DateTime.now().hashCode}';
+  }
 
   Future<void> connectionSave() async {
     if (widget.formKey.currentState!.validate()) {
       isConnectionNameErrorShow.value = false;
-
+      final createdAt = getCurrentTimestamp();
       final Map<String, dynamic> inputData = {
         "connection_id": generateUniqueId(),
         "connection_name": widget.connectionNameController.text,
@@ -2125,7 +2161,8 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
         "ssl": null,
         "multipleStatements": true,
         "charset": "utf8mb4",
-        "timezone": "+05:30",
+        "timezone": createdAt,
+        "schemaName":schemaNameController.text
       };
 
       // Load existing connections
@@ -2146,9 +2183,75 @@ class _TcpIpPageState extends State<TcpIpPage> with TickerProviderStateMixin {
       }
     }
   }
-  String generateUniqueId() {
-    return '${DateTime.now().microsecondsSinceEpoch}${DateTime.now().hashCode}';
+  Future<void> connectionUpdate() async {
+    if (widget.formKey.currentState!.validate()) {
+      isConnectionNameErrorShow.value = false;
+      final createdAt = getCurrentTimestamp();
+      final Map<String, dynamic> inputData = {
+        "connection_id": generateUniqueId(),
+        "connection_name": widget.connectionNameController.text,
+        "connection_method": widget.formatController.text,
+        "host": hostNameController.text,
+        "port": portNameController.text,
+        "user": userNameController.text,
+        "password": passwordController.text,
+        "database": null,
+        "connectionLimit": "0",
+        "ssl": null,
+        "multipleStatements": true,
+        "charset": "utf8mb4",
+        "timezone": createdAt,
+        "schemaName":schemaNameController.text
+      };
+      var updatedConnectionData = ConnectionData.fromJson(inputData);
+
+      projectBloc!.add(EditConnectionEvent(connectionId: widget.connectionData!.connectionId!,updatedParams: updatedConnectionData));
+
+      String jsonString = jsonEncode(inputData);
+      print("jsonString::$jsonString");
+    } else {
+      if (widget.connectionNameController.text.isEmpty) {
+        isConnectionNameErrorShow.value = true;
+      } else {
+        isConnectionNameErrorShow.value = false;
+      }
+    }
   }
+  Future<void> connectionTest() async {
+    if (widget.formKey.currentState!.validate()) {
+      isConnectionNameErrorShow.value = false;
+      final createdAt = getCurrentTimestamp();
+      final Map<String, dynamic> inputData = {
+        "connection_id": generateUniqueId(),
+        "connection_name": widget.connectionNameController.text,
+        "connection_method": widget.formatController.text,
+        "host": hostNameController.text,
+        "port": portNameController.text,
+        "user": userNameController.text,
+        "password": passwordController.text,
+        "database": null,
+        "connectionLimit": "0",
+        "ssl": null,
+        "multipleStatements": true,
+        "charset": "utf8mb4",
+        "timezone": createdAt,
+        "schemaName":schemaNameController.text
+      };
+      projectBloc!.add(TestingConnectionEvent(connectionParams: inputData));
+    } else {
+      if (widget.connectionNameController.text.isEmpty) {
+        isConnectionNameErrorShow.value = true;
+      } else {
+        isConnectionNameErrorShow.value = false;
+      }
+    }
+  }
+  String getCurrentTimestamp() {
+    final now = DateTime.now();
+    final formatter = DateFormat('yyyy-MM-dd HH:mm:ss');
+    return formatter.format(now);
+  }
+
 }
 
 

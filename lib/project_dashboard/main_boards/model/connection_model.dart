@@ -34,6 +34,8 @@ class ConnectionModel extends Equatable {
 }
 
 class ConnectionData extends Equatable {
+  final String? status;
+  final String? msg;
   final String? connectionId;
   final String? connectionName;
   final String? connectionMethod;
@@ -47,8 +49,11 @@ class ConnectionData extends Equatable {
   final bool? multipleStatements;
   final String? charset;
   final String? timezone;
+  final String? schemaName;
 
   const ConnectionData({
+    this.status,
+    this.msg,
     this.connectionId,
     this.connectionName,
     this.connectionMethod,
@@ -62,9 +67,12 @@ class ConnectionData extends Equatable {
     this.multipleStatements,
     this.charset,
     this.timezone,
+    this.schemaName
   });
 
   factory ConnectionData.fromJson(Map<String, dynamic> json) => ConnectionData(
+    status: json["status"],
+    msg: json["msg"],
     connectionId: json["connection_id"],
     connectionName: json["connection_name"],
     connectionMethod: json["connection_method"],
@@ -78,9 +86,12 @@ class ConnectionData extends Equatable {
     multipleStatements: json["multipleStatements"],
     charset: json["charset"],
     timezone: json["timezone"],
+    schemaName: json["schemaName"],
   );
 
   Map<String, dynamic> toJson() => {
+    "status": status,
+    "msg": msg,
     "connection_id": connectionId,
     "connection_name": connectionName,
     "connection_method": connectionMethod,
@@ -94,9 +105,12 @@ class ConnectionData extends Equatable {
     "multipleStatements": multipleStatements,
     "charset": charset,
     "timezone": timezone,
+    "schemaName": schemaName
   };
 
   ConnectionData copyWith({
+    String? status,
+    String? msg,
     String? connectionId,
     String? connectionName,
     String? connectionMethod,
@@ -110,8 +124,11 @@ class ConnectionData extends Equatable {
     bool? multipleStatements,
     String? charset,
     String? timezone,
+    String? schemaName
   }) =>
       ConnectionData(
+        status: status ?? this.status,
+          msg: msg ?? this.msg,
         connectionId: connectionId ?? this.connectionId,
         connectionName: connectionName ?? this.connectionName,
         connectionMethod: connectionMethod ?? this.connectionMethod,
@@ -125,10 +142,13 @@ class ConnectionData extends Equatable {
         multipleStatements: multipleStatements ?? this.multipleStatements,
         charset: charset ?? this.charset,
         timezone: timezone ?? this.timezone,
+        schemaName: schemaName ?? this.schemaName
       );
 
   @override
   List<Object?> get props => [
+    status,
+    msg,
     connectionId,
     connectionName,
     connectionMethod,
@@ -141,6 +161,7 @@ class ConnectionData extends Equatable {
     ssl,
     multipleStatements,
     charset,
-    timezone
+    timezone,
+    schemaName
   ];
 }

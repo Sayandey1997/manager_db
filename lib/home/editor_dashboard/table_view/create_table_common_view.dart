@@ -232,7 +232,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
-          color: AppThemes.color2,
+          color: AppThemes.color5,
         ),
         height: double.infinity,
         width: double.infinity,
@@ -281,11 +281,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                         enabled: true,
                                         cursorColor: AppThemes.color9,
                                         textColor: AppThemes.color9,
-                                        bgColor: isTableNameErrorShow? ColorConstants.transparent : ColorConstants.transparent,
+                                        bgColor: isTableNameErrorShow? ColorConstants.transparent : AppThemes.color3,
                                         isSetting: true,
                                         textFieldDecorationFilled: true,
                                         hintTextColor: AppThemes.color8,
-                                        borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                        borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                         focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                         borderType: BorderType.Default,
                                         contentPadding: const EdgeInsets.only(left: 10.0, top: 4.0, right: 10, bottom: 4),
@@ -340,7 +340,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                       child: ValueListenableBuilder<int>(
                                         valueListenable: _columnValue,
                                         builder: (context, columnValue, child) {
-                                          // ✅ Update only when necessary and after build
+                                          //Update only when necessary and after build
                                           WidgetsBinding.instance.addPostFrameCallback((_) {
                                             if (columnLengthController.text != columnValue.toString()) {
                                               columnLengthController.text = columnValue.toString();
@@ -357,7 +357,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                 builder: (isHovered) {
                                                   return Container(
                                                     decoration: BoxDecoration(
-                                                      color: ColorConstants.transparent,
+                                                      color: AppThemes.color3,
                                                       border: isHovered
                                                           ? Border.all(color: AppThemes.blueHoverColor)
                                                           : Border.all(color: ColorConstants.transparent),
@@ -412,7 +412,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                 decoration: InputDecoration(
                                                   contentPadding: const EdgeInsets.only(left: 8),
                                                   filled: true,
-                                                  fillColor: ColorConstants.transparent,
+                                                  fillColor: AppThemes.color3,
                                                   border: OutlineInputBorder(
                                                     borderSide: BorderSide(color: AppThemes.color5),
                                                     borderRadius: const BorderRadius.only(
@@ -858,7 +858,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   child: SingleChildScrollView(
                                     controller: columnHorizontalScrollController,
                                     scrollDirection: Axis.horizontal,
-                                    child: SizedBox(
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: AppThemes.canvasBg,
+                                      ),
+                                      padding: EdgeInsets.only(top: 8),
                                       width: 1705,
                                       child: ListView.builder(
                                         shrinkWrap: true,
@@ -873,13 +877,13 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                   ),
                                 ),
                               ),
-                              Container(
+                              /*Container(
                                 width: double.infinity,
                                 height: 0.5,
                                 decoration: BoxDecoration(
                                   color: AppThemes.color8,
                                 ),
-                              ),
+                              ),*/
                               Container(
                                 width: MediaQuery.sizeOf(context).width,
                                 color: ColorConstants.transparent,
@@ -919,11 +923,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                       enabled: true,
                                                       cursorColor: AppThemes.color9,
                                                       textColor: AppThemes.color9,
-                                                      bgColor: ColorConstants.transparent,
+                                                      bgColor: AppThemes.color3,
                                                       isSetting: true,
                                                       textFieldDecorationFilled: true,
                                                       hintTextColor: AppThemes.color8,
-                                                      borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                      borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                       focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                       borderType: BorderType.Default,
                                                       contentPadding: const EdgeInsets.only(
@@ -982,7 +986,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                 tooltip: "",
                                                 constraints: BoxConstraints.tightFor(width: 356,height: bottomPanelHeight.value-50),
                                                 padding: EdgeInsets.zero,
-                                                backgroundColor: AppThemes.color5,
+                                                backgroundColor: AppThemes.canvasBg,
                                                 shape: RoundedRectangleBorder(
                                                   borderRadius: BorderRadius.circular(4.0),
                                                   side: BorderSide(
@@ -1078,11 +1082,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                             enabled: true,
                                                             cursorColor: AppThemes.color9,
                                                             textColor: AppThemes.color9,
-                                                            bgColor: ColorConstants.transparent,
+                                                            bgColor: AppThemes.color3,
                                                             isSetting: true,
                                                             textFieldDecorationFilled: true,
                                                             hintTextColor: AppThemes.color8,
-                                                            borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                            borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                             focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                             borderType: BorderType.Default,
                                                             contentPadding: const EdgeInsets.only(
@@ -1166,7 +1170,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                 //constraints: BoxConstraints.tightFor(width: 356,height: bottomPanelHeight.value-50),
                                                 constraints: BoxConstraints.tightFor(width: 164),
                                                 padding: EdgeInsets.zero,
-                                                backgroundColor: AppThemes.color5,
+                                                backgroundColor: AppThemes.canvasBg,
                                                 shape: RoundedRectangleBorder(
                                                   borderRadius: BorderRadius.circular(4.0),
                                                   side: BorderSide(
@@ -1261,11 +1265,11 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                             enabled: true,
                                                             cursorColor: AppThemes.color9,
                                                             textColor: AppThemes.color9,
-                                                            bgColor: ColorConstants.transparent,
+                                                            bgColor: AppThemes.color3,
                                                             isSetting: true,
                                                             textFieldDecorationFilled: true,
                                                             hintTextColor: AppThemes.color8,
-                                                            borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                            borderColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                             focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                             borderType: BorderType.Default,
                                                             contentPadding: const EdgeInsets.only(
@@ -1379,7 +1383,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                               constraints: BoxConstraints.tightFor(width: 233,height: 200),
                                               //offset: Offset(0.0, 45),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.color5,
+                                              backgroundColor: AppThemes.canvasBg,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(4.0),
                                                 side: BorderSide(
@@ -2061,7 +2065,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         constraints: BoxConstraints.expand(width: 125,height: bottomPanelHeight.value-50),
                         //offset: Offset(0.0, 45),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor: AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -2468,7 +2472,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                       constraints: BoxConstraints.tightFor(width: 180),
                                       padding: EdgeInsets.zero,
                                       offset: Offset(9, 5),
-                                      backgroundColor: AppThemes.color5,
+                                      backgroundColor: AppThemes.canvasBg,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(4.0),
                                         side: BorderSide(
@@ -2574,7 +2578,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                           tooltip: "",
                           constraints: BoxConstraints.tightFor(width: 180),
                           padding: EdgeInsets.zero,
-                          backgroundColor: AppThemes.color5,
+                          backgroundColor: AppThemes.canvasBg,
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(4.0),
                             side: BorderSide(
@@ -2739,7 +2743,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         tooltip: "",
                         constraints: BoxConstraints.tightFor(width: 125,height: bottomPanelHeight.value-50),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor: AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -2905,7 +2909,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         tooltip: "",
                         constraints: const BoxConstraints.tightFor(width: 125),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor: AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -3128,7 +3132,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                         tooltip: "",
                         constraints: const BoxConstraints.tightFor(width: 125),
                         padding: EdgeInsets.zero,
-                        backgroundColor: AppThemes.color5,
+                        backgroundColor: AppThemes.canvasBg,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(4.0),
                           side: BorderSide(
@@ -3483,7 +3487,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                       constraints: BoxConstraints.tightFor(width: 180),
                                       padding: EdgeInsets.zero,
                                       offset: Offset(9, 5),
-                                      backgroundColor: AppThemes.color5,
+                                      backgroundColor: AppThemes.canvasBg,
                                       shape: RoundedRectangleBorder(
                                         borderRadius: BorderRadius.circular(4.0),
                                         side: BorderSide(

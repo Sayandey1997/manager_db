@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -14,7 +15,8 @@ import 'package:kuick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 
-ValueNotifier<bool> isOverlayVisible = ValueNotifier(false);
+
+late final ValueNotifier<bool> isOverlayVisible;
 
 class DashboardProjectCard extends StatefulWidget {
   final ConnectionData project;
@@ -49,13 +51,18 @@ class DashboardProjectCard extends StatefulWidget {
 }
 
 class _DashboardProjectCardState extends State<DashboardProjectCard> {
-  final ValueNotifier<bool> isShareMenuOpen = ValueNotifier(false);
-  final ValueNotifier<bool> isMoreMenuOpen = ValueNotifier(false);
+  bool isShareMenuOpen = false;
+  bool isMoreMenuOpen = false;
+  late ValueNotifier<bool> isOverlayVisible;
+  @override
+  void initState() {
+    super.initState();
+    isOverlayVisible = ValueNotifier(false);
+  }
 
   @override
   void dispose() {
-    isShareMenuOpen.dispose();
-    isMoreMenuOpen.dispose();
+    isOverlayVisible.dispose();
     super.dispose();
   }
 
@@ -66,27 +73,14 @@ class _DashboardProjectCardState extends State<DashboardProjectCard> {
       return HoverBuilder(
         builder: (isHover) {
           return RContainer(
-            decoration: isHover ?
-            ShapeDecoration(
+            decoration: ShapeDecoration(
               color: backgroundColor,
               shape: RoundedRectangleBorder(
                 side: BorderSide(
-                  color: AppThemes.appColor,
+                  color: isMoreMenuOpen || isHover ? AppThemes.appColor : AppThemes.color4,
                   width: 1.0,
                 ),
                 borderRadius: BorderRadius.circular(8),
-              ),
-            )
-            : ShapeDecoration(
-              color: backgroundColor,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
-                side: BorderSide(
-                  color: isMoreMenuOpen.value
-                      ? AppThemes.appColor
-                      : AppThemes.color4,
-                  width: 1,
-                ),
               ),
             ),
             child: RContainer(
@@ -98,247 +92,22 @@ class _DashboardProjectCardState extends State<DashboardProjectCard> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                  ),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween),
                   Expanded(
-                    child: Stack(
-                      children: [
-                        ValueListenableBuilder<bool>(
-                          valueListenable: isOverlayVisible,
-                          builder: (context, overlayVisible, child) {
-                            return HoverBuilder(
-                              builder: (isHover) {
-                                return ValueListenableBuilder<bool>(
-                                  valueListenable: isShareMenuOpen,
-                                  builder: (_, shareOpen, __) {
-                                    return ValueListenableBuilder<bool>(
-                                      valueListenable: isMoreMenuOpen,
-                                      builder: (_, moreOpen, __) {
-                                        return Stack(
-                                          children: [
-                                            RContainer(
-                                              bgColor: AppThemes.color4,
-                                              borderRadius: 4,
-                                              child: ClipRRect(
-                                                borderRadius:
-                                                BorderRadius.circular(4),
-                                                child: Stack(
-                                                  fit: StackFit.expand,
-                                                  children: [
-                                                    Center(
-                                                      child: RSVGIcon(
-                                                        imageName: "bg_card2",
-                                                        imagePath: "icons",
-                                                        height: 132,
-                                                        width: 179,
-                                                        imageType:
-                                                        ImageType.png,
-                                                      ),
-                                                    ),
-                                                  ],
-                                                ),
-                                              ),
-                                            ),
-                                            (isHover || shareOpen || moreOpen || overlayVisible) ?
-                                            Stack(
-                                              children: [
-                                                InkWell(
-                                                  onTap: widget.onTap,
-                                                  child: Container(
-                                                    decoration: BoxDecoration(
-                                                      color: AppThemes.canvasBg.withAlpha(127),
-                                                      borderRadius: BorderRadius.circular(4),
-                                                    ),
-                                                  ),
-                                                ),
-                                                Positioned(
-                                                  top: 12,
-                                                  right: 10,
-                                                  child: Row(
-                                                    children: [
-                                                      HoverBuilder(
-                                                        builder: (isHover) {
-                                                          return Container(
-                                                            height: 25,
-                                                            width: 25,
-                                                            decoration:
-                                                            BoxDecoration(
-                                                              shape: BoxShape.circle,
-                                                              color: isHover || overlayVisible
-                                                                  ? AppThemes.fixColor5
-                                                                  : AppThemes.fixColor1,
-                                                            ),
-                                                            alignment: Alignment.center,
-                                                            child: InkWell(
-                                                              onTap: () {
-                                                                isShareMenuOpen.value = !isShareMenuOpen.value;
-                                                              },
-                                                              child: RSVGIcon(
-                                                                imageName: "share",
-                                                                imagePath: "svg",
-                                                                height: 8,
-                                                                width: 8,
-                                                                color: AppThemes.fixColor4,
-                                                              ),
-                                                            ),
-                                                          );
-                                                        },
-                                                      ),
-                                                      const SizedBox(width: 5),
-                                                      _buildPopupMenuButton(widget.popupMenuXposition),
-                                                    ],
-                                                  ),
-                                                ),
-                                                (widget.isTrash ?? false) ? const SizedBox() :
-                                                Positioned(
-                                                  bottom: 16,
-                                                  left: 65,
-                                                  right: 0,
-                                                  child: HoverBuilder(builder: (isHover) {
-                                                      return RButton(
-                                                        height: 48,
-                                                        width: 80,
-                                                        borderRadius:
-                                                        RButtonConstants.borderRadius4,
-                                                        bgColor: isHover ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
-                                                        color: AppThemes.fixColor1,
-                                                        onPressed: widget.onTap,
-                                                        text: 'Connection',
-                                                      );
-                                                    },
-                                                  ),
-                                                ),
-                                                (widget.isTrash ?? false) ? const SizedBox() :
-                                                Positioned(
-                                                  left: 0,
-                                                  right: 0,
-                                                  bottom: -400,
-                                                  child: Center(
-                                                    child: ClipPath(
-                                                      clipper: BottomArcClipper(),
-                                                      child: Stack(
-                                                        alignment: Alignment.center,
-                                                        children: [
-                                                          GestureDetector(
-                                                            onTap: widget.onTap,
-                                                            child: Container(
-                                                              width: 800,
-                                                              height: 800,
-                                                              decoration: BoxDecoration(
-                                                                shape: BoxShape.rectangle,
-                                                                gradient: RadialGradient(
-                                                                  colors: [
-                                                                    AppThemes.appBlueColor.withValues(alpha: 0.50),
-                                                                    Colors.transparent,
-                                                                  ],
-                                                                  radius: .85,
-                                                                ),
-                                                              ),
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                              ],
-                                            )
-                                                : const SizedBox(),
-                                          ],
-                                        );
-                                      },
-                                    );
-                                  },
-                                );
-                              },
-                            );
-                          },
-                        ),
-                      ],
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: isOverlayVisible,
+                      builder: (context, overlay, _) {
+                        return Stack(
+                          children: [
+                            _buildPreviewImage(isHover),
+                            if (isHover || isShareMenuOpen || isMoreMenuOpen || overlay) _buildOverlay(),
+                          ],
+                        );
+                      },
                     ),
                   ),
                   const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Expanded(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              child: RText(
-                                text: widget.project.connectionName ?? "",
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                  color: AppThemes.color9,
-                                  fontWeight: FontWeight.w400,
-                                ),
-                              ),
-                            ),
-                            RText(
-                              maxLines: 1,
-                              alignment: Alignment.centerLeft,
-                              text: "Edited 2 days ago",
-                              style: TextStyleTypography.typoNormalStyle10.copyWith(
-                                color: AppThemes.color8,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Row(
-                        children: [
-                          HoverBuilder(builder: (isHover) {
-                            return Container(
-                              height: 24,
-                              width: 24,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: isHover
-                                    ? AppThemes.color7
-                                    : AppThemes.color4,
-                              ),
-                              alignment: Alignment.center,
-                              child: RSVGIcon(
-                                imageName: "lock",
-                                imagePath: "svg",
-                                height: 14,
-                                width: 14,
-                                color: AppThemes.color9,
-                              ),
-                            );
-                          }),
-                          const SizedBox(width: 3.97),
-                          HoverBuilder(builder: (isHover) {
-                            return Container(
-                              height: 24,
-                              width: 24,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: isHover
-                                    ? AppThemes.color7
-                                    : AppThemes.color4,
-                              ),
-                              alignment: Alignment.center,
-                              child: RSVGIcon(
-                                imageName: "star1",
-                                imagePath: "svg",
-                                height: 14,
-                                width: 14,
-                                color: AppThemes.color9,
-                              ),
-                            );
-                          }),
-                        ],
-                      )
-                    ],
-                  ),
+                  _buildFooter(),
                 ],
               ),
             ),
@@ -348,151 +117,273 @@ class _DashboardProjectCardState extends State<DashboardProjectCard> {
     });
   }
 
-  Widget _buildPopupMenuButton(double xPosition) {
-    Offset _calculateOffset(BuildContext context) {
-      final screenWidth = MediaQuery.of(context).size.width;
-      const menuWidth = 200; // Adjust if your menu is wider
+  Widget _buildPreviewImage(bool isHover) {
+    final image = "";//widget.project.defaultPagePreviewImage;
+    final hasImage = !checkEmpty(image);
+    final isMobile = widget.index == 0;
 
-      // Check if popup will overflow right edge
-      if ((xPosition + menuWidth) > screenWidth) {
-        final shiftLeft = menuWidth - (screenWidth - xPosition);
-        return Offset(-shiftLeft.clamp(0, menuWidth).toDouble(), 0);
-      }
-      return Offset(-xPosition, 0);
-    }
-
-    PopupMenuPosition _calculateMenuPosition(BuildContext context) {
-      try {
-        final renderBox = context.findRenderObject() as RenderBox;
-        final positionY = renderBox.localToGlobal(Offset.zero).dy;
-        final screenHeight = MediaQuery.of(context).size.height;
-
-        // If not enough space below, open upward
-        return (screenHeight - positionY < 200)
-            ? PopupMenuPosition.over
-            : PopupMenuPosition.under;
-      } catch (e) {
-        // Fallback
-        return PopupMenuPosition.under;
-      }
-    }
-
-    return MouseRegion(
-      child: RPopupMenuButton(
-        position: _calculateMenuPosition(context),
-        backgroundColor: AppThemes.color5,
-        tooltip: "",
-        clipBehavior: Clip.none,
-        offset: _calculateOffset(context),
-        onMenuOpened: () => isMoreMenuOpen.value = true,
-        onMenuCancelled: () => isMoreMenuOpen.value = false,
-        onTap: List.generate((widget.onPopMenuTap ?? []).length, (index) {
-          return () {
-            widget.onPopMenuTap?[index].call();
-            isOverlayVisible.value = false;
-            isMoreMenuOpen.value = false;
-          };
-        }),
-        child: ValueListenableBuilder(
-          valueListenable: isOverlayVisible,
-          builder: (context, overlayVisible, child) {
-            return HoverBuilder(
-              builder: (isHover) {
-                return Container(
-                  height: 25,
-                  width: 25,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isHover || overlayVisible
-                        ? AppThemes.fixColor5
-                        : AppThemes.fixColor1,
+    return RContainer(
+      bgColor: AppThemes.color4,
+      borderRadius: 4,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: Stack(
+          fit: StackFit.expand,
+          alignment: Alignment.center,
+          children: [
+            if (hasImage) ...{
+              CachedNetworkImage(
+                imageUrl: image!,
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+                placeholder: (_, __) => const Center(child: CircularProgressIndicator()),
+                errorWidget: (_, __, ___) => const SizedBox(),
+              )
+            } else ...{
+              Center(
+                child: RSVGIcon(
+                  imageName: "bg_card2",
+                  imagePath: "icons",
+                  height: 132,
+                  width: 179,
+                  imageType: ImageType.png,
+                  removeImageColor: true,
+                ),
+              )
+            },
+            if (isMobile) ...{
+              Positioned(
+                top: -1,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: RSVGIcon(
+                    imageName: "mobile_top",
+                    imagePath: "svg",
+                    height: 14,
+                    width: 88,
+                    removeImageColor: true,
+                    boxFit: BoxFit.contain,
                   ),
-                  alignment: Alignment.center,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: RSVGIcon(
-                      imageName: "more_new",
-                      imagePath: "svg",
-                      height: 12,
-                      width: 12,
-                      color: AppThemes.fixColor4,
-                    ),
+                ),
+              ),
+            },
+            isHover?Positioned(
+              left: 0,
+              right: 0,
+              bottom: 0,
+              height: 400,//widget.projectCardHeight, // adjust based on your card height
+              child: Container(
+                decoration: BoxDecoration(
+                  gradient: RadialGradient(
+                    center: Alignment.bottomCenter,
+                    radius: 1.7, // adjust for spread
+                    colors: [
+                      AppThemes.appBlueColor,                  // center bright blue
+                      AppThemes.appBlueColor.withOpacity(0.1), // middle fade
+                      Colors.transparent,                      // fade into nothing
+                    ],
+                    stops: [0.0, 0.4, 1.0], // controls the fade smoothness
                   ),
-                );
-              },
-            );
-          },
+                ),
+              )
+            ):Container()
+
+          ],
         ),
-        children: [
-          for (int i = 0; i < (widget.onPopMenu ?? []).length; i++)
-            HoverMenuItem(
-              hoverColor: AppThemes.color7,
-              defaultColor: AppThemes.color5,
-              child: widget.onPopMenu![i],
+      ),
+    );
+  }
+
+  Widget _buildOverlay() {
+    return Stack(
+      children: [
+        InkWell(
+          onTap: widget.onTap,
+          child: IgnorePointer(
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppThemes.canvasBg.withAlpha(127),
+                borderRadius: BorderRadius.circular(4),
+              ),
             ),
+          ),
+        ),
+        Positioned(
+          top: 12,
+          right: 10,
+          child: Row(
+            children: [
+              InkWell(
+                onTap: () => setState(() => isShareMenuOpen = !isShareMenuOpen),
+                child: _buildHoverCircleIcon(
+                  icon: "share",
+                ),
+              ),
+              const SizedBox(width: 5),
+              _buildPopupMenuButton(widget.popupMenuXposition),
+            ],
+          ),
+        ),
+        if (!(widget.isTrash ?? false))
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 16,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                HoverBuilder(
+                  builder: (isHover) => RButton(
+                    height: 48,
+                    width: 80,
+                    borderRadius: RButtonConstants.borderRadius4,
+                    bgColor: isHover ? AppThemes.blueHoverColor : AppThemes.appBlueColor,
+                    color: AppThemes.fixColor1,
+                    onPressed: widget.onTap,
+                    text: 'Connection',
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildHoverCircleIcon({required String icon}) {
+    return HoverBuilder(
+      builder: (isHover) => Container(
+        height: 25,
+        width: 25,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: isHover ? AppThemes.fixColor5 : AppThemes.fixColor1,
+        ),
+        alignment: Alignment.center,
+        child: RSVGIcon(
+          imageName: icon,
+          imagePath: "svg",
+          height: 8,
+          width: 8,
+          color: AppThemes.fixColor4,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPopupMenuButton(double xPosition) {
+    return Builder(
+        builder: (context) {
+        return RPopupMenuButton(
+          position: PopupMenuPosition.under,
+          backgroundColor: AppThemes.color5,
+          tooltip: "",
+          clipBehavior: Clip.none,
+          //offset: Offset(0, 0),
+          offset: Offset(-xPosition, 0),
+          onMenuOpened: () => setState(() => isMoreMenuOpen = true),
+          onMenuCancelled: () => setState(() => isMoreMenuOpen = false),
+          onTap: (widget.onPopMenuTap ?? []).asMap().entries.map((entry) {
+            final index = entry.key;
+            return () {
+              entry.value();
+              isOverlayVisible.value = false;
+              setState(() => isMoreMenuOpen = false);
+            };
+          }).toList(),
+          child: _buildHoverCircleIcon(icon: "more_new"),
+          children: [
+            for (final child in widget.onPopMenu ?? [])
+              HoverBuilder(
+                builder: (isHover) {
+                  return Container(
+                    color: isHover ? AppThemes.color6 : AppThemes.color5,
+                    child: child,
+                  );
+                },
+              )
+          ],
+        );
+      }
+    );
+  }
+
+  Widget _buildFooter() {
+    return InkWell(
+      onTap: widget.onTap,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                RText(
+                  text: widget.project.connectionName ?? "",
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                    color: AppThemes.color9,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                RText(
+                  text: _getModifiedDate(widget.project),
+                  maxLines: 1,
+                  alignment: Alignment.centerLeft,
+                  style: TextStyleTypography.typoNormalStyle10.copyWith(
+                    color: AppThemes.color8,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          Row(
+            children: [
+              _buildPlatformIcon("lock"),
+              const SizedBox(width: 4),
+              _buildPlatformIcon("star1"),
+            ],
+          )
         ],
       ),
     );
   }
 
-
+  Widget _buildPlatformIcon(String iconName) {
+    return HoverBuilder(
+      builder: (isHover) => Container(
+        height: 24,
+        width: 24,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: isHover ? AppThemes.color7 : AppThemes.color4,
+        ),
+        alignment: Alignment.center,
+        child: RSVGIcon(
+          imageName: iconName,
+          imagePath: "svg",
+          height: 14,
+          width: 14,
+          color: AppThemes.color9,
+        ),
+      ),
+    );
+  }
 
   String _getModifiedDate(ConnectionData project) {
     try {
       if (!checkEmpty(project.timezone)) {
-        DateTime date = DateTime.parse(project.timezone!);
-        String formattedDate =
-        DateFormat("MMM dd, yyyy, HH:mm").format(date);
-        return formattedDate;
-      } else {
-        return "";
+        final date = DateTime.parse(project.timezone!);
+        return DateFormat("MMM dd, yyyy, HH:mm").format(date);
       }
-    } catch (e) {
-      return "";
-    }
-  }
-}
-
-class HoverMenuItem extends StatefulWidget {
-  final Widget child;
-  final Color hoverColor;
-  final Color defaultColor;
-
-  const HoverMenuItem({
-    required this.child,
-    this.hoverColor = const Color(0xFFE0E0E0),
-    this.defaultColor = Colors.transparent,
-    super.key,
-  });
-
-  @override
-  State<HoverMenuItem> createState() => _HoverMenuItemState();
-}
-
-class _HoverMenuItemState extends State<HoverMenuItem> {
-  final ValueNotifier<bool> isHovered = ValueNotifier(false);
-
-  @override
-  void dispose() {
-    isHovered.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => isHovered.value = true,
-      onExit: (_) => isHovered.value = false,
-      child: ValueListenableBuilder<bool>(
-        valueListenable: isHovered,
-        builder: (context, hover, _) {
-          return Container(
-            color: hover ? widget.hoverColor : widget.defaultColor,
-            child: widget.child,
-          );
-        },
-      ),
-    );
+    } catch (_) {}
+    return "";
   }
 }
 
@@ -510,10 +401,10 @@ class BottomArcClipper extends CustomClipper<Path> {
     path.lineTo(size.width, size.height);
     path.lineTo(0, size.height);
     path.close();
+
     return path;
   }
 
   @override
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }
-

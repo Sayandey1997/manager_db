@@ -98,7 +98,7 @@ class _DropdownMenuItemButton<T> extends StatefulWidget {
   const _DropdownMenuItemButton({
     Key? key,
     this.padding,
-    this.showHighlightColor=false,
+    this.showHighlightColor = false,
     required this.route,
     required this.buttonRect,
     required this.constraints,
@@ -191,7 +191,10 @@ class _DropdownMenuItemButtonState<T>
           parent: widget.route.animation!, curve: Interval(start, end));
     }
     Widget child = Container(
-      color: widget.showHighlightColor&&widget.itemIndex == widget.route.selectedIndex?Theme.of(context).colorScheme.onPrimary:Theme.of(context).canvasColor,
+      color: widget.showHighlightColor &&
+          widget.itemIndex == widget.route.selectedIndex
+          ? Theme.of(context).colorScheme.onPrimary
+          : Theme.of(context).canvasColor,
       padding: widget.padding,
       height: widget.customItemsIndexes == null
           ? widget.route.itemHeight
@@ -227,7 +230,7 @@ class _DropdownMenu<T> extends StatefulWidget {
   const _DropdownMenu({
     Key? key,
     this.padding,
-    this.showHighlightColor=false,
+    this.showHighlightColor = false,
     required this.route,
     required this.buttonRect,
     required this.constraints,
@@ -285,7 +288,8 @@ class _DropdownMenuState<T> extends State<_DropdownMenu<T>> {
       reverseCurve: const Threshold(0.0),
     );
   }
-  final ScrollController _scrollController= ScrollController();
+
+  final ScrollController _scrollController = ScrollController();
   @override
   Widget build(BuildContext context) {
     // The menu is shown in three stages (unit timing in brackets):
@@ -391,7 +395,7 @@ class _DropdownMenuRouteLayout<T> extends SingleChildLayoutDelegate {
     //   -- https://material.io/design/components/menus.html#usage
 
     // Calculate the maximum height as half of the screen height.
-    double maxHeight = math.max(0.0, constraints.maxHeight/3);
+    double maxHeight = math.max(0.0, constraints.maxHeight / 3);
     // double maxHeight = constraints.maxHeight * menuHeightLimit;
 
     if (route.menuMaxHeight != null && route.menuMaxHeight! <= maxHeight) {
@@ -408,6 +412,7 @@ class _DropdownMenuRouteLayout<T> extends SingleChildLayoutDelegate {
     );
   }
 
+  /* Original code
   @override
   Offset getPositionForChild(Size size, Size childSize) {
 
@@ -440,6 +445,37 @@ class _DropdownMenuRouteLayout<T> extends SingleChildLayoutDelegate {
       case TextDirection.rtl:
         left = (buttonRect.right + offset.dx).clamp(0.0, size.width) -
             childSize.width;
+        break;
+      case TextDirection.ltr:
+        left = (buttonRect.left + offset.dx)
+            .clamp(0.0, size.width - childSize.width);
+        break;
+    }
+
+    return Offset(left, top);
+  } */
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    double top = buttonRect.bottom - 18;
+    // double top = 331; //331
+
+    route.getMenuLimits(buttonRect, size.height, route.selectedIndex);
+
+    assert(() {
+      final Rect container = Offset.zero & size;
+      if (container.intersect(buttonRect) == buttonRect) {
+        assert(top >= 0.0);
+      }
+      return true;
+    }());
+    assert(textDirection != null);
+
+    final double left;
+    switch (textDirection!) {
+      case TextDirection.rtl:
+        left = (buttonRect.right + offset.dx)
+            .clamp(0.0, size.width - childSize.width);
         break;
       case TextDirection.ltr:
         left = (buttonRect.left + offset.dx)
@@ -508,7 +544,7 @@ class _DropdownRoute<T> extends PopupRoute<_DropdownRouteResult<T>> {
     required this.showAboveButton,
     this.customItemsIndexes,
     this.customItemsHeight,
-    this.showHighlightColor=false,
+    this.showHighlightColor = false,
   }) : itemHeights = List<double>.filled(items.length, itemHeight);
 
   final List<_MenuItem<T>> items;
@@ -557,7 +593,7 @@ class _DropdownRoute<T> extends PopupRoute<_DropdownRouteResult<T>> {
         return _DropdownRoutePage<T>(
           route: this,
           constraints: constraints,
-          showHighlightColor:showHighlightColor,
+          showHighlightColor: showHighlightColor,
           items: items,
           padding: padding,
           buttonRect: buttonRect,
@@ -619,8 +655,7 @@ class _DropdownRoute<T> extends PopupRoute<_DropdownRouteResult<T>> {
     // or bottom edge of the button.
     final double topLimit = math.min(itemHeight, buttonTop);
     final double bottomLimit = math.max(availableHeight, buttonBottom);
-    double menuTop =
-        buttonBottom - offset.dy; // 16 added for more down offset
+    double menuTop = buttonBottom - offset.dy; // 16 added for more down offset
     double preferredMenuHeight = dropdownPadding != null
         ? dropdownPadding!.vertical
         : kMaterialListPadding.vertical;
@@ -707,7 +742,7 @@ class _DropdownRoutePage<T> extends StatelessWidget {
     required this.offset,
     this.customItemsIndexes,
     this.customItemsHeight,
-    this.showHighlightColor=false,
+    this.showHighlightColor = false,
   }) : super(key: key);
 
   final _DropdownRoute<T> route;
@@ -754,7 +789,7 @@ class _DropdownRoutePage<T> extends StatelessWidget {
     final Widget menu = _DropdownMenu<T>(
       route: route,
       padding: padding.resolve(textDirection),
-      showHighlightColor:showHighlightColor,
+      showHighlightColor: showHighlightColor,
       buttonRect: buttonRect,
       constraints: constraints,
       enableFeedback: enableFeedback,
@@ -872,6 +907,7 @@ class _DropdownMenuItemContainer extends StatelessWidget {
     );
   }
 }
+
 /// An item in a menu created by a [DropdownButton].
 ///
 /// The type `T` is the type of the value the entry represents. All the entries
@@ -920,12 +956,15 @@ class DropdownButtonHideUnderline extends InheritedWidget {
   /// Returns whether the underline of [DropdownButton] widgets should
   /// be hidden.
   static bool at(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<DropdownButtonHideUnderline>() != null;
+    return context.dependOnInheritedWidgetOfExactType<
+        DropdownButtonHideUnderline>() !=
+        null;
   }
 
   @override
   bool updateShouldNotify(DropdownButtonHideUnderline oldWidget) => false;
 }
+
 /// A material design button for selecting from a list of items.
 ///
 /// A dropdown button lets the user select from a number of items. The button
@@ -996,7 +1035,7 @@ class DropdownButton2<T> extends StatefulWidget {
     Key? key,
     required this.items,
     this.selectedItemBuilder,
-    this.showHighlightColor=false,
+    this.showHighlightColor = false,
     this.value,
     this.hint,
     this.disabledHint,
@@ -1005,7 +1044,7 @@ class DropdownButton2<T> extends StatefulWidget {
     this.dropdownElevation = 8,
     this.style,
     this.underline,
-    this.icon,
+    this.iconBuilder,
     this.iconDisabledColor,
     this.iconEnabledColor,
     this.iconSize = 24.0,
@@ -1044,7 +1083,8 @@ class DropdownButton2<T> extends StatefulWidget {
       value == null ||
       items.where((DropdownMenuItem<T> item) {
         return item.value == value;
-      }).length == 1,
+      }).length ==
+          1,
   "There should be exactly one item with [DropdownButton]'s value: "
       '$value. \n'
       'Either zero or 2 or more [DropdownMenuItem]s were detected '
@@ -1176,7 +1216,7 @@ class DropdownButton2<T> extends StatefulWidget {
   /// The widget to use for the drop-down button's icon.
   ///
   /// Defaults to an [Icon] with the [Icons.arrow_drop_down] glyph.
-  final Widget? icon;
+  final Widget Function(bool isOpen)? iconBuilder;
 
   /// The color of any [Icon] descendant of [icon] if this button is disabled,
   /// i.e. if [onChanged] is null.
@@ -1277,6 +1317,7 @@ class DropdownButton2<T> extends StatefulWidget {
 
 class _DropdownButton2State<T> extends State<DropdownButton2<T>>
     with WidgetsBindingObserver {
+  bool _isOpen = false;
   int? _selectedIndex;
   _DropdownRoute<T>? _dropdownRoute;
   Orientation? _lastOrientation;
@@ -1328,6 +1369,13 @@ class _DropdownButton2State<T> extends State<DropdownButton2<T>>
     _dropdownRoute?._dismiss();
     _dropdownRoute = null;
     _lastOrientation = null;
+
+    _isOpen = false;
+    if(!mounted) {
+      setState(() {
+
+      });
+    }
   }
 
   void _handleFocusChanged() {
@@ -1389,6 +1437,9 @@ class _DropdownButton2State<T> extends State<DropdownButton2<T>>
       widget.style ?? Theme.of(context).textTheme.titleMedium;
 
   void _handleTap() {
+    setState(() {
+      _isOpen = true;
+    });
     final TextDirection? textDirection = Directionality.maybeOf(context);
     const EdgeInsetsGeometry menuMargin = EdgeInsets.zero;
 
@@ -1419,7 +1470,7 @@ class _DropdownButton2State<T> extends State<DropdownButton2<T>>
         ancestor: navigator.context.findRenderObject()) &
     itemBox.size;
     _dropdownRoute = _DropdownRoute<T>(
-      showHighlightColor:widget.showHighlightColor,
+      showHighlightColor: widget.showHighlightColor,
       items: menuItems,
       buttonRect: menuMargin.resolve(textDirection).inflateRect(itemRect),
       padding: widget.itemPadding ?? _kMenuItemPadding.resolve(textDirection),
@@ -1452,6 +1503,9 @@ class _DropdownButton2State<T> extends State<DropdownButton2<T>>
       _removeDropdownRoute();
       if (!mounted || newValue == null) return;
       widget.onChanged?.call(newValue.result);
+      setState(() {
+        _isOpen = false;
+      });
     });
 
     widget.onTap?.call();
@@ -1622,7 +1676,9 @@ class _DropdownButton2State<T> extends State<DropdownButton2<T>>
                     color: _iconColor,
                     size: widget.iconSize,
                   ),
-                  child: widget.icon ?? defaultIcon,
+                  child: widget.iconBuilder != null
+                      ? widget.iconBuilder!(_isOpen)
+                      : const Icon(Icons.keyboard_arrow_down),
                 ),
               ],
             ),
@@ -1715,7 +1771,7 @@ class DropdownButtonFormField2<T> extends FormField<T> {
     Key? key,
     required List<DropdownMenuItem<T>>? items,
     DropdownButtonBuilder? selectedItemBuilder,
-    bool showHighlightColor=false,
+    bool showHighlightColor = false,
     T? value,
     Widget? hint,
     Widget? disabledHint,
@@ -1723,7 +1779,7 @@ class DropdownButtonFormField2<T> extends FormField<T> {
     VoidCallback? onTap,
     int dropdownElevation = 8,
     TextStyle? style,
-    Widget? icon,
+    Widget Function(bool isOpen)? iconBuilder,
     Color? iconDisabledColor,
     Color? iconEnabledColor,
     double iconSize = 24.0,
@@ -1758,7 +1814,8 @@ class DropdownButtonFormField2<T> extends FormField<T> {
     List<int>? customItemsIndexes,
     double? customItemsHeight,
     bool openWithLongPress = false,
-    int? menuMaxHeight,  Color? cavasColor,
+    int? menuMaxHeight,
+    Color? cavasColor,
   })  : assert(
   items == null ||
       items.isEmpty ||
@@ -1813,12 +1870,12 @@ class DropdownButtonFormField2<T> extends FormField<T> {
             skipTraversal: true,
             child: Builder(builder: (BuildContext context) {
               return DropdownButtonHideUnderline(
-                child:Theme(
+                child: Theme(
                   data: Theme.of(context).copyWith(
-                canvasColor: cavasColor??Color(0xff262522),
-              ),
+                    canvasColor: cavasColor ?? Color(0xff262522),
+                  ),
                   child: DropdownButton2<T>(
-                    showHighlightColor:showHighlightColor,
+                    showHighlightColor: showHighlightColor,
                     items: items,
                     selectedItemBuilder: selectedItemBuilder,
                     value: state.value,
@@ -1828,7 +1885,7 @@ class DropdownButtonFormField2<T> extends FormField<T> {
                     onTap: onTap,
                     dropdownElevation: dropdownElevation,
                     style: style,
-                    icon: icon,
+                    iconBuilder: iconBuilder,
                     iconDisabledColor: iconDisabledColor,
                     iconEnabledColor: iconEnabledColor,
                     iconSize: iconSize,
@@ -1892,7 +1949,7 @@ class _DropdownButtonFormFieldState<T> extends FormFieldState<T> {
   void didChange(T? value) {
     super.didChange(value);
     assert(widget.onChanged != null);
-    widget.onChanged!(value);
+    widget.onChanged?.call(value);
   }
 
   @override

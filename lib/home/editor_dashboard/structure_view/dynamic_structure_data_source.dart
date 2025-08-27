@@ -84,8 +84,8 @@ class DynamicStructureDataSource extends DataGridSource {
           builder: (context, isHovered, _) {
             final cell = row.getCells()[index];
             final backgroundColor = rowIndex % 2 == 0
-                ? (isHovered ? AppThemes.color5 : AppThemes.color2)
-                : (isHovered ? AppThemes.color5 : AppThemes.color2);
+                ? (isHovered ? AppThemes.color5 : AppThemes.color3)
+                : (isHovered ? AppThemes.color5 : AppThemes.color3);
 
             if (cell.columnName == 'Checkbox') {
               return Container(

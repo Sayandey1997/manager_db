@@ -1,3 +1,5 @@
+import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:equatable/equatable.dart';
@@ -275,6 +277,12 @@ class DatabaseDetailsEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class DatabaseDetailsRefreshEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  DatabaseDetailsRefreshEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
 class SchemaLoadingEvent extends HomeEvent{
   final bool? isSchemaLoading;
   SchemaLoadingEvent(this.isSchemaLoading);
@@ -381,6 +389,13 @@ class BrowserEditEvent extends HomeEvent{
   BrowserEditEvent({required this.params});
   @override
   List<Object?> get props => [params];
+}
+class BrowserCellEditEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  final Completer<bool> completer;
+  BrowserCellEditEvent({required this.params, required this.completer});
+  @override
+  List<Object?> get props => [params, completer];
 }
 
 class BrowserDeleteEvent extends HomeEvent{
@@ -522,6 +537,40 @@ class NewDashboardColumnInsertListEvent extends HomeEvent{
   @override
   List<Object?> get props => [params];
 }
+class SchemaTablePositionEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  SchemaTablePositionEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class ExportDatabaseEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ExportDatabaseEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class ExportTableEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  ExportTableEvent({required this.params});
+  @override
+  List<Object?> get props => [params];
+}
+class ImportTableEvent extends HomeEvent{
+  final Map<String, String> params;
+  final String? filePath;
+  final Uint8List? fileBytes;
+  final String? fileName;
 
+  ImportTableEvent({required this.params, this.filePath, this.fileBytes, this.fileName});
+  @override
+  List<Object?> get props => [params,filePath,fileBytes,fileName];
+}
 
+class ArrowCreationEvent extends HomeEvent{
+  final Map<String, dynamic> params;
+  final Completer<bool> completer;
+  ArrowCreationEvent({required this.params,required this.completer});
+  @override
+  List<Object?> get props => [params,completer];
+}
 

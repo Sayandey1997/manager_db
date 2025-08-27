@@ -86,7 +86,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
     super.build(context);
     return Scaffold(
       body: Container(
-        color: AppThemes.color4,
+        color: AppThemes.color5,
         height: double.infinity,
         width: double.infinity,
         child: BlocConsumer<ConnectivityBloc, ConnectivityState>(
@@ -653,9 +653,9 @@ class _InsertDataGridItem extends StatelessWidget {
       //columnWidthMode: ColumnWidthMode.fill,
       label: Container(
         decoration: BoxDecoration(
-          color: AppThemes.color4,
+          color: AppThemes.color1,
           border: Border(
-            right: BorderSide(color: AppThemes.color8, width: 1), // Vertical divider color
+            right: BorderSide(color: AppThemes.color4, width: 1), // Vertical divider color
 
           ),
         ),
@@ -800,7 +800,7 @@ class _InsertDataGridItem extends StatelessWidget {
 
 
                             final processedTableRecords = [processedTableRecord];
-
+                            print("allProcessedRecords $processedTableRecords");
 
                             homeBloc.add(BrowserEditEvent(params: {
                               "inputData": {

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
@@ -32,6 +34,7 @@ class NewdashboardCommonQuerySection extends StatefulWidget implements Preferred
 }
 
 class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuerySection> {
+  bool isManuallyResized = false;
   ValueNotifier<int> selectedIndex = ValueNotifier<int>(0);
   ValueNotifier<int> lineCountNotifier = ValueNotifier<int>(1);
   final List<String> tabs = ['tabler_icon_search', 'folder2', 'rounded_tick','rounded_cross','clear','battery'];
@@ -116,7 +119,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   children: [
                                     Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color2,
+                                        color: AppThemes.canvasBg,
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Row(
@@ -168,7 +171,21 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
 
                                                       ),
                                                       onChanged: (value) {
-                                                        //_validateQuery(value);
+                                                        double basePadding = 22;
+                                                        int lineCount = '\n'.allMatches(value).length + 1;
+                                                        double lineHeight = 14 * 2; // fontSize * height
+                                                        double calculatedHeight = (lineCount * lineHeight) + basePadding;
+
+                                                        double newHeight = math.max(200, calculatedHeight);
+
+                                                        // If user dragged manually, only allow auto-grow (not shrink)
+                                                        if (isManuallyResized) {
+                                                          if (newHeight > Constants.querySectionHeight.value) {
+                                                            Constants.querySectionHeight.value = newHeight;
+                                                          }
+                                                        } else {
+                                                          Constants.querySectionHeight.value = newHeight;
+                                                        }
                                                       },
                                                       cursorColor: AppThemes.color9,
                                                     ),
@@ -179,7 +196,50 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                         ],
                                       ),
                                     ),
-                                    Positioned(
+                                    ValueListenableBuilder<int>(
+                                        valueListenable: lineCountNotifier,
+                                        builder: (context, lineNo, child) {
+                                          return Positioned(
+                                            right:0,
+                                            bottom:0,
+                                            child: GestureDetector(
+                                              onVerticalDragUpdate: (details) {
+                                                isManuallyResized = true;
+                                                double basePadding = 22;
+                                                double lineHeight = 14 * 2; // fontSize * height
+                                                double calculatedHeight = (lineNo * lineHeight) + basePadding;
+
+                                                // Update height while dragging
+                                                double newHeight = Constants.querySectionHeight.value +
+                                                    details.primaryDelta!;
+                                                newHeight = newHeight.clamp(
+                                                    200,
+                                                    MediaQuery.sizeOf(context).height -
+                                                        100); // Min 100px, Max 500px
+
+                                                if(newHeight>calculatedHeight){
+                                                  Constants.querySectionHeight.value = newHeight;
+                                                }
+
+                                              },
+                                              onVerticalDragEnd: (_) {
+                                                Future.delayed(Duration(milliseconds: 500), () {
+                                                  isManuallyResized = false;
+                                                });
+                                              },
+
+                                              child: RSVGIcon(
+                                                imageName: "left_angle_triangle",
+                                                imagePath: "svg",
+                                                height: 14.0,
+                                                width: 12.0,
+                                                color: AppThemes.color4, // Custom icon color
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                    ),
+                                    /*Positioned(
                                       right:0,
                                       bottom:0,
                                       child: GestureDetector(
@@ -201,7 +261,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                           color: AppThemes.color7,
                                         ),
                                       ),
-                                    ),
+                                    ),*/
                                   ],
                                 ),
                                 ValueListenableBuilder<String>(
@@ -651,7 +711,7 @@ class _NewdashboardCommonQuerySectionState extends State<NewdashboardCommonQuery
                                   maxHeight: querySectionHeights,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color2,
+                                  color: AppThemes.canvasBg,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
                                 child: ScrollConfiguration(

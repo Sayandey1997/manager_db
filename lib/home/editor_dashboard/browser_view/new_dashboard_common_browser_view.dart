@@ -40,7 +40,7 @@ import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 import 'package:sqlparser/sqlparser.dart' as sql;
 
-
+ValueNotifier<List<BrowseData>> filteredBrowseDataNotifier = ValueNotifier<List<BrowseData>>([]);
 ValueNotifier<bool> editQueryStatus = ValueNotifier<bool>(false);
 class NewDashboardCommonBrowse extends StatefulWidget implements PreferredSizeWidget {
   final void Function(int)? onGoTap;
@@ -74,7 +74,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   List<GridColumn> columns = [];
   List<BrowseData> lastBrowserSearchData=[];
   List<BrowseData> browserData = [];
-  ValueNotifier<List<BrowseData>> filteredBrowseDataNotifier = ValueNotifier<List<BrowseData>>([]);
+
   bool _searchListenerAttached = false;
   List<Index> lastIndexListMap=[];
   List<int> limitList = [25, 50, 100, 250, 500];
@@ -113,7 +113,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   @override
   void initState() {
     super.initState();
-    Constants.querySectionHeight = ValueNotifier<double>(200);
+    editQueryStatus.value=false;
+    //Constants.querySectionHeight.value=200;
     // Update the line count on initial load
     lineCountNotifier.value = _calculateLines();
     QueryConstants.queryController.addListener(() {
@@ -133,7 +134,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   void dispose() {
     QueryConstants.queryController.text="Select * From ${Constants.tableName};";
     searchController.removeListener(_filterSearchResults);  // Clean up listener
-    filteredBrowseDataNotifier.dispose();
+    //filteredBrowseDataNotifier.dispose();
     super.dispose();
   }
 
@@ -155,7 +156,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppThemes.color4,
+      backgroundColor: AppThemes.color5,
       body:  BlocConsumer<ConnectivityBloc, ConnectivityState>(
           listener: (context, state) {
             if (state is ConnectivityLoadSuccess) {
@@ -266,9 +267,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                     columnName: 'action',
                                     label: Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color4,
+                                        color: AppThemes.color1,
                                         border: Border(
-                                          right: BorderSide(color: AppThemes.color8, width: 1), // Vertical divider color
+                                          right: BorderSide(color: AppThemes.color4, width: 1), // Vertical divider color
 
                                         ),
                                       ),
@@ -289,9 +290,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                     columnName: name,
                                     label: Container(
                                       decoration: BoxDecoration(
-                                        color: AppThemes.color4,
+                                        color: AppThemes.color1,
                                         border: Border(
-                                          right: BorderSide( color: AppThemes.color8, width: 1), // Vertical divider color
+                                          right: BorderSide( color: AppThemes.color4, width: 1), // Vertical divider color
 
                                         ),
                                       ),
@@ -328,8 +329,9 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               return ValueListenableBuilder<double>(
                                                   valueListenable: Constants.querySectionHeight,
                                                   builder: (context,querySectionHeights,child) {
+                                                    print("querySectionHeights::$querySectionHeights");
                                                     return Container(
-                                                      height: _editQueryStatus?162+querySectionHeights: querySectionHeights-88,
+                                                      height: _editQueryStatus?175+querySectionHeights: 135,
                                                       child: Column(
                                                         mainAxisAlignment: MainAxisAlignment.start,
                                                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -337,7 +339,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           Container(
                                                             width:MediaQuery.sizeOf(context).width-leftPanelWidth.value,
                                                             decoration: BoxDecoration(
-                                                              color: AppThemes.color1,
+                                                              color: AppThemes.color5,
                                                               borderRadius: BorderRadius.circular(0),
                                                             ),
                                                             child: SingleChildScrollView(
@@ -423,7 +425,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                   children: [
                                                                                     Container(
                                                                                       decoration: BoxDecoration(
-                                                                                        color: AppThemes.color2,
+                                                                                        color: AppThemes.canvasBg,
                                                                                         borderRadius: BorderRadius.circular(4),
                                                                                       ),
                                                                                       child: Row(
@@ -993,7 +995,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                   maxHeight: querySectionHeights,
                                                                                 ),
                                                                                 decoration: BoxDecoration(
-                                                                                  color: AppThemes.color2,
+                                                                                  color: AppThemes.canvasBg,
                                                                                   borderRadius: BorderRadius.circular(4),
                                                                                 ),
                                                                                 child: ScrollConfiguration(
@@ -1079,7 +1081,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     InkWell(
                                                                       onTap:(){
                                                                         editQueryStatus.value=true;
-                                                                        Constants.querySectionHeight.value=200;
+                                                                        //Constants.querySectionHeight.value=200;
                                                                       },
                                                                       child: RText(text: "Edit",
                                                                         style: TextStyleTypography.typoNormalStyle14.copyWith(
@@ -1178,7 +1180,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                       ],
                                     ),
 
-                                    filteredBrowseData !=null && filteredBrowseData.isNotEmpty?
+                                    newData !=null && newData.isNotEmpty?
                                     Positioned(
                                       bottom: 0.0,
                                       child: Column(
@@ -1188,7 +1190,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                           Container(
                                             width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                             decoration: BoxDecoration(
-                                              color: AppThemes.color2,
+                                              color: AppThemes.color5,
                                             ),
                                             child: ScrollConfiguration(
                                               behavior: MyCustomScrollBehavior(),
@@ -1275,7 +1277,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     homeState.columnListMap[Constants.tableId] ?? [],
                                                                   );
 
-                                                                  // ✅ Correctly group inserts per row
                                                                   final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
 
                                                                   for (final browseData in selectedData) {
@@ -1359,7 +1360,6 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     homeState.columnListMap[Constants.tableId] ?? [],
                                                                   );
 
-                                                                  // ✅ Correctly group inserts per row
                                                                   final List<List<NewDashboardInsertDataModel>> newDashboardAllInsertList = [];
 
                                                                   for (final browseData in selectedData) {
@@ -1547,27 +1547,40 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                         Padding(
                                                           padding: const EdgeInsets.only(top:3.0),
                                                           child: InkWell(
-                                                            onTap: (){},
-                                                            child: RSVGIcon(
-                                                                imageName: "export",
-                                                                imagePath: "svg",
-                                                                width: 12,
-                                                                height: 12,
-                                                                color: AppThemes.color9
+                                                            onTap: (){
+                                                                homeBloc.add(ExportDatabaseEvent(
+                                                                    params: {
+                                                                      "inputData": {
+                                                                        "db_name": Constants.dbName,
+                                                                        "export_format": "sql"
+                                                                      }
+
+                                                                    }
+                                                                )
+                                                              );
+                                                            },
+                                                            child: Row(
+                                                              children: [
+                                                                RSVGIcon(
+                                                                    imageName: "export",
+                                                                    imagePath: "svg",
+                                                                    width: 12,
+                                                                    height: 12,
+                                                                    color: AppThemes.color9
+                                                                ),
+                                                                SizedBox(width:5),
+                                                                RText(text: "Export",
+                                                                  style: TextStyleTypography.typoNormalStyle14.copyWith(
+                                                                      fontWeight: FontWeight.w500,
+                                                                      fontSize: 13,
+                                                                      color: AppThemes.color9
+                                                                  ),
+                                                                ),
+                                                              ],
                                                             ),
                                                           ),
                                                         ),
-                                                        SizedBox(width:5),
-                                                        InkWell(
-                                                          onTap: (){},
-                                                          child: RText(text: "Export",
-                                                            style: TextStyleTypography.typoNormalStyle14.copyWith(
-                                                                fontWeight: FontWeight.w500,
-                                                                fontSize: 13,
-                                                                color: AppThemes.color9
-                                                            ),
-                                                          ),
-                                                        ),
+
                                                         SizedBox(width:14),
 
                                                       ],
@@ -1576,17 +1589,17 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                               ),
                                             ),
                                           ),
-                                          Container(
+                                          /*Container(
                                             width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                             height:0.5,
                                             decoration: BoxDecoration(
                                               color: AppThemes.color8,
                                             ),
-                                          ),
+                                          ),*/
                                           Container(
                                             width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                             decoration: BoxDecoration(
-                                              color: AppThemes.color2,
+                                              color: AppThemes.color5,
                                             ),
                                             child: ScrollConfiguration(
                                               behavior: MyCustomScrollBehavior(),
@@ -1671,7 +1684,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                     tooltip: "",
                                                                     constraints: BoxConstraints.tightFor(width: 60),
                                                                     padding: EdgeInsets.zero,
-                                                                    backgroundColor: AppThemes.color5,
+                                                                    backgroundColor: AppThemes.canvasBg,
                                                                     shape: RoundedRectangleBorder(
                                                                       borderRadius: BorderRadius.circular(4.0),
                                                                       side: BorderSide(
@@ -1742,11 +1755,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                 left: 8.0, top: 4.0, right: 4, bottom: 4),
                                                                             enabled: true,
                                                                             textColor: AppThemes.color9,
-                                                                            bgColor: ColorConstants.transparent,
+                                                                            bgColor: AppThemes.canvasBg,
                                                                             isSetting: true,
                                                                             textFieldDecorationFilled: true,
                                                                             hintTextColor: AppThemes.color8,
-                                                                            borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                            borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                                             focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                                             borderType: BorderType.Default,
                                                                             fontSize: 13,
@@ -1772,8 +1785,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                 child: RSVGIcon(
                                                                                   imageName: "arrow_down",
                                                                                   imagePath: "svg",
-                                                                                  height: 12.0,
-                                                                                  width: 12.0,
+                                                                                  height: 10.0,
+                                                                                  width: 10.0,
                                                                                   color: AppThemes.color8,
                                                                                 ),
                                                                               ),
@@ -1868,7 +1881,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           tooltip: "",
                                                           constraints: BoxConstraints.tightFor(width: 60),
                                                           padding: EdgeInsets.zero,
-                                                          backgroundColor: AppThemes.color5,
+                                                          backgroundColor: AppThemes.canvasBg,
                                                           shape: RoundedRectangleBorder(
                                                             borderRadius: BorderRadius.circular(4.0),
                                                             side: BorderSide(
@@ -1944,11 +1957,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                   enabled: true,
                                                                   textColor: AppThemes.color9,
-                                                                  bgColor: ColorConstants.transparent,
+                                                                  bgColor: AppThemes.canvasBg,
                                                                   isSetting: true,
                                                                   textFieldDecorationFilled: true,
                                                                   hintTextColor: AppThemes.color8,
-                                                                  borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                  borderColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                                   focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                                   borderType: BorderType.Default,
                                                                   fontSize: 13,
@@ -1974,8 +1987,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       child: RSVGIcon(
                                                                         imageName: "arrow_down",
                                                                         imagePath: "svg",
-                                                                        height: 12.0,
-                                                                        width: 12.0,
+                                                                        height: 10.0,
+                                                                        width: 10.0,
                                                                         color: AppThemes.color8,
                                                                       ),
                                                                     ),
@@ -2016,11 +2029,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                               enabled: true,
                                                               cursorColor: AppThemes.color9,
                                                               textColor: AppThemes.color9,
-                                                              bgColor: ColorConstants.transparent,
+                                                              bgColor: AppThemes.canvasBg,
                                                               isSetting: true,
                                                               textFieldDecorationFilled: true,
                                                               hintTextColor: AppThemes.color8,
-                                                              borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                              borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                               focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                               borderType: BorderType.Default,
                                                               fontSize: 13,
@@ -2060,7 +2073,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   constraints: BoxConstraints.tightFor(width: 134),
                                                                   offset: Offset(0.0, 45),
                                                                   padding: EdgeInsets.zero,
-                                                                  backgroundColor: AppThemes.color5,
+                                                                  backgroundColor: AppThemes.canvasBg,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
                                                                     side: BorderSide(
@@ -2102,11 +2115,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: ColorConstants.transparent,
+                                                                          bgColor: AppThemes.canvasBg,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
-                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                                           borderType: BorderType.Default,
                                                                           fontSize: 13,
@@ -2132,8 +2145,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               child: RSVGIcon(
                                                                                 imageName: "arrow_down",
                                                                                 imagePath: "svg",
-                                                                                height: 12.0,
-                                                                                width: 12.0,
+                                                                                height: 10.0,
+                                                                                width: 10.0,
                                                                                 color: AppThemes.color8,
                                                                               ),
                                                                             ),
@@ -2178,7 +2191,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   constraints: BoxConstraints.tightFor(width: 134),
                                                                   offset: Offset(0.0, 45),
                                                                   padding: EdgeInsets.zero,
-                                                                  backgroundColor: AppThemes.color5,
+                                                                  backgroundColor: AppThemes.canvasBg,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
                                                                     side: BorderSide(
@@ -2263,11 +2276,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: ColorConstants.transparent,
+                                                                          bgColor: AppThemes.canvasBg,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
-                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                                           borderType: BorderType.Default,
                                                                           fontSize: 13,
@@ -2293,8 +2306,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               child: RSVGIcon(
                                                                                 imageName: "arrow_down",
                                                                                 imagePath: "svg",
-                                                                                height: 12.0,
-                                                                                width: 12.0,
+                                                                                height: 10.0,
+                                                                                width: 10.0,
                                                                                 color: AppThemes.color8,
                                                                               ),
                                                                             ),
@@ -2311,7 +2324,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   constraints: BoxConstraints.tightFor(width: 134),
                                                                   offset: Offset(0.0, 45),
                                                                   padding: EdgeInsets.zero,
-                                                                  backgroundColor: AppThemes.color5,
+                                                                  backgroundColor: AppThemes.canvasBg,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
                                                                     side: BorderSide(
@@ -2364,11 +2377,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: ColorConstants.transparent,
+                                                                          bgColor: AppThemes.canvasBg,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
-                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                                           borderType: BorderType.Default,
                                                                           fontSize: 13,
@@ -2394,8 +2407,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               child: RSVGIcon(
                                                                                 imageName: "arrow_down",
                                                                                 imagePath: "svg",
-                                                                                height: 12.0,
-                                                                                width: 12.0,
+                                                                                height: 10.0,
+                                                                                width: 10.0,
                                                                                 color: AppThemes.color8,
                                                                               ),
                                                                             ),
@@ -2415,7 +2428,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                   constraints: BoxConstraints.tightFor(width: 134),
                                                                   offset: Offset(0.0, 45),
                                                                   padding: EdgeInsets.zero,
-                                                                  backgroundColor: AppThemes.color5,
+                                                                  backgroundColor: AppThemes.canvasBg,
                                                                   shape: RoundedRectangleBorder(
                                                                     borderRadius: BorderRadius.circular(4.0),
                                                                     side: BorderSide(
@@ -2468,11 +2481,11 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               left: 4.0, top: 4.0, right: 4, bottom: 4),
                                                                           enabled: true,
                                                                           textColor: AppThemes.color9,
-                                                                          bgColor: ColorConstants.transparent,
+                                                                          bgColor: AppThemes.canvasBg,
                                                                           isSetting: true,
                                                                           textFieldDecorationFilled: true,
                                                                           hintTextColor: AppThemes.color8,
-                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                                          borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                                           focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                                           borderType: BorderType.Default,
                                                                           fontSize: 13,
@@ -2498,8 +2511,8 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                               child: RSVGIcon(
                                                                                 imageName: "arrow_down",
                                                                                 imagePath: "svg",
-                                                                                height: 12.0,
-                                                                                width: 12.0,
+                                                                                height: 10.0,
+                                                                                width: 10.0,
                                                                                 color: AppThemes.color8,
                                                                               ),
                                                                             ),

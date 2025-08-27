@@ -47,7 +47,7 @@ class LShapeArrowPainter extends CustomPainter {
     this.isTemporaryPath = false,
     this.isHovered = false,
     this.isSelected = false,
-    this.relation ="1:1",
+    this.relation ="1:N",
   });
 
 
@@ -182,11 +182,11 @@ class LShapeArrowPainter extends CustomPainter {
 
     canvas.drawCircle(adjustedStart, startDotWidth, startDotPaint);
     canvas.drawCircle(adjustedEnd, endDotWidth, endDotPaint);
-    if(relation == "1:N") {
+    if(relation.toUpperCase() == "1:N") {
       drawEndArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
-    }else if(relation == "N:1") {
+    }else if(relation.toUpperCase() == "N:1") {
       drawStartArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
-    }else if (relation == "N:M" || relation == "N:N") {
+    }else if (relation.toUpperCase() == "N:M" || relation.toUpperCase() == "N:N") {
       drawStartArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
       drawEndArrowHead(canvas, paint, adjustedEnd, adjustedStart, arrowSize, angle);
     }

@@ -1,7 +1,7 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
 export "FLUTTER_ROOT=C:\Users\suman\flutter\SDK"
-export "FLUTTER_APPLICATION_PATH=C:\Users\suman\flutter\projects\kuick-diagram-build\kuick-diagram"
+export "FLUTTER_APPLICATION_PATH=C:\Users\suman\flutter\projects\new-quick-diagram\kuick_diagram"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
 export "FLUTTER_BUILD_DIR=build"
 export "FLUTTER_BUILD_NAME=1.0.0"

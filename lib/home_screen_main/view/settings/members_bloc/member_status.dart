@@ -1,0 +1,1 @@
+enum MemberApiStatus{success,error,loading}

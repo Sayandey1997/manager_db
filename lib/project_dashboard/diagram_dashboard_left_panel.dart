@@ -119,15 +119,17 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
 
   @override
   void initState() {
-    getPreference();
+    Future.microtask(() async {
+      await getPreference();
+    });
     super.initState();
   }
   getPreference() async {
     projectBloc= BlocProvider.of<ProjectBloc>(context,listen: false);
 
-    print("getPreference::${await HiveDBService().hiveGetString('userName')}");
-    String userName = (await HiveDBService().hiveGetString('userName')) ?? 'Profile name';
-    _profileName.value=userName;
+    //print("getPreferencesdfd::${await HiveDBService().hiveGetString('userName')}");
+    String loggedInUserName = await HiveDBService().hiveGetString(HiveConstants.userName)??"Profile name";
+    _profileName.value=loggedInUserName;
   }
 
   @override
@@ -172,7 +174,7 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                               },
                               sectionIndex: index,
                               selectionTitle: widget.leftItemsName==null?_selectionTitle.value:
-                              widget.leftItemsName=="New Connection"?"My Diagrams":widget.leftItemsName!
+                              widget.leftItemsName=="New Connection" || widget.leftItemsName=="Edit Connection"?"My Diagrams":widget.leftItemsName!
                           );
                         },
                       ),
@@ -474,11 +476,11 @@ class _DiagramDashboardLeftPanelState extends State<DiagramDashboardLeftPanel> {
                       //widget.onTapped!(0, 'Main Boards', 'Members');
                     },
                         () {
-                      /*if (widget.onLogoutTapped != null) {
+                      if (widget.onLogoutTapped != null) {
                         widget.onLogoutTapped!();
                       } else {
                         // Logout not tapped!
-                      }*/
+                      }
                     },
                   ],
                   child: RSVGIcon(

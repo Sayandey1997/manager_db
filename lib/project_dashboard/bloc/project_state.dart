@@ -26,13 +26,17 @@ class ProjectState extends Equatable {
     this.connectLoading= false,
     this.connectionList= const [],
     this.connectionSaveLoading=false,
-    this.connectionDeleteLoading=false
+    this.connectionDeleteLoading=false,
+    this.connectionTestLoading=false,
+    this.connectionTestErrorLoading=false,
   });
 
   final bool? connectLoading;
   final List<ConnectionData> connectionList;
   final bool? connectionSaveLoading;
   final bool? connectionDeleteLoading;
+  final bool? connectionTestLoading;
+  final bool? connectionTestErrorLoading;
 
 
 
@@ -41,16 +45,21 @@ class ProjectState extends Equatable {
         bool? connectLoading,
         List<ConnectionData>? connectionList,
         bool? connectionSaveLoading,
-        bool? connectionDeleteLoading
+        bool? connectionDeleteLoading,
+        bool? connectionTestLoading,
+        bool? connectionTestErrorLoading
       }
       ) =>
       ProjectState(
         connectLoading: connectLoading ?? this.connectLoading,
         connectionList: connectionList ?? this.connectionList,
         connectionSaveLoading: connectionSaveLoading ?? this.connectionSaveLoading,
-        connectionDeleteLoading: connectionDeleteLoading ?? this.connectionDeleteLoading
+        connectionDeleteLoading: connectionDeleteLoading ?? this.connectionDeleteLoading,
+        connectionTestLoading: connectionTestLoading ?? this.connectionTestLoading,
+        connectionTestErrorLoading: connectionTestErrorLoading ?? this.connectionTestErrorLoading
       );
 
   @override
-  List<Object?> get props => [connectLoading,connectionList,connectionSaveLoading,connectionDeleteLoading];
+  List<Object?> get props => [connectLoading,connectionList,connectionSaveLoading,
+    connectionDeleteLoading,connectionTestLoading,connectionTestErrorLoading];
 }

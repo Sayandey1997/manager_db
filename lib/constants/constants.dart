@@ -9,12 +9,14 @@ import 'package:kuick_diagram/r_widget/q_otp/models/dialog_config.dart';
 import 'package:kuick_diagram/r_widget/q_otp/otp_Widget.dart';
 import 'package:kuick_diagram/r_widget/r_dropdown.dart';
 import 'package:kuick_diagram/r_widget/r_input_text.dart';
+part 'type_defs.dart';
 
 
-enum Environment { dev, prod }
+enum Environment { dev, prod,showcase }
 
 class Constants {
-  static Environment environment = Environment.dev;
+  static double editorLeftPanel = 283.0;
+  static Environment environment = Environment.showcase;
   static double dividerHeightSmall = 10.0;
   static double buttonHeightMobile = 40;
   static double editorLeftPanelWidth = 300.0;
@@ -28,7 +30,7 @@ class Constants {
   static double bottomPaddingValue = 250.0;
   // static double scaleFactorForEditorView = 0.0;
   static bool isPreviewPageOpen = false;
-
+  static List<String>? storedFormIds = [];
   /// for Image
   static String imagePlaceHolder = "https://imgcdn.kuick.com/cms-designer/placeholder.svg";
   static double imagePlaceHeight = 100;
@@ -48,11 +50,10 @@ class Constants {
 
 
   static bool isFormOpen = false;
-  static List<String>? storedFormIds = [];
   static const String mapApiKey = 'AIzaSyAilt_8cTAaLj51xHphaKPx_27jrrcrTAw';
   static GlobalKey<FormState> formKey = GlobalKey();
   static ValueNotifier<bool> slideCheckValues = ValueNotifier(false);
-
+  static bool isCameBackFromPreviewSection = false;
 
 
   static List<String> multiWidgets = ["QMainCanvas","QNSection","QColumn","QDiv","QShimmer","QGrid",
@@ -1011,6 +1012,10 @@ class QRadioStyle {
   static const double borderWidth = 2;
   static const double innerCircleWidth = 8;
   static const double innerCircleHeight = 8;
+  static const bool isEnable = true;
+  static const bool border = true;
+  static const double boxShadowBlurRadius = 11;
+  static const Offset boxShadowOffset = Offset(0, 5);
 }
 
 class QCheckBoxConstant {
@@ -1077,6 +1082,54 @@ class QInputTextConstant {
   static const String inputTextPrefixText = "";
   static const double popupMenuItemHeight = 20.0;
 }
+class QInputTextConstantNew {
+  static const bool isDense = false;
+  static const bool autofocus = false;
+  static const String passwordValidationType = 'min';
+  static const String numberValidationType = 'max';
+  static const bool recheck = false;
+  static const InputType inputTypes = InputType.Text;
+  static const BorderType borderTypes = BorderType.Default;
+  static const bool isValidationRequired = true;
+  static const bool isOptionalButNeedToValidate = false;
+  static const bool readOnly = false;
+  static const bool isTextCenter = false;
+  static const bool enabled = true;
+  static const String counterTextValue = "";
+  static const double fontSize = 16;
+  static const Color hintTextColor = Color(0xff7e808c);
+  static const Color defaultTextColor = Color(0xff000000);
+  static const Color defaultDisableColor = Color(0xffC8C8C8);
+  static const Color defaultFocusColor = Color(0xFF183053);
+  static const Color defaultBorderColor = Color(0xffC8C8C8);
+  static const Color defaultCursorColor = Color(0xff000000);
+  static const Color defaultErrorColor = Color(0xffD3302F);
+  static const Color disableFillColor = Color(0xffF2F2F2);
+  static const Color defaultSuffixIconColor = ColorConstants.black22;
+  static const double borderWidth = 1.0;
+  static const double horizontalGap = 12.0;
+  static const double verticalGap = 12.0;
+  static const double outlineBorderRadius = 6.0;
+  static const FontWeight defaultFontWeight = FontWeight.w400;
+  static const FontWeight errorFontWeight = FontWeight.w400;
+  static const double errorFontSize = 12.0;
+  static const double suffixIconSize = 15.0;
+  static const Color containerBgColor = Color(0xFF777777);
+  static const double endTextPadding = 4.0;
+  static const bool defaultValidator = false;
+  static const bool visibleClearIcon = false;
+  static const bool isEndTextShow = false;
+  static const bool isEndContainerShow = false;
+  static const bool isDropDownShow = false;
+  static const bool inputTextPrefixShow = false;
+  static const bool inputTextSuffixShow = false;
+  static const bool isColorWidgetShow = false;
+  static const double labelTextSize = 18.0;
+  static const double endTextSize = 12.0;
+  static const String inputTextSuffixText = "";
+  static const String inputTextPrefixText = "";
+  static const double popupMenuItemHeight = 20.0;
+}
 
 class QRangeConstant {
   static const bool showLabels = true;
@@ -1098,7 +1151,11 @@ class QAlertDialogConstant {
   static double alertDialogBorderRadius = 5;
 }
 
+class Config {
 
+  /// cacheDuration
+  static const Duration cacheDuration = Duration(hours: 1);
+}
 
 class SettingConstants {
   static bool passLoading = false;
@@ -1338,10 +1395,26 @@ BatchColor batchColor(String? alphabets){
 }
 
 class HiveConstants {
+  static const String token = 'token';
+  static const String newToken = 'new_token';
+  static const String userId = 'userId';
+  static const String prj = 'prj';
+  static const String headers = 'headers';
+  static const String config = 'config';
+  static const String email = 'email';
+  static const String password = 'password';
+  static const String userName = 'userName';
+  static const String profileImage = 'profileImage';
   static const String remEmail = 'remEmail';
   static const String remPassword = 'remPassword';
-  static String userId = 'userId';
-  static String userName = 'username';
+  static const String userData = 'userData';
   static const String tempEmail = 'tempEmail';
+  static String projectId = 'projectId';
+  static String projectName = 'projectName';
+  static String pageId = 'pageId';
+  static String pageName = 'pageName';
+  static String isLogin = 'isLogin';
+  static String currentWorkspaceId = 'currentWorkspaceId';
   static const String connectionKey = 'connections';
+ // static TemplateState? state;
 }

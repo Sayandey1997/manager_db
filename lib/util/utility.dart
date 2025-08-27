@@ -739,7 +739,6 @@ class Utility {
     var closeTime = '';
     now = curtime;
     var optime = curtime;
-    print('curStartDay $curtime');
     var ytrday = Carbon.yesterday(req);
     var tomorrow = Carbon.tomorrow(req);
     var optimeDate = optime;

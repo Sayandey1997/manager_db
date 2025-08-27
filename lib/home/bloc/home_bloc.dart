@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:ui';
-import 'dart:js_interop' as js;
+//import 'dart:js_interop' as js;
+import 'package:flutter/foundation.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
-import 'package:web/web.dart' as web;
+//import 'package:web/web.dart' as web;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:kuick_diagram/constants/constants.dart';
@@ -24,6 +25,7 @@ import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_tabl
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_table_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/create_table_preview_query.dart';
 import 'package:kuick_diagram/home/editor_dashboard/table_view/model/rename_table_model.dart';
+import 'package:kuick_diagram/home/schema_screen/model/arrow_creation_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/database_details_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/dot_pan_end_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
@@ -35,10 +37,13 @@ import 'package:kuick_diagram/home/schema_screen/model/position_dot_type_model.d
 import 'package:kuick_diagram/home/schema_screen/model/schema_design_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/selection_arrow_model.dart';
 import 'package:kuick_diagram/home/repositories/home_repo.dart';
+import 'package:kuick_diagram/home/schema_screen/model/set_table_position_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/table_column_height_width_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/table_details_model.dart';
 import 'package:kuick_diagram/home/schema_screen/model/table_position_model.dart';
 import 'package:kuick_diagram/home/schema_screen/schema_screen.dart';
+
+import '../../Common/helper/navigation_history/nav_history.dart';
 
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
@@ -79,6 +84,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<UpdateTable>(_onUpdateTable);
 
     on<DatabaseSchemaEvent>(_onDatabaseSchemaEvent);
+    on<DatabaseDetailsRefreshEvent>(_onDatabaseDetailsRefreshEvent);
     on<DatabaseDetailsEvent>(_onDatabaseDetailsEvent);
     on<DatabaseListEvent>(_onDatabaseListEvent);
     on<DatabaseLoadingEvent>(_onDatabaseLoadingEvent);
@@ -91,6 +97,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<NewDashboardInsertListUpdateEvent>(_onNewDashboardInsertListUpdateEvent);
     on<NewDashboardColumnInsertListEvent>(_onNewDashboardColumnInsertListEvent);
     on<BrowserEditEvent>(_onBrowserEditEvent);
+    on<BrowserCellEditEvent>(_onBrowserCellEditEvent);
     on<BrowserDeleteEvent>(_onNewDashboardBrowserDeleteEvent);
     on<AddNewTable>(_onAddNewTable);
     on<UpdateNewTable>(_onUpdateNewTable);
@@ -117,6 +124,12 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     on<BottomPanelHeight>(_onBottomPanelHeight);
     on<NewDashboardSearchListEvent>(_onNewDashboardSearchListEvent);
     on<SearchDataEvent>(_onSearchDataEvent);
+
+    on<ExportDatabaseEvent>(_onExportDatabaseEvent); //ExportDatabaseEvent
+    on<ExportTableEvent>(_onExportTableEvent);//ExportTableEvent
+    on<ImportTableEvent>(_onImportTableEvent);
+
+    on<ArrowCreationEvent>(_onArrowCreationEvent);
   }
 
 
@@ -255,7 +268,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(dotPositionsNotifierState: event.dotPositionsNotifierList));
   }
   FutureOr<void> _onDotPanEndNotifier(DotPanEndNotifierEvent event, Emitter<HomeState> emit) async{
-    print("event.dotPanEndNotifierList::${event.dotPanEndNotifierList}");
     emit(state.copyWith(dotPanEndNotifierState: event.dotPanEndNotifierList));
   }
   FutureOr<void> _onDotPanStartNotifier(DotPanStartNotifierEvent event, Emitter<HomeState> emit) async{
@@ -427,208 +439,626 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(nodeTapModelWithRelationPath: tempList));
     }
   }
-  Future<FutureOr<void>> _onDatabaseDetailsEvent(DatabaseDetailsEvent event, Emitter<HomeState> emit) async {
+  Future<FutureOr<void>> _onDatabaseDetailsRefreshEvent(DatabaseDetailsRefreshEvent event, Emitter<HomeState> emit) async {
     try {
-      _onSchemaLoadingEvent(SchemaLoadingEvent(true), emit);
-      DatabaseDetailsModel databaseDetailsModel = await _homeRepo.getDBDetails(event.params);
-      List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
+      _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+
+      SetTablePositionModel setTablePositionModel = await _homeRepo.setTablePositions(event.params);
+      if(setTablePositionModel.status == "success"){
+        DatabaseDetailsModel databaseDetailsModel = await _homeRepo.getDBDetails(event.params);
+        List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
+        Map<String, List<TablePositionModel>> currentPositions  = {};
+        Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+        Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+        Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+        if (databaseDetailsModel.status == "success") {
+          if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
+            var dbId = databaseDetailsModel.data!.id;
+            transformationController.value = Matrix4.identity();
+
+            var tablePositions=databaseDetailsModel.data!.tablePositions;
+            var tapArrow=databaseDetailsModel.data!.tapArrow;
+            var pullArrow=databaseDetailsModel.data!.pullArrow;
+
+            List<List<NodeTapModel?>> updatedNodeAllTapNotifier = [];
+            List<List<PositionDotTypeModel>> positionDotTypeModelListList=[];
+            List<DotPanEndModel?> dotPanEndModelList=[];
+
+
+
+            if (tablePositions != null && tablePositions.isNotEmpty) {
+              if(tablePositions.isNotEmpty){
+                for (int i = 0; i < tablePositions.length; i++) {
+                  var tablePositionModel = tablePositions[i];
+                  currentPositions.putIfAbsent(tablePositionModel.dbId ?? "", () => []);
+                  TablePositionModel newTablePositionModel = TablePositionModel(
+                    positionOffset: Offset(
+                      tablePositionModel.positionOffset!.dx ?? 0.0,
+                      tablePositionModel.positionOffset!.dy ?? 0.0,
+                    ),
+                    tableId: tablePositionModel.tableId ?? "",
+                    dbId: tablePositionModel.dbId ?? "",
+                    tableName: tablePositionModel.tableName ?? "",
+                  );
+
+                  currentPositions[tablePositionModel.dbId]!.add(newTablePositionModel);
+
+                  var tableId = tablePositionModel.tableId;
+                  TableColumnHeightWidthModel tableColumnHeightWidthModel =
+                  TableColumnHeightWidthModel(
+                    tableColumnHeightWidth: const Size(202, 202),
+                    tableId: tableId ?? "",
+                    dbId: dbId ?? "",
+                  );
+                  tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+                }
+              }else{
+
+              }
+
+
+              initialTablePositions = initialCurrentPositions;
+              initialTablePositions = currentPositions;
+            }
+
+            else{
+              if (!currentPositions.containsKey(dbId)){
+                for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+                  var tableId = databaseDetailsModel.data!.tables![i].id;
+                  var tableName = databaseDetailsModel.data!.tables![i].table_name;
+                  currentPositions.putIfAbsent(dbId??"", () => []);
+                  currentPositions[dbId]!.add(
+                    TablePositionModel(
+                        positionOffset: const Offset(0.0, 0.0),
+                        tableId: tableId??"",
+                        dbId: dbId??"",
+                        tableName: tableName??""
+                    ),
+                  );
+                  initialTablePositions.putIfAbsent(dbId??"", () => []);
+                  initialTablePositions[dbId]!.add(
+                    TablePositionModel(
+                        positionOffset: const Offset(0.0, 0.0),
+                        tableId: tableId??"",
+                        dbId: dbId??"",
+                        tableName: tableName??""
+                    ),
+                  );
+
+                  TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+                  tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+                }
+                initialTablePositions= initialCurrentPositions;
+                initialTablePositions=currentPositions;
+              }
+            }
+            if(tapArrow!=null && tapArrow.isNotEmpty){
+              for(int i=0;i<tapArrow.length;i++){
+                List<NodeTapModel?> nodeTapNotifier= [];
+                nodeTapNotifier.add(NodeTapModel(
+                    dotType: tapArrow[i].startTable?.dotType??"",
+                    schemaIndex: tapArrow[i].startTable?.schemaIndex ?? 0,
+                    nodeIndex:  tapArrow[i].startTable?.nodeIndex ?? 0,
+                    leftDotPosition: Offset(tapArrow[i].startTable?.startLeftOffset?.dx??0.0, tapArrow[i].startTable?.startLeftOffset?.dy??0.0),
+                    rightDotPosition: Offset(tapArrow[i].startTable?.startRightOffset?.dx??0.0, tapArrow[i].startTable?.startRightOffset?.dy??0.0),
+                    relation: tapArrow[i].startTable?.relation??"",
+                    tableId: tapArrow[i].startTable?.tableId??"",
+                    columnId: tapArrow[i].startTable?.columnId??"",
+                    tableName: tapArrow[i].startTable?.tableName??"",
+                    columnName: tapArrow[i].startTable?.columnName??""
+                ));
+                nodeTapNotifier.add(NodeTapModel(
+                    dotType: tapArrow[i].endTable?.dotType??"",
+                    schemaIndex: tapArrow[i].endTable?.schemaIndex ?? 0,
+                    nodeIndex:  tapArrow[i].endTable?.nodeIndex ?? 0,
+                    leftDotPosition: Offset(tapArrow[i].endTable?.startLeftOffset?.dx??0.0, tapArrow[i].endTable?.startLeftOffset?.dy??0.0),
+                    rightDotPosition: Offset(tapArrow[i].endTable?.startRightOffset?.dx??0.0, tapArrow[i].endTable?.startRightOffset?.dy??0.0),
+                    relation: tapArrow[i].endTable?.relation??"",
+                    tableId: tapArrow[i].endTable?.tableId??"",
+                    columnId: tapArrow[i].endTable?.columnId??"",
+                    tableName: tapArrow[i].endTable?.tableName??"",
+                    columnName: tapArrow[i].endTable?.columnName??""
+                ));
+                updatedNodeAllTapNotifier.add(nodeTapNotifier);
+              }
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+              initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            }
+            else{
+              initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            }
+            if(pullArrow!=null && pullArrow.isNotEmpty){
+              for(int i=0;i<pullArrow.length;i++){
+                List<PositionDotTypeModel> positionDotTypeModelList=[];
+                positionDotTypeModelList.add(
+                    PositionDotTypeModel(
+                        offset: Offset(pullArrow[i].pullUpdate?.startTable?.offset?.dx??0.0, pullArrow[i].pullUpdate?.startTable?.offset?.dy??0.0),
+                        dotType: pullArrow[i].pullUpdate?.startTable?.dotType??"",
+                        schemaIndex: pullArrow[i].pullUpdate?.startTable?.schemaIndex??0, nodeIndex: pullArrow[i].pullUpdate?.startTable?.nodeIndex??0,
+                        tableId: pullArrow[i].pullUpdate?.startTable?.tableId??"",
+                        columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
+                        tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
+                        columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
+                    )
+                );
+                positionDotTypeModelList.add(
+                    PositionDotTypeModel(
+                        offset: Offset(pullArrow[i].pullUpdate?.endTable?.offset?.dx??0.0, pullArrow[i].pullUpdate?.endTable?.offset?.dy??0.0),
+                        dotType: pullArrow[i].pullUpdate?.endTable?.dotType??"",
+                        schemaIndex: pullArrow[i].pullUpdate?.endTable?.schemaIndex??0, nodeIndex: pullArrow[i].pullUpdate?.endTable?.nodeIndex??0,
+                        tableId: pullArrow[i].pullUpdate?.endTable?.tableId??"",
+                        columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
+                        tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
+                        columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
+                    )
+                );
+                positionDotTypeModelListList.add(positionDotTypeModelList);
+                dotPanEndModelList.add(
+                    DotPanEndModel(
+                        dotType: pullArrow[i].pullEnd?.dotType??"",
+                        schemaIndex: pullArrow[i].pullEnd?.schemaIndex??0,
+                        nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
+                        leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
+                        rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
+                        tableId: pullArrow[i].pullEnd?.tableId??"",
+                        columnId: pullArrow[i].pullEnd?.columnId??"",
+                        tableName: pullArrow[i].pullEnd?.tableName??"",
+                        columnName:pullArrow[i].pullEnd?.columnName??"",
+                        firstTableId: pullArrow[i].pullEnd?.firstTableId??"",
+                        firstColumnId: pullArrow[i].pullEnd?.firstColumnId??"",
+                        firstTableName: pullArrow[i].pullEnd?.firstTableName??"",
+                        firstColumnName: pullArrow[i].pullEnd?.firstColumnName??""
+                    )
+                );
+              }
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+              initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+            }
+            else{
+              initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+            }
+
+            for (final table in currentPositions[dbId]!) {
+              liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
+            }
+            liveTablePositions.value=currentPositions[dbId]!;
+
+            dotPositionsNotifier.value=positionDotTypeModelListList;
+            dotPanEndNotifier.value=dotPanEndModelList;
+
+            emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
+                tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: updatedNodeAllTapNotifier??[],
+                dotPanEndNotifierState: dotPanEndModelList
+            ));
+          }
+          else{
+            var dbId = Constants.schemaDbId;
+            transformationController.value = Matrix4.identity();
+            currentPositions.putIfAbsent(dbId??"", () => []);
+            initialTablePositions.putIfAbsent(dbId??"", () => []);
+            initialTablePositions= initialCurrentPositions;
+            initialTablePositions=currentPositions;
+
+            initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+            initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+            initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+            liveTableOffsets.clear();
+            liveTablePositions.value = [];
+            dotPositionsNotifier.value = [];
+            dotPanEndNotifier.value = [];
+
+            emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+                tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+                dotPanEndNotifierState: []
+            ));
+          }
+        }
+        else{
+          var dbId = Constants.schemaDbId;
+          transformationController.value = Matrix4.identity();
+          currentPositions.putIfAbsent(dbId??"", () => []);
+          initialTablePositions.putIfAbsent(dbId??"", () => []);
+          initialTablePositions= initialCurrentPositions;
+          initialTablePositions=currentPositions;
+
+          initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+          initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+          initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+          initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+          liveTableOffsets.clear();
+          liveTablePositions.value = [];
+          dotPositionsNotifier.value = [];
+          dotPanEndNotifier.value = [];
+
+          emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+              tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+              dotPanEndNotifierState: []
+          ));
+        }
+      }
+      else{
+        Map<String, List<TablePositionModel>> currentPositions  = {};
+        Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+        Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+        Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+        var dbId = Constants.schemaDbId;
+        transformationController.value = Matrix4.identity();
+        currentPositions.putIfAbsent(dbId??"", () => []);
+        initialTablePositions.putIfAbsent(dbId??"", () => []);
+        initialTablePositions= initialCurrentPositions;
+        initialTablePositions=currentPositions;
+
+        initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+        initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+        initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+        initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+        liveTableOffsets.clear();
+        liveTablePositions.value = [];
+        dotPositionsNotifier.value = [];
+        dotPanEndNotifier.value = [];
+
+        emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+            tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+            dotPanEndNotifierState: []
+        ));
+      }
+
+    } catch (e) {
       Map<String, List<TablePositionModel>> currentPositions  = {};
       Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
       Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
       Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+      var dbId = Constants.schemaDbId;
+      transformationController.value = Matrix4.identity();
+      currentPositions.putIfAbsent(dbId??"", () => []);
+      initialTablePositions.putIfAbsent(dbId??"", () => []);
+      initialTablePositions= initialCurrentPositions;
+      initialTablePositions=currentPositions;
 
-      if (databaseDetailsModel.status == "success") {
-        if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
-          var dbId = databaseDetailsModel.data!.id;
-          transformationController.value = Matrix4.identity();
+      initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+      initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
 
-          var tablePositions=databaseDetailsModel.data!.tablePositions;
-          var tapArrow=databaseDetailsModel.data!.tapArrow;
-          var pullArrow=databaseDetailsModel.data!.pullArrow;
+      initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+      initialDotPanEndNotifierState=initialPanEndNotifierState;
 
-          List<List<NodeTapModel?>> updatedNodeAllTapNotifier = [];
-          List<List<PositionDotTypeModel>> positionDotTypeModelListList=[];
-          List<DotPanEndModel?> dotPanEndModelList=[];
+      liveTableOffsets.clear();
+      liveTablePositions.value = [];
+      dotPositionsNotifier.value = [];
+      dotPanEndNotifier.value = [];
+
+      emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+          tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+          dotPanEndNotifierState: []
+      ));
+    }
+
+  }
+  Future<FutureOr<void>> _onDatabaseDetailsEvent(DatabaseDetailsEvent event, Emitter<HomeState> emit) async {
+    try {
+      _onSchemaLoadingEvent(SchemaLoadingEvent(true), emit);
+
+      SetTablePositionModel setTablePositionModel = await _homeRepo.setTablePositions(event.params);
+      if(setTablePositionModel.status == "success"){
+        DatabaseDetailsModel databaseDetailsModel = await _homeRepo.getDBDetails(event.params);
+        List<TableColumnHeightWidthModel> tableColumnHeightWidth = [];
+        Map<String, List<TablePositionModel>> currentPositions  = {};
+        Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+        Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+        Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+        if (databaseDetailsModel.status == "success") {
+          if(databaseDetailsModel.data!=null && databaseDetailsModel.data!.tables!=null && databaseDetailsModel.data!.tables!.isNotEmpty){
+            var dbId = databaseDetailsModel.data!.id;
+            transformationController.value = Matrix4.identity();
+
+            var tablePositions=databaseDetailsModel.data!.tablePositions;
+            var tapArrow=databaseDetailsModel.data!.tapArrow;
+            var pullArrow=databaseDetailsModel.data!.pullArrow;
+
+            List<List<NodeTapModel?>> updatedNodeAllTapNotifier = [];
+            List<List<PositionDotTypeModel>> positionDotTypeModelListList=[];
+            List<DotPanEndModel?> dotPanEndModelList=[];
 
 
 
-          if (tablePositions != null && tablePositions.isNotEmpty) {
-            for (int i = 0; i < tablePositions.length; i++) {
-              var tablePositionModel = tablePositions[i];
-              currentPositions.putIfAbsent(tablePositionModel.dbId ?? "", () => []);
-              TablePositionModel newTablePositionModel = TablePositionModel(
-                positionOffset: Offset(
-                  tablePositionModel.positionOffset!.dx ?? 0.0,
-                  tablePositionModel.positionOffset!.dy ?? 0.0,
-                ),
-                tableId: tablePositionModel.tableId ?? "",
-                dbId: tablePositionModel.dbId ?? "",
-                tableName: tablePositionModel.tableName ?? "",
-              );
+            if (tablePositions != null && tablePositions.isNotEmpty) {
+              if(tablePositions.isNotEmpty){
+                for (int i = 0; i < tablePositions.length; i++) {
+                  var tablePositionModel = tablePositions[i];
+                  currentPositions.putIfAbsent(tablePositionModel.dbId ?? "", () => []);
+                  TablePositionModel newTablePositionModel = TablePositionModel(
+                    positionOffset: Offset(
+                      tablePositionModel.positionOffset!.dx ?? 0.0,
+                      tablePositionModel.positionOffset!.dy ?? 0.0,
+                    ),
+                    tableId: tablePositionModel.tableId ?? "",
+                    dbId: tablePositionModel.dbId ?? "",
+                    tableName: tablePositionModel.tableName ?? "",
+                  );
 
-              currentPositions[tablePositionModel.dbId]!.add(newTablePositionModel);
+                  currentPositions[tablePositionModel.dbId]!.add(newTablePositionModel);
 
-              var tableId = tablePositionModel.tableId;
-              TableColumnHeightWidthModel tableColumnHeightWidthModel =
-              TableColumnHeightWidthModel(
-                tableColumnHeightWidth: const Size(202, 202),
-                tableId: tableId ?? "",
-                dbId: dbId ?? "",
-              );
-              tableColumnHeightWidth.add(tableColumnHeightWidthModel);
-            }
+                  var tableId = tablePositionModel.tableId;
+                  TableColumnHeightWidthModel tableColumnHeightWidthModel =
+                  TableColumnHeightWidthModel(
+                    tableColumnHeightWidth: const Size(202, 202),
+                    tableId: tableId ?? "",
+                    dbId: dbId ?? "",
+                  );
+                  tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+                }
+              }else{
 
-            initialTablePositions = initialCurrentPositions;
-            initialTablePositions = currentPositions;
-          }
-
-          else{
-            if (!currentPositions.containsKey(dbId)){
-              for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
-                var tableId = databaseDetailsModel.data!.tables![i].id;
-                var tableName = databaseDetailsModel.data!.tables![i].table_name;
-                currentPositions.putIfAbsent(dbId??"", () => []);
-                currentPositions[dbId]!.add(
-                  TablePositionModel(
-                      positionOffset: const Offset(0.0, 0.0),
-                      tableId: tableId??"",
-                      dbId: dbId??"",
-                      tableName: tableName??""
-                  ),
-                );
-                initialTablePositions.putIfAbsent(dbId??"", () => []);
-                initialTablePositions[dbId]!.add(
-                  TablePositionModel(
-                      positionOffset: const Offset(0.0, 0.0),
-                      tableId: tableId??"",
-                      dbId: dbId??"",
-                      tableName: tableName??""
-                  ),
-                );
-
-                TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
-                tableColumnHeightWidth.add(tableColumnHeightWidthModel);
               }
-              initialTablePositions= initialCurrentPositions;
-              initialTablePositions=currentPositions;
+
+
+              initialTablePositions = initialCurrentPositions;
+              initialTablePositions = currentPositions;
             }
+
+            else{
+              if (!currentPositions.containsKey(dbId)){
+                for(int i=0;i<databaseDetailsModel.data!.tables!.length;i++){
+                  var tableId = databaseDetailsModel.data!.tables![i].id;
+                  var tableName = databaseDetailsModel.data!.tables![i].table_name;
+                  currentPositions.putIfAbsent(dbId??"", () => []);
+                  currentPositions[dbId]!.add(
+                    TablePositionModel(
+                        positionOffset: const Offset(0.0, 0.0),
+                        tableId: tableId??"",
+                        dbId: dbId??"",
+                        tableName: tableName??""
+                    ),
+                  );
+                  initialTablePositions.putIfAbsent(dbId??"", () => []);
+                  initialTablePositions[dbId]!.add(
+                    TablePositionModel(
+                        positionOffset: const Offset(0.0, 0.0),
+                        tableId: tableId??"",
+                        dbId: dbId??"",
+                        tableName: tableName??""
+                    ),
+                  );
+
+                  TableColumnHeightWidthModel tableColumnHeightWidthModel= TableColumnHeightWidthModel(tableColumnHeightWidth: Size(202, 202),tableId: tableId??"", dbId: dbId??"");
+                  tableColumnHeightWidth.add(tableColumnHeightWidthModel);
+                }
+                initialTablePositions= initialCurrentPositions;
+                initialTablePositions=currentPositions;
+              }
+            }
+            if(tapArrow!=null && tapArrow.isNotEmpty){
+              for(int i=0;i<tapArrow.length;i++){
+                List<NodeTapModel?> nodeTapNotifier= [];
+                nodeTapNotifier.add(NodeTapModel(
+                    dotType: tapArrow[i].startTable?.dotType??"",
+                    schemaIndex: tapArrow[i].startTable?.schemaIndex ?? 0,
+                    nodeIndex:  tapArrow[i].startTable?.nodeIndex ?? 0,
+                    leftDotPosition: Offset(tapArrow[i].startTable?.startLeftOffset?.dx??0.0, tapArrow[i].startTable?.startLeftOffset?.dy??0.0),
+                    rightDotPosition: Offset(tapArrow[i].startTable?.startRightOffset?.dx??0.0, tapArrow[i].startTable?.startRightOffset?.dy??0.0),
+                    relation: tapArrow[i].startTable?.relation??"",
+                    tableId: tapArrow[i].startTable?.tableId??"",
+                    columnId: tapArrow[i].startTable?.columnId??"",
+                    tableName: tapArrow[i].startTable?.tableName??"",
+                    columnName: tapArrow[i].startTable?.columnName??""
+                ));
+                nodeTapNotifier.add(NodeTapModel(
+                    dotType: tapArrow[i].endTable?.dotType??"",
+                    schemaIndex: tapArrow[i].endTable?.schemaIndex ?? 0,
+                    nodeIndex:  tapArrow[i].endTable?.nodeIndex ?? 0,
+                    leftDotPosition: Offset(tapArrow[i].endTable?.startLeftOffset?.dx??0.0, tapArrow[i].endTable?.startLeftOffset?.dy??0.0),
+                    rightDotPosition: Offset(tapArrow[i].endTable?.startRightOffset?.dx??0.0, tapArrow[i].endTable?.startRightOffset?.dy??0.0),
+                    relation: tapArrow[i].endTable?.relation??"",
+                    tableId: tapArrow[i].endTable?.tableId??"",
+                    columnId: tapArrow[i].endTable?.columnId??"",
+                    tableName: tapArrow[i].endTable?.tableName??"",
+                    columnName: tapArrow[i].endTable?.columnName??""
+                ));
+                updatedNodeAllTapNotifier.add(nodeTapNotifier);
+              }
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+              initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            }
+            else{
+              initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+            }
+            if(pullArrow!=null && pullArrow.isNotEmpty){
+              for(int i=0;i<pullArrow.length;i++){
+                List<PositionDotTypeModel> positionDotTypeModelList=[];
+                positionDotTypeModelList.add(
+                    PositionDotTypeModel(
+                        offset: Offset(pullArrow[i].pullUpdate?.startTable?.offset?.dx??0.0, pullArrow[i].pullUpdate?.startTable?.offset?.dy??0.0),
+                        dotType: pullArrow[i].pullUpdate?.startTable?.dotType??"",
+                        schemaIndex: pullArrow[i].pullUpdate?.startTable?.schemaIndex??0, nodeIndex: pullArrow[i].pullUpdate?.startTable?.nodeIndex??0,
+                        tableId: pullArrow[i].pullUpdate?.startTable?.tableId??"",
+                        columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
+                        tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
+                        columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
+                    )
+                );
+                positionDotTypeModelList.add(
+                    PositionDotTypeModel(
+                        offset: Offset(pullArrow[i].pullUpdate?.endTable?.offset?.dx??0.0, pullArrow[i].pullUpdate?.endTable?.offset?.dy??0.0),
+                        dotType: pullArrow[i].pullUpdate?.endTable?.dotType??"",
+                        schemaIndex: pullArrow[i].pullUpdate?.endTable?.schemaIndex??0, nodeIndex: pullArrow[i].pullUpdate?.endTable?.nodeIndex??0,
+                        tableId: pullArrow[i].pullUpdate?.endTable?.tableId??"",
+                        columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
+                        tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
+                        columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
+                    )
+                );
+                positionDotTypeModelListList.add(positionDotTypeModelList);
+                dotPanEndModelList.add(
+                    DotPanEndModel(
+                        dotType: pullArrow[i].pullEnd?.dotType??"",
+                        schemaIndex: pullArrow[i].pullEnd?.schemaIndex??0,
+                        nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
+                        leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
+                        rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
+                        tableId: pullArrow[i].pullEnd?.tableId??"",
+                        columnId: pullArrow[i].pullEnd?.columnId??"",
+                        tableName: pullArrow[i].pullEnd?.tableName??"",
+                        columnName:pullArrow[i].pullEnd?.columnName??"",
+                        firstTableId: pullArrow[i].pullEnd?.firstTableId??"",
+                        firstColumnId: pullArrow[i].pullEnd?.firstColumnId??"",
+                        firstTableName: pullArrow[i].pullEnd?.firstTableName??"",
+                        firstColumnName: pullArrow[i].pullEnd?.firstColumnName??""
+                    )
+                );
+              }
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+              initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+            }
+            else{
+              initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+              initialDotPanEndNotifierState=initialPanEndNotifierState;
+            }
+
+            for (final table in currentPositions[dbId]!) {
+              liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
+            }
+            liveTablePositions.value=currentPositions[dbId]!;
+
+            dotPositionsNotifier.value=positionDotTypeModelListList;
+            dotPanEndNotifier.value=dotPanEndModelList;
+
+
+            emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
+                tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: updatedNodeAllTapNotifier??[],
+                dotPanEndNotifierState: dotPanEndModelList
+            ));
           }
-          if(tapArrow!=null && tapArrow.isNotEmpty){
-            for(int i=0;i<tapArrow.length;i++){
-              List<NodeTapModel?> nodeTapNotifier= [];
-              nodeTapNotifier.add(NodeTapModel(
-                  dotType: tapArrow[i].startTable?.dotType??"",
-                  schemaIndex: tapArrow[i].startTable?.schemaIndex ?? 0,
-                  nodeIndex:  tapArrow[i].startTable?.nodeIndex ?? 0,
-                  leftDotPosition: Offset(tapArrow[i].startTable?.startLeftOffset?.dx??0.0, tapArrow[i].startTable?.startLeftOffset?.dy??0.0),
-                  rightDotPosition: Offset(tapArrow[i].startTable?.startRightOffset?.dx??0.0, tapArrow[i].startTable?.startRightOffset?.dy??0.0),
-                  relation: tapArrow[i].startTable?.relation??"",
-                  tableId: tapArrow[i].startTable?.tableId??"",
-                  columnId: tapArrow[i].startTable?.columnId??"",
-                  tableName: tapArrow[i].startTable?.tableName??"",
-                  columnName: tapArrow[i].startTable?.columnName??""
-              ));
-              nodeTapNotifier.add(NodeTapModel(
-                  dotType: tapArrow[i].endTable?.dotType??"",
-                  schemaIndex: tapArrow[i].endTable?.schemaIndex ?? 0,
-                  nodeIndex:  tapArrow[i].endTable?.nodeIndex ?? 0,
-                  leftDotPosition: Offset(tapArrow[i].endTable?.startLeftOffset?.dx??0.0, tapArrow[i].endTable?.startLeftOffset?.dy??0.0),
-                  rightDotPosition: Offset(tapArrow[i].endTable?.startRightOffset?.dx??0.0, tapArrow[i].endTable?.startRightOffset?.dy??0.0),
-                  relation: tapArrow[i].endTable?.relation??"",
-                  tableId: tapArrow[i].endTable?.tableId??"",
-                  columnId: tapArrow[i].endTable?.columnId??"",
-                  tableName: tapArrow[i].endTable?.tableName??"",
-                  columnName: tapArrow[i].endTable?.columnName??""
-              ));
-              updatedNodeAllTapNotifier.add(nodeTapNotifier);
-            }
-            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+          else{
+            var dbId = Constants.schemaDbId;
+            transformationController.value = Matrix4.identity();
+            currentPositions.putIfAbsent(dbId??"", () => []);
+            initialTablePositions.putIfAbsent(dbId??"", () => []);
+            initialTablePositions= initialCurrentPositions;
+            initialTablePositions=currentPositions;
+
             initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
-            initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
             initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-            print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
-          }else{
-            initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
-            initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-          }
-          if(pullArrow!=null && pullArrow.isNotEmpty){
-            for(int i=0;i<pullArrow.length;i++){
-              List<PositionDotTypeModel> positionDotTypeModelList=[];
-              positionDotTypeModelList.add(
-                  PositionDotTypeModel(
-                      offset: Offset(pullArrow[i].pullUpdate?.startTable?.offset?.dx??0.0, pullArrow[i].pullUpdate?.startTable?.offset?.dy??0.0),
-                      dotType: pullArrow[i].pullUpdate?.startTable?.dotType??"",
-                      schemaIndex: pullArrow[i].pullUpdate?.startTable?.schemaIndex??0, nodeIndex: pullArrow[i].pullUpdate?.startTable?.nodeIndex??0,
-                      tableId: pullArrow[i].pullUpdate?.startTable?.tableId??"",
-                      columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
-                      tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
-                      columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                      relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
-                  )
-              );
-              positionDotTypeModelList.add(
-                  PositionDotTypeModel(
-                      offset: Offset(pullArrow[i].pullUpdate?.endTable?.offset?.dx??0.0, pullArrow[i].pullUpdate?.endTable?.offset?.dy??0.0),
-                      dotType: pullArrow[i].pullUpdate?.endTable?.dotType??"",
-                      schemaIndex: pullArrow[i].pullUpdate?.endTable?.schemaIndex??0, nodeIndex: pullArrow[i].pullUpdate?.endTable?.nodeIndex??0,
-                      tableId: pullArrow[i].pullUpdate?.endTable?.tableId??"",
-                      columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
-                      tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
-                      columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                      relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
-                  )
-              );
-              positionDotTypeModelListList.add(positionDotTypeModelList);
-              dotPanEndModelList.add(
-                  DotPanEndModel(
-                      dotType: pullArrow[i].pullEnd?.dotType??"",
-                      schemaIndex: pullArrow[i].pullEnd?.schemaIndex??0,
-                      nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
-                      leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
-                      rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                      relation: pullArrow[i].pullEnd?.relation??"1:1",
-                      tableId: pullArrow[i].pullEnd?.tableId??"",
-                      columnId: pullArrow[i].pullEnd?.columnId??"",
-                      tableName: pullArrow[i].pullEnd?.tableName??"",
-                      columnName:pullArrow[i].pullEnd?.columnName??"",
-                      firstTableId: pullArrow[i].pullEnd?.firstTableId??"",
-                      firstColumnId: pullArrow[i].pullEnd?.firstColumnId??"",
-                      firstTableName: pullArrow[i].pullEnd?.firstTableName??"",
-                      firstColumnName: pullArrow[i].pullEnd?.firstColumnName??""
-                  )
-              );
-            }
-            initialDotPanEndNotifierState=initialPanEndNotifierState;
-            initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
-            initialPanEndNotifierState[Constants.schemaDbId ?? ""]!.addAll(dotPanEndModelList);
-            initialDotPanEndNotifierState=initialPanEndNotifierState;
 
-          }else{
             initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+            liveTableOffsets.clear();
+            liveTablePositions.value = [];
+            dotPositionsNotifier.value = [];
+            dotPanEndNotifier.value = [];
+
+            emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+                tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+                dotPanEndNotifierState: []
+            ));
           }
-
-          for (final table in currentPositions[dbId]!) {
-            liveTableOffsets[table.tableId] = ValueNotifier<Offset>(table.positionOffset);
-          }
-          liveTablePositions.value=currentPositions[dbId]!;
-
-          dotPositionsNotifier.value=positionDotTypeModelListList;
-          dotPanEndNotifier.value=dotPanEndModelList;
-
-          emit(state.copyWith(isSchemaLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
-              tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: updatedNodeAllTapNotifier??[],
-            dotPanEndNotifierState: dotPanEndModelList
-              ));
         }
         else{
-          _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+          var dbId = Constants.schemaDbId;
+          transformationController.value = Matrix4.identity();
+          currentPositions.putIfAbsent(dbId??"", () => []);
+          initialTablePositions.putIfAbsent(dbId??"", () => []);
+          initialTablePositions= initialCurrentPositions;
+          initialTablePositions=currentPositions;
+
+          initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+          initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+          initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+          initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+          liveTableOffsets.clear();
+          liveTablePositions.value = [];
+          dotPositionsNotifier.value = [];
+          dotPanEndNotifier.value = [];
+
+          emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+              tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+              dotPanEndNotifierState: []
+          ));
         }
-      }else{
-        _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
       }
+      else{
+        Map<String, List<TablePositionModel>> currentPositions  = {};
+        Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+        Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+        Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+        var dbId = Constants.schemaDbId;
+        transformationController.value = Matrix4.identity();
+        currentPositions.putIfAbsent(dbId??"", () => []);
+        initialTablePositions.putIfAbsent(dbId??"", () => []);
+        initialTablePositions= initialCurrentPositions;
+        initialTablePositions=currentPositions;
+
+        initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+        initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+        initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+        initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+        liveTableOffsets.clear();
+        liveTablePositions.value = [];
+        dotPositionsNotifier.value = [];
+        dotPanEndNotifier.value = [];
+
+        emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+            tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+            dotPanEndNotifierState: []
+        ));
+      }
+
     } catch (e) {
-      _onSchemaLoadingEvent(SchemaLoadingEvent(false), emit);
+      Map<String, List<TablePositionModel>> currentPositions  = {};
+      Map<String, List<TablePositionModel>> initialCurrentPositions  = {};
+      Map<String, List<List<NodeTapModel?>>> initialUpdatedNodeAllTapNotifier = {};
+      Map<String,List<DotPanEndModel?>?> initialPanEndNotifierState = {};
+      var dbId = Constants.schemaDbId;
+      transformationController.value = Matrix4.identity();
+      currentPositions.putIfAbsent(dbId??"", () => []);
+      initialTablePositions.putIfAbsent(dbId??"", () => []);
+      initialTablePositions= initialCurrentPositions;
+      initialTablePositions=currentPositions;
+
+      initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+      initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
+
+      initialPanEndNotifierState.putIfAbsent(Constants.schemaDbId ?? "", () => []);
+      initialDotPanEndNotifierState=initialPanEndNotifierState;
+
+      liveTableOffsets.clear();
+      liveTablePositions.value = [];
+      dotPositionsNotifier.value = [];
+      dotPanEndNotifier.value = [];
+
+      emit(state.copyWith(isSchemaLoading: false, databaseDetails: null,tablePositions: currentPositions,
+          tableColumnHeightWidth: [], nodeTapModelWithRelationPath: [],
+          dotPanEndNotifierState: []
+      ));
     }
 
   }
@@ -824,101 +1254,105 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       if (browseDataModel.status == "success") {
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
+        emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
 
-        var queryType = "";
-        if(queryType=="insert" || queryType=="update"){
+        var queryType = browseDataModel.query_type?.toLowerCase() ?? "";
+        if (queryType == "drop" || queryType == "delete") {
+          isBottomPanel.value=false;
+          return 0;
+        }
+        Constants.dbName = browseDataModel.db??Constants.dbName;
+        Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
+        Constants.tableName = browseDataModel.table??Constants.tableName;
+        Constants.tableId = browseDataModel.table_id??Constants.tableId;
+        QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
+
+        Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
+        _browseDataMap[Constants.tableId] = browseDataModel;
+
+        add(SelectNewTableEvent(
+            selectedTable: Tables(
+              id: Constants.tableId,
+              table_name: Constants.tableName,
+            )
+        ),
+        );
+
+        final Map<String, dynamic> params = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "table_name": Constants.tableName,
+            "table_id": Constants.tableId,
+          }
+        };
+
+        if(Constants.schemaDbName!="dbName"){
           add(
-            BrowseDataEvent(params: {
-              "inputData": {
-                "db_name": Constants.dbName,
-                "table_name": browseDataModel.table,
-                "table_id": browseDataModel.table_id,
-                "limit": "25",
-                "page": "1",
-                "custom_query":
-                "Select * From ${browseDataModel.table};",
-              }
-            }),
+              DatabaseDetailsRefreshEvent(
+                  params: {
+                    "inputData": {
+                      "db_name": Constants.schemaDbName,
+                      "db_id": Constants.schemaDbId
+                    }
+                  }
+              )
           );
         }
-        else if(queryType=="create" || queryType=="delete"){
-          dbNameClick.value=false;
-          isBottomPanel.value = false;
-          final newUrl = Uri(
-            path: '/connection/${Constants.connectionSlug}',
-          ).toString();
-          Future.delayed(Duration(milliseconds: 1), () {
-            web.window.history.pushState(
-              {}.jsify(),
-              '',
-              newUrl,
-            );
-          });
-          add(DatabaseListEvent(params: const {}));
-        }
-        else{
-          Constants.dbName = browseDataModel.db??Constants.dbName;
-          Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
-          Constants.tableName = browseDataModel.table??Constants.tableName;
-          Constants.tableId = browseDataModel.table_id??Constants.tableId;
-          QueryConstants.queryController.text = browseDataModel.query??QueryConstants.queryController.text;
 
-          Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
-          _browseDataMap[Constants.tableId] = browseDataModel;
+        NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
+        if (newColumnModel.status == "success") {
+          Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
+          _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
 
-          final Map<String, dynamic> params = {
-            "inputData": {
-              "db_name": Constants.dbName,
-              "table_name": Constants.tableName,
-              "table_id": Constants.tableId,
-            }
-          };
+          Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
+          _indexListMap[Constants.tableId] = newColumnModel.data!.indexes??[];
 
+          Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
+          _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
           Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-          _isStructureLoadingMap[Constants.tableId] = true;
-          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+          _isStructureLoadingMap[Constants.tableId] = false;
 
-          NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
-          if (newColumnModel.status == "success") {
-            Map<String, List<Columns>> _columnListMap = Map<String, List<Columns>>.from(state.columnListMap);
-            _columnListMap[Constants.tableId] = newColumnModel.data!.columns??[];
+          List<TableDetails>? updatedTables;
+          final databaseDetails = state.databaseDetails;
+          if (databaseDetails != null && databaseDetails.tables != null) {
+            for (int i = 0; i < databaseDetails.tables!.length; i++) {
+              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
+                final updatedTable = databaseDetails.tables![i].copyWith(
+                  columns: newColumnModel.data!.columns ?? [],
+                  indexes: newColumnModel.data!.indexes ?? [],
+                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
+                );
 
-            Map<String, List<Index>> _indexListMap = Map<String, List<Index>>.from(state.indexesListMap);
-            _indexListMap[Constants.tableId] = newColumnModel.data!.indexes??[];
+                updatedTables = List.from(databaseDetails.tables!);
+                updatedTables[i] = updatedTable;
 
-            Map<String, List<PrimaryKeys>> _primaryKeyListMap = Map<String, List<PrimaryKeys>>.from(state.primaryKeyListMap);
-            _primaryKeyListMap[Constants.tableId] = newColumnModel.data!.primaryKeys??[];
-            Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-            _isStructureLoadingMap[Constants.tableId] = false;
-
-            List<TableDetails>? updatedTables;
-            final databaseDetails = state.databaseDetails;
-            if (databaseDetails != null && databaseDetails.tables != null) {
-              for (int i = 0; i < databaseDetails.tables!.length; i++) {
-                if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
-                  final updatedTable = databaseDetails.tables![i].copyWith(
-                    columns: newColumnModel.data!.columns ?? [],
-                    indexes: newColumnModel.data!.indexes ?? [],
-                    primaryKeys: newColumnModel.data!.primaryKeys ?? [],
-                  );
-
-                  updatedTables = List.from(databaseDetails.tables!);
-                  updatedTables[i] = updatedTable;
-
-                  break;
-                }
+                break;
               }
             }
-
-
-            emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
-                databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
-
-          }else{
-            Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
-            _isStructureLoadingMap[Constants.tableId] = false;
-            emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
           }
+          await Future.delayed(Duration(seconds: 1));
+
+          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
+
+        }else{
+          Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
+          _isStructureLoadingMap[Constants.tableId] = false;
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        }
+
+        final Map<String, dynamic> param = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId
+          }
+        };
+
+        NewTableModelClass newTableModelClass = await _homeRepo.getTable(param);
+        if (newTableModelClass.status == "success") {
+          Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+          _tableListMap[Constants.dbId] = newTableModelClass.data??[];
+          emit(state.copyWith(tableListMap: _tableListMap ));
         }
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
@@ -942,6 +1376,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
       BrowseDataModel browseDataModel = await _homeRepo.getBrowseData(event.params);
       if (browseDataModel.status == "success") {
+        var queryType = browseDataModel.query_type?.toLowerCase() ?? "";
+        if (queryType == "drop" || queryType == "delete") {
+          isBottomPanel.value=false;
+          return 0;
+        }
+
+        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
+        _isBrowseLoadingMap[Constants.tableId] = false;
         Constants.dbName = browseDataModel.db??Constants.dbName;
         Constants.dbId = (browseDataModel.db==null?Constants.dbId:"db:${browseDataModel.db}");
         Constants.tableName = browseDataModel.table??Constants.tableName;
@@ -951,6 +1393,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
         _browseDataMap[Constants.tableId] = browseDataModel;
 
+        add(SelectNewTableEvent(
+            selectedTable: Tables(
+              id: Constants.tableId,
+              table_name: Constants.tableName,
+            )
+        ),
+        );
+
         final Map<String, dynamic> params = {
           "inputData": {
             "db_name": Constants.dbName,
@@ -958,13 +1408,24 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             "table_id": Constants.tableId,
           }
         };
+        if(Constants.schemaDbName!="dbName"){
+          add(
+              DatabaseDetailsRefreshEvent(
+                  params: {
+                    "inputData": {
+                      "db_name": Constants.schemaDbName,
+                      "db_id": Constants.schemaDbId
+                    }
+                  }
+              )
+          );
+        }
+
         Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
         _isStructureEditErrorMap[Constants.tableId] = false;
-        Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
-        _isBrowseLoadingMap[Constants.tableId] = false;
         Map<String, bool> _isStructureLoadingMap = Map<String, bool>.from(state.isStructureLoadingMap);
         _isStructureLoadingMap[Constants.tableId] = true;
-        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
+        emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap,isBrowseLoadingMap: _isBrowseLoadingMap));
 
         NewColumnModel newColumnModel = await _homeRepo.getColumn(params);
         if (newColumnModel.status == "success") {
@@ -1007,6 +1468,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap));
         }
 
+        final Map<String, dynamic> param = {
+          "inputData": {
+            "db_name": Constants.dbName,
+            "db_id": Constants.dbId
+          }
+        };
+
+        NewTableModelClass newTableModelClass = await _homeRepo.getTable(param);
+        if (newTableModelClass.status == "success") {
+          Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+          _tableListMap[Constants.dbId] = newTableModelClass.data??[];
+          emit(state.copyWith(tableListMap: _tableListMap ));
+        }
+
       }else{
         Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
         _isBrowseLoadingMap[event.params['inputData']['table_id']] = false;
@@ -1022,17 +1497,14 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     emit(state.copyWith(bottomPanelHeight: event.height));
   }
   Future<void> _onNewDashboardInsertListEvent(NewDashboardInsertListEvent event, Emitter<HomeState> emit) async {
-    // 1️⃣ Emit loading=true and clear old data
     emit(state.copyWith(
       isInsertDataLoading: true,
     ));
 
-    // 2️⃣ Simulate fetch (or perform actual fetch here)
     final newList = event.params; // your fetched data
 
     await Future.delayed(Duration(seconds: 1)); // for example purposes
 
-    // 3️⃣ Emit loading=false and updated data
     emit(state.copyWith(
       isInsertDataLoading: false,
       newDashboardInsertModelList: newList,
@@ -1095,6 +1567,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap));
     }
   }
+  Future<void> _onBrowserCellEditEvent(BrowserCellEditEvent event, Emitter<HomeState> emit) async {
+
+    try {
+      BrowserDataUpdateModel browserDataUpdateModel = await _homeRepo.getBrowseDataUpdate(event.params);
+      if (browserDataUpdateModel.status == "success") {
+        event.completer.complete(true);
+      }else{
+        event.completer.complete(false);
+      }
+    } catch (e) {
+      event.completer.completeError(e);
+    }
+  }
+
   Future<void> _onNewDashboardBrowserDeleteEvent(BrowserDeleteEvent event, Emitter<HomeState> emit) async {
     try {
       Map<String, bool> _isBrowseLoadingMap = Map<String, bool>.from(state.isBrowseLoadingMap);
@@ -1301,24 +1787,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
           _isStructureEditErrorMap[event.params['inputData']['table_id']] = false;
 
-         /* List<TableDetails>? updatedTables;
-          final databaseDetails = state.databaseDetails;
-          if (databaseDetails != null && databaseDetails.tables != null) {
-            for (int i = 0; i < databaseDetails.tables!.length; i++) {
-              if (databaseDetails.tables![i].id == event.params['inputData']['table_id']) {
-                final updatedTable = databaseDetails.tables![i].copyWith(
-                  columns: newColumnModel.data!.columns ?? [],
-                  indexes: newColumnModel.data!.indexes ?? [],
-                  primaryKeys: newColumnModel.data!.primaryKeys ?? [],
-                );
-
-                updatedTables = List.from(databaseDetails.tables!);
-                updatedTables[i] = updatedTable;
-
-                break;
-              }
-            }
-          }*/
 
           List<List<NodeTapModel?>> updatedNodeAllTapNotifier = [];
           List<List<PositionDotTypeModel>> positionDotTypeModelListList=[];
@@ -1436,7 +1904,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
               initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
               initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-              print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
             }else{
               initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
               initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -1453,7 +1920,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelList.add(
@@ -1465,7 +1932,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -1476,7 +1943,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                         leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                         rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                        relation: pullArrow[i].pullEnd?.relation??"1:1",
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
                         tableId: pullArrow[i].pullEnd?.tableId??"",
                         columnId: pullArrow[i].pullEnd?.columnId??"",
                         tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -1515,15 +1982,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             ));
           }
 
-
-
-
-          /*emit(state.copyWith(isStructureEditErrorMap:_isStructureEditErrorMap,isStructureLoadingMap: _isStructureLoadingMap,
-              structureListMap:_columnListMap,
-              columnListMap: _columnListMap,
-              indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
-              databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)
-          ));*/
 
         }else{
           Map<String, bool> _isStructureEditErrorMap = Map<String, bool>.from(state.isStructureEditErrorMap);
@@ -2053,7 +2511,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
             initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
             initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-            print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
           } else{
             initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
             initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -2070,7 +2527,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                       tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                       columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                      relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                      relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                   )
               );
               positionDotTypeModelList.add(
@@ -2082,7 +2539,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                       tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                       columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                      relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                      relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                   )
               );
               positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -2093,7 +2550,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                       leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                       rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                      relation: pullArrow[i].pullEnd?.relation??"1:1",
+                      relation: pullArrow[i].pullEnd?.relation??"1:N",
                       tableId: pullArrow[i].pullEnd?.tableId??"",
                       columnId: pullArrow[i].pullEnd?.columnId??"",
                       tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -2277,7 +2734,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
               }else{
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -2294,7 +2750,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelList.add(
@@ -2306,7 +2762,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -2317,7 +2773,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                           leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                           rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                          relation: pullArrow[i].pullEnd?.relation??"1:1",
+                          relation: pullArrow[i].pullEnd?.relation??"1:N",
                           tableId: pullArrow[i].pullEnd?.tableId??"",
                           columnId: pullArrow[i].pullEnd?.columnId??"",
                           tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -2513,7 +2969,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
               }else{
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -2530,7 +2985,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelList.add(
@@ -2542,7 +2997,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -2553,7 +3008,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                           leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                           rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                          relation: pullArrow[i].pullEnd?.relation??"1:1",
+                          relation: pullArrow[i].pullEnd?.relation??"1:N",
                           tableId: pullArrow[i].pullEnd?.tableId??"",
                           columnId: pullArrow[i].pullEnd?.columnId??"",
                           tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -2587,13 +3042,20 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
               final newUrl = Uri(
                 path: '/connection/${Constants.connectionSlug}',
               ).toString();
-              Future.delayed(Duration(milliseconds: 1), () {
-                web.window.history.pushState(
-                  {}.jsify(),
-                  '',
-                  newUrl,
-                );
+              Future.delayed(const Duration(milliseconds: 50), () {
+                final data = {};
+                pushHistoryState(data, '', newUrl);
               });
+             /* Future.delayed(Duration(milliseconds: 1), () {
+                if(kIsWeb){
+                  web.window.history.pushState(
+                    {}.jsify(),
+                    '',
+                    newUrl,
+                  );
+                }
+
+              });*/
               isBottomPanel.value=false;
 
               emit(state.copyWith(isSchemaSaveLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
@@ -2757,7 +3219,6 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialUpdatedNodeAllTapNotifier[Constants.schemaDbId ?? ""]!.addAll(updatedNodeAllTapNotifier);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
-                print("initialUpdatedNodeAllTapNotifier::${initialUpdatedNodeAllTapNotifier}");
               }else{
                 initialUpdatedNodeAllTapNotifier.putIfAbsent(Constants.schemaDbId ?? "", () => []);
                 initialNodeAllTapNotifier=initialUpdatedNodeAllTapNotifier;
@@ -2774,7 +3235,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelList.add(
@@ -2786,7 +3247,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                           tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                           columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                          relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                       )
                   );
                   positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -2797,7 +3258,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                           nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                           leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                           rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                          relation: pullArrow[i].pullEnd?.relation??"1:1",
+                          relation: pullArrow[i].pullEnd?.relation??"1:N",
                           tableId: pullArrow[i].pullEnd?.tableId??"",
                           columnId: pullArrow[i].pullEnd?.columnId??"",
                           tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -3018,7 +3479,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.startTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.startTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.startTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.startTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelList.add(
@@ -3030,7 +3491,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         columnId: pullArrow[i].pullUpdate?.endTable?.columnId??"",
                         tableName: pullArrow[i].pullUpdate?.endTable?.tableName??"",
                         columnName: pullArrow[i].pullUpdate?.endTable?.columnName??"",
-                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:1"
+                        relation: pullArrow[i].pullUpdate?.endTable?.relation??"1:N"
                     )
                 );
                 positionDotTypeModelListList.add(positionDotTypeModelList);
@@ -3041,7 +3502,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                         nodeIndex: pullArrow[i].pullEnd?.nodeIndex??0,
                         leftDotPosition: Offset(pullArrow[i].pullEnd?.leftDotPosition?.dx??0.0, pullArrow[i].pullEnd?.leftDotPosition?.dy??0.0),
                         rightDotPosition: Offset(pullArrow[i].pullEnd?.rightDotPosition?.dx??0.0, pullArrow[i].pullEnd?.rightDotPosition?.dy??0.0),
-                        relation: pullArrow[i].pullEnd?.relation??"1:1",
+                        relation: pullArrow[i].pullEnd?.relation??"1:N",
                         tableId: pullArrow[i].pullEnd?.tableId??"",
                         columnId: pullArrow[i].pullEnd?.columnId??"",
                         tableName: pullArrow[i].pullEnd?.tableName??"",
@@ -3106,22 +3567,39 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
                       'table': Constants.tableName,
                     },
                   ).toString();
-                  Future.delayed(Duration(milliseconds: 100), () {
-                    web.window.history.pushState(
-                      {
-                        'dbName': Constants.dbName,
-                        'dbId': Constants.dbId,
-                        'tableName': Constants.tableName,
-                        'tableId': Constants.tableId,
-                        'isBottomPanel': true,
-                        'isCreateTable': false,
-                        'activeIndex': 0,
-                        'active_index_label': "",
-                      }.jsify(),
-                      '',
-                      newUrl,
-                    );
+                  Future.delayed(const Duration(milliseconds: 50), () {
+                    final data = {
+                      'dbName': Constants.dbName,
+                      'dbId': Constants.dbId,
+                      'tableName': Constants.tableName,
+                      'tableId': Constants.tableId,
+                      'isBottomPanel': true,
+                      'isCreateTable': false,
+                      'activeIndex': 0,
+                      'active_index_label': "",
+                    };
+
+                    pushHistoryState(data, '', newUrl);
                   });
+                  /*if(kIsWeb){
+                    Future.delayed(Duration(milliseconds: 100), () {
+                      web.window.history.pushState(
+                        {
+                          'dbName': Constants.dbName,
+                          'dbId': Constants.dbId,
+                          'tableName': Constants.tableName,
+                          'tableId': Constants.tableId,
+                          'isBottomPanel': true,
+                          'isCreateTable': false,
+                          'activeIndex': 0,
+                          'active_index_label': "",
+                        }.jsify(),
+                        '',
+                        newUrl,
+                      );
+                    });
+                  }
+*/
 
 
                   print("Matched table index: $i");
@@ -3260,6 +3738,60 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   String extractBaseType(String rawType) {
     final match = RegExp(r'^([a-zA-Z]+)').firstMatch(rawType);
     return match != null ? match.group(1)! : rawType;
+  }
+
+  Future<void> _onExportDatabaseEvent(ExportDatabaseEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(isExportLoading: true));
+    bool status = await _homeRepo.exportDatabase(event.params);
+    emit(state.copyWith(isExportLoading: status));
+
+  }
+
+  Future<void> _onExportTableEvent(ExportTableEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(isExportLoading: true));
+    bool status = await _homeRepo.exportTable(event.params);
+    emit(state.copyWith(isExportLoading: status));
+  }
+  Future<void> _onImportTableEvent(ImportTableEvent event, Emitter<HomeState> emit) async {
+    emit(state.copyWith(isTableImportLoading: true));
+    bool status = await _homeRepo.importTable(params:event.params,filePath:event.filePath,fileBytes:event.fileBytes,fileName:event.fileName);
+    emit(state.copyWith(isTableImportLoading: status));
+    final Map<String, dynamic> param = {
+      "inputData": {
+        "db_name": Constants.dbName,
+        "db_id": Constants.dbId
+      }
+    };
+    NewTableModelClass newTableModelClass = await _homeRepo.getTable(param);
+    if (newTableModelClass.status == "success") {
+      Map<String, List<Tables>> _tableListMap = Map<String, List<Tables>>.from(state.tableListMap);
+      _tableListMap[Constants.dbId] = newTableModelClass.data??[];
+      emit(state.copyWith(tableListMap: _tableListMap ));
+    }
+    if(Constants.schemaDbName!="dbName"){
+      add(
+          DatabaseDetailsRefreshEvent(
+              params: {
+                "inputData": {
+                  "db_name": Constants.schemaDbName,
+                  "db_id": Constants.schemaDbId
+                }
+              }
+          )
+      );
+    }
+
+
+
+  }
+
+  Future<void> _onArrowCreationEvent(ArrowCreationEvent event, Emitter<HomeState> emit) async {
+    try {
+      bool status = await _homeRepo.createArrow(event.params);
+      event.completer.complete(status);
+    } catch (e) {
+      event.completer.completeError(e);
+    }
   }
 }
 

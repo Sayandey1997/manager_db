@@ -83,7 +83,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
   final Map<String, ValueNotifier<bool>> _hoveredMap = {};
   final ValueNotifier<String> _isEditName = ValueNotifier<String>("");
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-
+  final FocusNode _editFocusNode = FocusNode();
   @override
   void initState() {
     super.initState();
@@ -161,7 +161,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                           Expanded(
                             child: RContainer(
                               height: MediaQuery.of(context).size.height,
-                              bgColor: AppThemes.color2,
+                              bgColor: AppThemes.color1,
                               child: Column(
                                 children: [
                                   const SizedBox(
@@ -243,11 +243,11 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                               child: RContainer(
                                 width:1,
                                 height: MediaQuery.of(context).size.height,
-                                bgColor: AppThemes.color2,
+                                bgColor: AppThemes.color1,
                                 decoration: BoxDecoration(
                                   border: Border(
                                     right: BorderSide(
-                                      color: AppThemes.color4,
+                                      color: AppThemes.color7,
                                       width: 1,
                                     ),
                                   ),
@@ -871,6 +871,14 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             ValueListenableBuilder(
                                                 valueListenable: _isEditName,
                                                 builder: (context, editValueName, child) {
+                                                  final isEditing = editValueName == table.table_name;
+                                                  if (isEditing) {
+                                                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                      if (_editFocusNode.canRequestFocus) {
+                                                        _editFocusNode.requestFocus();
+                                                      }
+                                                    });
+                                                  }
                                                 return Flexible(
                                                   child: Visibility(
                                                     visible: editValueName == table.table_name,
@@ -928,6 +936,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                     child: SizedBox(
                                                       height: 24,
                                                       child: TextFormField(
+                                                        focusNode: _editFocusNode,
                                                         onTapOutside: (event) async {
                                                           _isEditName.value = "";
                                                           context.read<HomeBloc>().add(SelectNewTableEvent(selectedTable: table),);
@@ -1031,7 +1040,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               offset: Offset(22, -4),
                                               position:PopupMenuPosition.over,
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.color5,
+                                              backgroundColor: AppThemes.canvasBg,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(4.0),
                                                 side: BorderSide(
@@ -1375,7 +1384,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
               final columnId = column.id ?? "";
               final isSelected = states.selectedRowId == columnId;
               final isPrimaryKey = states.primaryKeyListMap[tableId]?.any((key) => key.id == columnId) ?? false;
-              print("isPrimaryKey:: $isPrimaryKey");
+              //print("isPrimaryKey:: $isPrimaryKey");
 
               _hoveredMap.putIfAbsent(columnId, () => ValueNotifier(false));
               final isHoveredNotifier = _hoveredMap[columnId]!;
@@ -1472,7 +1481,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                             offset: Offset(22, -4),
                                             position:PopupMenuPosition.over,
                                             padding: EdgeInsets.zero,
-                                            backgroundColor: AppThemes.color5,
+                                            backgroundColor: AppThemes.canvasBg,
                                             shape: RoundedRectangleBorder(
                                               borderRadius: BorderRadius.circular(4.0),
                                               side: BorderSide(
@@ -1750,7 +1759,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                               constraints: BoxConstraints.tightFor(width: 159),
                                               offset: Offset(10, 0),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.getCardColor(),
+                                              backgroundColor: AppThemes.canvasBg,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(4.0),
                                               ),
@@ -2034,7 +2043,7 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                     constraints: BoxConstraints.tightFor(width: 159),
                                                                     offset: Offset(10, 0),
                                                                     padding: EdgeInsets.zero,
-                                                                    backgroundColor: AppThemes.getCardColor(),
+                                                                   backgroundColor: AppThemes.canvasBg,
                                                                     shape: RoundedRectangleBorder(
                                                                       borderRadius: BorderRadius.circular(4.0),
                                                                     ),

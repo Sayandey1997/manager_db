@@ -71,7 +71,6 @@ class RTab extends StatelessWidget {
             indicator: indicator,
             tabs: listTabs,
             onTap: (index) {
-              print("TapIndex::${index}");
               onTabTap?.call(index);
             },
           ),

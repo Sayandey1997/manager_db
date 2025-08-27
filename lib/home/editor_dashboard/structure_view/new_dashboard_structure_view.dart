@@ -97,7 +97,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppThemes.color2,
+      backgroundColor: AppThemes.color5,
       body:  BlocConsumer<ConnectivityBloc, ConnectivityState>(
           listener: (context, state) {
             if (state is ConnectivityLoadSuccess) {
@@ -182,9 +182,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               columnWidthMode: ColumnWidthMode.none, // must disable auto sizing
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color4,
+                                  color: AppThemes.color1,
                                   border: Border(
-                                    right: BorderSide(color:  AppThemes.color8, width: 1), // Vertical divider color
+                                    right: BorderSide(color:  AppThemes.color4, width: 1), // Vertical divider color
 
                                   ),
                                 ),
@@ -202,9 +202,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               width: 70,
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color4,
+                                  color: AppThemes.color1,
                                   border: Border(
-                                    right: BorderSide(color:  AppThemes.color8, width: 1),
+                                    right: BorderSide(color:  AppThemes.color4, width: 1),
                                   ),
                                 ),
                                 alignment: Alignment.centerLeft,
@@ -226,10 +226,10 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               columnName: name,
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color4,
+                                  color: AppThemes.color1,
                                   border: Border(
                                     right: BorderSide(
-                                      color: AppThemes.color8,
+                                      color: AppThemes.color4,
                                       width: 1,
                                     ),
                                   ),
@@ -256,9 +256,9 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                               columnWidthMode: ColumnWidthMode.none,
                               label: Container(
                                 decoration: BoxDecoration(
-                                  color: AppThemes.color4,
+                                  color: AppThemes.color1,
                                   border: Border(
-                                    right: BorderSide(color: AppThemes.color8, width: 1),
+                                    right: BorderSide(color: AppThemes.color4, width: 1),
                                   ),
                                 ),
                                 alignment: Alignment.centerLeft,
@@ -345,7 +345,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                     //height: MediaQuery.of(context).size.height*0.5,
                                                     width: MediaQuery.of(context).size.width,
                                                     decoration: BoxDecoration(
-                                                      color: AppThemes.color4
+                                                      color: AppThemes.color4,
                                                     ),
                                                     child:Padding(
                                                       padding: const EdgeInsets.only(right:6.0),
@@ -416,7 +416,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                   Container(
                                     width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                     decoration: BoxDecoration(
-                                      color: AppThemes.color2,
+                                      color: AppThemes.color5,
                                     ),
                                     child:SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
@@ -721,17 +721,17 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                       ),
                                     ),
                                   ),
-                                  Container(
+                                  /*Container(
                                     width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                     height:0.5,
                                     decoration: BoxDecoration(
                                       color: AppThemes.color8,
                                     ),
-                                  ),
+                                  ),*/
                                   Container(
                                     width: MediaQuery.of(context).size.width-leftPanelWidth.value,
                                     decoration: BoxDecoration(
-                                      color: AppThemes.color2,
+                                      color: AppThemes.color5,
                                     ),
                                     child: SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
@@ -833,7 +833,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                               width: 172,
                                               decoration: BoxDecoration(
                                                 color: AppThemes.color1,
-                                                border: Border.all(color: AppThemes.color4),
+                                                //border: Border.all(color: AppThemes.color4),
                                                 borderRadius: BorderRadius.circular(4),
                                               ),
                                               child: Row(
@@ -858,7 +858,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                           builder: (isHovered) {
                                                                             return Container(
                                                                               decoration: BoxDecoration(
-                                                                                color: AppThemes.color1,
+                                                                                color: AppThemes.canvasBg,
                                                                                 border: isHovered? Border.all(color: AppThemes.blueHoverColor): Border.all(color: ColorConstants.transparent),
                                                                                 borderRadius: BorderRadius.only(
                                                                                   topLeft: Radius.circular(4),
@@ -1011,7 +1011,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                               tooltip: "",
                                               constraints: BoxConstraints.tightFor(width: 177),
                                               padding: EdgeInsets.zero,
-                                              backgroundColor: AppThemes.color5,
+                                              backgroundColor: AppThemes.canvasBg,
                                               shape: RoundedRectangleBorder(
                                                 borderRadius: BorderRadius.circular(4.0),
                                                 side: BorderSide(
@@ -1074,11 +1074,11 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       enabled: true,
 
                                                       textColor: AppThemes.color9,
-                                                      bgColor: AppThemes.color1,
+                                                      bgColor: AppThemes.canvasBg,
                                                       isSetting: true,
                                                       textFieldDecorationFilled: true,
                                                       hintTextColor: AppThemes.color8,
-                                                      borderColor: isHovered? AppThemes.blueHoverColor :  AppThemes.color4,
+                                                      borderColor: isHovered? AppThemes.blueHoverColor :  ColorConstants.transparent,
                                                       focusColor: isHovered? AppThemes.blueHoverColor : ColorConstants.transparent,
                                                       borderType: BorderType.Default,
                                                       fontSize: 12,
