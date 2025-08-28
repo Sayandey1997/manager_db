@@ -603,15 +603,18 @@ class _NewDashboardLeftPanelState extends State<NewDashboardLeftPanel> {
                                                                       "db_id": filteredDatabases[dbIndex].id
                                                                     }
                                                                   }));
-                                                                  context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
+                                                                 // context.read<HomeBloc>().add(DatabaseToggleExpansionEvent(filteredDatabases[dbIndex].id!));
                                                                   widget.onCreateTable!(true,null,"create",filteredDatabases[dbIndex].dbName!,filteredDatabases[dbIndex].id!);
                                                                 },
-                                                                child: RSVGIcon(
-                                                                  imageName: "plus",
-                                                                  imagePath: "svg",
-                                                                  color: AppThemes.color9,
-                                                                  height: 20,
-                                                                  width: 20,
+                                                                child: Container(
+                                                                  height: 31,
+                                                                  child: RSVGIcon(
+                                                                    imageName: "plus",
+                                                                    imagePath: "svg",
+                                                                    color: AppThemes.color9,
+                                                                    height: 20,
+                                                                    width: 20,
+                                                                  ),
                                                                 )
                                                             )
                                                           ],

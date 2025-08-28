@@ -608,6 +608,8 @@ class DynamicDataSource extends DataGridSource {
           focusNode: focusNode,
           keyboardType: TextInputType.text,
           onSubmitted: (newValue) async {
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
             row.getCells()[index] = DataGridCell<Object>(
               columnName: cell.columnName,
               value: newValue,
@@ -682,6 +684,18 @@ class DynamicDataSource extends DataGridSource {
                   DataGridRow(cells: row.getCells());
               notifyListeners();
             }
+            else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
 
             // cleanup controller + focusNode
             _controllers.remove(key);
@@ -689,12 +703,107 @@ class DynamicDataSource extends DataGridSource {
 
             editingCellIndex.value = null;
           },
-          onTapOutside: (_) {
-            editingCellIndex.value = null;
+          onTapOutside: (_) async {
+            /*editingCellIndex.value = null;
 
             final key = '${rowIndex}_$index';
             _controllers.remove(key);
+            _focusNodes.remove(key);*/
+
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
+            row.getCells()[index] = DataGridCell<Object>(
+              columnName: cell.columnName,
+              value: controller.text,
+            );
+
+            final processedRow = {
+              for (final c in row.getCells())
+                if (c.columnName != 'action') c.columnName: c.value
+            };
+
+            final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+            final homeState = homeBloc.state;
+            final primaryKeyList =
+            List<PrimaryKeys>.from(homeState.primaryKeyListMap[
+            Constants.tableId] ??
+                []);
+            final primaryKeyColumn = primaryKeyList.isNotEmpty
+                ? primaryKeyList[0].columnName
+                : "";
+            final processedTableRecords = [processedRow];
+
+            final completer = Completer<bool>();
+            homeBloc.add(BrowserCellEditEvent(params: {
+              "inputData": {
+                "db_name": Constants.dbName,
+                "table_name": Constants.tableName,
+                "table_id": Constants.tableId,
+                "action_type": "edit",
+                "primary_key_column": primaryKeyColumn,
+                "table_records": processedTableRecords
+              }
+            }, completer: completer));
+            bool status = await completer.future;
+            if (status) {
+
+              final filteredBrowseDataNotifierLists =
+              List<BrowseData>.from(
+                filteredBrowseDataNotifier.value ?? [],
+              );
+              final primaryKeyValue = row
+                  .getCells()
+                  .firstWhere((c) => c.columnName == primaryKeyColumn)
+                  .value;
+              print("primaryKeyValue $primaryKeyValue");
+
+              final rowIndex = filteredBrowseDataNotifierLists.indexWhere(
+                    (data) => data.toJson()[primaryKeyColumn] == primaryKeyValue,
+              );
+              print("rowIndex $rowIndex");
+              if (rowIndex != -1) {
+                // Example: update the row at that index
+                final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
+                updatedRow.toJson()[cell.columnName] = controller.text;
+
+                filteredBrowseDataNotifierLists[rowIndex] = updatedRow;
+                filteredBrowseDataNotifier.value = filteredBrowseDataNotifierLists;
+
+                print("Updated row at index $rowIndex");
+              }
+
+
+
+
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: controller.text,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] =
+                  DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+            else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+
+            // cleanup controller + focusNode
+            _controllers.remove(key);
             _focusNodes.remove(key);
+
+            editingCellIndex.value = null;
           },
           style: TextStyleTypography.typoNormalStyle14.copyWith(
             fontWeight: FontWeight.w400,
@@ -721,6 +830,8 @@ class DynamicDataSource extends DataGridSource {
           ],
           textAlignVertical: TextAlignVertical.center,
           onSubmitted: (newValue) async {
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
             row.getCells()[index] = DataGridCell<Object>(
               columnName: cell.columnName,
               value: newValue,
@@ -794,6 +905,17 @@ class DynamicDataSource extends DataGridSource {
               _rows[rowIndexInSource] =
                   DataGridRow(cells: row.getCells());
               notifyListeners();
+            }else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
             }
 
             // cleanup controller + focusNode
@@ -802,12 +924,106 @@ class DynamicDataSource extends DataGridSource {
 
             editingCellIndex.value = null;
           },
-          onTapOutside: (_) {
-            editingCellIndex.value = null;
+          onTapOutside: (_) async {
+            /*editingCellIndex.value = null;
 
             final key = '${rowIndex}_$index';
             _controllers.remove(key);
+            _focusNodes.remove(key);*/
+
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
+            row.getCells()[index] = DataGridCell<Object>(
+              columnName: cell.columnName,
+              value: controller.text,
+            );
+
+            final processedRow = {
+              for (final c in row.getCells())
+                if (c.columnName != 'action') c.columnName: c.value
+            };
+
+            final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+            final homeState = homeBloc.state;
+            final primaryKeyList =
+            List<PrimaryKeys>.from(homeState.primaryKeyListMap[
+            Constants.tableId] ??
+                []);
+            final primaryKeyColumn = primaryKeyList.isNotEmpty
+                ? primaryKeyList[0].columnName
+                : "";
+            final processedTableRecords = [processedRow];
+
+            final completer = Completer<bool>();
+            homeBloc.add(BrowserCellEditEvent(params: {
+              "inputData": {
+                "db_name": Constants.dbName,
+                "table_name": Constants.tableName,
+                "table_id": Constants.tableId,
+                "action_type": "edit",
+                "primary_key_column": primaryKeyColumn,
+                "table_records": processedTableRecords
+              }
+            }, completer: completer));
+            bool status = await completer.future;
+            if (status) {
+
+              final filteredBrowseDataNotifierLists =
+              List<BrowseData>.from(
+                filteredBrowseDataNotifier.value ?? [],
+              );
+              final primaryKeyValue = row
+                  .getCells()
+                  .firstWhere((c) => c.columnName == primaryKeyColumn)
+                  .value;
+              print("primaryKeyValue $primaryKeyValue");
+
+              final rowIndex = filteredBrowseDataNotifierLists.indexWhere(
+                    (data) => data.toJson()[primaryKeyColumn] == primaryKeyValue,
+              );
+              print("rowIndex $rowIndex");
+              if (rowIndex != -1) {
+                // Example: update the row at that index
+                final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
+                updatedRow.toJson()[cell.columnName] = controller.text;
+
+                filteredBrowseDataNotifierLists[rowIndex] = updatedRow;
+                filteredBrowseDataNotifier.value = filteredBrowseDataNotifierLists;
+
+                print("Updated row at index $rowIndex");
+              }
+
+
+
+
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: controller.text,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] =
+                  DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+
+            // cleanup controller + focusNode
+            _controllers.remove(key);
             _focusNodes.remove(key);
+
+            editingCellIndex.value = null;
           },
           style: TextStyleTypography.typoNormalStyle14.copyWith(
             fontWeight: FontWeight.w400,
@@ -848,6 +1064,8 @@ class DynamicDataSource extends DataGridSource {
             FilteringTextInputFormatter.digitsOnly,
           ],
           onSubmitted: (newValue) async {
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
             row.getCells()[index] = DataGridCell<Object>(
               columnName: cell.columnName,
               value: newValue,
@@ -898,9 +1116,106 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = newValue;
+
+                filteredBrowseDataNotifierLists[rowIndex] = updatedRow;
+                filteredBrowseDataNotifier.value = filteredBrowseDataNotifierLists;
+
+                print("Updated row at index $rowIndex");
+              }
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: newValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] =
+                  DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+            else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+
+            // cleanup controller + focusNode
+            _controllers.remove(key);
+            _focusNodes.remove(key);
+
+            editingCellIndex.value = null;
+          },
+          onTapOutside: (_) async {
+            /*editingCellIndex.value = null;
+
+            final key = '${rowIndex}_$index';
+            _controllers.remove(key);
+            _focusNodes.remove(key);*/
+
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
+            row.getCells()[index] = DataGridCell<Object>(
+              columnName: cell.columnName,
+              value: controller.text,
+            );
+
+            final processedRow = {
+              for (final c in row.getCells())
+                if (c.columnName != 'action') c.columnName: c.value
+            };
+
+            final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+            final homeState = homeBloc.state;
+            final primaryKeyList =
+            List<PrimaryKeys>.from(homeState.primaryKeyListMap[
+            Constants.tableId] ??
+                []);
+            final primaryKeyColumn = primaryKeyList.isNotEmpty
+                ? primaryKeyList[0].columnName
+                : "";
+            final processedTableRecords = [processedRow];
+
+            final completer = Completer<bool>();
+            homeBloc.add(BrowserCellEditEvent(params: {
+              "inputData": {
+                "db_name": Constants.dbName,
+                "table_name": Constants.tableName,
+                "table_id": Constants.tableId,
+                "action_type": "edit",
+                "primary_key_column": primaryKeyColumn,
+                "table_records": processedTableRecords
+              }
+            }, completer: completer));
+            bool status = await completer.future;
+            if (status) {
+
+              final filteredBrowseDataNotifierLists =
+              List<BrowseData>.from(
+                filteredBrowseDataNotifier.value ?? [],
+              );
+              final primaryKeyValue = row
+                  .getCells()
+                  .firstWhere((c) => c.columnName == primaryKeyColumn)
+                  .value;
+              print("primaryKeyValue $primaryKeyValue");
+
+              final rowIndex = filteredBrowseDataNotifierLists.indexWhere(
+                    (data) => data.toJson()[primaryKeyColumn] == primaryKeyValue,
+              );
+              print("rowIndex $rowIndex");
+              if (rowIndex != -1) {
+                // Example: update the row at that index
+                final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
+                updatedRow.toJson()[cell.columnName] = controller.text;
 
                 filteredBrowseDataNotifierLists[rowIndex] = updatedRow;
                 filteredBrowseDataNotifier.value = filteredBrowseDataNotifierLists;
@@ -914,12 +1229,24 @@ class DynamicDataSource extends DataGridSource {
 
               row.getCells()[index] = DataGridCell<Object>(
                 columnName: cell.columnName,
-                value: newValue,
+                value: controller.text,
               );
 
               final rowIndexInSource = _rows.indexOf(row);
               _rows[rowIndexInSource] =
                   DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+            else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
               notifyListeners();
             }
 
@@ -928,13 +1255,6 @@ class DynamicDataSource extends DataGridSource {
             _focusNodes.remove(key);
 
             editingCellIndex.value = null;
-          },
-          onTapOutside: (_) {
-            editingCellIndex.value = null;
-
-            final key = '${rowIndex}_$index';
-            _controllers.remove(key);
-            _focusNodes.remove(key);
           },
           style: TextStyleTypography.typoNormalStyle14.copyWith(
             fontWeight: FontWeight.w400,
@@ -981,6 +1301,9 @@ class DynamicDataSource extends DataGridSource {
             ),
           ],
           onSubmitted: (newValue) async {
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
+
             row.getCells()[index] = DataGridCell<Object>(
               columnName: cell.columnName,
               value: newValue,
@@ -1014,6 +1337,7 @@ class DynamicDataSource extends DataGridSource {
               }
             }, completer: completer));
             bool status = await completer.future;
+            print("status:: $status");
             if (status) {
 
               final filteredBrowseDataNotifierLists =
@@ -1041,10 +1365,6 @@ class DynamicDataSource extends DataGridSource {
                 print("Updated row at index $rowIndex");
               }
 
-
-
-
-
               row.getCells()[index] = DataGridCell<Object>(
                 columnName: cell.columnName,
                 value: newValue,
@@ -1055,6 +1375,18 @@ class DynamicDataSource extends DataGridSource {
                   DataGridRow(cells: row.getCells());
               notifyListeners();
             }
+            else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
 
             // cleanup controller + focusNode
             _controllers.remove(key);
@@ -1062,12 +1394,105 @@ class DynamicDataSource extends DataGridSource {
 
             editingCellIndex.value = null;
           },
-          onTapOutside: (_) {
-            editingCellIndex.value = null;
+          onTapOutside: (_) async {
+            /*editingCellIndex.value = null;
 
             final key = '${rowIndex}_$index';
             _controllers.remove(key);
+            _focusNodes.remove(key);*/
+
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
+
+            row.getCells()[index] = DataGridCell<Object>(
+              columnName: cell.columnName,
+              value: controller.text,
+            );
+
+            final processedRow = {
+              for (final c in row.getCells())
+                if (c.columnName != 'action') c.columnName: c.value
+            };
+
+            final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+            final homeState = homeBloc.state;
+            final primaryKeyList =
+            List<PrimaryKeys>.from(homeState.primaryKeyListMap[
+            Constants.tableId] ??
+                []);
+            final primaryKeyColumn = primaryKeyList.isNotEmpty
+                ? primaryKeyList[0].columnName
+                : "";
+            final processedTableRecords = [processedRow];
+
+            final completer = Completer<bool>();
+            homeBloc.add(BrowserCellEditEvent(params: {
+              "inputData": {
+                "db_name": Constants.dbName,
+                "table_name": Constants.tableName,
+                "table_id": Constants.tableId,
+                "action_type": "edit",
+                "primary_key_column": primaryKeyColumn,
+                "table_records": processedTableRecords
+              }
+            }, completer: completer));
+            bool status = await completer.future;
+            print("status:: $status");
+            if (status) {
+
+              final filteredBrowseDataNotifierLists =
+              List<BrowseData>.from(
+                filteredBrowseDataNotifier.value ?? [],
+              );
+              final primaryKeyValue = row
+                  .getCells()
+                  .firstWhere((c) => c.columnName == primaryKeyColumn)
+                  .value;
+              print("primaryKeyValue $primaryKeyValue");
+
+              final rowIndex = filteredBrowseDataNotifierLists.indexWhere(
+                    (data) => data.toJson()[primaryKeyColumn] == primaryKeyValue,
+              );
+              print("rowIndex $rowIndex");
+              if (rowIndex != -1) {
+                // Example: update the row at that index
+                final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
+                updatedRow.toJson()[cell.columnName] = controller.text;
+
+                filteredBrowseDataNotifierLists[rowIndex] = updatedRow;
+                filteredBrowseDataNotifier.value = filteredBrowseDataNotifierLists;
+
+                print("Updated row at index $rowIndex");
+              }
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: controller.text,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] =
+                  DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+            else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+
+            // cleanup controller + focusNode
+            _controllers.remove(key);
             _focusNodes.remove(key);
+
+            editingCellIndex.value = null;
           },
           style: TextStyleTypography.typoNormalStyle14.copyWith(
             fontWeight: FontWeight.w400,
@@ -1085,6 +1510,8 @@ class DynamicDataSource extends DataGridSource {
           controller: controller,
           focusNode: focusNode,
           onSubmitted: (newValue) async {
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
             row.getCells()[index] = DataGridCell<Object>(
               columnName: cell.columnName,
               value: newValue,
@@ -1159,19 +1586,123 @@ class DynamicDataSource extends DataGridSource {
                   DataGridRow(cells: row.getCells());
               notifyListeners();
             }
+            else{
+              print("Rollback to old value: $oldValue");
 
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
             // cleanup controller + focusNode
             _controllers.remove(key);
             _focusNodes.remove(key);
 
             editingCellIndex.value = null;
           },
-          onTapOutside: (_) {
-            editingCellIndex.value = null;
+          onTapOutside: (_) async {
+            /*editingCellIndex.value = null;
 
             final key = '${rowIndex}_$index';
             _controllers.remove(key);
+            _focusNodes.remove(key);*/
+            final oldValue = row.getCells()[index].value;
+            print("oldValue $oldValue");
+            row.getCells()[index] = DataGridCell<Object>(
+              columnName: cell.columnName,
+              value: controller.text,
+            );
+
+            final processedRow = {
+              for (final c in row.getCells())
+                if (c.columnName != 'action') c.columnName: c.value
+            };
+
+            final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+            final homeState = homeBloc.state;
+            final primaryKeyList =
+            List<PrimaryKeys>.from(homeState.primaryKeyListMap[
+            Constants.tableId] ??
+                []);
+            final primaryKeyColumn = primaryKeyList.isNotEmpty
+                ? primaryKeyList[0].columnName
+                : "";
+            final processedTableRecords = [processedRow];
+
+            final completer = Completer<bool>();
+            homeBloc.add(BrowserCellEditEvent(params: {
+              "inputData": {
+                "db_name": Constants.dbName,
+                "table_name": Constants.tableName,
+                "table_id": Constants.tableId,
+                "action_type": "edit",
+                "primary_key_column": primaryKeyColumn,
+                "table_records": processedTableRecords
+              }
+            }, completer: completer));
+            bool status = await completer.future;
+            if (status) {
+
+              final filteredBrowseDataNotifierLists =
+              List<BrowseData>.from(
+                filteredBrowseDataNotifier.value ?? [],
+              );
+              final primaryKeyValue = row
+                  .getCells()
+                  .firstWhere((c) => c.columnName == primaryKeyColumn)
+                  .value;
+              print("primaryKeyValue $primaryKeyValue");
+
+              final rowIndex = filteredBrowseDataNotifierLists.indexWhere(
+                    (data) => data.toJson()[primaryKeyColumn] == primaryKeyValue,
+              );
+              print("rowIndex $rowIndex");
+              if (rowIndex != -1) {
+                // Example: update the row at that index
+                final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
+                updatedRow.toJson()[cell.columnName] = controller.text;
+
+                filteredBrowseDataNotifierLists[rowIndex] = updatedRow;
+                filteredBrowseDataNotifier.value = filteredBrowseDataNotifierLists;
+
+                print("Updated row at index $rowIndex");
+              }
+
+
+
+
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: controller.text,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] =
+                  DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+            else{
+              print("Rollback to old value: $oldValue");
+
+              row.getCells()[index] = DataGridCell<Object>(
+                columnName: cell.columnName,
+                value: oldValue,
+              );
+
+              final rowIndexInSource = _rows.indexOf(row);
+              _rows[rowIndexInSource] = DataGridRow(cells: row.getCells());
+              notifyListeners();
+            }
+            // cleanup controller + focusNode
+            _controllers.remove(key);
             _focusNodes.remove(key);
+
+            editingCellIndex.value = null;
           },
           style: TextStyleTypography.typoNormalStyle14.copyWith(
             fontWeight: FontWeight.w400,
