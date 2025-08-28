@@ -1542,7 +1542,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                           ),
                                                         ),
 
-                                                        SizedBox(width:14),
+                                                        /*SizedBox(width:14),
 
                                                         Padding(
                                                           padding: const EdgeInsets.only(top:3.0),
@@ -1580,7 +1580,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                             ),
                                                           ),
                                                         ),
-
+*/
                                                         SizedBox(width:14),
 
                                                       ],

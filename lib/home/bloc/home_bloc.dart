@@ -1635,7 +1635,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     ));
     await Future.delayed(Duration(milliseconds: 500));
     final newList = [event.tableModelClass];
-    emit(state.copyWith(addTableModelClassList: newList, createTableColumnLoading: false));
+    emit(state.copyWith(addTableModelClassList: newList, createTableColumnLoading: false, createNewTable: true));
   }
   Future<void> _onUpdateNewTable(UpdateNewTable event, Emitter<HomeState> emit) async {
     final newList = event.addTableModelClassList;
@@ -2807,7 +2807,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
               emit(state.copyWith(isSchemaSaveLoading: false, databaseDetails: databaseDetailsModel.data,tablePositions: currentPositions,
                   tableColumnHeightWidth: tableColumnHeightWidth, nodeTapModelWithRelationPath: updatedNodeAllTapNotifier??[],
-                  dotPanEndNotifierState: dotPanEndModelList, isCreateTableError: false
+                  dotPanEndNotifierState: dotPanEndModelList, isCreateTableError: false, createNewTable: false
               ));
             }
 

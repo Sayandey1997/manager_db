@@ -234,6 +234,7 @@ class _NewDashboardState extends State<NewDashboard>
       tabController!.animateTo(activeIndex.value.index);
     }
 
+
     if(widget.dbName!=null && widget.dbId!=null && widget.tableName!=null &&
         widget.tableId!=null && widget.activeIndex!=null && widget.active_index_label!=null&&
         widget.routeType!=null && widget.routeType=="browser"){
@@ -922,7 +923,6 @@ class _NewDashboardState extends State<NewDashboard>
           },
         ),
       ),
-
     ];
   }
 
@@ -999,39 +999,6 @@ class _NewDashboardState extends State<NewDashboard>
 
     editQueryStatus.value=false;
     //Constants.querySectionHeight = ValueNotifier<double>(200);
-    /*if(tabController.index==1 && activeIndex.value.label=="browserEdit"){
-      homeBloc.add(
-        StructureListEvent(params: {
-          "inputData": {
-            "db_name": Constants.dbName,
-            "table_name": Constants.tableName,
-            "table_id": Constants.tableId,
-          }
-        }),
-      );
-    }
-    else if(tabController.index==1 && activeIndex.value.label=="browserCopy"){
-      homeBloc.add(
-        StructureListEvent(params: {
-          "inputData": {
-            "db_name": Constants.dbName,
-            "table_name": Constants.tableName,
-            "table_id": Constants.tableId,
-          }
-        }),
-      );
-    }
-    else if(tabController.index==1 && activeIndex.value.label=="structureEdit"){
-      homeBloc.add(
-        StructureListEvent(params: {
-          "inputData": {
-            "db_name": Constants.dbName,
-            "table_name": Constants.tableName,
-            "table_id": Constants.tableId,
-          }
-        }),
-      );
-    }*/
   }
 
 
@@ -1181,6 +1148,7 @@ class _NewDashboardState extends State<NewDashboard>
                                       onCreateTable: (isCreatedTable,node,tableType, dbname,dbId) {
                                         isBottomPanel.value = true;
                                         _isCreateTable.value = true;
+                                        tableGoTap= false;
                                         activeIndex.value = TabIndexData(0,"CreateTable");
                                         tableTabController!.animateTo(activeIndex.value.index);
 
