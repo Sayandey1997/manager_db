@@ -8,6 +8,7 @@ import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/bloc/home_bloc.dart';
 import 'package:kuick_diagram/home/bloc/home_event.dart';
+import 'package:kuick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
 import 'package:kuick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
 import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/grid_common/row_column_index.dart';
 import 'package:kuick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
@@ -70,10 +71,24 @@ class DynamicInsertDataSource extends DataGridSource {
     final secondLastValue = (secondLastIndex >= 0)
         ? (cells[secondLastIndex].value?.toString() ?? '')
         : '';
+    final thirdLastIndex = cells.length - 2;
+    final thirdLastValue = (thirdLastIndex >= 1)
+        ? (cells[thirdLastIndex].value?.toString() ?? '')
+        : '';
+    final lastValue = cells.last.value?.toString() ?? '';
+    print("thirdLastValue:$thirdLastValue");
+    print("lastValue:$lastValue");
+    print("browserOperationType:$browserOperationType");
+    /*if(browserOperationType=="insert"){
+      controller.text="";
+    }*/
 
 
     _checkboxStates.putIfAbsent(rowIndex, () {
-      final checkValue = _getCheckValue(rowIndex);
+      var checkValue = _getCheckValue(rowIndex);
+      if(controller.text.isNotEmpty){
+        checkValue="NO";
+      }
       return ValueNotifier<bool>(checkValue.toUpperCase() == "YES");
     });
     final checkboxNotifier = _checkboxStates[rowIndex]!;
@@ -561,7 +576,8 @@ class DynamicInsertDataSource extends DataGridSource {
                 }
               }
               if (isSecondLast) {
-                return ValueListenableBuilder<bool>(
+                return thirdLastValue.toLowerCase().contains('yes')?
+                ValueListenableBuilder<bool>(
                   valueListenable: checkboxNotifier,
                   builder: (context, isChecked, _) {
                     final backgroundColor = rowIndex % 2 == 0
@@ -569,7 +585,7 @@ class DynamicInsertDataSource extends DataGridSource {
                         : (hoverNotifier.value ? AppThemes.color5 : AppThemes.color3);
 
                     return Container(
-                      alignment: Alignment.centerLeft,
+                      alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: backgroundColor,
                         border: Border(
@@ -597,6 +613,16 @@ class DynamicInsertDataSource extends DataGridSource {
                       ),
                     );
                   },
+                ):
+                Container(alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: backgroundColor,
+                    border: Border(
+                      bottom: BorderSide(
+                          color: AppThemes.color4, width: 1
+                      ),
+                    ),
+                  ),
                 );
               }
 

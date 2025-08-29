@@ -264,7 +264,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                 final columnNames = filteredBrowseData.first.toJson().keys;
                                 columns =[
                                   GridColumn(
-                                    columnName: 'action',
+                                    columnName: 'actions_row',
                                     label: Container(
                                       decoration: BoxDecoration(
                                         color: AppThemes.color1,
@@ -1286,7 +1286,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       final insertModel = NewDashboardInsertDataModel(
                                                                         column: column.name,
                                                                         type: column.type,
-                                                                        isNull: "No",
+                                                                        isNull:column.columnNull,
                                                                         value: browseData.toJson()[column.name]?.toString() ?? "",
                                                                       );
                                                                       newDashboardInsertList.add(insertModel);
@@ -1369,7 +1369,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                       final insertModel = NewDashboardInsertDataModel(
                                                                         column: column.name,
                                                                         type: column.type,
-                                                                        isNull: "No",
+                                                                        isNull: column.columnNull,
                                                                         value: browseData.toJson()[column.name]?.toString() ?? "",
                                                                       );
                                                                       newDashboardInsertList.add(insertModel);
@@ -1471,7 +1471,7 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
                                                                                   return NewDashboardInsertDataModel(
                                                                                     column: column.name,
                                                                                     type: column.type,
-                                                                                    isNull: "No",
+                                                                                    isNull: column.columnNull,
                                                                                     value: browseData.toJson()[column.name]?.toString() ?? "",
                                                                                   );
                                                                                 }).toList();

@@ -1750,7 +1750,8 @@ class _NewDashboardState extends State<NewDashboard>
                   "table_id": Constants.tableId,
                   "limit": "25",
                   "page": "1",
-                  "custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
+                  "custom_query": "Select * From ${Constants.tableName};"
+                  //"custom_query": QueryConstants.queryController.text.isEmpty ? "Select * From ${Constants.tableName};" : QueryConstants.queryController.text,
                 }
               }),
             );

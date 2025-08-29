@@ -43,13 +43,7 @@ class DynamicDataSource extends DataGridSource {
   final Map<String, FocusNode> _focusNodes = {};
 
 
-  // Controller to manage tooltips
-  final Map<String, JustTheController> _tooltipControllers = {};
-  JustTheController? _tooltipController;
-  // Method to get or create a tooltip controller for a given index
-  JustTheController _getTooltipController(String index) {
-    return _tooltipControllers.putIfAbsent(index, () => JustTheController());
-  }
+
   String editTooltipText="Edit";
   String copyTooltipText="Copy";
   String deleteTooltipText="Delete";
@@ -64,7 +58,7 @@ class DynamicDataSource extends DataGridSource {
       }) : _context = context {
     _rows = data.map((map) {
       final cells = [
-        DataGridCell(columnName: 'action', value: map),
+        DataGridCell(columnName: 'actions_row', value: map),
         ...map.toJson().entries.map(
                 (e) => DataGridCell(columnName: e.key, value: e.value)),
       ];
@@ -101,7 +95,7 @@ class DynamicDataSource extends DataGridSource {
                   ? (isHovered ? AppThemes.color5 : AppThemes.color3)
                   : (isHovered ? AppThemes.color5 : AppThemes.color3);
 
-              if (cell.columnName == 'action') {
+              if (cell.columnName == 'actions_row') {
                 return _buildActionCell(row, isChecked, backgroundColor, index);
               }
 
@@ -250,6 +244,7 @@ class DynamicDataSource extends DataGridSource {
 
 
   Widget _buildActionCell(DataGridRow row, bool isChecked, Color backgroundColor, int rowIndex) {
+
     return Container(
       width: 160,
       alignment: Alignment.centerLeft,
@@ -295,6 +290,7 @@ class DynamicDataSource extends DataGridSource {
 
 
   Widget _buildEditIcon(DataGridRow row, int rowIndex) {
+    final controller = JustTheController();
     final ValueNotifier<bool> isHoveredNotifier = ValueNotifier(false);
     return MouseRegion(
       onEnter: (_) => isHoveredNotifier.value = true,
@@ -315,7 +311,7 @@ class DynamicDataSource extends DataGridSource {
             final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
               column: column.name,
               type: column.type,
-              isNull: "No",
+              isNull: column.columnNull,
               value: browseData.toJson()[column.name]?.toString() ?? "",
             )).toList();
 
@@ -328,36 +324,21 @@ class DynamicDataSource extends DataGridSource {
         },
         onHover: (isHovered) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            final controller = _getTooltipController("$rowIndex 1");
-
             try {
               if (isHovered) {
-                if (_tooltipController != null && _tooltipController != controller) {
-                  try {
-                    _tooltipController?.hideTooltip();
-                  } catch (_) {
-                    // Ignore if previous tooltip wasn't ready
-                  }
-                }
                 controller.showTooltip();
-                _tooltipController = controller;
               } else {
                 controller.hideTooltip();
-                if (_tooltipController == controller) {
-                  _tooltipController = null;
-                }
               }
-            } catch (e) {
-              // Tooltip hasn't been attached yet — ignore
-            }
+            } catch (_) {}
           });
         },
         child:ValueListenableBuilder<bool>(
             valueListenable: isHoveredNotifier,
             builder: (_, isHovered, child) {
             return CommonToolTip(
-              key: ValueKey('tooltip_length$rowIndex 1'),
-              controller: _getTooltipController("$rowIndex 1"),
+              key: ValueKey('tooltip_edit_${rowIndex}_${row.hashCode}'),
+              controller: controller,
               backgroundColor: AppThemes.color4,
               text: editTooltipText,
               preferredDirection: AxisDirection.up,
@@ -384,6 +365,7 @@ class DynamicDataSource extends DataGridSource {
 
   Widget _buildCopyIcon(DataGridRow row, int rowIndex) {
     final ValueNotifier<bool> isHoveredNotifier = ValueNotifier(false);
+    final controller = JustTheController();
     return MouseRegion(
       onEnter: (_) => isHoveredNotifier.value = true,
       onExit: (_) => isHoveredNotifier.value = false,
@@ -405,7 +387,7 @@ class DynamicDataSource extends DataGridSource {
             final newDashboardInsertList = data.map((column) => NewDashboardInsertDataModel(
               column: column.name,
               type: column.type,
-              isNull: "No",
+              isNull: column.columnNull,
               value: browseData.toJson()[column.name]?.toString() ?? "",
             )).toList();
 
@@ -418,36 +400,21 @@ class DynamicDataSource extends DataGridSource {
         },
         onHover: (isHovered) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            final controller = _getTooltipController("$rowIndex 2");
-
             try {
               if (isHovered) {
-                if (_tooltipController != null && _tooltipController != controller) {
-                  try {
-                    _tooltipController?.hideTooltip();
-                  } catch (_) {
-                    // Ignore if previous tooltip wasn't ready
-                  }
-                }
                 controller.showTooltip();
-                _tooltipController = controller;
               } else {
                 controller.hideTooltip();
-                if (_tooltipController == controller) {
-                  _tooltipController = null;
-                }
               }
-            } catch (e) {
-              // Tooltip hasn't been attached yet — ignore
-            }
+            } catch (_) {}
           });
         },
         child: ValueListenableBuilder<bool>(
             valueListenable: isHoveredNotifier,
             builder: (_, isHovered, child) {
             return CommonToolTip(
-              key: ValueKey('tooltip_length$rowIndex 2'),
-              controller: _getTooltipController("$rowIndex 2"),
+              key: ValueKey('tooltip_copy_${rowIndex}_${row.hashCode}'),
+              controller: controller,
               backgroundColor: AppThemes.color4,
               text: copyTooltipText,
               preferredDirection: AxisDirection.up,
@@ -474,7 +441,7 @@ class DynamicDataSource extends DataGridSource {
 
   Widget _buildDeleteIcon(DataGridRow row, int rowIndex) {
     final ValueNotifier<bool> isHoveredNotifier = ValueNotifier(false);
-
+    final controller = JustTheController();
     return MouseRegion(
       onEnter: (_) => isHoveredNotifier.value = true,
       onExit: (_) => isHoveredNotifier.value = false,
@@ -507,7 +474,7 @@ class DynamicDataSource extends DataGridSource {
                       final newDashboardInsertList = columnList.map((col) => NewDashboardInsertDataModel(
                         column: col.name,
                         type: col.type,
-                        isNull: "No",
+                        isNull: col.columnNull,
                         value: browseData.toJson()[col.name]?.toString() ?? "",
                       )).toList();
 
@@ -538,23 +505,13 @@ class DynamicDataSource extends DataGridSource {
             );
           }
         },
-        onHover: (hover) {
+        onHover: (isHovered) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            final controller = _getTooltipController("$rowIndex 3");
             try {
-              if (hover) {
-                if (_tooltipController != null && _tooltipController != controller) {
-                  try {
-                    _tooltipController?.hideTooltip();
-                  } catch (_) {}
-                }
+              if (isHovered) {
                 controller.showTooltip();
-                _tooltipController = controller;
               } else {
                 controller.hideTooltip();
-                if (_tooltipController == controller) {
-                  _tooltipController = null;
-                }
               }
             } catch (_) {}
           });
@@ -563,8 +520,8 @@ class DynamicDataSource extends DataGridSource {
           valueListenable: isHoveredNotifier,
           builder: (_, isHovered, child) {
             return CommonToolTip(
-              key: ValueKey('tooltip_length$rowIndex 3'),
-              controller: _getTooltipController("$rowIndex 3"),
+              key: ValueKey('tooltip_delete_${rowIndex}_${row.hashCode}'),
+              controller: controller,
               backgroundColor: AppThemes.color4,
               text: deleteTooltipText,
               preferredDirection: AxisDirection.up,
@@ -617,7 +574,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -719,7 +676,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -839,7 +796,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -940,7 +897,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -1073,7 +1030,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -1170,7 +1127,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -1311,7 +1268,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -1411,7 +1368,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -1519,7 +1476,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
@@ -1619,7 +1576,7 @@ class DynamicDataSource extends DataGridSource {
 
             final processedRow = {
               for (final c in row.getCells())
-                if (c.columnName != 'action') c.columnName: c.value
+                if (c.columnName != 'actions_row') c.columnName: c.value
             };
 
             final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);

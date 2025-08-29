@@ -1269,7 +1269,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
         Map<String, BrowseDataModel> _browseDataMap = Map<String, BrowseDataModel>.from(state.browseDataMap);
         _browseDataMap[Constants.tableId] = browseDataModel;
-
+        emit(state.copyWith(browseDataMap: _browseDataMap));
         add(SelectNewTableEvent(
             selectedTable: Tables(
               id: Constants.tableId,
@@ -1332,7 +1332,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           }
           await Future.delayed(Duration(seconds: 1));
 
-          emit(state.copyWith(isBrowseLoadingMap: _isBrowseLoadingMap, isStructureLoadingMap: _isStructureLoadingMap,browseDataMap: _browseDataMap, columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
+          emit(state.copyWith(isStructureLoadingMap: _isStructureLoadingMap,columnListMap:_columnListMap, indexesListMap: _indexListMap, primaryKeyListMap: _primaryKeyListMap,
               databaseDetails: state.databaseDetails?.copyWith(tables: updatedTables)));
 
         }else{
@@ -2394,7 +2394,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
           List<NewDashboardInsertDataModel> newDashboardInsertList=[];
           for(int i=0; i<data.length; i++){
             NewDashboardInsertDataModel  newDashboardInsertDataModel=
-            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: "No",value:"");
+            NewDashboardInsertDataModel(column: data[i].name, type: data[i].type, isNull: data[i].columnNull,value:"");
             newDashboardInsertList.add(newDashboardInsertDataModel);
           }
           newDashboardAllInsertList.add(newDashboardInsertList);

@@ -369,14 +369,14 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                               mainAxisAlignment: MainAxisAlignment.end,
                                               crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
-                                                Padding(
+                                                /*Padding(
                                                   padding: const EdgeInsets.only(right: 8.0,top: 5.0),
                                                   child: Align(
                                                     alignment: Alignment.topRight,
                                                     child: HoverBuilder(
                                                         builder: (isHovered) {
                                                           return RContainerButton(
-                                                            /*isLoading: isLoading,
+                                                            *//*isLoading: isLoading,
                                                             loadingWidget: const SizedBox(
                                                               height: 20,
                                                               width: 20,
@@ -384,7 +384,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                                 strokeWidth: 2,
                                                                 valueColor: AlwaysStoppedAnimation<Color>(ColorConstants.white),
                                                               ),
-                                                            ),*/
+                                                            ),*//*
                                                             innerPadding: EdgeInsets.only(left: 10,right: 10),
                                                             text: "Preview SQL",
                                                             height: 30,
@@ -420,7 +420,7 @@ class _NewDashboardInsertViewState extends State<NewDashboardInsertView> with Au
                                                         }
                                                     ),
                                                   ),
-                                                ),
+                                                ),*/
                                                 Padding(
                                                   padding: const EdgeInsets.only(right: 8.0,top: 5.0),
                                                   child: Align(
@@ -679,6 +679,13 @@ class _InsertDataGridItem extends StatelessWidget {
     if (data.isEmpty) return const SizedBox();
 
     final columnNames = data.first.toJson().keys.toList();
+
+    if(browserOperationType=="insert"){
+      for (int i = 0; i < data.length; i++) {
+        controllers[i] = TextEditingController(text:'');
+      }
+    }
+
     final dataSource = DynamicInsertDataSource(data, context, index, controllers,);
     final columns = _buildColumns(columnNames, context);
 
