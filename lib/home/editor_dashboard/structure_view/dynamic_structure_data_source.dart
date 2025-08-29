@@ -31,13 +31,7 @@ class DynamicStructureDataSource extends DataGridSource {
   final void Function(bool)? unCheckedRow;
   final ValueNotifier<bool> checkAll;
   Map<DataGridRow, bool> _rowChecked = {};
-  // Controller to manage tooltips
-  final Map<String, JustTheController> _tooltipControllers = {};
-  JustTheController? _tooltipController;
-  // Method to get or create a tooltip controller for a given index
-  JustTheController _getTooltipController(String index) {
-    return _tooltipControllers.putIfAbsent(index, () => JustTheController());
-  }
+
   String editTooltipText="Edit";
   String deleteTooltipText="Drop";
 
@@ -66,7 +60,6 @@ class DynamicStructureDataSource extends DataGridSource {
   @override
   List<DataGridRow> get rows => _rows;
 
-  /// ✅ Getter to access selected rows from outside
   Map<DataGridRow, bool> get rowChecked => _rowChecked;
 
   @override
@@ -147,8 +140,6 @@ class DynamicStructureDataSource extends DataGridSource {
               );
             }
             if (cell.columnName == 'Action') {
-              final ValueNotifier<bool> isEditHoveredNotifier = ValueNotifier(false);
-              final ValueNotifier<bool> isDropHoveredNotifier = ValueNotifier(false);
               return Container(
                 alignment: Alignment.centerLeft,
                 decoration: BoxDecoration(
@@ -164,238 +155,10 @@ class DynamicStructureDataSource extends DataGridSource {
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        MouseRegion(
-                          onEnter: (_) => isEditHoveredNotifier.value = true,
-                          onExit: (_) => isEditHoveredNotifier.value = false,
-                          child: InkWell(
-                            onTap: (){
-                              onEditTap!("structureEdit");
-                              columnModificationType="structureEdit";
-                              final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-                              final homeState = homeBloc.state;
-                              final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
-
-
-                              String? rawDefault = data[actualRowIndex].columnDefault?.toString();
-                              String columnDefaultDisplay;
-
-                              if (rawDefault == null) {
-                                columnDefaultDisplay = "NULL";
-                              } else if (rawDefault.trim().isEmpty) {
-                                columnDefaultDisplay = "NONE";
-                              } else if (rawDefault.toLowerCase().contains("current_timestamp")) {
-                                columnDefaultDisplay = "current_timestamp";
-                              } else {
-                                columnDefaultDisplay = "As defined:";
-                              }
-                              String rawType = data[actualRowIndex].type.toString().trim();
-                              String extractedValue="";
-
-                              final regex = RegExp(r'\(([^)]+)\)$'); // Matches content inside the last parentheses if at the end
-
-                              final match = regex.firstMatch(rawType);
-                              if (match != null) {
-                                extractedValue = match.group(1)??""; // e.g., "100" or "10,2"
-                              }
-
-                              List<ColumnModelClass> newList = [];
-                              newList.add(ColumnModelClass(
-                                  columnName: data[actualRowIndex].name.toString(),
-                                  columnOldName: data[actualRowIndex].name.toString(),
-                                  columnId: data[actualRowIndex].id.toString(),
-                                  oldColumnId: data[actualRowIndex].id.toString(),
-                                  columnType: extractBaseType(data[actualRowIndex].type.toString()),
-                                  oldColumnType: extractBaseType(data[actualRowIndex].type.toString()),
-                                  columnLength: extractedValue,
-                                  oldColumnLength: extractedValue,
-                                  columnDefault: data[actualRowIndex].key=="PRI" ? "None": columnDefaultDisplay,
-                                  oldColumnDefault: data[actualRowIndex].key=="PRI" ? "None": columnDefaultDisplay,
-                                  columnDefaultValue: data[actualRowIndex].columnDefault,
-                                  oldColumnDefaultValue: data[actualRowIndex].columnDefault,
-                                  columnCollation: data[actualRowIndex].collation?.toString() ?? "",
-                                  oldColumnCollation: data[actualRowIndex].collation?.toString() ?? "",
-                                  columnAttributes: "",
-                                  oldColumnAttributes: "",
-                                  columnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
-                                  oldColumnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
-                                  columnIndex: data[actualRowIndex].key.toString(),
-                                  oldColumnIndex: data[actualRowIndex].key.toString(),
-                                  columnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
-                                  oldColumnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
-                                  columnComment: data[actualRowIndex].comment.toString(),
-                                  oldColumnComment: data[actualRowIndex].comment.toString(),
-                                  columnVirtuality: "",
-                                  oldColumnVirtuality: "",
-                                  columnVirtualityValue: "",
-                                  oldColumnVirtualityValue: "",
-                                  columnMoveType: "",
-                                  oldColumnMoveType: "",
-                                  columnMediaType: "",
-                                  oldColumnMediaType: "",
-                                  columnDisplayTransformation: "",
-                                  oldColumnDisplayTransformation: "",
-                                  columnDisplayTransformationOption: "",
-                                  oldColumnDisplayTransformationOption: "",
-                                  columnInputTransformation: "",
-                                  oldColumnInputTransformation: "",
-                                  columnInputTransformationOption: "",
-                                  oldColumnInputTransformationOption: ""
-                              ));
-
-                              BlocProvider.of<HomeBloc>(_context).add(NewDashboardSelectEditListEvent(params: newList));
-
-                            },
-                            onHover: (isHovered) {
-                              WidgetsBinding.instance.addPostFrameCallback((_) {
-                                final controller = _getTooltipController("$index 1");
-
-                                try {
-                                  if (isHovered) {
-                                    if (_tooltipController != null && _tooltipController != controller) {
-                                      try {
-                                        _tooltipController?.hideTooltip();
-                                      } catch (_) {
-                                        // Ignore if previous tooltip wasn't ready
-                                      }
-                                    }
-                                    controller.showTooltip();
-                                    _tooltipController = controller;
-                                  } else {
-                                    controller.hideTooltip();
-                                    if (_tooltipController == controller) {
-                                      _tooltipController = null;
-                                    }
-                                  }
-                                } catch (e) {
-                                  // Tooltip hasn't been attached yet — ignore
-                                }
-                              });
-                            },
-                            child: ValueListenableBuilder<bool>(
-                                valueListenable: isEditHoveredNotifier,
-                                builder: (_, isHovered, child) {
-                                return CommonToolTip(
-                                  key: ValueKey('tooltip_length$index 1'),
-                                  controller: _getTooltipController("$index 1"),
-                                  backgroundColor: AppThemes.color4,
-                                  text: editTooltipText,
-                                  preferredDirection: AxisDirection.up,
-                                  borderRadius: BorderRadius.circular(10),
-                                  elevation: 0.0,
-                                  boxShadow: [],
-                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: AppThemes.color9,
-                                  ),
-                                  child: RSVGIcon(
-                                    imageName: "edit_icon",
-                                    imagePath: "svg",
-                                    width: 15,
-                                    height: 15,
-                                    color: isHovered ? AppThemes.color9 : AppThemes.color9,
-                                  ),
-                                );
-                              }
-                            ),
-                          ),
-                        ),
+                        _buildEditIcon(row, actualRowIndex),
                         const SizedBox(width: 14),
-                        MouseRegion(
-                          onEnter: (_) => isDropHoveredNotifier.value = true,
-                          onExit: (_) => isDropHoveredNotifier.value = false,
-                          child: InkWell(
-                            onTap: () {
-                              showDialog(
-                                context: _context,
-                                builder: (BuildContext context) {
-                                  return BlocListener<HomeBloc, HomeState>(
-                                    listenWhen: (previous, current) =>
-                                    (previous.isStructureLoadingMap[Constants.tableId] ?? false) && !(current.isStructureLoadingMap[Constants.tableId] ?? false),
-                                    listener: (context, state) {
-                                      Navigator.pop(context);
-                                    },
-                                    child: StructureColumnDeletePopup(
-                                      onCancelTap: () {
-                                        Navigator.pop(context);
-                                      },
-                                      onDeleteTap: () {
-                                        final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
-                                        final homeState = homeBloc.state;
-                                        final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
-                                        List<String> columnNames = [];
-                                        columnNames.add(data[actualRowIndex].name??"");
-                                        homeBloc.add(StructureColumnDeleteEvent(params: {
-                                          "inputData": {
-                                            "db_name": Constants.dbName,
-                                            "table_name": Constants.tableName,
-                                            "table_id": Constants.tableId,
-                                            "modification_type": "drop",
-                                            "action_type": "execute",
-                                            "drop_columns": columnNames
-                                          }
-                                        }));
-                                      },
-                                      title: "Drop Column?",
-                                      message: "Are you sure you want to drop this column?",
-                                    ),
-                                  );
-                                },
-                              );
-                            },
-                            onHover: (isHovered) {
-                              WidgetsBinding.instance.addPostFrameCallback((_) {
-                                final controller = _getTooltipController("$index 2");
+                        _buildDeleteIcon(row, actualRowIndex),
 
-                                try {
-                                  if (isHovered) {
-                                    if (_tooltipController != null && _tooltipController != controller) {
-                                      try {
-                                        _tooltipController?.hideTooltip();
-                                      } catch (_) {
-                                        // Ignore if previous tooltip wasn't ready
-                                      }
-                                    }
-                                    controller.showTooltip();
-                                    _tooltipController = controller;
-                                  } else {
-                                    controller.hideTooltip();
-                                    if (_tooltipController == controller) {
-                                      _tooltipController = null;
-                                    }
-                                  }
-                                } catch (e) {
-                                  // Tooltip hasn't been attached yet — ignore
-                                }
-                              });
-                            },
-                            child: ValueListenableBuilder<bool>(
-                                valueListenable: isDropHoveredNotifier,
-                                builder: (_, isHovered, child) {
-                                return CommonToolTip(
-                                  key: ValueKey('tooltip_length$rowIndex 2'),
-                                  controller: _getTooltipController("$index 2"),
-                                  backgroundColor: AppThemes.color4,
-                                  text: deleteTooltipText,
-                                  preferredDirection: AxisDirection.up,
-                                  borderRadius: BorderRadius.circular(10),
-                                  elevation: 0.0,
-                                  boxShadow: [],
-                                  textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
-                                    fontWeight: FontWeight.w400,
-                                    color: AppThemes.color9,
-                                  ),
-                                  child: RSVGIcon(
-                                    imageName: "deletes",
-                                    imagePath: "svg",
-                                    width: 15,
-                                    height: 15,
-                                    color: isHovered? AppThemes.redHoverColor : AppThemes.color9,
-                                  ),
-                                );
-                              }
-                            ),
-                          ),
-                        ),
                       ],
                     )
                 ),
@@ -433,6 +196,218 @@ class DynamicStructureDataSource extends DataGridSource {
     );
 
   }
+
+  Widget _buildEditIcon(DataGridRow row, int actualRowIndex){
+    final ValueNotifier<bool> isEditHoveredNotifier = ValueNotifier(false);
+    final controller = JustTheController();
+    return MouseRegion(
+      onEnter: (_) => isEditHoveredNotifier.value = true,
+      onExit: (_) => isEditHoveredNotifier.value = false,
+      child: InkWell(
+        onTap: (){
+          onEditTap!("structureEdit");
+          columnModificationType="structureEdit";
+          final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+          final homeState = homeBloc.state;
+          final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
+
+
+          String? rawDefault = data[actualRowIndex].columnDefault?.toString();
+          String columnDefaultDisplay;
+
+          if (rawDefault == null) {
+            columnDefaultDisplay = "NULL";
+          } else if (rawDefault.trim().isEmpty) {
+            columnDefaultDisplay = "NONE";
+          } else if (rawDefault.toLowerCase().contains("current_timestamp")) {
+            columnDefaultDisplay = "current_timestamp";
+          } else {
+            columnDefaultDisplay = "As defined:";
+          }
+          String rawType = data[actualRowIndex].type.toString().trim();
+          String extractedValue="";
+
+          final regex = RegExp(r'\(([^)]+)\)$'); // Matches content inside the last parentheses if at the end
+
+          final match = regex.firstMatch(rawType);
+          if (match != null) {
+            extractedValue = match.group(1)??""; // e.g., "100" or "10,2"
+          }
+
+          List<ColumnModelClass> newList = [];
+          newList.add(ColumnModelClass(
+              columnName: data[actualRowIndex].name.toString(),
+              columnOldName: data[actualRowIndex].name.toString(),
+              columnId: data[actualRowIndex].id.toString(),
+              oldColumnId: data[actualRowIndex].id.toString(),
+              columnType: extractBaseType(data[actualRowIndex].type.toString()),
+              oldColumnType: extractBaseType(data[actualRowIndex].type.toString()),
+              columnLength: extractedValue,
+              oldColumnLength: extractedValue,
+              columnDefault: data[actualRowIndex].key=="PRI" ? "None": columnDefaultDisplay,
+              oldColumnDefault: data[actualRowIndex].key=="PRI" ? "None": columnDefaultDisplay,
+              columnDefaultValue: data[actualRowIndex].columnDefault,
+              oldColumnDefaultValue: data[actualRowIndex].columnDefault,
+              columnCollation: data[actualRowIndex].collation?.toString() ?? "",
+              oldColumnCollation: data[actualRowIndex].collation?.toString() ?? "",
+              columnAttributes: "",
+              oldColumnAttributes: "",
+              columnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
+              oldColumnNull: data[actualRowIndex].columnNull.toString().toLowerCase().contains('yes'),
+              columnIndex: data[actualRowIndex].key.toString(),
+              oldColumnIndex: data[actualRowIndex].key.toString(),
+              columnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
+              oldColumnAI: data[actualRowIndex].extra.toString().toLowerCase().contains('auto_increment'),
+              columnComment: data[actualRowIndex].comment.toString(),
+              oldColumnComment: data[actualRowIndex].comment.toString(),
+              columnVirtuality: "",
+              oldColumnVirtuality: "",
+              columnVirtualityValue: "",
+              oldColumnVirtualityValue: "",
+              columnMoveType: "",
+              oldColumnMoveType: "",
+              columnMediaType: "",
+              oldColumnMediaType: "",
+              columnDisplayTransformation: "",
+              oldColumnDisplayTransformation: "",
+              columnDisplayTransformationOption: "",
+              oldColumnDisplayTransformationOption: "",
+              columnInputTransformation: "",
+              oldColumnInputTransformation: "",
+              columnInputTransformationOption: "",
+              oldColumnInputTransformationOption: ""
+          ));
+
+          BlocProvider.of<HomeBloc>(_context).add(NewDashboardSelectEditListEvent(params: newList));
+
+        },
+        onHover: (isHovered) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            try {
+              if (isHovered) {
+                controller.showTooltip();
+              } else {
+                controller.hideTooltip();
+              }
+            } catch (_) {}
+          });
+        },
+        child: ValueListenableBuilder<bool>(
+            valueListenable: isEditHoveredNotifier,
+            builder: (_, isHovered, child) {
+              return CommonToolTip(
+                key: ValueKey('tooltip_edit_${actualRowIndex}_${row.hashCode}'),
+                controller: controller,
+                backgroundColor: AppThemes.color4,
+                text: editTooltipText,
+                preferredDirection: AxisDirection.up,
+                borderRadius: BorderRadius.circular(10),
+                elevation: 0.0,
+                boxShadow: [],
+                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: AppThemes.color9,
+                ),
+                child: RSVGIcon(
+                  imageName: "edit_icon",
+                  imagePath: "svg",
+                  width: 15,
+                  height: 15,
+                  color: isHovered ? AppThemes.color9 : AppThemes.color9,
+                ),
+              );
+            }
+        ),
+      ),
+    );
+  }
+  Widget _buildDeleteIcon(DataGridRow row, int actualRowIndex) {
+    final ValueNotifier<bool> isDropHoveredNotifier = ValueNotifier(false);
+    final controller = JustTheController();
+    return  MouseRegion(
+      onEnter: (_) => isDropHoveredNotifier.value = true,
+      onExit: (_) => isDropHoveredNotifier.value = false,
+      child: InkWell(
+        onTap: () {
+          showDialog(
+            context: _context,
+            builder: (BuildContext context) {
+              return BlocListener<HomeBloc, HomeState>(
+                listenWhen: (previous, current) =>
+                (previous.isStructureLoadingMap[Constants.tableId] ?? false) && !(current.isStructureLoadingMap[Constants.tableId] ?? false),
+                listener: (context, state) {
+                  Navigator.pop(context);
+                },
+                child: StructureColumnDeletePopup(
+                  onCancelTap: () {
+                    Navigator.pop(context);
+                  },
+                  onDeleteTap: () {
+                    final homeBloc = BlocProvider.of<HomeBloc>(_context, listen: false);
+                    final homeState = homeBloc.state;
+                    final data = List<Columns>.from(homeState.structureListMap[Constants.tableId] ?? []);
+                    List<String> columnNames = [];
+                    columnNames.add(data[actualRowIndex].name??"");
+                    homeBloc.add(StructureColumnDeleteEvent(params: {
+                      "inputData": {
+                        "db_name": Constants.dbName,
+                        "table_name": Constants.tableName,
+                        "table_id": Constants.tableId,
+                        "modification_type": "drop",
+                        "action_type": "execute",
+                        "drop_columns": columnNames
+                      }
+                    }));
+                  },
+                  title: "Drop Column?",
+                  message: "Are you sure you want to drop this column?",
+                ),
+              );
+            },
+          );
+        },
+        onHover: (isHovered) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            try {
+              if (isHovered) {
+                controller.showTooltip();
+              } else {
+                controller.hideTooltip();
+              }
+            } catch (_) {}
+          });
+        },
+        child: ValueListenableBuilder<bool>(
+            valueListenable: isDropHoveredNotifier,
+            builder: (_, isHovered, child) {
+              return CommonToolTip(
+                key: ValueKey('tooltip_delete_${actualRowIndex}_${row.hashCode}'),
+                controller: controller,
+                backgroundColor: AppThemes.color4,
+                text: deleteTooltipText,
+                preferredDirection: AxisDirection.up,
+                borderRadius: BorderRadius.circular(10),
+                elevation: 0.0,
+                boxShadow: [],
+                textStyle: TextStyleTypography.typoNormalStyle12.copyWith(
+                  fontWeight: FontWeight.w400,
+                  color: AppThemes.color9,
+                ),
+                child: RSVGIcon(
+                  imageName: "deletes",
+                  imagePath: "svg",
+                  width: 15,
+                  height: 15,
+                  color: isHovered? AppThemes.redHoverColor : AppThemes.color9,
+                ),
+              );
+            }
+        ),
+      ),
+    );
+  }
+
+
   void toggleAll(bool value) {
     _rowChecked.updateAll((key, _) => value);
     notifyListeners();

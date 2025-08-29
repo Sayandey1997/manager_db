@@ -151,7 +151,7 @@ class HiveDBService {
     return data ?? true;
   }
 
-  /// Get loggedInUserId from Hive
+  /*/// Get loggedInUserId from Hive
   Future<String?> _getLoggedInUserId() async {
     final loggedInUserId = await hiveGetString(HiveConstants.userId);
     return loggedInUserId;
@@ -160,6 +160,11 @@ class HiveDBService {
   Future<String?> _getCurrentWorkspaceId() async {
     final workspaceId = await hiveGetString(HiveConstants.currentWorkspaceId);
     return workspaceId;
+  }
+  /// Get current projectId from Hive
+  Future<String?> _getCurrentProjectId() async {
+    final projectId = await hiveGetString(HiveConstants.projectId);
+    return projectId;
   }
 
   /// Build key using userId and workspaceId
@@ -267,7 +272,155 @@ class HiveDBService {
       connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
     }
     await connectionData!.delete(_getUserWorkspaceConnectionKey(userId, workspaceId));
+  }*/
+
+  /// Get loggedInUserId from Hive
+  Future<String?> _getLoggedInUserId() async {
+    final loggedInUserId = await hiveGetString(HiveConstants.userId);
+    return loggedInUserId;
   }
+  /// Get current workspaceId from Hive
+  Future<String?> _getCurrentWorkspaceId() async {
+    final workspaceId = await hiveGetString(HiveConstants.currentWorkspaceId);
+    return workspaceId;
+  }
+  /// Get current projectId from Hive
+  Future<String?> _getCurrentProjectId() async {
+    final projectId = await hiveGetString(HiveConstants.projectId);
+    return projectId;
+  }
+
+  /// Build key using userId, workspaceId, and projectId
+  String _getUserWorkspaceProjectConnectionKey(
+      String userId, String workspaceId, String projectId) {
+    return '${userId}_${workspaceId}_${projectId}_connections';
+  }
+
+  /// Save connections
+  Future<void> saveConnection(List<ConnectionData> connection) async {
+    final userId = await _getLoggedInUserId();
+    final workspaceId = await _getCurrentWorkspaceId();
+    final projectId = await _getCurrentProjectId();
+    if (userId == null || workspaceId == null || projectId == null) return;
+
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+    await connectionData!.put(
+      _getUserWorkspaceProjectConnectionKey(userId, workspaceId, projectId),
+      connection.map((c) => c.toJson()).toList(),
+    );
+  }
+
+  /// Update connection
+  Future<void> updateConnection(ConnectionData updatedConnection) async {
+    final userId = await _getLoggedInUserId();
+    final workspaceId = await _getCurrentWorkspaceId();
+    final projectId = await _getCurrentProjectId();
+    if (userId == null || workspaceId == null || projectId == null) return;
+
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+
+    final List<dynamic> rawList =
+        connectionData!.get(
+          _getUserWorkspaceProjectConnectionKey(userId, workspaceId, projectId),
+          defaultValue: [],
+        ) ??
+            [];
+
+    List<ConnectionData> connectionList = rawList
+        .map((json) => ConnectionData.fromJson(Map<String, dynamic>.from(json)))
+        .toList();
+
+    final index =
+    connectionList.indexWhere((c) => c.connectionId == updatedConnection.connectionId);
+    if (index != -1) {
+      connectionList[index] = updatedConnection;
+    } else {
+      connectionList.add(updatedConnection);
+    }
+
+    await connectionData!.put(
+      _getUserWorkspaceProjectConnectionKey(userId, workspaceId, projectId),
+      connectionList.map((c) => c.toJson()).toList(),
+    );
+  }
+
+  /// Delete connection
+  Future<void> deleteConnection(String connectionId) async {
+    final userId = await _getLoggedInUserId();
+    final workspaceId = await _getCurrentWorkspaceId();
+    final projectId = await _getCurrentProjectId();
+    if (userId == null || workspaceId == null || projectId == null) return;
+
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+
+    final List<dynamic> rawList =
+        connectionData!.get(
+          _getUserWorkspaceProjectConnectionKey(userId, workspaceId, projectId),
+          defaultValue: [],
+        ) ??
+            [];
+
+    List<ConnectionData> connectionList = rawList
+        .map((json) => ConnectionData.fromJson(Map<String, dynamic>.from(json)))
+        .toList();
+
+    connectionList.removeWhere((c) => c.connectionId == connectionId);
+
+    await connectionData!.put(
+      _getUserWorkspaceProjectConnectionKey(userId, workspaceId, projectId),
+      connectionList.map((c) => c.toJson()).toList(),
+    );
+  }
+
+  /// Load connections
+  Future<List<ConnectionData>> loadConnection() async {
+    final userId = await _getLoggedInUserId();
+    final workspaceId = await _getCurrentWorkspaceId();
+    final projectId = await _getCurrentProjectId();
+    if (userId == null || workspaceId == null || projectId == null) return [];
+
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+
+    final data = connectionData!.get(
+      _getUserWorkspaceProjectConnectionKey(userId, workspaceId, projectId),
+      defaultValue: [],
+    );
+
+    if (data is List) {
+      return data.map<ConnectionData>((item) {
+        if (item is Map) {
+          return ConnectionData.fromJson(Map<String, dynamic>.from(item));
+        }
+        return ConnectionData();
+      }).toList();
+    }
+
+    return [];
+  }
+
+  /// Clear connections
+  Future<void> clearConnection() async {
+    final userId = await _getLoggedInUserId();
+    final workspaceId = await _getCurrentWorkspaceId();
+    final projectId = await _getCurrentProjectId();
+    if (userId == null || workspaceId == null || projectId == null) return;
+
+    if (!(connectionData != null && connectionData!.isOpen)) {
+      connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
+    }
+    await connectionData!.delete(
+      _getUserWorkspaceProjectConnectionKey(userId, workspaceId, projectId),
+    );
+  }
+
 
 
   // get and set for login
