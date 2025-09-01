@@ -38,7 +38,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showDatabasesSchemaDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
 
       SchemaDesignModel dataModel = SchemaDesignModel.fromJson(jsonDecode(response.body));
@@ -59,7 +58,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.setTablePositions), headers: ApiHeaders.headers, body: jsonEncode(params));
       SetTablePositionModel dataModel = SetTablePositionModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -77,7 +75,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showDatabasesDetails), headers: ApiHeaders.headers, body: jsonEncode(params));
       DatabaseDetailsModel dataModel = DatabaseDetailsModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -101,7 +98,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showDatabases), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewDatabaseModel dataModel = NewDatabaseModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -119,7 +115,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.createDatabase), headers: ApiHeaders.headers, body: jsonEncode(params));
       CreateDBModel dataModel = CreateDBModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -138,7 +133,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.dropTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       DeleteTableModel dataModel = DeleteTableModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -157,7 +151,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.copyTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       CopyTableModel dataModel = CopyTableModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -167,7 +160,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return CopyTableModel.fromJson({});
     }
@@ -178,7 +170,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.renameTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       RenameTableModel dataModel = RenameTableModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -188,7 +179,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return RenameTableModel.fromJson({});
     }
@@ -199,7 +189,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.createTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       CreateTableQuery dataModel = CreateTableQuery.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -215,7 +204,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return CreateTableQuery.fromJson({});
     }
@@ -226,7 +214,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.createTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       CreateTableModel dataModel = CreateTableModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -236,7 +223,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return CreateTableModel.fromJson({});
     }
@@ -246,7 +232,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showTables), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewTableModelClass dataModel = NewTableModelClass.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -255,7 +240,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return NewTableModelClass.fromJson({});
     }
@@ -265,7 +249,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showRelations), headers: ApiHeaders.headers, body: jsonEncode(params));
       NewColumnModel dataModel = NewColumnModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -274,7 +257,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return NewColumnModel.fromJson({});
     }
@@ -284,7 +266,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
       BrowseDataModel dataModel = BrowseDataModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -294,7 +275,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowseDataModel.fromJson({});
     }
@@ -304,9 +284,7 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.editBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
-      print("object==>>> ${jsonDecode(response.body)}");
       BrowserDataUpdateModel dataModel = BrowserDataUpdateModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         showToastMessage(ctx!, true, dataModel.msg);
@@ -315,7 +293,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowserDataUpdateModel.fromJson({});
     }
@@ -325,9 +302,7 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.deleteBrowse), headers: ApiHeaders.headers, body: jsonEncode(params));
-      print("object==>>> ${jsonDecode(response.body)}");
       BrowserDataUpdateModel dataModel = BrowserDataUpdateModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         showToastMessage(ctx!, true, dataModel.msg);
@@ -336,7 +311,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowserDataUpdateModel.fromJson({});
     }
@@ -346,9 +320,7 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.structureColumnModify), headers: ApiHeaders.headers, body: jsonEncode(params));
-      print("object==>>> ${jsonDecode(response.body)}");
       StructureDataUpdateModel dataModel = StructureDataUpdateModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         previewSQLQuery=dataModel.query??"No Query Found!";
@@ -359,7 +331,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return StructureDataUpdateModel.fromJson({});
     }
@@ -369,9 +340,7 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.structureMoveColumn), headers: ApiHeaders.headers, body: jsonEncode(params));
-      print("object==>>> ${jsonDecode(response.body)}");
       StructureDataUpdateModel dataModel = StructureDataUpdateModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
         previewSQLQuery=dataModel.query??"No Query Found!";
@@ -382,7 +351,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return StructureDataUpdateModel.fromJson({});
     }
@@ -392,7 +360,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showCreateTableDropDownList), headers: ApiHeaders.headers, body: jsonEncode(params));
       CreateTableDropDownMenu dataModel = CreateTableDropDownMenu.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -401,7 +368,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return CreateTableDropDownMenu.fromJson({});
     }
@@ -411,7 +377,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.showSearchData), headers: ApiHeaders.headers, body: jsonEncode(params));
       BrowseDataModel dataModel = BrowseDataModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -420,7 +385,6 @@ class HomeRepo {
         return dataModel;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return BrowseDataModel.fromJson({});
     }
@@ -431,7 +395,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.databaseExport), headers: ApiHeaders.headers, body: jsonEncode(params));
       if (response.statusCode == 200) {
         final bytes = response.bodyBytes;
@@ -450,7 +413,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(ApiKeys.tableExport), headers: ApiHeaders.headers, body: jsonEncode(params));
       if (response.statusCode == 200) {
         final bytes = response.bodyBytes;
@@ -533,7 +495,6 @@ class HomeRepo {
       Map<String, String> myMap = {};
       // Using the square brackets operator
       myMap['content-type'] = 'application/json;charset=UTF-8';
-      //ApiHeaders.headers = myMap;
       Response response = await http.post(Uri.parse(Urls.baseUrl + ApiKeys.tableArrowCreation), headers: ApiHeaders.headers, body: jsonEncode(params));
       ArrowCreationModel dataModel = ArrowCreationModel.fromJson(jsonDecode(response.body));
       if (checkStatus('${response.statusCode}', dataModel.status!.toLowerCase(), dataModel.msg??"") == "success") {
@@ -542,7 +503,6 @@ class HomeRepo {
         return false;
       }
     } catch (e) {
-      print("object==>>> ${e}");
       showToastMessage(ctx!, false, "Something went wrong!");
       return false;
     }

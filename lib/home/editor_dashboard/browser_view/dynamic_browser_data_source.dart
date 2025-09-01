@@ -1,9 +1,9 @@
 import 'dart:async';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:kuick_diagram/Common/common_all/common_function.dart';
 import 'package:kuick_diagram/Common/helper/hover_builder.dart';
 import 'package:kuick_diagram/constants/constants.dart';
@@ -13,7 +13,6 @@ import 'package:kuick_diagram/home/bloc/home_state.dart';
 import 'package:kuick_diagram/Common/common_all/common_tooltip.dart';
 import 'package:kuick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:kuick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_view.dart';
-import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
 import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
@@ -21,7 +20,6 @@ import 'package:kuick_diagram/home/editor_dashboard/insert_view/model/new_dashbo
 import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/home/tooltip/models/just_the_controller.dart';
 import 'package:kuick_diagram/r_widget/r_checkBox.dart';
-import 'package:kuick_diagram/r_widget/r_input_text.dart';
 import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
 
@@ -78,8 +76,6 @@ class DynamicDataSource extends DataGridSource {
     final rowIndex = _rows.indexOf(row) + 1;
     final isChecked = _rowChecked[row] ?? false;
     final hoverNotifier = ValueNotifier<bool>(false);
-
-    // track which cell is being edited in this row
     final ValueNotifier<int?> editingCellIndex = ValueNotifier<int?>(null);
 
     return DataGridRowAdapter(
@@ -140,8 +136,6 @@ class DynamicDataSource extends DataGridSource {
                     );
                     final columnType = columnInfo.type ?? "";
 
-                    print("Column: $cellColumnName, Type: $columnType, Value: ${cells.value}");
-
                     if (columnType.toLowerCase().contains('varchar')) {
                       return Container(
                           alignment: Alignment.centerLeft,
@@ -154,7 +148,8 @@ class DynamicDataSource extends DataGridSource {
                               controller: controller,focusNode: focusNode,
                               cell: cell, index: index, row: row,key: key,editingCellIndex: editingCellIndex,rowIndex:rowIndex)
                       );
-                    } else if (columnType.toLowerCase().contains('datetime') ||
+                    }
+                    else if (columnType.toLowerCase().contains('datetime') ||
                         columnType.toLowerCase().contains('timestamp')|| columnType.toLowerCase().contains('date')) {
                       return Container(
                         alignment: Alignment.centerLeft,
@@ -167,7 +162,8 @@ class DynamicDataSource extends DataGridSource {
                             controller: controller,focusNode: focusNode,
                             cell: cell, index: index, row: row,key: key,editingCellIndex: editingCellIndex,rowIndex:rowIndex),
                       );
-                    }else if (columnType.toLowerCase().contains('int') ||
+                    }
+                    else if (columnType.toLowerCase().contains('int') ||
                         columnType.toLowerCase().contains('tinyint')) {
                       return Container(
                         alignment: Alignment.centerLeft,
@@ -180,7 +176,8 @@ class DynamicDataSource extends DataGridSource {
                             controller: controller,focusNode: focusNode,
                             cell: cell, index: index, row: row,key: key,editingCellIndex: editingCellIndex,rowIndex:rowIndex),
                       );
-                    }else if (columnType.toLowerCase().contains('decimal')) {
+                    }
+                    else if (columnType.toLowerCase().contains('decimal')) {
                       return Container(
                         alignment: Alignment.centerLeft,
                         decoration: BoxDecoration(
@@ -276,11 +273,11 @@ class DynamicDataSource extends DataGridSource {
               unSelectionBorderColor: AppThemes.color9,
               selectionTickColor: AppThemes.notificationCountColor,
             ),
-            SizedBox(width: 14),
+            const SizedBox(width: 14),
             _buildEditIcon(row, rowIndex),
-            SizedBox(width: 14),
+            const SizedBox(width: 14),
             _buildCopyIcon(row, rowIndex),
-            SizedBox(width: 14),
+            const SizedBox(width: 14),
             _buildDeleteIcon(row, rowIndex),
           ],
         ),
@@ -617,7 +614,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = newValue;
 
@@ -719,7 +715,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = controller.text;
 
@@ -839,7 +834,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = newValue;
 
@@ -940,7 +934,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = controller.text;
 
@@ -1170,7 +1163,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = controller.text;
 
@@ -1312,7 +1304,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = newValue;
 
@@ -1412,7 +1403,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = controller.text;
 
@@ -1519,7 +1509,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = newValue;
 
@@ -1619,7 +1608,6 @@ class DynamicDataSource extends DataGridSource {
               );
               print("rowIndex $rowIndex");
               if (rowIndex != -1) {
-                // Example: update the row at that index
                 final updatedRow = filteredBrowseDataNotifierLists[rowIndex];
                 updatedRow.toJson()[cell.columnName] = controller.text;
 
@@ -1680,8 +1668,6 @@ class DynamicDataSource extends DataGridSource {
       {required int rowIndex, required TextEditingController controller, required ValueNotifier<int?> editingCellIndex,
         required int index}) async {
     final now = DateTime.now();
-
-    // Show DatePicker with custom theme
     final DateTime? pickedDate = await showDatePicker(
       context: _context,
       initialDate: now,
@@ -1748,7 +1734,6 @@ class DynamicDataSource extends DataGridSource {
     );
 
     if (pickedDate != null) {
-      // Show TimePicker with custom theme (if needed)
       final TimeOfDay? pickedTime = await showTimePicker(
         context: _context,
         initialTime: TimeOfDay.fromDateTime(now),
@@ -1756,15 +1741,14 @@ class DynamicDataSource extends DataGridSource {
           return Theme(
             data: AppThemes.getThemeData.copyWith(
               timePickerTheme: TimePickerThemeData(
-                dialTextColor: AppThemes.color8, // <-- Clock number color
-                hourMinuteTextColor: AppThemes.color8, // <-- Text color for hour & minute
-                //hourMinuteColor: Colors.red, // <-- Background of hour/minute
+                dialTextColor: AppThemes.color8, // Clock number color
+                hourMinuteTextColor: AppThemes.color8, // Text color for hour & minute
+                //hourMinuteColor: Colors.red, // Background of hour/minute
               ),
-              // You can modify specific properties for DatePicker here
               colorScheme: AppThemes.getThemeData.colorScheme.copyWith(
                 primary: AppThemes.commonTabIndicatorColor,  // Calendar header background color
                 onPrimary: Colors.white,     // Header text color
-                onSurface: Theme.of(_context).secondaryHeaderColor,     // Body text color
+                onSurface: Theme.of(_context).secondaryHeaderColor, // Body text color
               ),
               dialogTheme: DialogThemeData(
                 backgroundColor: Theme.of(_context).scaffoldBackgroundColor,  // Background color of the dialog
@@ -1794,13 +1778,10 @@ class DynamicDataSource extends DataGridSource {
                   borderRadius: BorderRadius.circular(8), // optional rounded corners
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppThemes.commonTabIndicatorColor, width: 2),
+                  borderSide: const BorderSide(color: AppThemes.commonTabIndicatorColor, width: 2),
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
-
-
-
             ),
             child: child!,  // The actual DatePicker widget
           );
@@ -1815,11 +1796,8 @@ class DynamicDataSource extends DataGridSource {
           pickedTime.hour,
           pickedTime.minute,
         );
-
-        final isoString = selectedDateTime.toUtc().toIso8601String();
-        controller.text = isoString;
-
-
+        final formatted = DateFormat("yyyy-MM-dd HH:mm:ss").format(selectedDateTime);
+        controller.text = formatted;
       }
     }
   }

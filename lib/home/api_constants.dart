@@ -18,7 +18,7 @@ class Urls {
 
   static String baseUrl = "https://staging.kuickstudio.dinetestapi.com/"; //stagging
   //static String baseUrl = "https://achyut.kuickstudio.dinetestapi.com/"; //achyut
-
+  //static String baseUrl = "https://showcase.kuickstudio.dinetestapi.com/"; //Show case
 
   static String posbaseUrl_ = "https://naushad.posservice.dinetestapi.com";
   static String FILE_UPLOAD_DRIVE = "$posbaseUrl_/api/";
