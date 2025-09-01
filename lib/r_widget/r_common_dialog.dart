@@ -38,13 +38,13 @@ class RCommonDialog extends StatelessWidget {
             Container(
               height: 48,
               width: 48,
-              padding: EdgeInsets.all(8),
-              decoration: BoxDecoration(
+              padding: const EdgeInsets.all(8),
+              decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 color: Color(0xFF444444)
               ),
               child: Container(
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   shape: BoxShape.circle,
                   color: ColorConstants.black0
                 ),
@@ -53,12 +53,12 @@ class RCommonDialog extends StatelessWidget {
                 child: RSVGIcon(
                   imageName: icon,
                   imagePath: imagePath,
-                  color: Color(0xFF949494),
+                  color: const Color(0xFF949494),
                 ),
                 ),
               ),
             ),
-            SizedBox(
+            const SizedBox(
               height: 20,
             ),
             // Text('Are you Sure?'),
@@ -68,7 +68,7 @@ class RCommonDialog extends StatelessWidget {
             color: AppThemes.getIconColor(),
               fontWeight: FontWeight.w500,
             ),
-            SizedBox(
+            const SizedBox(
               height: 8,
             ),
             RText(
@@ -76,20 +76,20 @@ class RCommonDialog extends StatelessWidget {
               style: AppThemes.frontStyle14(),
             color: AppThemes.getTabTextColor(),
             ),
-            SizedBox(
+            const SizedBox(
               height: 24,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 if(showDismissButton)...[
-              CommonButton(
-                text: cancelButtonText,
-                onTap: cancelOnTap,
-                color: Theme.of(context).colorScheme.onSecondaryContainer,
-                textColor: Theme.of(context).colorScheme.onPrimary,//AppThemes.getCardColor(),
-              ),
-                  SizedBox(
+                  CommonButton(
+                    text: cancelButtonText,
+                    onTap: cancelOnTap,
+                    color: Theme.of(context).colorScheme.onSecondaryContainer,
+                    textColor: Theme.of(context).colorScheme.onPrimary,//AppThemes.getCardColor(),
+                  ),
+                  const SizedBox(
                     width: 12,
                   ),
                 ],

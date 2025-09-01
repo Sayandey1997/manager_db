@@ -108,7 +108,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
           },
           builder: (context, state) {
             if (state is ConnectivityLoadSuccess) {
-              // isNetworkConnected = state.isConnected;
               if (state.isConnected == true) {
                 return  BlocBuilder<HomeBloc, HomeState>(
                     buildWhen: (previous, current) => previous.structureListMap != current.structureListMap ||
@@ -342,7 +341,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                               return RepaintBoundary(
                                                 child: Container(
                                                     height: _bottomPanelHeight-92,
-                                                    //height: MediaQuery.of(context).size.height*0.5,
                                                     width: MediaQuery.of(context).size.width,
                                                     decoration: BoxDecoration(
                                                       color: AppThemes.color4,
@@ -352,7 +350,6 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                       child: SfDataGrid(
                                                         key: _dataGridKey,
                                                         controller: _dataGridController,
-                                                        //allowColumnsResizing: true,
                                                         columnWidthCalculationRange: ColumnWidthCalculationRange.allRows,
                                                         onColumnResizeUpdate: (details) => true,
                                                         showVerticalScrollbar: true,

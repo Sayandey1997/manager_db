@@ -1,16 +1,9 @@
 import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:kuick_diagram/Common/helper/hover_builder.dart';
-import 'package:kuick_diagram/Common/helper/mouse_scroll_behaviour.dart';
 import 'package:kuick_diagram/constants/constants.dart';
-import 'package:kuick_diagram/home/bloc/home_bloc.dart';
-import 'package:kuick_diagram/home/bloc/home_event.dart';
-import 'package:kuick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart';
-import 'package:kuick_diagram/home/editor_dashboard/insert_view/new_dashboard_common_insert_view.dart';
-import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/grid_common/row_column_index.dart';
 import 'package:kuick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
 import 'package:kuick_diagram/home/theme/data.dart';
 import 'package:kuick_diagram/r_widget/r_checkBox.dart';
@@ -25,7 +18,6 @@ class DynamicInsertDataSource extends DataGridSource {
   int? tableIndex;
   final Map<int, double> _rowHeights = {};
   final Map<int, ValueNotifier<bool>> _checkboxStates = {};
-  Timer? _resizeDebounce;
   final Map<int, TextEditingController> _controllers;
 
 
@@ -75,14 +67,6 @@ class DynamicInsertDataSource extends DataGridSource {
     final thirdLastValue = (thirdLastIndex >= 1)
         ? (cells[thirdLastIndex].value?.toString() ?? '')
         : '';
-    final lastValue = cells.last.value?.toString() ?? '';
-    print("thirdLastValue:$thirdLastValue");
-    print("lastValue:$lastValue");
-    print("browserOperationType:$browserOperationType");
-    /*if(browserOperationType=="insert"){
-      controller.text="";
-    }*/
-
 
     _checkboxStates.putIfAbsent(rowIndex, () {
       var checkValue = _getCheckValue(rowIndex);
@@ -714,7 +698,6 @@ class DynamicInsertDataSource extends DataGridSource {
             timePickerTheme: TimePickerThemeData(
               dialTextColor: AppThemes.color8, // Clock number color
               hourMinuteTextColor: AppThemes.color8, //Text color for hour & minute
-              //hourMinuteColor: Colors.red, // Background of hour/minute
             ),
             // You can modify specific properties for DatePicker here
             colorScheme: AppThemes.getThemeData.colorScheme.copyWith(
@@ -751,7 +734,7 @@ class DynamicInsertDataSource extends DataGridSource {
                 borderRadius: BorderRadius.circular(8), // optional rounded corners
               ),
               focusedBorder: OutlineInputBorder(
-                borderSide: BorderSide(color: AppThemes.commonTabIndicatorColor, width: 2),
+                borderSide: const BorderSide(color: AppThemes.commonTabIndicatorColor, width: 2),
                 borderRadius: BorderRadius.circular(8),
               ),
             ),
@@ -775,7 +758,6 @@ class DynamicInsertDataSource extends DataGridSource {
               timePickerTheme: TimePickerThemeData(
                 dialTextColor: AppThemes.color8, // <-- Clock number color
                 hourMinuteTextColor: AppThemes.color8, // <-- Text color for hour & minute
-                //hourMinuteColor: Colors.red, // <-- Background of hour/minute
               ),
               // You can modify specific properties for DatePicker here
               colorScheme: AppThemes.getThemeData.colorScheme.copyWith(
@@ -811,7 +793,7 @@ class DynamicInsertDataSource extends DataGridSource {
                   borderRadius: BorderRadius.circular(8), // optional rounded corners
                 ),
                 focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppThemes.commonTabIndicatorColor, width: 2),
+                  borderSide: const BorderSide(color: AppThemes.commonTabIndicatorColor, width: 2),
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),
@@ -824,7 +806,7 @@ class DynamicInsertDataSource extends DataGridSource {
         },
       );
 
-      if (pickedTime != null) {
+      /*if (pickedTime != null) {
         final selectedDateTime = DateTime(
           pickedDate.year,
           pickedDate.month,
@@ -836,6 +818,21 @@ class DynamicInsertDataSource extends DataGridSource {
         final isoString = selectedDateTime.toUtc().toIso8601String();
         _checkboxStates[rowIndex]!.value = false;
         _controllers[rowIndex]?.text = isoString;
+        notifyListeners();
+      }*/
+      if (pickedTime != null) {
+        final selectedDateTime = DateTime(
+          pickedDate.year,
+          pickedDate.month,
+          pickedDate.day,
+          pickedTime.hour,
+          pickedTime.minute,
+        );
+
+        // Format into "yyyy-MM-dd HH:mm:ss"
+        final formatted = DateFormat("yyyy-MM-dd HH:mm:ss").format(selectedDateTime);
+        _checkboxStates[rowIndex]!.value = false;
+        _controllers[rowIndex]?.text = formatted;
         notifyListeners();
       }
     }
