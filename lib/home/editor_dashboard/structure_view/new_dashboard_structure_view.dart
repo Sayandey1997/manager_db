@@ -11,10 +11,7 @@ import 'package:kuick_diagram/constants/constants.dart';
 import 'package:kuick_diagram/home/bloc/home_bloc.dart';
 import 'package:kuick_diagram/home/bloc/home_event.dart';
 import 'package:kuick_diagram/home/bloc/home_state.dart';
-import 'package:kuick_diagram/home/editor_dashboard/browser_view/browser_delete_popup.dart';
 import 'package:kuick_diagram/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart' show DynamicDataSource, browserCopy, browserEdit, browserOperationType;
-import 'package:kuick_diagram/home/editor_dashboard/browser_view/new_dashboard_common_browser_shimmer.dart';
-import 'package:kuick_diagram/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/new_dashboard.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/new_dashboard_left_panel.dart';
 import 'package:kuick_diagram/home/editor_dashboard/structure_view/dynamic_structure_data_source.dart';
@@ -24,9 +21,6 @@ import 'package:kuick_diagram/home/editor_dashboard/structure_view/structure_mov
 import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/helper/enums.dart';
 import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/runtime/column.dart';
 import 'package:kuick_diagram/home/editor_dashboard/syncfusion_flutter_data_table/datagrid_widget/sfdatagrid.dart';
-import 'package:kuick_diagram/home/hive_db_provider.dart';
-import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browse_data_model.dart';
-import 'package:kuick_diagram/home/editor_dashboard/browser_view/model/browser_sort_key_list.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/model/column_model_class.dart';
 import 'package:kuick_diagram/home/editor_dashboard/dashboard/left_panel/model/new_column_model.dart';
 import 'package:kuick_diagram/home/editor_dashboard/insert_view/model/new_dashboard_insert_model.dart';
@@ -39,7 +33,7 @@ import 'package:kuick_diagram/r_widget/r_input_text.dart';
 import 'package:kuick_diagram/r_widget/r_popupmenubutton.dart';
 import 'package:kuick_diagram/r_widget/r_svgicon.dart';
 import 'package:kuick_diagram/r_widget/r_text.dart';
-import 'package:sqlparser/sqlparser.dart' as sql;
+
 
 
 var structureModify=false;
@@ -67,6 +61,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
   final ValueNotifier<int> _isEditColumnLength = ValueNotifier<int>(-1);
   late TextEditingController columnLengthController;
   final ValueNotifier<int> _columnValue = ValueNotifier<int>(1);
+  final FocusNode _editFocusNode = FocusNode();
   void _increment() {
     if (_columnValue.value <15){
       _columnValue.value++;
@@ -840,6 +835,14 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                   ValueListenableBuilder(
                                                       valueListenable: _isEditColumnLength,
                                                       builder: (context, editValueName, child) {
+                                                        final isEditing = editValueName == _columnValue.value;
+                                                        if (isEditing) {
+                                                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                                                            if (_editFocusNode.canRequestFocus) {
+                                                              _editFocusNode.requestFocus();
+                                                            }
+                                                          });
+                                                        }
                                                         return Expanded(
                                                           child: ValueListenableBuilder<int>(
                                                               valueListenable: _columnValue,
@@ -877,6 +880,7 @@ class _NewDashboardStructureViewState extends State<NewDashboardStructureView> {
                                                                     child: SizedBox(
                                                                       height: 24,
                                                                       child: TextFormField(
+                                                                        focusNode: _editFocusNode,
                                                                         keyboardType: TextInputType.number,
                                                                         inputFormatters: [
                                                                           FilteringTextInputFormatter.allow(
