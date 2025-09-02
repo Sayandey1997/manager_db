@@ -159,7 +159,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
     "text/octetstream"
   ];
   final ValueNotifier<int> _isEditColumnLength = ValueNotifier<int>(-1);
-
+  final FocusNode _editFocusNode = FocusNode();
   // Controller to manage tooltips
   final Map<String, JustTheController> _tooltipControllers = {};
   JustTheController? _activeTooltipController;
@@ -347,6 +347,14 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                     ValueListenableBuilder(
                                       valueListenable: _isEditColumnLength,
                                       builder: (context, editValueName, child) {
+                                        final isEditing = editValueName == _columnValue.value;
+                                        if (isEditing) {
+                                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                                            if (_editFocusNode.canRequestFocus) {
+                                              _editFocusNode.requestFocus();
+                                            }
+                                          });
+                                        }
                                         return Expanded(
                                           child: ValueListenableBuilder<int>(
                                             valueListenable: _columnValue,
@@ -392,6 +400,7 @@ class _CreateTableCommonViewState extends State<CreateTableCommonView> {
                                                 child: SizedBox(
                                                   height: 24,
                                                   child: TextFormField(
+                                                    focusNode: _editFocusNode,
                                                     keyboardType: TextInputType.number,
                                                     inputFormatters: [
                                                       FilteringTextInputFormatter.allow(

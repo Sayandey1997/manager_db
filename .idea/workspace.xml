@@ -4,15 +4,11 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="">
+    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="date format change in browser data cell edit">
       <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/api_constants.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/api_constants.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/browser_view/dynamic_browser_data_source.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/insert_view/dynamic_insert_data_source.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/repositories/home_repo.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/repositories/home_repo.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/r_widget/r_common_dialog.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/r_widget/r_common_dialog.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -89,14 +85,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1742900052253</updated>
-    </task>
-    <task id="LOCAL-00040" summary="Create Db data process and api implementation">
-      <option name="closed" value="true" />
-      <created>1751904685805</created>
-      <option name="number" value="00040" />
-      <option name="presentableId" value="LOCAL-00040" />
-      <option name="project" value="LOCAL" />
-      <updated>1751904685805</updated>
     </task>
     <task id="LOCAL-00041" summary="rename table and drop table api implementation">
       <option name="closed" value="true" />
@@ -482,7 +470,15 @@
       <option name="project" value="LOCAL" />
       <updated>1756470319804</updated>
     </task>
-    <option name="localTasksCounter" value="89" />
+    <task id="LOCAL-00089" summary="date format change in browser data cell edit">
+      <option name="closed" value="true" />
+      <created>1756731147352</created>
+      <option name="number" value="00089" />
+      <option name="presentableId" value="LOCAL-00089" />
+      <option name="project" value="LOCAL" />
+      <updated>1756731147352</updated>
+    </task>
+    <option name="localTasksCounter" value="90" />
     <servers />
   </component>
   <component name="Vcs.Log.History.Properties">
@@ -496,7 +492,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="number of column will be set 3+ number of add column in create table page" />
     <MESSAGE value="height width fix at schema screen design" />
     <MESSAGE value="insert error fix" />
     <MESSAGE value="Structure edit related error fix" />
@@ -521,7 +516,8 @@
     <MESSAGE value="double tap table cell edit with validation in browser section" />
     <MESSAGE value="issue solve at table , value edit at outside tap in browser section" />
     <MESSAGE value="issue solve at insert view page" />
-    <option name="LAST_COMMIT_MESSAGE" value="issue solve at insert view page" />
+    <MESSAGE value="date format change in browser data cell edit" />
+    <option name="LAST_COMMIT_MESSAGE" value="date format change in browser data cell edit" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
