@@ -73,9 +73,13 @@ class PositionOffset {
     this.dy,
   });
 
-  factory PositionOffset.fromJson(Map<String, dynamic> json) => PositionOffset(
+  /*factory PositionOffset.fromJson(Map<String, dynamic> json) => PositionOffset(
     dx: json["dx"],
     dy: json["dy"],
+  );*/
+  factory PositionOffset.fromJson(Map<String, dynamic> json) => PositionOffset(
+    dx: json["dx"] == null ? null : (json["dx"] as num).toDouble(),
+    dy: json["dy"] == null ? null : (json["dy"] as num).toDouble(),
   );
 
   Map<String, dynamic> toJson() => {
