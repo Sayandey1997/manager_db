@@ -66,10 +66,13 @@ class AuthRepo {
   Future<LoginModel> doLogin(Map<String, dynamic> params) async {
     try {
       Response response = await http.post(Uri.parse(Urls.baseUrl_ + ApiKeys.login), headers: ApiHeaders.headers, body: jsonEncode(params));
+      print("response agaian  : $response");
       LoginModel dataModel = LoginModel.fromJson(response.body);
       return dataModel;
     } catch (e) {
+      print("error again $e");
       showToastMessage(ctx!, false, "Something went wrong!");
+      print("object");
       return LoginModel.fromJson("");
     }
   }
