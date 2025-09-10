@@ -4,11 +4,16 @@
     <option name="autoReloadType" value="NONE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="date format change in browser data cell edit">
+    <list default="true" id="f7a268c5-f804-4bb2-a9cd-b0a227f0a2d7" name="Changes" comment="error fix at schema screen">
+      <change beforePath="$PROJECT_DIR$/.dart_tool/package_config.json" beforeDir="false" afterPath="$PROJECT_DIR$/.dart_tool/package_config.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.flutter-plugins-dependencies" beforeDir="false" afterPath="$PROJECT_DIR$/.flutter-plugins-dependencies" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/structure_view/new_dashboard_structure_view.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/lib/home/editor_dashboard/table_view/create_table_common_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/web/flutter_bootstrap.js" beforeDir="false" afterPath="$PROJECT_DIR$/build/web/flutter_bootstrap.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/web/flutter_service_worker.js" beforeDir="false" afterPath="$PROJECT_DIR$/build/web/flutter_service_worker.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/web/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/build/web/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/build/web/main.dart.js" beforeDir="false" afterPath="$PROJECT_DIR$/build/web/main.dart.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/window_installer/kuick diagram.exe" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/window_installer/kuick_diagram.iss" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,22 +90,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1742900052253</updated>
-    </task>
-    <task id="LOCAL-00041" summary="rename table and drop table api implementation">
-      <option name="closed" value="true" />
-      <created>1751990630689</created>
-      <option name="number" value="00041" />
-      <option name="presentableId" value="LOCAL-00041" />
-      <option name="project" value="LOCAL" />
-      <updated>1751990630689</updated>
-    </task>
-    <task id="LOCAL-00042" summary="RPopupMenu related error solve">
-      <option name="closed" value="true" />
-      <created>1752062458629</created>
-      <option name="number" value="00042" />
-      <option name="presentableId" value="LOCAL-00042" />
-      <option name="project" value="LOCAL" />
-      <updated>1752062458629</updated>
     </task>
     <task id="LOCAL-00043" summary="RPopupMenu related error solve">
       <option name="closed" value="true" />
@@ -478,7 +467,23 @@
       <option name="project" value="LOCAL" />
       <updated>1756731147352</updated>
     </task>
-    <option name="localTasksCounter" value="90" />
+    <task id="LOCAL-00090" summary="double tap edit at increment, decrement counter">
+      <option name="closed" value="true" />
+      <created>1756817869799</created>
+      <option name="number" value="00090" />
+      <option name="presentableId" value="LOCAL-00090" />
+      <option name="project" value="LOCAL" />
+      <updated>1756817869799</updated>
+    </task>
+    <task id="LOCAL-00091" summary="error fix at schema screen">
+      <option name="closed" value="true" />
+      <created>1757419409434</created>
+      <option name="number" value="00091" />
+      <option name="presentableId" value="LOCAL-00091" />
+      <option name="project" value="LOCAL" />
+      <updated>1757419409434</updated>
+    </task>
+    <option name="localTasksCounter" value="92" />
     <servers />
   </component>
   <component name="Vcs.Log.History.Properties">
@@ -492,8 +497,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="height width fix at schema screen design" />
-    <MESSAGE value="insert error fix" />
     <MESSAGE value="Structure edit related error fix" />
     <MESSAGE value="connection funtionality set" />
     <MESSAGE value="Common search bar implementation for database, table and column search." />
@@ -517,7 +520,9 @@
     <MESSAGE value="issue solve at table , value edit at outside tap in browser section" />
     <MESSAGE value="issue solve at insert view page" />
     <MESSAGE value="date format change in browser data cell edit" />
-    <option name="LAST_COMMIT_MESSAGE" value="date format change in browser data cell edit" />
+    <MESSAGE value="double tap edit at increment, decrement counter" />
+    <MESSAGE value="error fix at schema screen" />
+    <option name="LAST_COMMIT_MESSAGE" value="error fix at schema screen" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
