@@ -59,10 +59,10 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 String staticConfig = "";
 Future<void> main() async {
   usePathUrlStrategy(); // for # remove
+  WidgetsFlutterBinding.ensureInitialized();
   await HiveDBService().open();
   await CustomNavigationHelper.initialize();
 
-  WidgetsFlutterBinding.ensureInitialized();
   if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
     SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   }

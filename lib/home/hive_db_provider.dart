@@ -35,7 +35,7 @@ class HiveDBService {
 
   Future open() async {
     try {
-      if (Platform.isWindows) {
+      if (Platform.isWindows || Platform.isMacOS || Platform.isLinux) {
         final directory = await getApplicationDocumentsDirectory();
         Hive.init(directory.path);
       }
@@ -46,7 +46,9 @@ class HiveDBService {
       rem = await Hive.openBox(DbTables.REM.name);
       userData = await Hive.openBox(DbTables.USER_DATA.name);
       connectionData = await Hive.openBox(ConnectionType.CONNECTION_BOX.name);
-    } catch (e) {}
+    } catch (e) {
+      print("Hive init error: $e");
+    }
   }
 
   Future close() async {
