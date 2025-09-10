@@ -179,10 +179,17 @@ class DynamicInsertDataSource extends DataGridSource {
                         _checkboxStates[rowIndex]!.value = false;
                       },
                       keyboardType: TextInputType.datetime,
-                      inputFormatters: [
+                      /*inputFormatters: [
                         FilteringTextInputFormatter.allow(
                           RegExp(r'^\d{0,4}-\d{0,2}-\d{0,2}T\d{0,2}:\d{0,2}:\d{0,2}\.\d{0,3}Z$'),
                         ),
+                      ],*/
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          // Only digits, dash (-), space, and colon (:)
+                            RegExp(r'[\d\- :]')
+                        ),
+                        LengthLimitingTextInputFormatter(19), // "yyyy-MM-dd HH:mm:ss" is 19 chars
                       ],
                       textAlignVertical: TextAlignVertical.center,
                       style: TextStyleTypography.typoNormalStyle14.copyWith(
