@@ -347,8 +347,9 @@ class _SetUpProjectDialogState extends State<SetUpProjectDialog> {
               textEditingController: _prfLangController,
               optionsBuilder: (TextEditingValue textEditingValue) {
                 if (textEditingValue.text == '') return [];
+                final searchQuery = textEditingValue.text.toLowerCase();
                 return temLangList.where((String option) {
-                  return option.toLowerCase().contains(textEditingValue.text.toLowerCase());
+                  return option.toLowerCase().contains(searchQuery);
                 });
               },
               fieldViewBuilder:

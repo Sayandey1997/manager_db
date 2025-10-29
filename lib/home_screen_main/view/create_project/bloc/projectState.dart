@@ -26,7 +26,8 @@ class ProjectState extends Equatable {
     if (searchQuery == null || searchQuery!.isEmpty) {
       return items;
     } else {
-      return items.where((item) => item.cmsProjectName!.toLowerCase().contains(searchQuery!.toLowerCase()) || item.cmsProjectId.toString().toLowerCase().contains(searchQuery!.toLowerCase())).toList();
+      final searchQueryLower = searchQuery!.toLowerCase();
+      return items.where((item) => item.cmsProjectName!.toLowerCase().contains(searchQueryLower) || item.cmsProjectId.toString().toLowerCase().contains(searchQueryLower)).toList();
     }
   }
 

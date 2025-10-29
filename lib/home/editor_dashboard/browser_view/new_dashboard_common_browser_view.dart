@@ -145,11 +145,12 @@ class _NewDashboardCommonBrowseState extends State<NewDashboardCommonBrowse> {
       filteredBrowseDataNotifier.value = List.from(browserData);
     } else {
       // Filter the list based on the search query
+      final searchQuery = searchController.text.toLowerCase();
       filteredBrowseDataNotifier.value = browserData.where((node) {
         return node.data != null && node.data
             .toString()
             .toLowerCase()
-            .contains(searchController.text.toLowerCase());
+            .contains(searchQuery);
       }).toList();
     }
   }
